@@ -4,6 +4,8 @@
 //
 // The same bits fly up for a moment where something succeeded: over a success message, over a countdown at zero.
 
+import { namesOf } from "./names.ts";
+
 /** What an effect knows about the place it falls through. */
 export interface Stage {
   readonly width: number;
@@ -40,7 +42,7 @@ const ABOVE = 260;
 const CLEAR = /^[^,]+(?:,[^,]+){2}, 0\)$|\/ 0\)$/;
 
 /** Whether an element paints a background of its own. */
-function covers(element: Element, view: Window): boolean {
+export function covers(element: Element, view: Window): boolean {
   const { backgroundColor, backgroundImage } = view.getComputedStyle(element);
   return backgroundImage !== "none" || !CLEAR.test(backgroundColor);
 }
@@ -51,6 +53,7 @@ const HOLDS = "main, .shell-main, .screen";
 /** The element people see as the ground of the page: the body, or what lies over it with a background of its own. */
 export function groundOf(doc: Document): HTMLElement {
   const view = doc.defaultView as Window;
+  const holds = namesOf(doc.documentElement)(HOLDS);
   const wide = doc.documentElement.clientWidth;
   const high = view.innerHeight;
   let ground = doc.body;
@@ -63,7 +66,7 @@ export function groundOf(doc: Document): HTMLElement {
       const down = (Math.min(box.bottom, high) - Math.max(box.top, 0)) / high;
       return (
         child instanceof HTMLElement &&
-        ((across >= 0.95 && down >= 0.95) || (across * down >= 0.5 && child.matches(HOLDS)))
+        ((across >= 0.95 && down >= 0.95) || (across * down >= 0.5 && child.matches(holds)))
       );
     });
   }

@@ -6,6 +6,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { placesOf, problemsOf, readFolder, type Folder } from "../scripts/build.ts";
+import type { Effect, Stage } from "../src/air.ts";
+import { petals } from "../src/effects/petals.ts";
+import { rain } from "../src/effects/rain.ts";
+import { snow } from "../src/effects/snow.ts";
+import { stars } from "../src/effects/stars.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, seeded, walk } from "../src/shape.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -105,6 +110,82 @@ describe("a taste is a folder of drawings", () => {
     expect(wrong({ pictures: { ...nowruz.pictures, "extra.svg": nowruz.pictures["apple.svg"]! } })).toMatch(
       /extra\.svg has no place/,
     );
+  });
+});
+
+describe("an effect of its own", () => {
+  const nowruz = readFolder("nowruz");
+  const wrong = (change: object): string =>
+    problemsOf("snow", { ...readFolder("snow"), file: { ...readFolder("snow").file, ...change } }).join("\n");
+
+  it("only fills the air", () => {
+    expect(wrong({ sitter: "apple.svg" })).toMatch(/only fills the air, and this one has "sitter"/);
+    expect(wrong({ air: undefined })).toMatch(/needs air/);
+  });
+
+  it("has colors that every screen can show", () => {
+    expect(wrong({ air: { make: "snow", colors: ["oklch(94% 0.05 8)"] } })).toMatch(/more than a screen can show/);
+    expect(problemsOf("nowruz", nowruz)).toEqual([]);
+  });
+
+  const stage: Stage = { width: 1200, height: 800, dark: false, ledges: [[200, 600, 400]] };
+  const light = ["oklch(60% 0.1 240)"];
+  const dark = ["oklch(95% 0.02 240)"];
+  /** A pen that only remembers which colors it had. */
+  const penOf = (): { pen: CanvasRenderingContext2D; colors: Set<unknown> } => {
+    const colors = new Set<unknown>();
+    const gradient = {
+      addColorStop: (_: number, color: string) => {
+        colors.add(color);
+      },
+    };
+    const pen = new Proxy(
+      {},
+      {
+        get: (_, name) => (String(name).startsWith("create") ? () => gradient : () => undefined),
+        set: (_, name, value) => {
+          if (name === "fillStyle" || name === "strokeStyle") colors.add(value);
+          return true;
+        },
+      },
+    );
+    return { pen: pen as unknown as CanvasRenderingContext2D, colors };
+  };
+
+  describe.each([
+    ["petals", petals([...light, ...dark])],
+    ["snow", snow(light, dark)],
+    ["rain", rain(light, dark)],
+    ["stars", stars(light, dark)],
+  ] satisfies [string, Effect][])("%s", (name, effect: Effect) => {
+    it("ends by itself, wherever a bit begins", () => {
+      const { pen } = penOf();
+      const frames = (bit: unknown): number => {
+        let n = 0;
+        while (effect.draw(bit, pen, stage, 1 / 30) && n < 3000) n++;
+        return n;
+      };
+      for (let i = 0; i < 40; i++) expect(frames(effect.born(stage, i % 2 === 0))).toBeLessThan(3000);
+      for (let i = 0; i < 40 && effect.thrown; i++) expect(frames(effect.thrown(600, 260, stage))).toBeLessThan(3000);
+    });
+
+    it("has a color for a light page and one for a dark page, and petals one for both", () => {
+      for (const night of [false, true]) {
+        const { pen, colors } = penOf();
+        for (let i = 0; i < 40; i++) {
+          const bit = effect.born(stage, true);
+          for (let frame = 0; frame < 60; frame++) if (!effect.draw(bit, pen, { ...stage, dark: night }, 1 / 30)) break;
+        }
+        const used = [...colors].join(" ");
+        expect(used).toContain((night ? dark : light)[0]);
+        if (name === "petals") expect(used).toContain((night ? light : dark)[0]);
+        else expect(used).not.toContain((night ? light : dark)[0]);
+      }
+    });
+  });
+
+  it("throws nothing up when it is rain", () => {
+    expect("thrown" in rain(light, dark)).toBe(false);
   });
 });
 
