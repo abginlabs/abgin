@@ -12,7 +12,19 @@ const TASTE = "/packages/taste/dist/nowruz.css";
 const SHEETS = [
   CSS.all,
   ...["neumorphism", "clay", "jelly", "skeuo"].map((style) => `/packages/styles/dist/${style}.css`),
-  ...["empty-state", "hero"].map((name) => `/packages/css/dist/components/${name}.css`),
+  ...[
+    "empty-state",
+    "hero",
+    "stat",
+    "countdown",
+    "tile",
+    "timeline",
+    "rating",
+    "page-control",
+    "footer",
+    "refresh",
+    "tabbar",
+  ].map((name) => `/packages/css/dist/components/${name}.css`),
   "/packages/css/dist/themes/caspian.css",
 ];
 
@@ -24,6 +36,7 @@ const PAGE = `
     header, .grid { margin: 1rem 2rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 3.5rem 1.5rem; padding-block-start: 2.5rem; }
     .hero { padding: 3rem 2rem 7rem; }
+    main { padding-block-end: 3rem; }
   </style>
   <header><nav class="navbar" aria-label="Main"><a class="navbar-brand" href="#stay">Plum House</a></nav></header>
   <main>
@@ -44,10 +57,41 @@ const PAGE = `
       ${card("nested", "Rooms", card("inner", "The attic"))}
       <div data-taste="off">${card("report", "Report", `<p>Two rooms are free.</p>`)}</div>
     </div>
-    <div class="grid" id="empty">
-      ${card("letters", "Letters", `<div class="empty-state"><h3 class="empty-state-title">No letters yet</h3><p>They arrive here.</p></div>`)}
+    <div class="grid">
+      <dl class="stat" id="numbers"><div><dt>Guests at breakfast</dt><dd>14</dd></div><div><dt>Rooms free</dt><dd>1</dd></div></dl>
+      <dl class="stat stat-plain" id="bare"><div><dt>Eggs</dt><dd>23</dd></div></dl>
+      <div class="countdown" id="spring" role="timer" aria-label="Spring begins in">
+        <span class="countdown-unit" data-unit="days"><span class="countdown-value">84</span><span class="countdown-label">days</span></span>
+        <span class="countdown-unit" data-unit="hours"><span class="countdown-value">09</span><span class="countdown-label">hours</span></span>
+      </div>
+      <div class="tile-group">
+        <button type="button" class="tile" id="garden"><span class="tile-label">Garden</span></button>
+        <button type="button" class="tile tile-error" id="leave"><span class="tile-label">Cancel</span></button>
+      </div>
     </div>
-  </main>`;
+    <div class="grid">
+      ${card(
+        "days",
+        "The days",
+        `<ol class="timeline"><li id="was"><p class="timeline-title">Room booked</p></li><li id="lost" class="timeline-error"><p class="timeline-title">Payment failed</p></li>
+         <li id="now" aria-current="time"><p class="timeline-title">You arrive</p></li><li id="later"><p class="timeline-title">Late breakfast</p></li></ol>`,
+      )}
+      ${card(
+        "marks",
+        "Marks",
+        `<fieldset class="rating"><legend>How was it?</legend>${[1, 2, 3].map((n) => `<input type="radio" name="stay" aria-label="${String(n)} stars" ${n === 2 ? "checked" : ""}>`).join("")}</fieldset>
+         <meter class="rating" min="0" max="5" value="4.5" aria-label="4.5 of 5"></meter>
+         <nav class="page-control" aria-label="Rooms"><a class="page-control-dot" href="#a" aria-label="Room 1" aria-current="true"></a><a class="page-control-dot" href="#b" aria-label="Room 2"></a></nav>
+         ${["", "dots", "bars", "pulse", "orbit", "morph"].map((kind) => `<span class="spinner ${kind && `spinner-${kind}`}" aria-hidden="true"></span>`).join("")}
+         <button type="button" class="btn btn-error" aria-busy="true"><span class="spinner" id="wrong" aria-hidden="true"></span>Cancel the stay</button>`,
+      )}
+    </div>
+    <nav class="tabbar" aria-label="App"><a class="tabbar-item" href="#a" aria-current="page"><span class="tabbar-label">Today</span></a><a class="tabbar-item" href="#b"><span class="tabbar-label">Kitchen</span></a></nav>
+  </main>
+  <footer class="footer"><div class="footer-brand"><a href="#stay">Plum House</a><p>Seven rooms.</p></div></footer>
+  <div class="grid" id="empty">
+    ${card("letters", "Letters", `<div class="empty-state"><h3 class="empty-state-title">No letters yet</h3><p>They arrive here.</p></div>`)}
+  </div>`;
 
 interface Options {
   readonly style?: string;
@@ -86,11 +130,13 @@ const layer = (page: Page, selector: string, which: "::before" | "::after"): Pro
 test("one import dresses the page: grass on the cards, one figure, one button, one garden", async ({ page }) => {
   const errors = pageErrors(page);
   await wear(page);
-  const dressed = await page.locator("[data-taste-edge]").evaluateAll((cards) => cards.map((one) => one.id));
+  const dressed = await page.locator(".card[data-taste-edge]").evaluateAll((cards) => cards.map((one) => one.id));
   expect(dressed, "no error, no card in a card, and nothing in a part that turned it off").toEqual([
     "stay",
     "week",
     "nested",
+    "days",
+    "marks",
     "letters",
   ]);
   await expect(page.locator("[data-taste-sitter]")).toHaveCount(1);
@@ -102,15 +148,51 @@ test("one import dresses the page: grass on the cards, one figure, one button, o
   expect(errors).toEqual([]);
 });
 
+/** Whether the picture of a place shows on a layer of a part, or on the part itself. */
+const wears = (page: Page, selector: string, place: string, which?: string): Promise<boolean> =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate(
+      (el, [name, pseudo]) => {
+        const picture = getComputedStyle(document.documentElement).getPropertyValue(`--ab-taste-${name}`);
+        const look = getComputedStyle(el, pseudo);
+        const inside = (value: string): string => /svg%20.{80}/.exec(value)?.[0] ?? "none";
+        return look.content !== "none" && inside(look.backgroundImage) === inside(picture);
+      },
+      [place, which] as const,
+    );
+
+test("every other component has its own, and nothing that warns or is still to come has one", async ({ page }) => {
+  await wear(page);
+  for (const part of ["#numbers", ".countdown-value", "#garden", ".tabbar", ".footer"])
+    await expect(page.locator(part).first(), part).toHaveAttribute("data-taste-edge");
+  for (const part of ["#bare", "#leave"]) await expect(page.locator(part), part).not.toHaveAttribute("data-taste-edge");
+
+  for (const [part, which] of [
+    ["#was", "::before"],
+    ["#now", "::before"],
+    ['.page-control-dot[aria-current="true"]', "::before"],
+    [".rating > input", "::before"],
+  ] as const)
+    expect(await wears(page, part, "mark", which), part).toBe(true);
+  for (const part of ["#lost", "#later", ".page-control-dot:not([aria-current])"])
+    expect(await wears(page, part, "mark", "::before"), part).toBe(false);
+
+  for (const kind of ["dots", "bars", "pulse", "orbit", "morph"])
+    expect(await wears(page, `.spinner-${kind}`, "turn"), kind).toBe(true);
+  expect(await wears(page, "#wrong", "turn"), "a spinner on a delete button").toBe(false);
+});
+
 for (const style of STYLES) {
   test(`nothing moves when it goes on, in ${style} and every shape`, async ({ page }) => {
     await wear(page, { style });
     const places = (): Promise<string[]> =>
-      page.locator("main *, header *").evaluateAll((parts) =>
+      page.locator("main *, header *, footer *").evaluateAll((parts) =>
         parts
           // The empty state is the exception: its picture is taller than its icon. A slider has room for a larger
-          // handle inside its own line.
-          .filter((el) => !el.closest("#empty, .range"))
+          // handle inside its own line. A spinner turns.
+          .filter((el) => !el.closest("#empty, .range, .spinner"))
           .map((el) => {
             const box = el.getBoundingClientRect();
             return `${el.id || el.getAttribute("class") || el.tagName} ${[box.x, box.y, box.width, box.height].map((v) => v.toFixed(1)).join(" ")}`;
@@ -129,10 +211,11 @@ for (const style of STYLES) {
 
   for (const theme of THEMES)
     test(`every word stays readable in ${style}, ${theme}`, async ({ page }) => {
-      await page.setViewportSize({ width: 1280, height: 1600 });
+      await page.setViewportSize({ width: 1280, height: 2600 });
       await wear(page, { style, theme });
       await settled(page);
-      const words = ".navbar-brand, .hero-title, .hero-lead, .card-title, .card p, label[for], .empty-state-title";
+      const words =
+        ".navbar-brand, .hero-title, .hero-lead, .card-title, .card p, label[for], .empty-state-title, .stat dt, .stat dd, .countdown-value, .countdown-label, .tile-label, .tabbar-label, .footer a, .footer p";
       for (const [word, contrast] of Object.entries(await wordContrast(page, words)))
         expect(contrast, word).toBeGreaterThanOrEqual(4.5);
       // The words of a hero stay clear of the garden from the other side too, and on a phone.
@@ -166,6 +249,84 @@ test("a screen reader hears the same page, and every click reaches what is under
   await root(page, "data-taste", "off");
   await expect(page.locator("[data-taste-edge]")).toHaveCount(0);
   expect(await page.locator("body").ariaSnapshot()).toBe(heard);
+});
+
+test("grass needs room: none right under words, and as tall as there is room for", async ({ page }) => {
+  const under = (gap: string, id: string): string =>
+    `<p style="margin:0">Words</p><article class="card" id="${id}" style="margin:${gap} 0 0"><div class="card-body"><p>More</p></div></article>`;
+  await open(
+    page,
+    SHEETS,
+    `<main>${under("0", "none")}${under("12px", "some")}${under("40px", "all")}</main>
+    <footer class="footer"><p>Words</p></footer>`,
+  );
+  await page.evaluate(async () => {
+    await import("@abgin/taste/nowruz");
+  });
+  /** How tall it is, in tenths: a part of the drawing's name. */
+  const tall = (id: string): Promise<string | undefined> =>
+    page.locator(id).evaluate((el) => el.getAttribute("data-taste-edge")?.split("-")[4]);
+  await expect.poll(() => tall("#all")).toBe("10");
+  expect(await tall("#some")).toBe("4");
+  expect(await tall("#none")).toBeUndefined();
+  expect(await tall(".footer"), "a card ends right above it").toBeUndefined();
+  // Empty room at the foot of the part above is room.
+  await page.evaluate(() => {
+    document.querySelector("main")!.style.paddingBlockEnd = "3rem";
+    document.querySelector("main")!.append(document.createElement("article"));
+    document.querySelector("main > article:last-child")!.className = "card";
+  });
+  await expect.poll(() => tall(".footer")).toBe("10");
+});
+
+test("a visitor turns it off, and it stays off on their device", async ({ page }) => {
+  const parts = page.locator("[data-taste-edge], [data-taste-garland], [data-theme-over]");
+  const visit = async (first = ""): Promise<void> => {
+    await open(
+      page,
+      SHEETS,
+      `${card("stay", "The garden room")}<label class="field-inline"><input class="toggle" type="checkbox" role="switch" data-taste-switch><span class="field-label">Spring</span></label><button type="button" class="btn" data-taste-switch>Spring</button>`,
+    );
+    await page.evaluate(async (early) => {
+      if (early) (await import("@abgin/taste")).restoreTaste();
+      const set = window as unknown as { heard: boolean[]; early: string | null };
+      set.early = document.documentElement.getAttribute("data-taste");
+      set.heard = [];
+      addEventListener("abgin:taste", (event) => {
+        set.heard.push((event as CustomEvent<{ on: boolean }>).detail.on);
+      });
+      await import("@abgin/taste/nowruz");
+    }, first);
+  };
+  const heard = (): Promise<unknown> => page.evaluate(() => (window as unknown as { heard: boolean[] }).heard);
+  const toggle = page.getByRole("switch");
+  const button = page.getByRole("button");
+
+  await visit();
+  await expect(toggle).toBeChecked();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
+  await toggle.click();
+  await expect(parts).toHaveCount(0);
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+
+  await visit("early");
+  expect(await page.evaluate(() => (window as unknown as { early: string }).early), "before the taste").toBe("off");
+  await expect(toggle).not.toBeChecked();
+  await expect(parts).toHaveCount(0);
+  await button.click();
+  await expect(toggle).toBeChecked();
+  await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
+  expect(await heard()).toEqual([true]);
+
+  await visit();
+  await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
+  // A switch that comes later knows how things are.
+  await page.evaluate(() => {
+    document.documentElement.dataset["taste"] = "off";
+    document.body.insertAdjacentHTML("beforeend", '<button type="button" id="late" data-taste-switch>Spring</button>');
+  });
+  await expect(page.locator("#late")).toHaveAttribute("aria-pressed", "false");
 });
 
 test("each part can be turned off alone, before or after the import", async ({ page }) => {
@@ -269,14 +430,188 @@ test("the blossom falls once, for five seconds, and only on the first page of a 
   await expect(canvas).toHaveCount(0);
 });
 
+test("a handful flies up when something succeeds, and never when it fails", async ({ page }) => {
+  await open(
+    page,
+    SHEETS,
+    `<div class="countdown" id="spring" role="timer" aria-label="Spring" style="margin: 300px"><span class="countdown-value">00</span></div>`,
+  );
+  await page.evaluate(async () => {
+    // Nothing falls by itself on the second page of a visit.
+    Object.defineProperty(document, "referrer", { value: `${location.origin}/before` });
+    await import("@abgin/taste/nowruz");
+  });
+  const thrown = page.locator("canvas[popover]");
+  const say = (color: string): Promise<void> =>
+    page.evaluate((name) => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `<div class="toast toast-${name}" style="position:fixed;inset:auto 20px 20px auto;inline-size:300px">Words</div>`,
+      );
+    }, color);
+  const end = (ago: number): Promise<void> =>
+    page.locator("#spring").evaluate((el, seconds) => {
+      const to = new Date(Date.now() - seconds * 1000);
+      el.dispatchEvent(new CustomEvent("abgin:countdown-end", { bubbles: true, detail: { to } }));
+    }, ago);
+  await say("error");
+  await say("info");
+  await end(86_400);
+  await page.waitForTimeout(100);
+  await expect(thrown).toHaveCount(0);
+
+  await say("success");
+  await expect(thrown).toHaveCount(1);
+  await expect(thrown).toHaveAttribute("aria-hidden", "true");
+  const [bits, toast] = await Promise.all([thrown.boundingBox(), page.locator(".toast-success").boundingBox()]);
+  expect(bits!.y + bits!.height, "over the message, not on its words").toBeLessThanOrEqual(toast!.y + 9);
+  await expect(thrown).toHaveCount(0);
+  await end(0);
+  await expect(thrown).toHaveCount(1);
+  await root(page, "data-taste", "off");
+  await expect(thrown).toHaveCount(0);
+  await say("success");
+  await page.waitForTimeout(100);
+  await expect(thrown).toHaveCount(0);
+});
+
+for (const name of ["snow", "rain", "stars", "petals"] as const)
+  test(`${name} alone falls for five seconds and changes nothing else`, async ({ page }) => {
+    await page.clock.install();
+    await open(page, SHEETS, `${card("stay", "The garden room")}<div style="block-size: 200vh"></div>`);
+    const look = (): Promise<string> =>
+      page.locator("#stay").evaluate((el) => {
+        const [now, before] = [getComputedStyle(el), getComputedStyle(el, "::before")];
+        return [now.backgroundColor, now.borderRadius, before.content, el.getAttributeNames().join(" ")].join("; ");
+      });
+    const own = await look();
+    await page.evaluate(async (effect) => {
+      await import(`@abgin/taste/${effect}`);
+    }, name);
+    await page.clock.runFor(1500);
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveCount(1);
+    expect(await look()).toBe(own);
+    const painted = await canvas.evaluate((el) => {
+      const { width, height } = el as HTMLCanvasElement;
+      const { data } = (el as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, width, height);
+      return data.filter((value, i) => i % 4 === 3 && value > 20).length;
+    });
+    expect(painted).toBeGreaterThan(100);
+    await page.clock.runFor(4000);
+    await expect(canvas).toHaveCount(0);
+  });
+
+test("an effect of its own falls in place of the one the set brings, until it goes", async ({ page }) => {
+  const falling = await (async () => {
+    await open(page, SHEETS, card("stay", "The garden room"));
+    return page.evaluate(async () => {
+      const nowruz = (await import("@abgin/taste/nowruz")).default;
+      const { wear } = await import("@abgin/taste");
+      const seen: string[] = [];
+      const effect = (name: string): Parameters<typeof wear>[0] => ({
+        name,
+        label: name,
+        kind: "effect",
+        effect: { many: 1, born: () => (seen.push(name), 0), draw: () => true },
+      });
+      const one = wear(effect("one"));
+      nowruz.play();
+      wear(effect("two"));
+      nowruz.play();
+      const kept = document.querySelectorAll("canvas").length;
+      one.remove();
+      const over = document.documentElement.getAttribute("data-theme-over");
+      return { seen: [...new Set(seen)], kept, over };
+    });
+  })();
+  expect(falling).toEqual({ seen: ["one", "two"], kept: 1, over: "nowruz" });
+});
+
+test("in an app with a shell it falls on the screen people look at, not over the navigation", async ({ page }) => {
+  await open(
+    page,
+    [CSS.standard, ...["shell", "sidebar", "screen"].map((name) => `/packages/css/dist/components/${name}.css`)],
+    `<style>body { margin: 0 } .screen { min-block-size: 95vh }</style>
+     <div class="shell"><aside class="shell-sidebar sidebar" id="side" popover style="inline-size: 14rem"><a class="sidebar-link" href="#one">Home</a></aside>
+     <div class="shell-main"><section class="screen" id="one"><h1>One</h1></section><section class="screen" id="two"><p>Two</p></section></div></div>`,
+  );
+  await page.evaluate(async () => {
+    await import("@abgin/taste/nowruz");
+  });
+  await expect(page.locator("canvas")).toHaveCount(1);
+  expect(await page.locator("canvas").evaluate((el) => el.parentElement?.id)).toBe("one");
+});
+
+test("an app bar hangs its garland only where no words follow", async ({ page }) => {
+  await open(
+    page,
+    [...SHEETS, ...["appbar", "screen"].map((name) => `/packages/css/dist/components/${name}.css`)],
+    `<div style="block-size: 400px; overflow: auto" id="phone"><section class="screen"><header class="appbar" id="bar"><h1 class="appbar-title">Today</h1></header>
+     <h2 class="appbar-large-title">Today</h2><div style="block-size: 900px">Words</div></section></div>`,
+  );
+  await page.evaluate(async () => {
+    await import("@abgin/taste/nowruz");
+  });
+  const bar = page.locator("#bar");
+  await expect(bar).toHaveAttribute("data-taste-garland", "0");
+  const shown = (): Promise<string> => bar.evaluate((el) => getComputedStyle(el, "::after").opacity);
+  await expect.poll(shown).toBe("0");
+  await bar.evaluate((el) => {
+    el.classList.add("appbar-scrolled");
+  });
+  await expect.poll(shown).toBe("1");
+});
+
+test("a page built with a class prefix is dressed like any other", async ({ page }) => {
+  const html = PAGE.replaceAll(/class="([^"]*)"/g, (_, names: string) => {
+    return `class="${names.replaceAll(/[\w-]+/g, (name) => (name === "grid" ? name : `ab-${name}`))}"`;
+  });
+  await open(page, [CSS.prefixed], html);
+  await page.evaluate(async () => {
+    document.documentElement.setAttribute("data-ab-theme", "light");
+    await import("@abgin/taste/nowruz");
+  });
+  await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
+  await expect(page.locator("#stay")).toHaveAttribute("data-taste-sitter");
+  await expect(page.locator("#bill")).not.toHaveAttribute("data-taste-edge");
+  expect(await layer(page, ".ab-navbar", "::after")).not.toBe("none");
+  const nowruz = await primary(page);
+  await page.evaluate(async () => {
+    (await import("@abgin/core/config")).configure({ taste: "off" }, { prefix: "ab-" });
+  });
+  await expect(page.locator("[data-taste-edge], [data-theme-over]")).toHaveCount(0);
+  expect(await layer(page, ".ab-navbar", "::after")).toBe("none");
+  expect(await primary(page)).not.toBe(nowruz);
+});
+
+test("a page with one style baked in has the grass of that style", async ({ page }) => {
+  for (const style of ["neumorphism", "clay", "jelly", "skeuo"]) {
+    await open(page, [CSS.standard, `/packages/styles/dist/${style}/fixed/base.css`], card("stay", "The garden room"));
+    await page.evaluate(async () => {
+      await import("@abgin/taste/nowruz");
+    });
+    await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge", new RegExp(`-${style}-\\d$`));
+  }
+});
+
 test("less motion keeps the pictures and stops the movement", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await wear(page, { effect: true });
   await expect(page.locator("canvas")).toHaveCount(0);
+  // A spinner breathes, so it still says that something goes on, and it stands still.
+  const [first, later] = await page.locator("#marks .spinner-dots").evaluate(async (el) => {
+    const look = (): string[] => [getComputedStyle(el).rotate, getComputedStyle(el).opacity];
+    const now = look();
+    await new Promise((done) => setTimeout(done, 200));
+    return [now, look()] as const;
+  });
+  expect(later[0]).toBe(first[0]);
+  expect(later[1]).not.toBe(first[1]);
   const moving = await page.evaluate(() =>
     document
       .getAnimations()
-      .filter((one) => (one as CSSAnimation).animationName.startsWith("ab-taste"))
+      .filter((one) => /^ab-taste-(?!turn)/.test((one as CSSAnimation).animationName))
       .map((one) => Number(one.effect?.getComputedTiming().endTime)),
   );
   for (const time of moving) expect(time).toBeLessThan(20);
@@ -287,6 +622,8 @@ test("print shows no picture", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   for (const [part, which] of [
     [".navbar", "::after"],
+    [".tabbar", "::after"],
+    [".footer", "::before"],
     ["#stay", "::before"],
     ["#stay", "::after"],
     [".hero", "::before"],
