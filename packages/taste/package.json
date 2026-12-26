@@ -7,6 +7,7 @@
     "theme",
     "seasonal",
     "nowruz",
+    "winter",
     "decoration",
     "svg"
   ],
@@ -27,7 +28,8 @@
     "./dist/petals.js",
     "./dist/rain.js",
     "./dist/snow.js",
-    "./dist/stars.js"
+    "./dist/stars.js",
+    "./dist/winter.js"
   ],
   "exports": {
     ".": {
@@ -60,6 +62,12 @@
       "node": "./dist/stars.server.js",
       "default": "./dist/stars.js"
     },
+    "./winter": {
+      "types": "./dist/winter.d.ts",
+      "node": "./dist/winter.server.js",
+      "default": "./dist/winter.js"
+    },
+    "./winter.css": "./dist/winter.css",
     "./package.json": "./package.json"
   },
   "files": [

@@ -1,8 +1,7 @@
-// The try page of @abgin/taste. The app takes a taste with one line, the import below; everything else here is the dock,
-// which shows what the settings of `configure()` do.
+// The try page of @abgin/taste. An app takes a taste with one line, `import "@abgin/taste/nowruz"`. This page has a dock
+// to choose the taste, so it imports the chosen one; the rest of the dock shows what the settings of `configure()` do.
 
 import { wear, type Worn } from "@abgin/taste";
-import nowruz from "@abgin/taste/nowruz";
 import { configure } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
@@ -13,6 +12,20 @@ import { drawHugeicons } from "./hugeicons.ts";
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- the caller knows which element it is.
 const byId = <E extends HTMLElement>(id: string): E => document.getElementById(id) as E;
 const root = document.documentElement;
+const asked = new URLSearchParams(location.search);
+
+const sets = {
+  nowruz: () => import("@abgin/taste/nowruz"),
+  winter: () => import("@abgin/taste/winter"),
+};
+let worn: Worn | null = null;
+const set = byId<HTMLSelectElement>("set");
+const dress = async (): Promise<void> => {
+  worn = wear((await sets[set.value as keyof typeof sets]()).default.taste);
+};
+if ((asked.get("taste") ?? "") in sets) set.value = asked.get("taste") as string;
+set.addEventListener("change", () => void dress());
+void dress();
 
 for (const [id, setting] of [
   ["taste", "taste"],
@@ -25,9 +38,9 @@ for (const [id, setting] of [
   });
 }
 byId("play").addEventListener("click", () => {
-  nowruz.play();
+  worn?.play();
 });
-// An effect of its own falls in place of the one Nowruz brings.
+// An effect of its own falls in place of the one the taste brings.
 const effects = {
   snow: () => import("@abgin/taste/snow"),
   rain: () => import("@abgin/taste/rain"),
@@ -40,12 +53,12 @@ air.addEventListener("change", () => {
   void (async () => {
     own?.remove();
     own = air.value ? wear((await effects[air.value as keyof typeof effects]()).default.taste) : null;
-    nowruz.play();
+    worn?.play();
   })();
 });
 for (const id of ["style", "theme", "shape"] as const) {
   const select = byId<HTMLSelectElement>(id);
-  const wanted = new URLSearchParams(location.search).get(id);
+  const wanted = asked.get(id);
   if (wanted) root.setAttribute(`data-${id}`, wanted);
   select.value = root.getAttribute(`data-${id}`) ?? select.value;
   select.addEventListener("change", () => {

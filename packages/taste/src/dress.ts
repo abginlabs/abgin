@@ -5,9 +5,9 @@
 import type { Scope } from "@abgin/core/lifecycle";
 import { createFrameScheduler } from "@abgin/core/scheduler";
 import { covers } from "./air.ts";
+import type { Cover, Look } from "./cover.ts";
 import type { Picture, Taste } from "./index.ts";
 import { namesOf } from "./names.ts";
-import type { Cover, Look } from "./plant.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, path, seeded, type Point } from "./shape.ts";
 
 /** Measures and draws again in the next frame: after changes that concern it, or without any, in any case. */
@@ -156,6 +156,25 @@ export const dress: Dress = (taste, scope, drawn) => {
     }
     return (box.top - end) / unit;
   };
+  /**
+   * How far below its own top the first words, field or picture of a part begin, in sixteenths of a rem and a multiple
+   * of four. What hangs over the edge ends before that.
+   */
+  const roomInside = (part: HTMLElement, box: DOMRect, unit: number): number => {
+    // A radio button that covers its whole tile lies above the parts of it, not before them.
+    const below = (one: Element): Element | undefined =>
+      hasWords(one)
+        ? undefined
+        : [...one.children].find(
+            (child) =>
+              child.getBoundingClientRect().height && !/absolute|fixed/.test(view.getComputedStyle(child).position),
+          );
+    let first: Element = part;
+    for (let next = below(first); next; next = below(next)) first = next;
+    // On a picture it may lie as far as it likes.
+    if (first.matches("img, picture, video")) return 24;
+    return Math.floor(clamp(0, (first.getBoundingClientRect().top - box.top) / unit, 24) / 4) * 4;
+  };
   /** The style of a page that has only one, baked in, and so says it nowhere. */
   const baked = (): string => {
     const values = view.getComputedStyle(root);
@@ -234,10 +253,13 @@ export const dress: Dress = (taste, scope, drawn) => {
         const kind = kinds.get(part) ?? count++ % KINDS;
         kinds.set(part, kind);
         const line = style.borderTopWidth;
-        const key = [width, radius, Math.round(power * 10), number(line) * 10, tall * 10, size * 100, material, kind];
+        const deep = roomInside(part, box, unit) / size;
+        const key = [width, radius, power * 10, number(line) * 10, tall * 10, size * 100, deep, material, kind].map(
+          (one) => (typeof one === "number" ? Math.round(one) : one),
+        );
         edged.add(part);
         mark(part, EDGE, key.join("-"), () => {
-          const look = { material, tall, random: seeded(1234 + kind * 7919) };
+          const look = { material, tall, deep, random: seeded(1234 + kind * 7919) };
           const wide = width / size;
           // A footer is often as wide as the page, and nothing may stick out there.
           const beside = isFooter ? 0 : BESIDE;
@@ -369,6 +391,7 @@ export const dress: Dress = (taste, scope, drawn) => {
     const look = {
       material,
       tall: clamp(0.3, size / 260, 0.8),
+      deep: 0,
       random: seeded(97),
       ground: `M${path(hill.map(([x, y]): [number, number] => [x, y]))}Z`,
     };

@@ -1209,7 +1209,7 @@
     "taste-set": {
       "what": "Taste: what the largest set loads at once, with the engine (@abgin/taste/nowruz)",
       "budget": 16000,
-      "accepted": 15085
+      "accepted": 15442
     },
     "taste-set-pictures": {
       "what": "Taste: the large pictures of that set, which load only where a page has a place for them",
@@ -1219,7 +1219,7 @@
     "css-taste-set": {
       "what": "Taste: the stylesheet of the largest set, for a page that wears it from its first frame (@abgin/taste/nowruz.css)",
       "budget": 4500,
-      "accepted": 4100
+      "accepted": 4318
     },
     "taste-effect": {
       "what": "Taste: the largest effect of its own, with the engine (@abgin/taste/snow, rain, stars, petals)",

@@ -407,7 +407,7 @@
         <label class="field-inline"
           ><input class="toggle toggle-sm" type="checkbox" role="switch" data-taste-switch checked /><span
             class="field-label"
-            >Spring decorations</span
+            >Decorations of the season</span
           ></label
         >
       </div>
@@ -416,9 +416,13 @@
     <aside class="ts-dock" data-taste="off" aria-label="Try the taste">
       <label class="field-inline"
         ><input class="toggle toggle-sm" type="checkbox" role="switch" id="taste" checked /><span class="field-label"
-          >Nowruz</span
+          >Taste</span
         ></label
       >
+      <select class="select select-sm ts-set" id="set" aria-label="Which taste">
+        <option value="nowruz">Nowruz</option>
+        <option value="winter">Winter</option>
+      </select>
       <label class="field-inline"
         ><input class="toggle toggle-sm" type="checkbox" role="switch" id="template" checked /><span class="field-label"
           >Template</span
@@ -432,7 +436,7 @@
       <button type="button" class="btn btn-sm btn-soft" id="play">Let it fall</button>
       <span class="ts-look">
         <select class="select select-sm" id="air" aria-label="What falls">
-          <option value="">Its own petals</option>
+          <option value="">Its own effect</option>
           <option value="snow">Snow</option>
           <option value="rain">Rain</option>
           <option value="stars">Stars</option>

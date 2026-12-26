@@ -157,9 +157,12 @@ body {
 }
 .ts-look {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
-.ts-look .select {
+.ts-look .select,
+.ts-set {
   inline-size: 8.5rem;
 }
 
@@ -182,7 +185,8 @@ body {
   .ts-links {
     display: none;
   }
-  .ts-look .select {
+  .ts-look .select,
+  .ts-set {
     inline-size: 6.75rem;
   }
   body {

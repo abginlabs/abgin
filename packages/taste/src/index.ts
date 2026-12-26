@@ -20,11 +20,12 @@ import { createFrameScheduler } from "@abgin/core/scheduler";
 import { blow, toss, type Effect, type Stage } from "./air.ts";
 import type { Dress, Redraw } from "./dress.ts";
 import { namesOf, rename } from "./names.ts";
-import type { Cover } from "./plant.ts";
+import type { Cover } from "./cover.ts";
 
 export type { Effect, Stage } from "./air.ts";
 export type { Dress, Redraw } from "./dress.ts";
-export type { Color, Cover, Flower, Look } from "./plant.ts";
+export type { Color, Cover, Look } from "./cover.ts";
+export type { Flower } from "./plant.ts";
 export type { Point } from "./shape.ts";
 
 /** A picture that is loaded only when the page has a place for it. */
