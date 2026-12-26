@@ -520,6 +520,45 @@ const laterBrotli = (name: string, file: RegExp): number =>
     .reduce((a, c) => a + c.brotli, 0) ?? 0;
 
 /**
+ * Tastes: what a page loads at once when one line puts a taste on, the large pictures that come later and only where the
+ * page has a place for them, and the stylesheet for a page that wears the set from its first frame. An app wears one, so
+ * the largest set and the largest effect have a budget, and not all of them together.
+ */
+interface TasteSize {
+  readonly name: string;
+  readonly set: boolean;
+  readonly first: number;
+  readonly later: number;
+  readonly css: number;
+}
+const TASTE = join(ROOT, "packages", "taste", "dist");
+const tasteSizes: TasteSize[] = [];
+for (const file of readdirSync(TASTE).filter((f) => f.endsWith(".server.js"))) {
+  const name = file.slice(0, -".server.js".length);
+  const entryFile = join(BUILD, "generated", `taste-${name}.js`);
+  writeFileSync(entryFile, `import ${JSON.stringify(join(TASTE, `${name}.js`).replaceAll("\\", "/"))};\n`);
+  const chunks = await buildJs(`generated-taste-${name}`, entryFile);
+  const stylesheet = join(TASTE, `${name}.css`);
+  const set = existsSync(stylesheet);
+  for (const { modules } of chunks)
+    for (const id of modules) {
+      if (/^@abgin\/(?!core\/|taste\/)/.test(id)) behaviorViolations.push(`taste ${name}: contains ${id}`);
+      // An effect alone has no pictures, so it needs nothing that places or draws them.
+      if (!set && /\/(?:dress|plant|shape)\.js$/.test(id)) behaviorViolations.push(`taste ${name}: contains ${id}`);
+    }
+  const sum = (kind: Chunk["kind"]): number => chunks.filter((c) => c.kind === kind).reduce((a, c) => a + c.brotli, 0);
+  tasteSizes.push({
+    name,
+    set,
+    first: sum("entry"),
+    later: sum("lazy"),
+    css: set ? (await buildCss(`taste-${name}`, stylesheet)).sizes.brotli : 0,
+  });
+}
+const largestTaste = (set: boolean, what: "first" | "later" | "css"): number =>
+  Math.max(0, ...tasteSizes.filter((taste) => taste.set === set).map((taste) => taste[what]));
+
+/**
  * Distribution (D-100, D-101): the standalone package as built (its manifest has the sizes), and what the Tailwind
  * plugin emits for no class, for a button, and for every class, minified as Tailwind's production build minifies it.
  */
@@ -683,6 +722,11 @@ const measured: Record<string, number> = {
   "css-widgets-number": cssBrotli("widgets-number") - cssBrotli("widgets-base"),
   "css-widgets-largest": widgetSizes[0]?.brotli ?? 0,
   "js-widgets": jsBrotli("widgets-scripts"),
+  // @abgin/taste: the largest set and the largest effect.
+  "taste-set": largestTaste(true, "first"),
+  "taste-set-pictures": largestTaste(true, "later"),
+  "css-taste-set": largestTaste(true, "css"),
+  "taste-effect": largestTaste(false, "first"),
 };
 const budgetFile = JSON.parse(readFileSync(BUDGETS, "utf8")) as BudgetFile;
 if (process.argv.includes("--accept"))
@@ -706,6 +750,7 @@ const report = {
   distribution: { standalone: standalone.files, tailwind: tailwindSizes },
   styles: styleParts,
   widgets: widgetSizes,
+  tastes: tasteSizes,
   measures: measured,
   budgets,
   standardOnlyFixtures: results.filter((r) => !GLASS_FIXTURES.has(r.name)).map((r) => r.name),
@@ -779,6 +824,15 @@ ${styleParts
 Widgets: what each one adds to the parent (Brotli), the largest first. An app loads only those it uses.
 
 ${widgetSizes.map(({ name, brotli }) => `${name} ${kb(brotli)}`).join(", ")}.
+
+Tastes: what one line of code loads at once, the pictures that load later where the page has a place for them, and the
+stylesheet for a page that wears the set from its first frame (Brotli). An app wears one set, and one effect.
+
+| Taste | At once | Pictures, later | Stylesheet |
+|---|---|---|---|
+${tasteSizes
+  .map((t) => `| ${t.name} | ${kb(t.first)} | ${t.set ? kb(t.later) : "-"} | ${t.set ? kb(t.css) : "-"} |`)
+  .join("\n")}
 
 | Fixture | Output | Minified | gzip | Brotli | Modules |
 |---|---|---|---|---|---|
