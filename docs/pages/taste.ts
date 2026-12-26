@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.6.0",
   title: "Taste",
   route: "/docs/taste/",
   source: "packages/taste/README.md",

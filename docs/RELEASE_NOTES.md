@@ -1,5 +1,42 @@
 # Abgin release notes
 
+## 0.6.0
+
+Abgin 0.6.0 brings taste: one line dresses your whole app for a day or a season, and one setting takes it off again. It
+also has an installation guide for every framework people asked about.
+
+### What's new in 0.6.0
+
+- **One line, a whole season.** The new package `@abgin/taste` lays a template over your theme, puts pictures on 22
+  components and lets something fall for five seconds, once in a visit. Your HTML stays as it is, and nothing on the
+  page moves out of its place.
+- **Two tastes to start with.** `@abgin/taste/winter` has snow on the cards, a robin, a string of lights and a small
+  village. `@abgin/taste/nowruz` has fresh grass, blossoms and a garden for the first day of spring. Both work in all
+  six styles, light and dark, on a phone and from right to left.
+- **You stay in charge.** The template, the pictures and the effect can be turned off alone. One attribute on a button
+  or a checkbox lets the people who visit turn it all off, and their device remembers it. Errors, warnings and buttons
+  that delete are never dressed, and screen readers don't hear of it.
+- **Only the snow, please.** Snow, rain, stars and petals each come as an effect of their own.
+- **Installation guides.** Laravel, Livewire, React, Next.js, Vue, Nuxt, Svelte, Angular, Astro, Django, Vite and plain
+  HTML each have their own page with the same few steps.
+- **Easier to read in Neumorphism.** The words under the numbers of a countdown have more ink in tinted themes.
+
+The full list is in the [changelog](../CHANGELOG.md#060---2026-12-26). The names in `@abgin/taste` may still change while
+it is new.
+
+### Upgrading to 0.6.0
+
+Update every `@abgin` package to 0.6.0 together. Nothing else changes in your pages. To try a taste, add the package and
+one line to your script:
+
+```sh
+npm install @abgin/taste
+```
+
+```js
+import "@abgin/taste/winter";
+```
+
 ## 0.5.2
 
 Abgin 0.5.2 is a small release. It mends glass that a page moves by itself, and gives one theme a new name.

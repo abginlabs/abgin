@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.6.0] - 2026-12-26
+
+One line dresses a whole app for a day or a season. The new package `@abgin/taste` starts with Winter and Nowruz, and
+every framework has its own installation guide. Coming from 0.5.2 you only update the versions.
 
 ### Added
 
