@@ -8,11 +8,14 @@
   first day of spring. The template changes its colors, pictures grow on 22 components from the card to the spinner, and
   petals fall for five seconds and fly up when something succeeds. It works in all six styles, and names may still
   change.
+- `import "@abgin/taste/winter"`, the second taste: snow lies on the cards and hangs over their edges in soft drops, a
+  robin sits on the card that matters most, lights hang under the bar, the app's name wears a knitted hat, and a village
+  with a snowman stands below the headline. Its template is deep blue and berry red, in light and dark.
 - Four effects of their own for any app: `@abgin/taste/snow`, `rain`, `stars` and `petals`.
 - `configure({ taste, tasteTemplate, tasteEffect })` turns all of a taste, its template or its effect off and on again.
   `data-taste-switch` on a button or a checkbox lets the people who visit do it, and their device remembers it.
-- Twelve installation guides for the website, one for each place Abgin goes into: Laravel, Livewire, React, Next.js, Vue, Nuxt,
-  Svelte, Angular, Astro, Django, Vite and plain HTML. Each has the same few steps, and ends with a tab list and a
+- Twelve installation guides for the website, one for each place Abgin goes into: Laravel, Livewire, React, Next.js, Vue,
+  Nuxt, Svelte, Angular, Astro, Django, Vite and plain HTML. Each has the same few steps, and ends with a tab list and a
   button that show it works. The page Installation shows them all.
 
 ### Fixed

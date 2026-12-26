@@ -15,6 +15,13 @@ export const page: Page = {
       live: `<img src="/nowruz.jpg" alt="The page of a small hotel. Grass grows on its cards, a branch in blossom hangs under its navbar, and a tree stands in a garden below the headline." style="inline-size: 100%; block-size: auto; border-radius: var(--ab-radius-box)" />`,
     },
     {
+      title: "Winter",
+      note: "Snow, a robin and a string of lights. A page wears one taste at a time.",
+      wide: true,
+      code: `import "[[@abgin/taste/winter]]";`,
+      live: `<img src="/winter.jpg" alt="The same page in winter. Snow lies on its cards, lights hang under its navbar, and a snowman stands in a small village below the headline." style="inline-size: 100%; block-size: auto; border-radius: var(--ab-radius-box)" />`,
+    },
+    {
       title: "Load it",
       codeOnly: true,
       code: "npm install @abgin/css @abgin/core @abgin/taste",
@@ -42,12 +49,12 @@ configure({ [[tasteEffect: "off"]] }); // Nothing falls.`,
       codeOnly: true,
       code: `<label class="field-inline">
   <input class="toggle" type="checkbox" role="switch" [[data-taste-switch]] checked />
-  <span class="field-label">Spring decorations</span>
+  <span class="field-label">Decorations of the season</span>
 </label>`,
     },
     {
       title: "Only an effect",
-      note: "It falls behind your cards for five seconds, once in a visit. Next to Nowruz it takes the place of the petals.",
+      note: "It falls behind your cards for five seconds, once in a visit. Next to Nowruz or Winter it takes the place of their own.",
       codeOnly: true,
       code: `import "@abgin/taste/[[snow]]"; // Or rain, stars, petals.`,
     },
@@ -87,16 +94,19 @@ nowruz.[[play]]();`,
     {
       title: "Where the pictures go",
       settings: [
-        ["Card", "Grass along its top edge. With an error or a warning in it, the card stays plain."],
-        ["Tile, stat, countdown, tab bar, footer", "The same grass, smaller."],
-        ["The first card with a main button", "A goldfish on its edge, an apple on the button."],
-        ["Navbar and app bar", "A branch in blossom below it."],
-        ["Hero", "A garden at its foot, as large as your words leave room for."],
-        ["Empty state", "A table for the new year in place of the icon."],
-        ["Range and toggle", "An apple as the handle."],
-        ["Timeline, rating, page control", "Blossoms in place of dots and stars."],
-        ["Spinner, refresh", "A blossom that turns."],
-        ["Toast that says something worked", "A handful of petals, once."],
+        ["Card", "Grass or snow along its top edge. With an error or a warning in it, the card stays plain."],
+        ["Tile, stat, countdown, tab bar, footer", "The same, smaller."],
+        [
+          "The first card with a main button",
+          "A goldfish on its edge and an apple on the button, or a robin and a snowflake.",
+        ],
+        ["Navbar and app bar", "A branch in blossom below it, or a string of lights."],
+        ["Hero", "A garden or a village in the snow, as large as your words leave room for."],
+        ["Empty state", "A table for the new year or a snowman, in place of the icon."],
+        ["Range and toggle", "An apple or a snowflake as the handle."],
+        ["Timeline, rating, page control", "Blossoms or snowflakes in place of dots and stars."],
+        ["Spinner, refresh", "A blossom or a snowflake that turns."],
+        ["Toast that says something worked", "A handful of petals or snow, once."],
       ],
     },
     {
