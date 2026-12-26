@@ -34,6 +34,12 @@
   both were on a page. Search and replace `list-item` with `list-row` in your HTML. No other class of Abgin shares its name
   with a Tailwind utility that changes how it looks, and a test looks after that from now on.
 
+### Fixed
+
+- Move: a list inside a window can be sorted by dragging again. Move stopped every drag of the browser in its area; now it
+  leaves alone what a window or another object with a handle holds, and anything with `draggable="true"`.
+- Move: after a page turned from left to right to right to left, the first arrow key moved an object the wrong way.
+
 ## [0.6.0] - 2026-12-26
 
 One line dresses a whole app for a day or a season. The new package `@abgin/taste` starts with Winter and Nowruz, and

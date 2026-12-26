@@ -211,3 +211,22 @@ test("a close the page refuses keeps the window; otherwise it goes, and opens ag
   await restsAt(page, "notes", 120, 80);
   await expect(win(page)).toBeFocused();
 });
+
+test("a list in a window can still be sorted by dragging", async ({ page }) => {
+  await desk(page, DESK(WINDOW("mail", "Mail", 0, 0)), OPTIONS);
+  await page.locator(".move-window-body").evaluate((body) => {
+    body.innerHTML = `<p draggable="true" id="one">One</p><p id="two">Two</p>`;
+    const [one, two] = body.children;
+    two?.addEventListener("dragover", (event) => {
+      event.preventDefault();
+    });
+    two?.addEventListener("drop", (event) => {
+      event.preventDefault();
+      if (one) two.after(one);
+    });
+  });
+  const before = await place(page, "mail");
+  await page.locator("#one").dragTo(page.locator("#two"));
+  await expect(page.locator(".move-window-body p")).toHaveText(["Two", "One"]);
+  expect(await place(page, "mail")).toEqual(before);
+});

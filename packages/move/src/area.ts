@@ -788,6 +788,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     }
     measureArea();
     measureSizes();
+    // The page may have turned to right to left since it was measured last.
+    dx *= sign;
     const boxes = movable.map(restOf);
     const others = [...items.values()].filter((i) => !movable.includes(i) && meets(i));
     const walls = others.map(restOf);
@@ -1418,6 +1420,12 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     return null;
   }
 
+  /** Whether a part of an object is one the page lets people drag, with draggable="true", as a row in a list they sort. */
+  function dragsItself(target: Element | null, item: MoveItem | null): boolean {
+    const part = target?.closest('[draggable="true"]');
+    return Boolean(part && part !== item?.el && area.contains(part));
+  }
+
   /** A press that didn't become a drag: a click, or a finger that rested and let go. */
   function tap(session: Session): void {
     if (session.state === "ready" && hooks.held?.(session.item, { x: session.lastX, y: session.lastY })) return;
@@ -1454,7 +1462,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     if (item) {
       raise([item]);
       const own = target?.closest(OWN_CLICKS);
-      if (own && item.el.contains(own)) return;
+      if ((own && item.el.contains(own)) || dragsItself(target, item)) return;
     } else if (target !== area) return;
     const handle = item?.el.querySelector("[data-move-handle]");
     const onHandle = Boolean(handle && target && handle.contains(target));
@@ -1582,10 +1590,19 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   scope.listen(area, "contextmenu", (event) => {
     if ([...sessions.values()].some((s) => s.state !== "pending")) event.preventDefault();
   });
-  // No picture is dragged away by the browser, and a drag ends without a click on what it was dropped on.
+  // The browser drags no picture and no link away from an object that moves. What the area doesn't move itself keeps the
+  // browser's own drag: a part with draggable="true", and everything below the title bar of a window.
   scope.listen(area, "dragstart", (event) => {
+    const node = event.target as Node | null;
+    const target = node instanceof Element ? node : (node?.parentElement ?? null);
+    // An area inside this one decides for its own objects.
+    if (areaAround(target) !== area) return;
+    const item = itemOf(target);
+    const handle = item?.el.querySelector("[data-move-handle]");
+    if (dragsItself(target, item) || (handle && !handle.contains(target))) return;
     event.preventDefault();
   });
+  // A drag ends without a click on what it was dropped on.
   scope.listen(
     area,
     "click",
@@ -1623,7 +1640,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       e.preventDefault();
       const size = e.shiftKey ? KEY_STEP_LONG : KEY_STEP;
       const group = picked.has(item) ? [...picked] : [item];
-      stepBy(group, arrow[0] * size * sign, arrow[1] * size, "keyboard");
+      stepBy(group, arrow[0] * size, arrow[1] * size, "keyboard");
       return;
     }
     if (e.key === " ") {
@@ -1683,7 +1700,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const direction = directions[button.dataset["moveBy"] ?? ""];
     if (!direction) return;
     const size = Number.parseFloat(button.dataset["moveStep"] ?? "") || BUTTON_STEP;
-    stepBy([...picked], direction[0] * size * sign, direction[1] * size, "button");
+    stepBy([...picked], direction[0] * size, direction[1] * size, "button");
   });
 
   // ---- Changes around it: objects that come or go, the rule, the direction, the sizes.
