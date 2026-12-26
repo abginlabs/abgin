@@ -11,6 +11,7 @@ import { petals } from "../src/effects/petals.ts";
 import { rain } from "../src/effects/rain.ts";
 import { snow } from "../src/effects/snow.ts";
 import { stars } from "../src/effects/stars.ts";
+import { pour } from "../src/pour.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, seeded, walk } from "../src/shape.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,6 +56,22 @@ describe("the edge of a panel", () => {
       expect(Math.hypot(b[0] - a[0], b[1] - a[1])).toBeLessThan(3.1);
     }
   });
+
+  it.each(["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])(
+    "lets the snow of %s hang no further than the first words allow",
+    (material) => {
+      const snow = pour([1, 0, 0], [0.9, 0.035, 245]);
+      const fall = (deep: number): number => {
+        const drawn = snow(edgeLine(300, 28, 2), { material, tall: 0.8, deep, random: seeded(7) });
+        const path = [...drawn.matchAll(/ d="([^"]+)Z"/g)].map(([, d]) => d).join(" ");
+        const numbers = (path.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+        // Between the corners, where the panel begins at 0.
+        return Math.max(...numbers.filter((_, i) => i % 2 && numbers[i - 1]! > 40 && numbers[i - 1]! < 260));
+      };
+      expect(fall(20)).toBeGreaterThan(5);
+      expect(fall(8)).toBeLessThanOrEqual(8);
+    },
+  );
 
   it("draws the same grass for the same card every time", () => {
     const [a, b] = [seeded(7), seeded(7)];
@@ -101,6 +118,17 @@ describe("a taste is a folder of drawings", () => {
     expect(wrong(draw(`<text>Hello</text>`))).toMatch(/<text/);
     expect(wrong(draw(`<path fill="#ff0000"/>`))).toMatch(/oklch/);
     expect(wrong(draw(`<path fill="url(#leaf)"/>`))).toBe("");
+  });
+
+  it("refuses snow in anything but two colors", () => {
+    const winter = readFolder("winter");
+    const edge = (change: object): string =>
+      problemsOf("winter", {
+        ...winter,
+        file: { ...winter.file, edge: { ...winter.file.edge!, ...change } },
+      }).join("\n");
+    expect(edge({})).toBe("");
+    expect(edge({ colors: ["oklch(100% 0 0)"] })).toMatch(/two colors/);
   });
 
   it("refuses a picture that is missing, and one without a place", () => {
