@@ -72,6 +72,7 @@ const OPTIONAL = [
   "color-well",
   "combobox",
   "command",
+  "compare",
   "context-menu",
   "countdown",
   "cutout",
@@ -190,8 +191,9 @@ describe("the component registry (D-88)", () => {
       // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens. A
       // calendar and a tree on the page itself get the opaque fill of a region in glass. Buttons in a field get a fill that shows
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
-      // in glass a band of light crosses it as it turns on.
-      if (["calendar", "display-text", "field", "input-group", "knob", "swap", "tree"].includes(c.name))
+      // in glass a band of light crosses it as it turns on. The handle of a compare is a button that lies on a picture, so
+      // it keeps its glass inside glass.
+      if (["calendar", "compare", "display-text", "field", "input-group", "knob", "swap", "tree"].includes(c.name))
         expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(glassOf(c), c.name).toBeNull();
       else {
@@ -214,7 +216,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the buttons in a field, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the buttons in a field, and the groups that get a region", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -225,6 +227,7 @@ describe("the component registry (D-88)", () => {
       "color-field",
       "combobox",
       "command",
+      "compare",
       "context-menu",
       "date-field",
       "display-text",
@@ -363,6 +366,7 @@ describe("the component registry (D-88)", () => {
       ["chart", ["tooltip"]],
       ["combobox", ["avatar", "button", "chip", "input"]],
       ["command", ["kbd"]],
+      ["compare", ["button"]],
       ["data-table", ["menu", "skeleton"]],
       ["date-field", ["button", "calendar", "input"]],
       ["file-input", ["button", "progress"]],

@@ -665,6 +665,14 @@ const CUTOUTS = `<div class="stack stack-horizontal">${["circle", "squircle", "f
   .map((shape) => `<img class="cutout cutout-${shape}" src="${PICTURE}" alt="Hills at sunset, ${shape}" width="64" />`)
   .join("")}</div>`;
 
+/** One picture in two versions: the eye completes each of them behind the line. */
+const COMPARE = `<div class="compare">
+  <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in gray" style="filter: grayscale(1)" />
+  <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in color" />
+  <input class="compare-range" type="range" aria-label="Show more of the gray hills" />
+  <span class="btn btn-circle compare-handle" aria-hidden="true"></span>
+</div>`;
+
 const AVATARS = `<div class="avatar-group" role="group" aria-label="Reviewers">
   <span class="avatar avatar-primary" role="img" aria-label="Arash Karimi">AK</span>
   <span class="avatar avatar-accent" role="img" aria-label="Sara Ahmadi">SA</span>
@@ -1094,6 +1102,7 @@ export const BLOCKS: readonly Block[] = [
       ["Ghost buttons in a toolbar", TOOLBAR],
       ["Swaps in a toolbar", SWAPS],
       ["Circles that overlap", AVATARS],
+      ["Two versions of one picture, cut at a line", COMPARE],
     ],
   },
   {

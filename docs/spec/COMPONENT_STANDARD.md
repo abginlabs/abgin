@@ -275,6 +275,7 @@ fail when a component has neither the classes nor a reason.
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
 | combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
 | command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
+| compare | The two versions keep their own colors; the handle is a button, and btn-primary and the others color it. | It is as large as its versions. The handle has one size, large enough for a finger; --ab-compare-handle-size changes it. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | countdown | The numbers take the colors of the surface they sit on. | Yes |
 | cutout | A picture keeps its own colors. | It keeps the width you give the picture; the shape sets its height. |
@@ -1041,6 +1042,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Countdown | `countdown`, `countdown-unit`, `countdown-value`, `countdown-digit`, `countdown-text`, `countdown-label` | `<div role="timer">` with a part for each unit: its number and its word | Optional (counts down every second, rolls the digits, says the numbers to a screen reader) | none | size | Implemented optional |
+| Compare | `compare`, `compare-item`, `compare-range`, `compare-handle`, `compare-label`, `compare-vertical` | `<input type="range">` beside the two versions | Required (moves the line, adds the handle) | none | none | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
 | Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |

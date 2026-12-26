@@ -226,6 +226,11 @@
       "budget": 2700,
       "accepted": 2497
     },
+    "js-compare": {
+      "what": "One behavior with its runtime: compare",
+      "budget": 3800,
+      "accepted": 3627
+    },
     "js-chip-filter": {
       "what": "One behavior with its runtime: chip-filter",
       "budget": 1300,
@@ -416,10 +421,20 @@
       "budget": 1850,
       "accepted": 1659
     },
+    "css-compare": {
+      "what": "Optional component CSS: compare (increment)",
+      "budget": 1400,
+      "accepted": 1323
+    },
     "css-glass-command": {
       "what": "Optional glass rules: command palette (increment)",
       "budget": 450,
       "accepted": 81
+    },
+    "css-glass-compare": {
+      "what": "Optional glass rules: compare (increment)",
+      "budget": 100,
+      "accepted": 50
     },
     "css-tree": {
       "what": "Optional component CSS: tree view (increment)",
@@ -1018,8 +1033,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13600,
-      "accepted": 13568
+      "budget": 13700,
+      "accepted": 13626
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",

@@ -113,6 +113,79 @@ const ORDERS = (
 const CUTOUT_PICTURE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6b26b'/%3E%3Cstop offset='.6' stop-color='%23f9d9a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23s)'/%3E%3Ccircle cx='78' cy='46' r='16' fill='%23fff4d6'/%3E%3Cpath d='M0 82 34 56l26 20 22-14 38 26v32H0Z' fill='%23557a8c'/%3E%3Cpath d='M0 96l30-14 30 10 28-12 32 14v26H0Z' fill='%232f4f5f'/%3E%3C/svg%3E";
 
+/** One card, twice, for the line between a light and a dark page. */
+const cardOf = (id: string): string => `<div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Cabin by the lake</h3>
+        <p>Two nights for two, with breakfast.</p>
+        <div class="field">
+          <label class="field-label" for="nights-${id}">Name on the booking</label>
+          <input class="input" id="nights-${id}" value="Sara Lind" />
+        </div>
+        <div class="card-actions"><button class="btn btn-primary" type="button">Reserve</button></div>
+      </div>
+    </div>`;
+
+/** A cabin by a lake, drawn in SVG so the gallery needs no file: the same place by day and by night. */
+const cabin = (night: boolean): string => {
+  const c = night
+    ? {
+        sky: ["oklch(20% 0.06 275)", "oklch(36% 0.1 280)", "oklch(52% 0.12 320)"],
+        light: "oklch(94% 0.04 95)",
+        far: "oklch(38% 0.075 280)",
+        mid: "oklch(30% 0.065 275)",
+        near: "oklch(22% 0.045 265)",
+        tree: "oklch(17% 0.035 260)",
+        wall: "oklch(33% 0.045 40)",
+        roof: "oklch(24% 0.03 30)",
+        glass: "oklch(88% 0.14 80)",
+        lake: ["oklch(40% 0.1 290)", "oklch(24% 0.06 270)"],
+      }
+    : {
+        sky: ["oklch(77% 0.1 235)", "oklch(88% 0.06 220)", "oklch(95% 0.045 85)"],
+        light: "oklch(97% 0.07 95)",
+        far: "oklch(74% 0.055 235)",
+        mid: "oklch(66% 0.075 200)",
+        near: "oklch(62% 0.12 145)",
+        tree: "oklch(45% 0.09 155)",
+        wall: "oklch(62% 0.1 50)",
+        roof: "oklch(43% 0.08 35)",
+        glass: "oklch(90% 0.04 220)",
+        lake: ["oklch(82% 0.07 215)", "oklch(62% 0.1 230)"],
+      };
+  const tree = (x: number, y: number, h: number): string =>
+    [0, 0.26, 0.5]
+      .map((k) => {
+        const [top, w] = [y - h + h * k, h * (0.15 + k * 0.24)];
+        return `<path d="M${String(x)} ${String(top)}l${String(w)} ${String(h * 0.42)}h${String(-2 * w)}z"/>`;
+      })
+      .join("");
+  const stars = [
+    [70, 60],
+    [150, 34],
+    [228, 88],
+    [318, 40],
+    [402, 72],
+    [560, 38],
+    [604, 104],
+    [112, 122],
+    [268, 24],
+  ];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="${c.sky[0]!}"/><stop offset=".55" stop-color="${c.sky[1]!}"/><stop offset="1" stop-color="${c.sky[2]!}"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="${c.lake[0]!}"/><stop offset="1" stop-color="${c.lake[1]!}"/></linearGradient><radialGradient id="g"><stop stop-color="${c.light}" stop-opacity=".55"/><stop offset="1" stop-color="${c.light}" stop-opacity="0"/></radialGradient></defs><path fill="url(#s)" d="M0 0h640v300H0z"/>${night ? stars.map(([x, y], i) => `<circle cx="${String(x)}" cy="${String(y)}" r="${i % 3 ? "1.4" : "2.2"}" fill="${c.light}"/>`).join("") : ""}<circle cx="486" cy="92" r="92" fill="url(#g)"/><path fill="${c.light}" d="${night ? "M490 66a28 28 0 1 0 24 40 24 24 0 1 1-24-40z" : "M456 92a30 30 0 0 1 60 0 30 30 0 0 1-60 0z"}"/><path fill="${c.far}" d="M0 226l86-74 62 46 92-96 104 100 70-52 98 70 60-38 68 44v90H0z"/><path fill="${c.mid}" d="M0 258l120-48 96 34 118-52 126 56 92-30 88 34v60H0z"/><path fill="url(#l)" d="M0 292h640v108H0z"/><path fill="${c.near}" d="M0 270c90-26 210-30 320-8 120 24 220 22 320 4v42c-120 22-240 20-352 8C180 304 80 306 0 318z"/><g fill="${c.tree}">${tree(64, 286, 118)}${tree(112, 292, 86)}${tree(24, 296, 92)}${tree(392, 292, 96)}${tree(566, 292, 124)}${tree(612, 298, 88)}</g><path fill="${c.wall}" d="M206 228h122v70H206z"/><path fill="${c.roof}" d="M190 232l77-58 77 58zM304 178h16v32h-16z"/><g fill="${c.glass}"><path d="M222 246h28v24h-28zM284 246h28v24h-28z"/></g><path fill="${c.roof}" d="M257 252h20v46h-20zM235 246h2v24h-2zM297 246h2v24h-2z"/>${night ? `<g fill="url(#g)"><circle cx="236" cy="258" r="42"/><circle cx="298" cy="258" r="42"/></g>` : ""}<g fill="${night ? c.glass : c.light}" opacity="${night ? ".5" : ".55"}"><rect x="212" y="330" width="58" height="3" rx="1.5"/><rect x="246" y="344" width="74" height="3" rx="1.5"/><rect x="226" y="360" width="44" height="3" rx="1.5"/><rect x="452" y="326" width="70" height="3" rx="1.5"/><rect x="470" y="342" width="44" height="3" rx="1.5"/><rect x="440" y="360" width="84" height="3" rx="1.5"/></g></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+/** The two cabins as backgrounds, where the page's own pictures would be. */
+const cabins = (
+  inside: string,
+): string => `/* The two pictures, set as backgrounds. An <img> in their place works the same. */
+.compare-item${inside} {
+  aspect-ratio: 8 / 5;
+  background: url("${cabin(false)}") center / cover;
+}
+.compare-item ~ .compare-item${inside} {
+  background-image: url("${cabin(true)}");
+}`;
+
 export const SPECIMENS: Readonly<Record<string, Specimen>> = {
   accordion: {
     layout: "fill",
@@ -768,6 +841,57 @@ ${SCROLL}`,
   </div>
   <p class="command-empty">No results</p>
 </dialog>`,
+  },
+  compare: {
+    layout: "fill",
+    hint: "Drag the line, press a picture anywhere, or use the arrow keys.",
+    html: `<div class="compare">
+  <figure class="compare-item">
+    <div role="img" aria-label="A cabin by a lake on a summer day"></div>
+    <figcaption class="badge compare-label">Day</figcaption>
+  </figure>
+  <figure class="compare-item">
+    <div role="img" aria-label="The same cabin at night, with light in its windows"></div>
+    <figcaption class="badge compare-label">Night</figcaption>
+  </figure>
+  <input class="compare-range" type="range" aria-label="Show more of the day" />
+</div>`,
+    css: cabins(' [role="img"]'),
+    kinds: {
+      live: {
+        title: "Two live versions",
+        about: "Not only pictures: the same card, light and dark, and both go on working.",
+        layout: "fill",
+        html: `<div class="compare">
+  <div class="compare-item" data-theme="light">
+    ${cardOf("a")}
+  </div>
+  <div class="compare-item" data-theme="dark">
+    ${cardOf("b")}
+  </div>
+  <input class="compare-range" type="range" aria-label="Show more of the light card" />
+</div>`,
+        css: `.compare-item {
+  display: grid;
+  align-content: center;
+  padding: var(--ab-gap-section);
+  background-color: var(--ab-color-base-200);
+  color: var(--ab-color-base-content);
+}`,
+      },
+      vertical: {
+        title: "Up and down",
+        about: "The line lies across, for pictures that are wider than they are tall.",
+        layout: "fill",
+        options: [],
+        html: `<div class="compare compare-vertical">
+  <div class="compare-item" role="img" aria-label="A cabin by a lake on a summer day"></div>
+  <div class="compare-item" role="img" aria-label="The same cabin at night, with light in its windows"></div>
+  <input class="compare-range" type="range" aria-label="Show more of the day" />
+</div>`,
+        css: cabins(""),
+      },
+    },
   },
   "context-menu": {
     layout: "fill",

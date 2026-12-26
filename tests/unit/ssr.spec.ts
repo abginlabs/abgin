@@ -128,6 +128,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/color-field",
       "@abgin/ui/combobox",
       "@abgin/ui/command",
+      "@abgin/ui/compare",
       "@abgin/ui/context-menu",
       "@abgin/ui/countdown",
       "@abgin/ui/data-table",

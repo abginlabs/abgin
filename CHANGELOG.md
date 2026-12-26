@@ -4,8 +4,14 @@
 
 ### Added
 
+- [`compare`](docs/components/compare.md): two versions of the same thing on each other, and a line people drag between
+  them. A version is a picture or a part of the page that goes on working. The line follows a mouse, a finger and the
+  arrow keys, from side to side or up and down, in both directions of reading, and it steps aside for a button that the
+  Tab key reaches under it. The handle is a round button in the material of each style: a drop of glass, a ball of clay,
+  a key on a metal rail. `@abgin/ui/compare` moves the line, and `@abgin/ui/auto` finds every compare by itself.
 - `data-taste-template="off"` works on a part of the page too: next to a `data-theme`, that part keeps its own colors
-  while the rest of the page wears the taste. So one half of a page can show what the other half looks like without it.
+  while the rest of the page wears the taste. With `compare`, one side of the line wears the taste and the other
+  doesn't.
 - `@abgin/taste/tastes.json` lists every taste that comes with the package: its name, a sentence about it, its pictures and what
   falls. A page that shows them all reads it, and a new taste appears there by itself.
 

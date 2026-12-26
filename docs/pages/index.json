@@ -121,6 +121,11 @@
       "hash": "5a2bcaacba36eae8",
       "first": "0.4.0"
     },
+    "compare": {
+      "since": "next",
+      "hash": "5caca8f690a4d72d",
+      "first": "next"
+    },
     "context-menu": {
       "since": "0.4.0",
       "hash": "7f4720bea312ddf4",
