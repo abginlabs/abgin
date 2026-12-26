@@ -38,8 +38,8 @@ export interface Sample {
   plain?: boolean;
   /** A small app around the sample, for a component that belongs to a whole screen, such as a button in its corner. */
   screen?: Screen;
-  /** One of the photos of the website, for a sample that is always glass. */
-  photo?: "garden" | "window";
+  /** One of the pictures of the website, for a sample that is always glass. The glass drifts over it. `waves` is a film. */
+  photo?: "garden" | "window" | "waves";
   /** Numbers to play with. Each one is a custom property in the `style` of the sample, and its code follows along. */
   knobs?: readonly Knob[];
   /** A page that says more, after the note. */

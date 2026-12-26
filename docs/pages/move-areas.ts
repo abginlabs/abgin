@@ -1,4 +1,4 @@
-import { area, icon, note } from "./kit/move.ts";
+import { area, board, icon, note } from "./kit/move.ts";
 import type { Page, Sample } from "./kit/page.ts";
 
 const rule = (title: string, about: string, attribute: string, name: string, objects: readonly string[]): Sample => ({
@@ -12,11 +12,16 @@ const rule = (title: string, about: string, attribute: string, name: string, obj
 const icons = [icon("mail", "Mail", [1, 1]), icon("calendar", "Calendar", [9.5, 1]), icon("music", "Music", [1, 9.5])];
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "When objects meet",
   route: "/docs/move/areas/",
   source: "docs/move/areas.md",
   lead: "One attribute on the area decides what happens when you drag one thing over another. Try each one.",
+  tile: {
+    also: "collision overlap push swap block free place",
+    size: "small",
+    html: board([note("Table", "For four.", [0, 0.5, 8.5]), note("Window", "It makes room.", [5.5, 6.5, 9])]),
+  },
   sheets: ["move/move", "tile"],
   samples: [
     rule(

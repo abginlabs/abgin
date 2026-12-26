@@ -197,8 +197,8 @@
       "first": "0.4.0"
     },
     "grouping": {
-      "since": "0.4.0",
-      "hash": "0e7fb66af0a2feea",
+      "since": "next",
+      "hash": "011512bac459cd27",
       "first": "0.4.0"
     },
     "hero": {
@@ -302,33 +302,33 @@
       "first": "0.5.0"
     },
     "move-areas": {
-      "since": "0.5.0",
-      "hash": "2a12f5344e22ff63",
+      "since": "next",
+      "hash": "b801fcc08b49b9e6",
       "first": "0.5.0"
     },
     "move-drop": {
-      "since": "0.5.0",
-      "hash": "13714bcbcce7334b",
+      "since": "next",
+      "hash": "eade2d6070ff5fa2",
       "first": "0.5.0"
     },
     "move-menu": {
-      "since": "0.5.0",
-      "hash": "79c9adc7eacea8c4",
+      "since": "next",
+      "hash": "6a422a454b9eb471",
       "first": "0.5.0"
     },
     "move-resize": {
-      "since": "0.5.0",
-      "hash": "9f7bd390c63bfc13",
+      "since": "next",
+      "hash": "85037204f15db1d3",
       "first": "0.5.0"
     },
     "move-save": {
-      "since": "0.5.0",
-      "hash": "ce6ff5972e061b21",
+      "since": "next",
+      "hash": "30e6c7a9b891af79",
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "0.5.0",
-      "hash": "979d6245797fef0c",
+      "since": "next",
+      "hash": "824362329a1fa266",
       "first": "0.5.0"
     },
     "navbar": {
@@ -392,8 +392,8 @@
       "first": "0.4.0"
     },
     "renderer": {
-      "since": "0.4.0",
-      "hash": "329b6cb5982229f5",
+      "since": "next",
+      "hash": "a072483a26874ca3",
       "first": "0.4.0"
     },
     "right-to-left": {

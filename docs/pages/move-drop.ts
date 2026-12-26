@@ -1,12 +1,17 @@
-import { area, icon } from "./kit/move.ts";
+import { area, board, icon } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Folders and other areas",
   route: "/docs/move/drop/",
   source: "docs/move/drop.md",
   lead: "Drop things into a folder, or take them from one area to another.",
+  tile: {
+    also: "drag folder files sort list",
+    size: "small",
+    html: board([icon("folder", "Trips", [0, 3, 6.75]), icon("mail", "Letter", [7.75, 3, 6.75])]),
+  },
   sheets: ["move/move", "tile"],
   samples: [
     {
@@ -35,7 +40,7 @@ desk.addEventListener([[DROPPED_EVENT]], ({ detail: { target, objects } }) => {
       wide: true,
       code: area("Album", 18, `data-move-overlap="settle"`, [
         icon("folder", "Pictures", [1, 1], ` [[data-move-accepts="picture"]]`),
-        icon("image", "Lake", [9.5, 1], ` [[data-move-kind="picture"]]`),
+        icon("mail", "Letter", [9.5, 1], ` [[data-move-kind="picture"]]`),
         icon("file", "Report", [1, 9.5], ` [[data-move-kind="file"]]`),
       ]),
     },
