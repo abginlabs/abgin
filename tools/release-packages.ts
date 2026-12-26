@@ -6,6 +6,7 @@ export const releasePackages = [
   { directory: "styles", name: "@abgin/styles" },
   { directory: "widgets", name: "@abgin/widgets" },
   { directory: "move", name: "@abgin/move" },
+  { directory: "taste", name: "@abgin/taste" },
   { directory: "tailwind", name: "@abgin/tailwind" },
   { directory: "icons", name: "@abgin/icons" },
   { directory: "abgin", name: "@abgin/abgin" },

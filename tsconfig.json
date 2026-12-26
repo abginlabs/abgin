@@ -11,6 +11,7 @@
     { "path": "./packages/widgets" },
     { "path": "./packages/widgets/about" },
     { "path": "./packages/move" },
+    { "path": "./packages/taste" },
     { "path": "./packages/abgin" },
     { "path": "./packages/tailwind" }
   ]

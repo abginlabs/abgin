@@ -1,0 +1,108 @@
+/* The try page of @abgin/taste. It lays out a small app of ordinary Abgin components, and nothing here knows about a
+   taste: what grows on the cards and hangs from the bar comes from the one import in taste-page.ts. */
+@import "./gallery-styles.css";
+@import "@abgin/css/themes/caspian.css";
+
+body {
+  margin: 0;
+  padding-block-end: 9rem;
+  overflow-x: clip;
+  background: var(--ab-color-base-200);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-sans);
+}
+.ts-wrap {
+  inline-size: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+.ts-top {
+  padding-block: 1rem;
+}
+.ts-links {
+  display: flex;
+}
+.ts-hero {
+  --ab-hero-padding: calc(var(--ab-gap-page) * 1.4);
+
+  padding-inline: max(1rem, (100% - 75rem) / 2);
+}
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.25rem 1.75rem;
+  margin-block-start: 5.5rem;
+}
+.ts-wide {
+  grid-column: span 2;
+}
+.ts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ts-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+.ts-line .range {
+  grid-column: 1 / -1;
+}
+.ts-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.ts-order .field {
+  flex: 1 1 15rem;
+}
+.ts-dock {
+  position: fixed;
+  z-index: 60;
+  inset: auto 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.1rem;
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 1.5rem);
+  margin-inline: auto;
+  padding: 0.7rem 1.1rem;
+  border-radius: 1.4rem;
+  background: var(--ab-color-base-100);
+  box-shadow: 0 0.75rem 2.5rem oklch(20% 0.04 260 / 0.28);
+}
+.ts-look {
+  display: flex;
+  gap: 0.5rem;
+}
+.ts-look .select {
+  inline-size: 8.5rem;
+}
+
+@media (max-width: 62rem) {
+  .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 42rem) {
+  .ts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ts-wide {
+    grid-column: auto;
+  }
+  .ts-links {
+    display: none;
+  }
+  .ts-look .select {
+    inline-size: 6.75rem;
+  }
+  body {
+    padding-block-end: 14rem;
+  }
+}

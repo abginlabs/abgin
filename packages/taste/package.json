@@ -1,0 +1,58 @@
+{
+  "name": "@abgin/taste",
+  "version": "0.5.2",
+  "description": "Tastes for Abgin: one line dresses a whole app for a day, a season or a flavor, with a template, pictures and an effect, and one setting takes it off again.",
+  "keywords": [
+    "abgin",
+    "theme",
+    "seasonal",
+    "nowruz",
+    "decoration",
+    "svg"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/taste#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/taste"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/nowruz.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nowruz": {
+      "types": "./dist/nowruz.d.ts",
+      "node": "./dist/nowruz.server.js",
+      "default": "./dist/nowruz.js"
+    },
+    "./nowruz.css": "./dist/nowruz.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@abgin/css": "workspace:*",
+    "lightningcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

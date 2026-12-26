@@ -1,0 +1,26 @@
+{
+  "name": "nowruz",
+  "label": "Nowruz",
+  "kind": "set",
+  "description": "The first day of spring: grass on the cards, a goldfish, red apples and falling blossom.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "plant",
+    "colors": ["oklch(52% 0.14 146)", "oklch(60% 0.17 141)", "oklch(69% 0.19 135)", "oklch(77% 0.19 129)"],
+    "flowers": [
+      { "petals": "oklch(87% 0.09 5)", "heart": "oklch(82% 0.16 85)" },
+      { "petals": "oklch(99% 0.01 90)", "heart": "oklch(82% 0.16 85)" }
+    ]
+  },
+  "sitter": "fishbowl.svg",
+  "garland": "branch.svg",
+  "hat": "blossom.svg",
+  "handle": "apple.svg",
+  "lead": "apple.svg",
+  "empty": "table.svg",
+  "scene": "garden.svg",
+  "air": {
+    "make": "petals",
+    "colors": ["oklch(94% 0.05 8)", "oklch(86% 0.09 2)", "oklch(80% 0.12 355)"]
+  }
+}

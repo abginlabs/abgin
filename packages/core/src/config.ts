@@ -20,7 +20,18 @@ export type Shape = "square" | "soft" | "regular" | "round";
 /** The density dial (D-113): control heights, padding, and spacing, a step down or up. */
 export type Density = "compact" | "regular" | "roomy";
 
-export type Dimension = "style" | "theme" | "shape" | "density" | "quality" | "material" | "transparency" | "motion";
+export type Dimension =
+  | "style"
+  | "theme"
+  | "shape"
+  | "density"
+  | "quality"
+  | "material"
+  | "transparency"
+  | "motion"
+  | "taste"
+  | "taste-template"
+  | "taste-effect";
 
 export const BUILT_IN_DESIGNS: readonly Design[] = ["standard", "glass"];
 export const SHAPES: readonly Shape[] = ["square", "soft", "regular", "round"];
@@ -228,6 +239,12 @@ export interface ConfigureOptions {
   transparency?: Preference | null;
   motion?: Preference | null;
   direction?: Direction | "auto" | null;
+  /** A taste of `@abgin/taste`: `"off"` shows nothing of the one the page imports, `null` shows it again. */
+  taste?: "off" | (string & {}) | null;
+  /** The template of the taste: `"off"` gives the page its own theme back, and the pictures stay. */
+  tasteTemplate?: "off" | (string & {}) | null;
+  /** The effect of the taste: with `"off"` nothing falls, and the rest stays. */
+  tasteEffect?: "off" | (string & {}) | null;
 }
 
 export interface ConfigureTarget {
@@ -236,38 +253,21 @@ export interface ConfigureTarget {
   prefix?: string;
 }
 
-const CONFIGURABLE: readonly (keyof ConfigureOptions)[] = [
-  "style",
-  "theme",
-  "shape",
-  "density",
-  "quality",
-  "material",
-  "transparency",
-  "motion",
-  "direction",
-];
-
-function isConfigurable(dimension: string): dimension is keyof ConfigureOptions {
-  return (CONFIGURABLE as readonly string[]).includes(dimension);
-}
-
-function validate(dimension: keyof ConfigureOptions, value: unknown): asserts value is string {
-  const ok =
-    typeof value === "string" &&
-    (dimension === "quality"
-      ? isQuality(value)
-      : dimension === "shape"
-        ? isShape(value)
-        : dimension === "density"
-          ? isDensity(value)
-          : dimension === "transparency" || dimension === "motion"
-            ? isPreference(value)
-            : dimension === "direction"
-              ? value === "ltr" || value === "rtl" || value === "auto"
-              : isName(value));
-  if (!ok) throw new TypeError(`Invalid value ${JSON.stringify(value)} for ${dimension}.`);
-}
+/** Every dimension that can be set, and the values it takes. */
+const ACCEPTS: Readonly<Record<keyof ConfigureOptions, (value: string) => boolean>> = {
+  style: isName,
+  theme: isName,
+  shape: isShape,
+  density: isDensity,
+  quality: isQuality,
+  material: isName,
+  transparency: isPreference,
+  motion: isPreference,
+  direction: (value) => value === "ltr" || value === "rtl" || value === "auto",
+  taste: isName,
+  tasteTemplate: isName,
+  tasteEffect: isName,
+};
 
 /**
  * Writes configuration attributes on an element (the document root by default). It keeps no hidden state:
@@ -283,11 +283,14 @@ export function configure(options: ConfigureOptions, target: ConfigureTarget = {
     target.root ?? (globalThis as { document?: { documentElement: ConfigTarget } }).document?.documentElement;
   if (!root) throw new TypeError("configure() needs a root element outside a browser document.");
   const writes: { name: string; value: string | null }[] = [];
-  for (const [dimension, value] of Object.entries(options) as [string, unknown][]) {
+  for (const [dimension, value] of Object.entries(options) as [keyof ConfigureOptions, string | null | undefined][]) {
     if (value === undefined) continue;
-    if (!isConfigurable(dimension)) throw new TypeError(`Unknown configuration dimension "${dimension}".`);
-    if (value !== null) validate(dimension, value);
-    writes.push({ name: dimension === "direction" ? "dir" : attributeName(dimension, prefix), value });
+    if (!Object.hasOwn(ACCEPTS, dimension)) throw new TypeError(`Unknown configuration dimension "${dimension}".`);
+    if (value !== null && (typeof value !== "string" || !ACCEPTS[dimension](value)))
+      throw new TypeError(`Invalid value ${JSON.stringify(value)} for ${dimension}.`);
+    // Words in an attribute have a hyphen between them: tasteTemplate is data-taste-template.
+    const name = dimension.replace(/[A-Z]/, "-$&").toLowerCase() as Dimension;
+    writes.push({ name: dimension === "direction" ? "dir" : attributeName(name, prefix), value });
   }
   for (const { name, value } of writes) {
     if (value === null) root.removeAttribute(name);

@@ -18,6 +18,8 @@ const WIDGET_SCRIPTS = readdirSync(join(PACKAGES, "widgets", "src"))
 
 interface ExportTarget {
   types?: string;
+  /** What Node.js gets instead of `default`, for a module that acts on the page as soon as it is imported. */
+  node?: string;
   default?: string;
 }
 
@@ -32,7 +34,7 @@ function entries(): { name: string; file: string; types?: string }[] {
       if (typeof target === "string" || !target.default?.endsWith(".js")) continue;
       list.push({
         name: `${manifest.name}${key === "." ? "" : key.slice(1)}`,
-        file: join(PACKAGES, dir, target.default),
+        file: join(PACKAGES, dir, target.node ?? target.default),
         ...(target.types ? { types: join(PACKAGES, dir, target.types) } : {}),
       });
     }
@@ -105,6 +107,8 @@ describe("SSR-safe imports", () => {
       "@abgin/styles/light",
       "@abgin/styles/look",
       "@abgin/tailwind",
+      "@abgin/taste",
+      "@abgin/taste/nowruz",
       "@abgin/ui/announce",
       "@abgin/ui/appbar",
       "@abgin/ui/auto",

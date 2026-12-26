@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- [`@abgin/taste`](packages/taste/README.md), a new package: `import "@abgin/taste/nowruz"` dresses a whole app for the
+  first day of spring. The template changes its colors, pictures grow on cards, the navbar, the hero, the empty state,
+  the main button, sliders and toggles, and blossoms fall for five seconds. It works in all six styles, and names may
+  still change.
+- `configure({ taste, tasteTemplate, tasteEffect })` turns all of a taste, its template or its effect off and on again.
+
 ## [0.5.2] - 2026-12-26
 
 A small release: glass that a script moves stays glass, and one theme has a new name. Coming from 0.5.1 you update the

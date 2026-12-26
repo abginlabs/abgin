@@ -63,7 +63,14 @@ interface DesignPack {
 
 /** A style baked in for an app that never switches: its region is the page itself. `:root` weighs what
     `[data-style="…"]` weighs, so every rule wins and loses as it does in the switchable build. */
-const fixedOf = (css: string, style: string): string => css.replaceAll(`[data-style="${style}"]`, ":root");
+const fixedOf = (css: string, style: string): string =>
+  // The page itself is in no other part, so what themeOf() says about an outer theme is never true there.
+  css
+    .replaceAll(`[data-style="${style}"]`, ":root")
+    .replace(
+      /(\n {2}:root:where\(:not\()(.*), \[data-theme-over\] \*, \[data-theme-over\], .*\)\),/,
+      "$1$2, [data-theme-over])),",
+    );
 
 const problems: string[] = [];
 const read = (file: string): string => readFileSync(file, "utf8");
@@ -134,12 +141,15 @@ function themeOf(style: string, css: string, name: string | undefined): string {
     problems.push(`${style}: its manifest names a theme and its stylesheet has no :--theme rule to put it in`);
     return css;
   }
-  const own = ["light", "dark", "auto", family.name, family.light.name, family.dark.name]
+  const own = [family.name, family.light.name, family.dark.name, "light", "dark", "auto"]
     .map((t) => `[data-theme="${t}"]`)
     .join(", ");
+  // Another theme: one by any other name, or one laid over the whole page (data-theme-over, the template of a taste).
+  const other = `[data-theme]:not(${own})`;
+  const over = "[data-theme-over]";
   const paired =
-    `[data-style="${style}"]:where([data-theme]:where(${own}), :not([data-theme]):not(:where([data-theme]:not(${own})) *)),\n  ` +
-    `[data-style="${style}"] [data-theme]:where(${own})`;
+    `[data-style="${style}"]:where(:not(${other}, ${over} *, ${over}, ${other} *:not([data-theme]))),\n  ` +
+    `[data-style="${style}"] [data-theme]:where(:not(${over} *, ${other}))`;
   const close = css.indexOf("\n  }", at);
   const values = pairedValues(family)
     .map(([property, value]) => `\n    ${property}: ${value};`)
