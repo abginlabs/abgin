@@ -11,6 +11,9 @@
 - Four effects of their own for any app: `@abgin/taste/snow`, `rain`, `stars` and `petals`.
 - `configure({ taste, tasteTemplate, tasteEffect })` turns all of a taste, its template or its effect off and on again.
   `data-taste-switch` on a button or a checkbox lets the people who visit do it, and their device remembers it.
+- Eleven installation guides for the website, one for each place Abgin goes into: Laravel, React, Next.js, Vue, Nuxt,
+  Svelte, Angular, Astro, Django, Vite and plain HTML. Each has the same few steps, and ends with a tab list and a
+  button that show it works. The page Installation shows them all.
 
 ### Fixed
 

@@ -16,6 +16,23 @@
       ]
     },
     {
+      "title": "Frameworks",
+      "part": "guides",
+      "places": [
+        ["setup-laravel", "Laravel"],
+        ["setup-react", "React"],
+        ["setup-nextjs", "Next.js"],
+        ["setup-vue", "Vue"],
+        ["setup-nuxt", "Nuxt"],
+        ["setup-svelte", "Svelte"],
+        ["setup-angular", "Angular"],
+        ["setup-astro", "Astro"],
+        ["setup-django", "Django"],
+        ["setup-vite", "Vite"],
+        ["setup-html", "Plain HTML"]
+      ]
+    },
+    {
       "title": "Foundations",
       "part": "guides",
       "places": [
