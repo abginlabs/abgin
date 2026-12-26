@@ -134,6 +134,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/data-table",
       "@abgin/ui/date-field",
       "@abgin/ui/direction",
+      "@abgin/ui/dock",
       "@abgin/ui/drawer",
       "@abgin/ui/dropdown",
       "@abgin/ui/events",

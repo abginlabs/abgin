@@ -1,0 +1,237 @@
+/* Dock: the bar of app icons along the bottom of a workspace. It is a toolbar of buttons with one more class each:
+     <div class="toolbar dock" role="toolbar" aria-label="Apps">
+       <button type="button" class="btn btn-primary dock-item" value="mail" data-running aria-current="true">
+         <svg …></svg><span class="dock-label">Mail</span></button> …
+     </div>
+   The toolbar gives it its bar in every style, and the button gives each icon its color and its material. The dock lines
+   them up by their feet, writes the label under each, and grows the icon under the pointer, with the ones beside it.
+   - data-running: its app is open, a dot under the label. aria-current="true": it is the one in front, a line there.
+     aria-busy="true": it is starting, and a ring turns around its icon.
+   - dock-tips: no labels in the bar; the one under the pointer has its label above it.
+   - dock-fixed: it floats at the bottom of the screen.
+   Without a script the icon under the pointer grows by itself. @abgin/ui/dock makes one wave of it that follows the
+   pointer and the keyboard. */
+
+@layer abgin.components {
+  /* How near the pointer is to an icon: 0 far away, 1 right on it. A number, so it can move without a script. */
+  @property --ab-private-dock-near {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .dock {
+    /* An icon at rest, and how much the one under the pointer grows. */
+    --ab-dock-size: calc(var(--ab-space) * 12);
+    --ab-private-dock-size: var(--ab-private-dock-fit, var(--ab-dock-size));
+    --ab-dock-zoom: 1.6;
+    --ab-dock-label-size: var(--ab-text-min);
+    --ab-dock-mark-size: calc(var(--ab-space) * 1.25);
+    --ab-dock-mark-color: var(--ab-color-primary);
+    --ab-toolbar-gap: var(--ab-gap-related);
+    --ab-toolbar-padding: var(--ab-gap-related);
+    /* Under an icon: its label, and the mark below it. */
+    --ab-private-dock-line: calc(var(--ab-dock-label-size) * 1.25);
+    --ab-private-dock-foot: calc(var(--ab-gap-tight) * 2 + var(--ab-private-dock-line) + var(--ab-dock-mark-size));
+    --ab-private-dock-round: 0.28;
+    /* How round the bar is, next to its icons. */
+    --ab-dock-bend: 1;
+    --ab-toolbar-radius: calc(
+      (var(--ab-private-dock-size) * var(--ab-private-dock-round) + var(--ab-toolbar-padding)) * var(--ab-dock-bend)
+    );
+
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    padding-block-end: 0;
+  }
+  .dock-fixed {
+    position: fixed;
+    z-index: 30;
+    inset-block-end: max(var(--ab-gap-group), env(safe-area-inset-bottom));
+    inset-inline: 0;
+    max-inline-size: calc(100% - var(--ab-gap-related) * 2);
+    margin-inline: auto;
+  }
+
+  /* An icon: a square button that grows upward. What it grows by is taken off above it, so the bar keeps its height. */
+  .dock > .dock-item {
+    --ab-private-dock-side: calc(
+      var(--ab-private-dock-size) *
+        (
+          1 + (var(--ab-private-dock-zoom, var(--ab-dock-zoom)) - 1) * var(--ab-private-dock-near) *
+            var(--ab-motion-scale)
+        )
+    );
+    --ab-private-dock-icon: calc(var(--ab-private-dock-side) * 0.52);
+    --ab-btn-radius: calc(var(--ab-private-dock-side) * var(--ab-private-dock-round));
+    /* A count, with the class indicator on the icon too: a little in from the corner, and it grows with the icon. */
+    --ab-indicator-size: calc(var(--ab-private-dock-side) * 0.4);
+    --ab-indicator-inset: 6%;
+    --ab-indicator-ring-width: 0px;
+    /* It grows under the pointer, so it keeps its color. */
+    --ab-state-hover-mix: 0;
+
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--ab-private-dock-side);
+    min-inline-size: 0;
+    block-size: var(--ab-private-dock-side);
+    min-block-size: 0;
+    margin-block: calc(var(--ab-private-dock-size) - var(--ab-private-dock-side)) var(--ab-private-dock-foot);
+    padding: 0;
+    font-size: var(--ab-private-dock-icon);
+    overflow: visible;
+  }
+  .dock > .dock-item > :where(svg, img) {
+    flex: none;
+    inline-size: var(--ab-private-dock-icon);
+    block-size: var(--ab-private-dock-icon);
+  }
+
+  .dock-label {
+    position: absolute;
+    inset-block-start: calc(100% + var(--ab-gap-tight));
+    inset-inline: calc(var(--ab-toolbar-gap) * -0.5);
+    overflow: hidden;
+    color: var(--ab-color-base-content);
+    font-family: var(--ab-font-sans);
+    font-size: var(--ab-dock-label-size);
+    font-weight: var(--ab-weight-medium);
+    line-height: var(--ab-private-dock-line);
+    letter-spacing: normal;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-shadow: none;
+    text-transform: none;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* The mark under the label: a dot while the app is open, and a line while it is the one in front. */
+  .dock-item::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(100% + var(--ab-gap-tight) * 1.25 + var(--ab-private-dock-line));
+    inset-inline: 0;
+    inline-size: var(--ab-dock-mark-size);
+    block-size: var(--ab-dock-mark-size);
+    margin-inline: auto;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 55%, transparent);
+    scale: 0;
+    pointer-events: none;
+    transition:
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .dock-item:where([data-running], [aria-current]:not([aria-current="false"]))::after {
+    scale: 1;
+  }
+  .dock-item:where([aria-current]:not([aria-current="false"]))::after {
+    inline-size: calc(var(--ab-dock-mark-size) * 3.6);
+    background-color: var(--ab-dock-mark-color);
+  }
+  .dock-item:where([aria-current]:not([aria-current="false"])) > .dock-label {
+    font-weight: var(--ab-weight-semibold);
+  }
+
+  /* Starting: the button's own ring, around the icon and not in its place, so people see which app it is. */
+  .dock > .dock-item[aria-busy="true"]::before {
+    position: absolute;
+    inset: 13%;
+    inline-size: auto;
+    block-size: auto;
+  }
+  .dock > .dock-item[aria-busy="true"] > :where(svg, img) {
+    display: block;
+    scale: 0.68;
+  }
+  .dock-item > :where(svg, img) {
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+
+  /* The script makes the icons smaller where the bar has no room for all of them, and then the labels have no room
+     either: they wait above their icons, as with dock-tips. Past the smallest size, the bar scrolls. */
+  .dock:where([data-dock-fit="scroll"]) {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  /* Labels above, for the one under the pointer or with the focus. */
+  .dock:is(.dock-tips, [data-dock-fit]) {
+    --ab-private-dock-foot: calc(var(--ab-gap-tight) * 2 + var(--ab-dock-mark-size));
+  }
+  .dock:is(.dock-tips, [data-dock-fit]) > .dock-item::after {
+    inset-block-start: calc(100% + var(--ab-gap-tight));
+  }
+  .dock:is(.dock-tips, [data-dock-fit]) > .dock-item > .dock-label {
+    inset-block: auto calc(100% + var(--ab-gap-related));
+    inset-inline: 50% auto;
+    inline-size: max-content;
+    max-inline-size: calc(var(--ab-space) * 48);
+    padding: var(--ab-gap-tight) var(--ab-gap-related);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-color-base-content);
+    box-shadow: var(--ab-elevation-2);
+    color: var(--ab-color-base-100);
+    font-size: var(--ab-text-xs);
+    translate: calc(-50% * var(--ab-direction-sign, 1)) var(--ab-gap-tight);
+    opacity: 0;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .dock:is(.dock-tips, [data-dock-fit]) > .dock-item:is(:hover, :focus-visible) > .dock-label {
+    translate: calc(-50% * var(--ab-direction-sign, 1)) 0;
+    opacity: 1;
+  }
+
+  .dock > :where([role="separator"]) {
+    align-self: flex-end;
+    block-size: calc(var(--ab-private-dock-size) * 0.7);
+    margin-block-end: calc(var(--ab-private-dock-foot) + var(--ab-private-dock-size) * 0.15);
+  }
+
+  /* Without the script: the icon under the pointer grows, and the ones beside it half as much. */
+  .dock:where(:not([data-abgin-dock])) > .dock-item {
+    transition: --ab-private-dock-near calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+      var(--ab-spring-snappy);
+  }
+  .dock:where(:not([data-abgin-dock])) > .dock-item:where(:hover, :focus-visible) {
+    --ab-private-dock-near: 1;
+  }
+  .dock:where(:not([data-abgin-dock]))
+    > :where(
+      .dock-item:has(+ .dock-item:is(:hover, :focus-visible)),
+      .dock-item:is(:hover, :focus-visible) + .dock-item
+    ) {
+    --ab-private-dock-near: 0.5;
+  }
+
+  .dock-xs {
+    --ab-dock-size: calc(var(--ab-space) * 8);
+  }
+  .dock-sm {
+    --ab-dock-size: calc(var(--ab-space) * 10);
+  }
+  .dock-md {
+    --ab-dock-size: calc(var(--ab-space) * 12);
+  }
+  .dock-lg {
+    --ab-dock-size: calc(var(--ab-space) * 14);
+  }
+  .dock-xl {
+    --ab-dock-size: calc(var(--ab-space) * 16);
+  }
+
+  @media (forced-colors: active) {
+    .dock-item::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

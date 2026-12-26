@@ -166,6 +166,11 @@
       "hash": "15fefe47d92b7c2b",
       "first": "0.4.0"
     },
+    "dock": {
+      "since": "next",
+      "hash": "34f8d45c8c865895",
+      "first": "next"
+    },
     "drawer": {
       "since": "0.4.0",
       "hash": "ef4d42762c2e710c",
@@ -332,8 +337,8 @@
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "0.5.2",
-      "hash": "824362329a1fa266",
+      "since": "next",
+      "hash": "29aeaf9f887fcf25",
       "first": "0.5.0"
     },
     "navbar": {

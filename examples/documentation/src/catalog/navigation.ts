@@ -1,5 +1,6 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { carousel } from "@abgin/ui/carousel";
+import { dock, DOCK_EVENT, type DockDetail } from "@abgin/ui/dock";
 import { dropdown } from "@abgin/ui/dropdown";
 import { modal } from "@abgin/ui/modal";
 import { pageControl } from "@abgin/ui/page-control";
@@ -7,6 +8,7 @@ import { popover } from "@abgin/ui/popover";
 import { tabs } from "@abgin/ui/tabs";
 import { toolbar } from "@abgin/ui/toolbar";
 import { tree } from "@abgin/ui/tree";
+import { drawIcons } from "./icons.ts";
 
 const scope = createScope();
 const tabSet = document.querySelector<HTMLElement>("#tabs")!;
@@ -67,6 +69,27 @@ scope.listen(back, "click", () => {
 });
 scope.listen(next, "click", () => {
   goTo(Math.min(steps.length - 1, current() + 1));
+});
+
+// The dock says which app was pressed. Here an app needs a moment to start; then it is in front.
+const apps = document.querySelector<HTMLElement>("#dock")!;
+const appsStatus = document.querySelector<HTMLElement>("#dock-status")!;
+drawIcons();
+toolbar.mount(apps);
+dock.mount(apps);
+scope.onDispose(() => toolbar.unmount(apps));
+scope.onDispose(() => dock.unmount(apps));
+scope.listen(apps, DOCK_EVENT, (event) => {
+  const { app, running, waitUntil } = (event as CustomEvent<DockDetail>).detail;
+  const icon = event.target as HTMLElement;
+  const front = (): void => {
+    for (const other of apps.querySelectorAll("[aria-current]")) other.removeAttribute("aria-current");
+    icon.setAttribute("aria-current", "true");
+    icon.setAttribute("data-running", "");
+    appsStatus.textContent = `${app} is in front.`;
+  };
+  if (running) front();
+  else waitUntil(new Promise((done) => setTimeout(done, 900)).then(front));
 });
 
 scope.listen(reviewMenu, "click", (event) => {

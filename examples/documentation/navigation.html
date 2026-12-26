@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/standard.css" />
     <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
+    <link rel="stylesheet" href="@abgin/css/components/dock.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
     <link rel="stylesheet" href="@abgin/css/components/steps.css" />
     <link rel="stylesheet" href="@abgin/css/components/tree.css" />
@@ -223,6 +224,25 @@
             </div>
           </form>
         </dialog>
+      </section>
+
+      <section aria-labelledby="navigation-apps-title">
+        <h2 id="navigation-apps-title">Apps for the release</h2>
+        <div class="toolbar dock" role="toolbar" id="dock" aria-label="Apps">
+          <button type="button" class="btn btn-info dock-item" value="Files" data-running aria-current="true">
+            <span data-icon="folder"></span><span class="dock-label">Files</span>
+          </button>
+          <button type="button" class="btn btn-error dock-item" value="Calendar">
+            <span data-icon="calendar"></span><span class="dock-label">Calendar</span>
+          </button>
+          <button type="button" class="btn btn-success dock-item" value="People">
+            <span data-icon="people"></span><span class="dock-label">People</span>
+          </button>
+          <button type="button" class="btn btn-secondary dock-item" value="Charts">
+            <span data-icon="chart"></span><span class="dock-label">Charts</span>
+          </button>
+        </div>
+        <p id="dock-status" role="status">Files is in front.</p>
       </section>
     </main>
   </body>

@@ -911,6 +911,10 @@
           "types": "./dist/direction.d.ts",
           "default": "./dist/direction.js"
         },
+        "./dock": {
+          "types": "./dist/dock.d.ts",
+          "default": "./dist/dock.js"
+        },
         "./drawer": {
           "types": "./dist/drawer.d.ts",
           "default": "./dist/drawer.js"
@@ -1179,6 +1183,11 @@
           "logicalSide",
           "oppositeSide",
           "physicalSide"
+        ],
+        "./dock": [
+          "DOCK_EVENT",
+          "DockDetail",
+          "dock"
         ],
         "./drawer": [
           "drawer"
@@ -1949,6 +1958,18 @@
       "divider-secondary",
       "divider-success",
       "divider-warning"
+    ],
+    "dock": [
+      "dock",
+      "dock-fixed",
+      "dock-item",
+      "dock-label",
+      "dock-lg",
+      "dock-md",
+      "dock-sm",
+      "dock-tips",
+      "dock-xl",
+      "dock-xs"
     ],
     "drawer": [
       "drawer",
@@ -3405,6 +3426,12 @@
     "--ab-divider-before-depth",
     "--ab-divider-color",
     "--ab-divider-space",
+    "--ab-dock-bend",
+    "--ab-dock-label-size",
+    "--ab-dock-mark-color",
+    "--ab-dock-mark-size",
+    "--ab-dock-size",
+    "--ab-dock-zoom",
     "--ab-drag-reach",
     "--ab-drag-stretch",
     "--ab-drawer-bg",

@@ -54,7 +54,7 @@
     {
       "id": "navigation",
       "page": "navigation.html",
-      "sources": ["src/catalog.css", "src/catalog/navigation.ts"],
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/navigation.ts"],
       "components": {
         "breadcrumbs": {
           "anchor": "breadcrumbs",
@@ -62,6 +62,10 @@
         },
         "carousel": {
           "anchor": "carousel",
+          "interaction": "enhanced"
+        },
+        "dock": {
+          "anchor": "dock",
           "interaction": "enhanced"
         },
         "dropdown": {

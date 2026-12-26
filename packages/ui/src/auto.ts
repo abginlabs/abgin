@@ -26,6 +26,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   compare: ["compare", async () => (await import("./compare.ts")).compare],
   "data-table": ["data-table", async () => (await import("./data-table.ts")).dataTable],
   "date-field": ["date-field", async () => (await import("./date-field.ts")).dateField],
+  dock: ["dock", async () => (await import("./dock.ts")).dock],
   field: ["field", async () => (await import("./field.ts")).field],
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   "range-pair": ["range-pair", async () => (await import("./range-pair.ts")).rangePair],

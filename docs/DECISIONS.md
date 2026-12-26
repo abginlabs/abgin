@@ -1915,6 +1915,21 @@ Deviations from D-33 and their reasons:
 - **No outside package:** the springs and the frame loop are those of `@abgin/core/motion`.
 - **Asked for by the maintainer** on 2026-12-26, who tried the five stops and approved them.
 
+### D-121 The dock is a toolbar of buttons, and it knows nothing about windows (Accepted, 2026-12-26)
+
+- **Why:** a dock shows the apps of a page, and many pages with a dock have no windows. So it may not need
+  `@abgin/move`.
+- **Decision:** it belongs to `@abgin/css` and `@abgin/ui`. It says which icon was pressed (`abgin:dock`), and the page
+  decides what opens. The only link to windows is `data-move-dock` on a Move area, and Move holds the code for it.
+- **It draws only the names and the mark below them.** The bar is a `toolbar` and each icon a button, so the material,
+  the colors, the focus ring and the busy ring come from there in every style.
+- **One number for each icon,** how near the wave is. The stylesheet makes the size from it. The script solves the wave
+  so that the icon under the pointer stays under it.
+- **The bar uses CSS Glass.** The real glass layer hides while its surface changes its size in every frame, so a growing
+  row would switch between the two.
+- **Move keeps its own small dock** for pages that don't bring one.
+- **Asked for by the maintainer** on 2026-12-26, who wanted it free of Move, tried it in the six styles and approved it.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

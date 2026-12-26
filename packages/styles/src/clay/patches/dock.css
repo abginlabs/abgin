@@ -1,0 +1,7 @@
+/* Dock, Clay: corners cut as squircles look less round than a circle's, so the bar gets more, to go around its icons. */
+
+@layer abgin.design {
+  [data-style="clay"] .dock {
+    --ab-dock-bend: 1.7;
+  }
+}

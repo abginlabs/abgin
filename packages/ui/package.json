@@ -48,6 +48,10 @@
       "types": "./dist/direction.d.ts",
       "default": "./dist/direction.js"
     },
+    "./dock": {
+      "types": "./dist/dock.d.ts",
+      "default": "./dist/dock.js"
+    },
     "./drawer": {
       "types": "./dist/drawer.d.ts",
       "default": "./dist/drawer.js"

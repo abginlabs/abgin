@@ -133,6 +133,14 @@
   margin-inline: auto;
   overflow-x: auto;
 }
+/* The page's own dock (@abgin/css/components/dock.css) in the area: in the same place. */
+.move-area > .dock {
+  position: absolute;
+  z-index: 300001;
+  inset-block-end: var(--ab-gap-related);
+  inset-inline: 0;
+  margin-inline: auto;
+}
 .move-dock-button {
   flex: none;
   max-inline-size: 12rem;

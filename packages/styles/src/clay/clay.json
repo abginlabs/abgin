@@ -32,6 +32,7 @@
     "command": "patches/command.css",
     "combobox": "patches/combobox.css",
     "sheet": "patches/sheet.css",
+    "dock": "patches/dock.css",
     "drawer": "patches/drawer.css",
     "toast": "patches/toast.css",
     "navbar": "patches/navbar.css",

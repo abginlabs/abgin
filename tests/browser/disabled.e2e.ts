@@ -337,6 +337,7 @@ const CONTENT: Record<string, string> = {
   "data-table": "content; its buttons, fields, and checkboxes have their own",
   "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",
+  dock: "its icons are buttons, which have their own",
   dropdown: "a container; its trigger is a button and its items are menu items",
   "empty-state": "content; its button has its own disabled look",
   footer: "content; leave out a link to a page people can't open",

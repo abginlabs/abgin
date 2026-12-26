@@ -9,6 +9,14 @@
   arrow keys, from side to side or up and down, in both directions of reading, and it steps aside for a button that the
   Tab key reaches under it. The handle is a round button in the material of each style: a drop of glass, a ball of clay,
   a key on a metal rail. `@abgin/ui/compare` moves the line, and `@abgin/ui/auto` finds every compare by itself.
+- [`dock`](docs/components/dock.md): a floating bar of app icons with their names. The icon under the pointer grows and
+  the ones beside it grow with it, as one wave, and the arrow keys take the same wave from icon to icon. A dot says that
+  an app is open, a line says that it is in front, and a ring turns while it starts. Each icon is an Abgin button, so
+  every style draws it in its own material. Where there is little room the icons get smaller. `@abgin/ui/dock` makes the
+  wave and sends `abgin:dock` when an icon is pressed.
+- `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
+  a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
+  without Move too.
 - [Smooth scroll](docs/SMOOTH_SCROLL.md): `data-smooth-scroll` on the page or on a box makes one movement of the steps
   of a mouse wheel. It stops in five ways: `glide`, `brake`, `float`, `spring` and `magnet`, which rests at the parts
   you name by their ids. Speed, length and the smallest step that counts are attributes too. Links to a part move there

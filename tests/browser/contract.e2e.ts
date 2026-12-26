@@ -140,6 +140,8 @@ function markup(c: Published, cls: string): string {
       return `<ul class="${cls}"><li><div class="list-item probe"><span class="list-leading probe"></span><span class="list-content"><span class="list-title">x</span></span></div></li></ul>`;
     case "dropdown":
       return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
+    case "dock":
+      return `<div class="toolbar ${cls}"><button type="button" class="btn dock-item probe" aria-current="true">x<span class="dock-label probe">x</span></button></div>`;
     case "navbar":
     case "toolbar":
       return `<div class="${cls}"><button type="button" class="btn probe">x</button></div>`;

@@ -66,6 +66,10 @@ setMoveWords(document, {
 });
 ```
 
+The windows have a dock of their own. To use yours, put an [app dock](../../docs/components/dock.md) in the area and name
+it there: `data-move-dock="apps"`. An icon stands for the window whose `data-move` is its `value`. Its marks follow the
+window, a press shows, raises or minimizes it, and a window without an icon gets one while it is open.
+
 A window's buttons are Abgin ghost buttons. Their icons are yours: each holds a `<span data-icon="…">` with a
 [Hugeicons](https://hugeicons.com) name, which you draw as you draw your own icons, and `data-move-icon-close` (or
 `-minimize`, `-maximize`, `-restore`) on a window names another. Without an icon a button keeps its name.

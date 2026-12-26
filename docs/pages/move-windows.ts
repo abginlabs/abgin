@@ -38,8 +38,17 @@ ${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem;
 </div>
 <button class="btn" id="open">Open Photos</button>`;
 
+const own = `<div class="move-area" id="workshop" aria-label="Workshop" [[data-move-dock="apps"]] style="block-size: 24rem">
+${window("letters", "Letters", "Three letters to answer today.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
+${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; --ab-move-y: 5rem")}
+  <div class="toolbar dock" [[id="apps"]] role="toolbar" aria-label="Apps">
+    <button class="btn btn-info dock-item" [[value="letters"]]>{{mail}}<span class="dock-label">Letters</span></button>
+    <button class="btn btn-secondary dock-item" [[value="songs"]]>{{music}}<span class="dock-label">Songs</span></button>
+  </div>
+</div>`;
+
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
@@ -52,7 +61,7 @@ export const page: Page = {
       window("trip", "Trip", "Friday at 8:40.", "--ab-move-x: 3.5rem; --ab-move-y: 5rem", "", "  ", small),
     ]),
   },
-  sheets: ["move/move", "move/window"],
+  sheets: ["move/move", "move/window", "dock"],
   samples: [
     {
       title: "Basic",
@@ -93,6 +102,12 @@ const photos = document.querySelector('[data-move="photos"]');
 open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
       ],
     },
+    {
+      title: "Your own dock",
+      note: "Each icon stands for the window whose name is its value. Its marks follow the window.",
+      wide: true,
+      code: own,
+    },
   ],
   rows: [
     {
@@ -100,6 +115,7 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
       settings: [
         ["data-move-window", "Makes the object a window. It overlaps the others in every rule."],
         ["data-move-window-buttons", "start puts the buttons at the start of the bar."],
+        ["data-move-dock", "On the area: the id of your own dock."],
         ["data-move-zones", "off, on the area, and dragging to an edge does nothing."],
         ["data-move-icon-…", "The name of another icon for close, minimize, maximize or restore."],
       ],
