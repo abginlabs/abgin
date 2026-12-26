@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Toggle",
   lead: "Turns a setting on or off, and it takes effect at once.",
   tile: {
@@ -54,13 +54,13 @@ export const page: Page = {
       wide: true,
       code: `<ul class="list">
   <li>
-    <label class="[[list-item]]">
+    <label class="[[list-row]]">
       <span class="list-content"><span class="list-title">Wi-Fi</span></span>
       <span class="[[list-trailing]]"><input class="toggle toggle-success" type="checkbox" role="switch" switch checked /></span>
     </label>
   </li>
   <li>
-    <label class="[[list-item]]">
+    <label class="[[list-row]]">
       <span class="list-content"><span class="list-title">Bluetooth</span></span>
       <span class="[[list-trailing]]"><input class="toggle toggle-success" type="checkbox" role="switch" switch /></span>
     </label>

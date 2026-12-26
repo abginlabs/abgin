@@ -77,7 +77,7 @@ const bar = (theme: string): string =>
     .join("")}</span>`;
 
 const colorItem = (name: string, label: string, theme: string): string =>
-  `<li class="l-color-item"><label class="list-item">
+  `<li class="l-color-item"><label class="list-row">
   <span class="list-content">${bar(theme)}<span class="list-title">${escape(label)}</span></span>
   <input class="list-check" type="radio" name="colors" value="${name}" />
 </label></li>`;

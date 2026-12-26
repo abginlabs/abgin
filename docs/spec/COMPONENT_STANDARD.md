@@ -104,7 +104,8 @@ No style names `.sample-action`, yet it is a jelly piece in Jelly and a key in S
 ```
 
 Modifier words come from the reserved vocabularies below; part names are component-specific nouns
-that never collide with reserved words. Modifiers on a component combine freely, one per family:
+that never collide with reserved words. No class has the name of a Tailwind utility, such as `list-item` or `hidden`:
+in a project with both, the utility would overrule it. Modifiers on a component combine freely, one per family:
 `btn btn-primary btn-lg btn-outline btn-pill`. When two modifiers of the same family are present,
 the result is undefined; development builds of `@abgin/ui` log a warning where a behavior is mounted.
 A modifier the component does not list has no effect. The classes of every component are declared once, in its metadata file; the build
@@ -1036,7 +1037,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Chart | `chart`, `chart-bars`, `chart-line`, `chart-split`, `chart-heat`, `chart-days`, `chart-values`, `chart-plain`, `chart-scale`, `chart-average`, `chart-legend`, `chart-name`, `chart-name-row` | `<div>` read as a list, with an `<i>` for each number: its name and the number in words | Optional (draws the numbers of `data-values`, with a scale, names, a tooltip and the arrow keys) | none | color, size | Implemented optional |
 | Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-typing` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
 | Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
-| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
+| Grouped list | `list`, `list-section`, `list-header`, `list-row`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
 | Image shape | `cutout`, `cutout-circle`, `cutout-squircle`, `cutout-hexagon`, `cutout-diamond`, `cutout-arch`, `cutout-flower`, `cutout-blob` | `<img>`, `<video>`, `<canvas>`, or `<svg>`: the picture itself | None | none | shape | Implemented optional |

@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 const mail = (from: string, subject: string) => `    <li>
-      <a class="list-item" href="/mail">
+      <a class="list-row" href="/mail">
         <span class="list-content">
           <span class="list-title">${from}</span>
           <span class="list-subtitle">${subject}</span>
@@ -15,7 +15,7 @@ ${mail("Navid Karimi", "Photos of the garden")}
   </ul>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Pull to refresh",
   lead: "Pull a list down to get what is new. For phones and tablets.",
   tile: {

@@ -5,7 +5,7 @@ const phone = (title: string): Screen => ({ title, height: 8 });
 const back = `<a class="btn btn-soft btn-circle" href="/library" aria-label="Back to Library">{{arrow-left.icon icon-flip}}</a>`;
 
 const songs = ["Shirin", "Morning in Shiraz", "Rain", "The long road", "Saffron", "Home"];
-const song = (name: string) => `    <li><a class="list-item" href="/song">${name}</a></li>`;
+const song = (name: string) => `    <li><a class="list-row" href="/song">${name}</a></li>`;
 
 const large = (list: string) => `<header class="appbar">
   <h1 class="appbar-title">Songs</h1>
@@ -18,7 +18,7 @@ ${list}
 </main>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "App bar",
   lead: "The top of an app screen: a way back, the name of the screen, and one or two actions.",
   tile: {

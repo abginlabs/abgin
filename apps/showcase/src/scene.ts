@@ -28,7 +28,7 @@ export function sceneHtml(): string {
   const rows = spending
     .map(
       (row) => `<li>
-        <a class="list-item" href="#scene">
+        <a class="list-row" href="#scene">
           <span class="list-leading">${icon(row.icon)}</span>
           <span class="list-content"><span class="list-title">${row.what}</span><span class="list-subtitle">${row.where}</span></span>
           <span class="list-trailing">${row.amount}</span>

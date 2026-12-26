@@ -15,7 +15,7 @@ const about: About = {
   <div class="widget-body">
     <h3 class="widget-title">Latest orders</h3>
     <ul class="list list-plain list-xs widget-rows">
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">MR</span></span>
         <span class="list-content">
           <span class="list-title">Mina Rahimi</span>
@@ -23,7 +23,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$240</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">JK</span></span>
         <span class="list-content">
           <span class="list-title">Jonas Keller</span>
@@ -31,7 +31,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$58</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">SA</span></span>
         <span class="list-content">
           <span class="list-title">Sara Ahmadi</span>
@@ -39,7 +39,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$310</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">LB</span></span>
         <span class="list-content">
           <span class="list-title">Lena Brandt</span>
@@ -47,7 +47,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$125</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">OT</span></span>
         <span class="list-content">
           <span class="list-title">Omar Tahan</span>
@@ -55,7 +55,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$180</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">EN</span></span>
         <span class="list-content">
           <span class="list-title">Emi Nakano</span>
@@ -63,7 +63,7 @@ const about: About = {
         </span>
         <span class="list-trailing">$36</span>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">PV</span></span>
         <span class="list-content">
           <span class="list-title">Paul Vidal</span>

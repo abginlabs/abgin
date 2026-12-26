@@ -1,4 +1,4 @@
-/* Grouped list: the rows of a settings screen. <ul class="list"> holds rows (.list-item: an <a>, <button> or <label>
+/* Grouped list: the rows of a settings screen. <ul class="list"> holds rows (.list-row: an <a>, <button> or <label>
    when the row does something, any element when it only shows a value). A row has an optional .list-leading tile, a
    .list-content with .list-title and .list-subtitle, a .list-trailing value, and a .list-chevron when it opens
    another screen. A .list-section groups a .list-header, the list, and a .list-footer. Separators run from where the
@@ -90,7 +90,7 @@
     --ab-list-leading-size: 2.75rem;
   }
 
-  .list-item {
+  .list-row {
     --ab-private-list-rule: var(--ab-list-padding);
 
     position: relative;
@@ -124,16 +124,16 @@
   .list > :last-child {
     --ab-private-list-under: 1;
   }
-  .list-item:where(:has(> .list-leading)) {
+  .list-row:where(:has(> .list-leading)) {
     --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
   }
   /* One row with an icon moves the text of all: every title starts on one edge. */
-  .list:where(:has(.list-leading)) .list-item:where(:not(:has(> .list-leading))) {
+  .list:where(:has(.list-leading)) .list-row:where(:not(:has(> .list-leading))) {
     --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
 
     padding-inline-start: var(--ab-private-list-rule);
   }
-  .list-item::after {
+  .list-row::after {
     position: absolute;
     inset-block-end: 0;
     inset-inline: var(--ab-private-list-rule) var(--ab-list-padding);
@@ -141,30 +141,30 @@
     content: "";
     pointer-events: none;
   }
-  .list > .list-item:last-child::after,
-  .list > :last-child > .list-item::after {
+  .list > .list-row:last-child::after,
+  .list > :last-child > .list-row::after {
     display: none;
   }
 
   /* Rows that act: a press darkens the row at once and lets go softly. */
-  :is(a, button, label).list-item {
+  :is(a, button, label).list-row {
     cursor: pointer;
   }
-  :is(a, button, label).list-item:where(:active) {
+  :is(a, button, label).list-row:where(:active) {
     background-color: var(--ab-list-pressed);
     transition-duration: 0s;
   }
   @media (hover: hover) {
-    :is(a, button, label).list-item:where(:hover) {
+    :is(a, button, label).list-row:where(:hover) {
       background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
     }
   }
-  .list-item:where(:focus-visible) {
+  .list-row:where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: calc(-1 * var(--ab-focus-width));
     border-radius: inherit;
   }
-  .list-item:where([aria-disabled="true"], :disabled) {
+  .list-row:where([aria-disabled="true"], :disabled) {
     opacity: var(--ab-state-disabled-opacity);
     pointer-events: none;
   }
@@ -251,7 +251,7 @@
   }
   /* @include chevron list-chevron */
 
-  /* Check: a radio or checkbox drawn as the iOS checkmark, at the end of a <label class="list-item">. */
+  /* Check: a radio or checkbox drawn as the iOS checkmark, at the end of a <label class="list-row">. */
   .list-check {
     flex: none;
     inline-size: 1.125rem;
@@ -273,7 +273,7 @@
   .list-check:where(:focus-visible) {
     outline: 0;
   }
-  .list-item:where(:has(> .list-check:focus-visible)) {
+  .list-row:where(:has(> .list-check:focus-visible)) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
@@ -314,7 +314,7 @@
     .list {
       border: 1px solid CanvasText;
     }
-    .list-item::after {
+    .list-row::after {
       border-color: CanvasText;
     }
     .list-chevron,

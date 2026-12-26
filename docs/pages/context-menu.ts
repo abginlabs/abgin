@@ -4,13 +4,13 @@ const item = (text: string, extra = "") =>
   `    <li role="none"><button class="menu-item" role="menuitem"${extra}>${text}</button></li>`;
 
 const file = (id: string, title: string, menu: string) => `  <li>
-    <a class="list-item" id="${id}" href="/files/${id}" [[data-context-menu="${menu}"]]>
+    <a class="list-row" id="${id}" href="/files/${id}" [[data-context-menu="${menu}"]]>
       <span class="list-content"><span class="list-title">${title}</span></span>
     </a>
   </li>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Context menu",
   lead: "What people can do with one thing, right where it is. A right click opens it, or a long press.",
   tile: {

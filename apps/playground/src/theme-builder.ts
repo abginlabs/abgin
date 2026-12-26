@@ -422,7 +422,7 @@ body.innerHTML = `
 
 // The templates: Abgineh, the built-in one, and every ready-made theme, as a thin bar of its colors and its name.
 const startItem = (value: string, label: string, theme: string): string =>
-  `<li><label class="list-item tb-start">
+  `<li><label class="list-row tb-start">
   <span class="list-content"><span class="tb-bar" data-theme="${theme}" aria-hidden="true">${[
     "primary",
     "secondary",

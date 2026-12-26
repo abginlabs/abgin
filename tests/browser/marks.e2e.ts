@@ -13,7 +13,7 @@ const MARKS = `<main style="display: grid; gap: 1.5rem; padding: 2rem">
   <p>${COLORS.map((c) => `<svg class="icon icon-xl icon-${c} mark" data-name="icon ${c}" viewBox="0 0 24 24"></svg>`).join(" ")}</p>
   <p>${COLORS.map((c) => `<span class="display-text display-text-xs display-text-${c} mark" data-name="text ${c}">9</span>`).join(" ")}</p>
   <ol class="timeline">${COLORS.map((c) => `<li class="timeline-${c}"><span class="timeline-icon"><svg class="icon mark" data-name="timeline ${c}" viewBox="0 0 24 24"></svg></span>${c}</li>`).join("")}</ol>
-  <ul class="list"><li><label class="list-item"><span class="list-content">Dark</span><input class="list-check mark" data-name="list check" type="radio" checked></label></li></ul>
+  <ul class="list"><li><label class="list-row"><span class="list-content">Dark</span><input class="list-check mark" data-name="list check" type="radio" checked></label></li></ul>
 </main>`;
 
 for (const style of STYLES)

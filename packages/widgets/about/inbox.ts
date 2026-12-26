@@ -22,7 +22,7 @@ const about: About = {
     </div>
     <p class="widget-note">3 new</p>
     <ul class="list list-plain list-xs widget-detail widget-rows">
-      <li class="list-item" data-new>
+      <li class="list-row" data-new>
         <span class="list-leading"><span class="avatar" aria-hidden="true">MR</span></span>
         <span class="list-content">
           <span class="list-title">Mina Rahimi<span class="visually-hidden">, new</span></span>
@@ -30,7 +30,7 @@ const about: About = {
         </span>
         <time class="list-trailing">9:42</time>
       </li>
-      <li class="list-item" data-new>
+      <li class="list-row" data-new>
         <span class="list-leading"><span class="avatar" aria-hidden="true">JK</span></span>
         <span class="list-content">
           <span class="list-title">Jonas Keller<span class="visually-hidden">, new</span></span>
@@ -38,7 +38,7 @@ const about: About = {
         </span>
         <time class="list-trailing">9:10</time>
       </li>
-      <li class="list-item" data-new>
+      <li class="list-row" data-new>
         <span class="list-leading"><span class="avatar" aria-hidden="true">SA</span></span>
         <span class="list-content">
           <span class="list-title">Sara Ahmadi<span class="visually-hidden">, new</span></span>
@@ -46,7 +46,7 @@ const about: About = {
         </span>
         <time class="list-trailing">8:55</time>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">LB</span></span>
         <span class="list-content">
           <span class="list-title">Lena Brandt</span>
@@ -54,7 +54,7 @@ const about: About = {
         </span>
         <time class="list-trailing">Wed</time>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">OT</span></span>
         <span class="list-content">
           <span class="list-title">Omar Tahan</span>
@@ -62,7 +62,7 @@ const about: About = {
         </span>
         <time class="list-trailing">Wed</time>
       </li>
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">EN</span></span>
         <span class="list-content">
           <span class="list-title">Emi Nakano</span>

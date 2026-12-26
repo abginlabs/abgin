@@ -17,7 +17,7 @@ const size = `<style>
 `;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Screen",
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
   tile: {
@@ -42,7 +42,7 @@ export const page: Page = {
     <h1 class="appbar-title" id="inbox-title">Inbox</h1>
   </header>
   <ul class="list">
-    <li><a class="list-item" [[href="#lunch"]]>Lunch on Friday</a></li>
+    <li><a class="list-row" [[href="#lunch"]]>Lunch on Friday</a></li>
   </ul>
 </section>
 
@@ -85,8 +85,8 @@ ${back("trips", "Trips")}
     <h1 class="appbar-title" id="settings-title">Settings</h1>
   </header>
   <ul class="list">
-    <li><a class="list-item" href="/sound">Sound</a></li>
-    <li><a class="list-item" href="/display">Display</a></li>
+    <li><a class="list-row" href="/sound">Sound</a></li>
+    <li><a class="list-row" href="/display">Display</a></li>
   </ul>
 </section>`,
     },

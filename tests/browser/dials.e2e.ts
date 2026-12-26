@@ -136,7 +136,7 @@ test("lists and sheets follow the shape dial; pills and circles keep their shape
   await open(
     page,
     [CSS.standard, "/packages/css/dist/components/list.css", "/packages/css/dist/components/sheet.css"],
-    `<div data-shape="square"><ul class="list" id="list"><li><span class="list-item">A</span></li></ul>
+    `<div data-shape="square"><ul class="list" id="list"><li><span class="list-row">A</span></li></ul>
      <span class="badge" id="badge">1</span><input type="radio" class="radio" id="radio" aria-label="R" /></div>`,
   );
   const radius = (id: string) =>

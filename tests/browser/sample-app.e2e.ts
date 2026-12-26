@@ -46,7 +46,7 @@ test("a swipe action waters a plant, focus moves to the next row, and Undo bring
   await page.keyboard.press("Enter");
   await expect(dueRows(page)).toHaveCount(2);
   await expect(page.locator("#today-badge")).toHaveText("2");
-  await expect(page.locator("#due-list .list-item").first()).toBeFocused();
+  await expect(page.locator("#due-list .list-row").first()).toBeFocused();
   const toast = page.locator(".toast", { hasText: "Golden pothos is watered." });
   await expect(toast).toBeVisible();
   await toast.getByRole("button", { name: "Undo" }).click();
@@ -92,7 +92,7 @@ test("a card grows into its plant, and back returns to the plants", async ({ pag
 
 test("a plant opened from Today goes back to Today, and shows how late it is", async ({ page }) => {
   const errors = await open(page);
-  await dueRows(page).first().locator(".list-item").click();
+  await dueRows(page).first().locator(".list-row").click();
   await settled(page);
   await expect(page.locator("#plant-title")).toHaveText("Golden pothos");
   await expect(page.locator("#plant-days")).toHaveText("1");
@@ -121,7 +121,7 @@ test("the care of a plant changes with the stepper, the chips, the toggle, the p
   page,
 }) => {
   const errors = await open(page, "");
-  await dueRows(page).nth(1).locator(".list-item").click();
+  await dueRows(page).nth(1).locator(".list-row").click();
   await settled(page);
   await expect(page.locator("#plant-title")).toHaveText("Monstera");
 
@@ -175,7 +175,7 @@ test("the care of a plant changes with the stepper, the chips, the toggle, the p
 
 test("delete asks first in an alert, goes back, and Undo restores the plant", async ({ page }) => {
   const errors = await open(page);
-  await dueRows(page).first().locator(".list-item").click();
+  await dueRows(page).first().locator(".list-row").click();
   await settled(page);
   await page.locator("#plant").getByRole("button", { name: "More", exact: true }).click();
   const actions = page.getByRole("dialog", { name: "Golden pothos" });
@@ -196,7 +196,7 @@ test("delete asks first in an alert, goes back, and Undo restores the plant", as
 
 test("the context menu of a row acts on that row", async ({ page }) => {
   const errors = await open(page);
-  await dueRows(page).nth(2).locator(".list-item").click({ button: "right" });
+  await dueRows(page).nth(2).locator(".list-row").click({ button: "right" });
   const menu = page.getByRole("menu", { name: "Plant" });
   await expect(menu).toBeVisible();
   await menu.getByRole("menuitem", { name: "Watered today" }).click();

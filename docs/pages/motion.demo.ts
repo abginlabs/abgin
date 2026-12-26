@@ -21,7 +21,7 @@ export function start(page: HTMLElement, scope: Scope) {
     const rows = names.map((name) => {
       const row = document.createElement("li");
       const title = document.createElement("span");
-      row.className = "list-item";
+      row.className = "list-row";
       title.className = "list-title";
       title.textContent = name;
       row.append(title);

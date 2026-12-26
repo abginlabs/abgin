@@ -8,13 +8,13 @@ const place = (names: string) => `<article class="card${names}
   </div>
 </article>`;
 
-const row = (name: string) => `  <li class="list-item">
+const row = (name: string) => `  <li class="list-row">
     <span class="[[skeleton skeleton-circle]]"></span>
     <span class="list-content"><span class="list-title"><span class="[[skeleton]]">${name}</span></span></span>
   </li>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Skeleton",
   lead: "Holds the place of what is still loading, so nothing jumps when it arrives.",
   tile: {

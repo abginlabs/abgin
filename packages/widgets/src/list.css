@@ -34,7 +34,7 @@
         --ab-list-row-height: 1.75rem;
       }
 
-      .list-item {
+      .list-row {
         min-block-size: 1.75rem;
         padding-inline-start: 0;
       }

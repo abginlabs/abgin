@@ -8,7 +8,7 @@ needs no script.
   <div class="widget-body">
     <h3 class="widget-title">Latest orders</h3>
     <ul class="list list-plain list-xs widget-rows">
-      <li class="list-item">
+      <li class="list-row">
         <span class="list-leading"><span class="avatar" aria-hidden="true">MR</span></span>
         <span class="list-content">
           <span class="list-title">Mina Rahimi</span>

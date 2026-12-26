@@ -13,7 +13,7 @@ works without a script. For a mouse drag and the rest of what a phone does, moun
 ```html
 <ul class="list" aria-label="Inbox">
   <li class="swipe">
-    <a class="list-item" href="/mail/1">
+    <a class="list-row" href="/mail/1">
       <span class="list-content">
         <span class="list-title">Lunch on Friday</span>
         <span class="list-subtitle">Are we still on for noon?</span>
@@ -59,7 +59,7 @@ Put a `swipe-actions` before the row, and its buttons appear when you swipe the 
   <div class="swipe-actions">
     <button class="btn btn-primary" type="button">Unread</button>
   </div>
-  <a class="list-item" href="/mail/2">…</a>
+  <a class="list-row" href="/mail/2">…</a>
   <div class="swipe-actions">
     <button class="btn btn-error" type="button">Delete</button>
   </div>

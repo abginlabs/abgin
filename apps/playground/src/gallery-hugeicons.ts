@@ -56,9 +56,9 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
   },
   fab: {
     html: `<ul class="list" aria-label="Notes">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab" popovertarget="new-note" aria-label="New note">
   <span class="fab-icon" data-icon="plus-sign" aria-hidden="true"></span>

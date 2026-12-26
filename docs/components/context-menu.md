@@ -13,7 +13,7 @@ stylesheet. For Glass, also import `@abgin/styles/glass/context-menu.css`. It ne
 ```html
 <ul class="list" aria-label="Photos">
   <li>
-    <a class="list-item" href="/photos/beach" data-context-menu="photo-menu">Beach</a>
+    <a class="list-row" href="/photos/beach" data-context-menu="photo-menu">Beach</a>
   </li>
 </ul>
 

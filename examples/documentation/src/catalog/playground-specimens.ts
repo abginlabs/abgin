@@ -59,14 +59,14 @@ const disabled = (selector: string): Change => set(selector, "disabled");
 const invalid = (selector: string): Change => set(selector, "aria-invalid", "true");
 
 const SCROLL = `<ul class="list" aria-label="Recently played">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Morning walk</span><span class="list-subtitle">24 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Deep focus</span><span class="list-subtitle">51 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Road trip</span><span class="list-subtitle">38 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Rainy Sunday</span><span class="list-subtitle">17 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Dinner party</span><span class="list-subtitle">42 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Workout</span><span class="list-subtitle">29 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Late night</span><span class="list-subtitle">33 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Cooking</span><span class="list-subtitle">20 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Morning walk</span><span class="list-subtitle">24 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Deep focus</span><span class="list-subtitle">51 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Road trip</span><span class="list-subtitle">38 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Rainy Sunday</span><span class="list-subtitle">17 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Dinner party</span><span class="list-subtitle">42 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Workout</span><span class="list-subtitle">29 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Late night</span><span class="list-subtitle">33 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Cooking</span><span class="list-subtitle">20 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
 </ul>`;
 
 /** The rows of the data table: an order, what is in it, and a menu. */
@@ -898,7 +898,7 @@ ${SCROLL}`,
     height: 300,
     hint: "Right-click Beach, or press and hold it.",
     html: `<ul class="list" aria-label="Photos">
-  <li><a class="list-item" href="#" data-context-menu="photo-menu">Beach</a></li>
+  <li><a class="list-row" href="#" data-context-menu="photo-menu">Beach</a></li>
 </ul>
 
 <div class="context-menu" popover id="photo-menu" role="menu" aria-label="Photo">
@@ -1188,9 +1188,9 @@ ${SCROLL}`,
     height: 360,
     hint: "It floats in the bottom corner. Press it: three more actions rise out of it, and the plus turns into a cross. Pick start for the other corner.",
     html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab" popovertarget="new-item" aria-label="New">
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1211,9 +1211,9 @@ ${SCROLL}`,
         layout: "page",
         height: 420,
         html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab " popovertarget="fab-l" aria-label="New">
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1237,9 +1237,9 @@ ${SCROLL}`,
     layout: "page",
     height: 420,
     html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-morph" popovertarget="fab-m" aria-label="New">
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1260,9 +1260,9 @@ ${SCROLL}`,
         layout: "page",
         height: 420,
         html: `<ul class="list" aria-label="Plans">
-      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+      <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+      <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+      <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
     </ul>
     <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-quarter" popovertarget="fab-q" aria-label="New">
       <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1286,9 +1286,9 @@ ${SCROLL}`,
         layout: "page",
         height: 420,
         html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-half" popovertarget="fab-h" aria-label="New">
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1309,9 +1309,9 @@ ${SCROLL}`,
         layout: "page",
         height: 420,
         html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-row" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
 <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-row" popovertarget="fab-r" aria-label="New">
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
@@ -1610,7 +1610,7 @@ ${SCROLL}`,
     layout: "fill",
     html: `<ul class="list">
   <li>
-    <a class="list-item" href="#">
+    <a class="list-row" href="#">
       <span class="list-leading"><span data-icon="wifi"></span></span>
       <span class="list-content"><span class="list-title">Wi-Fi</span></span>
       <span class="list-trailing">Home</span>
@@ -1618,7 +1618,7 @@ ${SCROLL}`,
     </a>
   </li>
   <li>
-    <a class="list-item" href="#">
+    <a class="list-row" href="#">
       <span class="list-leading"><span data-icon="bluetooth"></span></span>
       <span class="list-content"><span class="list-title">Bluetooth</span></span>
       <span class="list-trailing">On</span>
@@ -1626,7 +1626,7 @@ ${SCROLL}`,
     </a>
   </li>
   <li>
-    <a class="list-item" href="#">
+    <a class="list-row" href="#">
       <span class="list-leading"><span data-icon="bell-bold"></span></span>
       <span class="list-content"><span class="list-title">Notifications</span></span>
       <span class="list-chevron" aria-hidden="true"></span>
@@ -1878,9 +1878,9 @@ ${SCROLL}`,
     html: `<div class="refresh" id="inbox">
   <div class="refresh-indicator" aria-hidden="true"></div>
   <ul class="list" aria-label="Inbox">
-    <li><div class="list-item"><span class="list-content"><span class="list-title">Lee Park</span><span class="list-subtitle">Lunch on Friday?</span></span></div></li>
-    <li><div class="list-item"><span class="list-content"><span class="list-title">Robin Shah</span><span class="list-subtitle">The review is ready</span></span></div></li>
-    <li><div class="list-item"><span class="list-content"><span class="list-title">Mina Rahimi</span><span class="list-subtitle">Photos from the trip</span></span></div></li>
+    <li><div class="list-row"><span class="list-content"><span class="list-title">Lee Park</span><span class="list-subtitle">Lunch on Friday?</span></span></div></li>
+    <li><div class="list-row"><span class="list-content"><span class="list-title">Robin Shah</span><span class="list-subtitle">The review is ready</span></span></div></li>
+    <li><div class="list-row"><span class="list-content"><span class="list-title">Mina Rahimi</span><span class="list-subtitle">Photos from the trip</span></span></div></li>
   </ul>
 </div>`,
   },
@@ -2047,7 +2047,7 @@ ${SCROLL}`,
     <h1 class="appbar-title" id="inbox-title">Inbox</h1>
   </header>
   <ul class="list">
-    <li><a class="list-item" href="#lunch"><span class="list-content"><span class="list-title">Lunch on Friday</span><span class="list-subtitle">Are we still on for noon?</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+    <li><a class="list-row" href="#lunch"><span class="list-content"><span class="list-title">Lunch on Friday</span><span class="list-subtitle">Are we still on for noon?</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
   </ul>
 </section>
 
@@ -2466,7 +2466,7 @@ ul[aria-label="Team"] li > span {
     hint: "Swipe the message sideways, or press Tab to reach its buttons.",
     html: `<ul class="list" aria-label="Inbox">
   <li class="swipe">
-    <a class="list-item" href="#">
+    <a class="list-row" href="#">
       <span class="list-content">
         <span class="list-title">Lunch on Friday</span>
         <span class="list-subtitle">Are we still on for noon?</span>
@@ -2478,7 +2478,7 @@ ul[aria-label="Team"] li > span {
     </div>
   </li>
   <li class="swipe">
-    <a class="list-item" href="#">
+    <a class="list-row" href="#">
       <span class="list-content">
         <span class="list-title">Your order is on its way</span>
         <span class="list-subtitle">It arrives on Tuesday.</span>

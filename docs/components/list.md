@@ -11,7 +11,7 @@ Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside
 ```html
 <ul class="list">
   <li>
-    <a class="list-item" href="/settings/wifi">
+    <a class="list-row" href="/settings/wifi">
       <span class="list-leading"><svg>…</svg></span>
       <span class="list-content"><span class="list-title">Wi-Fi</span></span>
       <span class="list-trailing">Home</span>
@@ -19,7 +19,7 @@ Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside
     </a>
   </li>
   <li>
-    <a class="list-item" href="/settings/notifications">
+    <a class="list-row" href="/settings/notifications">
       <span class="list-leading"><svg>…</svg></span>
       <span class="list-content"><span class="list-title">Notifications</span></span>
       <span class="list-chevron" aria-hidden="true"></span>
@@ -31,7 +31,7 @@ Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside
 [Try it in the playground](../../examples/documentation/playground.html?component=list), with every color, size, and
 look, and its code for HTML, React, and Vue.
 
-Each row is a `.list-item`. Make it an `<a>` when it opens another page, a `<button>` when it does something on the
+Each row is a `.list-row`. Make it an `<a>` when it opens another page, a `<button>` when it does something on the
 spot, and a `<label>` when it holds a switch or a choice. Those rows darken when pressed, as on iOS. A row that only
 shows a value can be any element.
 
@@ -52,11 +52,11 @@ Sections that follow each other are spaced like iOS Settings.
 
 ## Switches
 
-Put a [Toggle](toggle.md) in the trailing part of a `<label class="list-item">`. A tap anywhere on the row flips it.
+Put a [Toggle](toggle.md) in the trailing part of a `<label class="list-row">`. A tap anywhere on the row flips it.
 
 ```html
 <li>
-  <label class="list-item">
+  <label class="list-row">
     <span class="list-leading" style="--ab-list-leading-bg: orange"><svg>…</svg></span>
     <span class="list-content"><span class="list-title">Airplane mode</span></span>
     <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" switch /></span>
@@ -75,13 +75,13 @@ would take the place of the list, and its rows would belong to nothing.
   <h2 id="theme" class="list-header">Theme</h2>
   <ul class="list">
     <li>
-      <label class="list-item">
+      <label class="list-row">
         <span class="list-content"><span class="list-title">Light</span></span>
         <input class="list-check" type="radio" name="theme" value="light" />
       </label>
     </li>
     <li>
-      <label class="list-item">
+      <label class="list-row">
         <span class="list-content"><span class="list-title">Dark</span></span>
         <input class="list-check" type="radio" name="theme" value="dark" checked />
       </label>
@@ -121,7 +121,7 @@ same list keeps the room, so every title starts on one edge.
 | Class | Use |
 |---|---|
 | `list` | The card that holds the rows. Use it on a `<ul>` or `<ol>`. |
-| `list-item` | A row: an `<a>`, `<button>` or `<label>`, or any element that only shows something. |
+| `list-row` | A row: an `<a>`, `<button>` or `<label>`, or any element that only shows something. |
 | `list-leading` | The icon tile at the start of a row. |
 | `list-content` | The text of a row. It takes the room that is left. |
 | `list-title` | The main line. It ends with an ellipsis when it does not fit. |

@@ -18,7 +18,7 @@ it when a page has a screen.
     <h1 class="appbar-title" id="inbox-title">Inbox</h1>
   </header>
   <ul class="list">
-    <li><a class="list-item" href="#lunch">Lunch on Friday</a></li>
+    <li><a class="list-row" href="#lunch">Lunch on Friday</a></li>
   </ul>
 </section>
 

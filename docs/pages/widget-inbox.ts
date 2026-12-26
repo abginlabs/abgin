@@ -6,7 +6,7 @@ const letter = (
   words: string,
   time: string,
   unread = false,
-) => `<li class="list-item"${unread ? " data-new" : ""}>
+) => `<li class="list-row"${unread ? " data-new" : ""}>
   <span class="list-leading"><span class="avatar" aria-hidden="true">${initials}</span></span>
   <span class="list-content">
     <span class="list-title">${name}${unread ? '<span class="visually-hidden">, new</span>' : ""}</span>
@@ -16,7 +16,7 @@ const letter = (
 </li>`;
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Inbox widget",
   name: "inbox",
   lead: "Messages or approvals that wait for an answer.",

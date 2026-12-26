@@ -1,5 +1,5 @@
 /* Swipe actions: a row that slides aside to show a few buttons, as in Mail on iPhone. <li class="swipe"> holds the row
-   itself (any element, such as a .list-item) and a .swipe-actions with the buttons. Put the actions after the row to
+   itself (any element, such as a .list-row) and a .swipe-actions with the buttons. Put the actions after the row to
    show them at the end, before it to show them at the start, or both. The row scrolls sideways and snaps, so a finger,
    a trackpad and the Tab key open it without a script. @abgin/ui/swipe adds a mouse drag, keeps one row open at a
    time, and closes it with Escape or a tap. */

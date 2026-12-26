@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
 
 const LIST = `<ul class="list" id="rows">${["a", "b", "c", "d", "e"]
-  .map((id) => `<li id="${id}"><button type="button" class="list-item">Row ${id}</button></li>`)
+  .map((id) => `<li id="${id}"><button type="button" class="list-row">Row ${id}</button></li>`)
   .join("")}</ul>`;
 
 interface Moves {

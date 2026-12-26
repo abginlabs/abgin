@@ -198,7 +198,7 @@ const CASES: Case[] = [
   },
   {
     component: "list",
-    html: '<ul class="list"><li><button type="button" class="list-item" id="p" {off}><span class="list-content"><span class="list-title">Wi-Fi</span></span></button></li></ul>',
+    html: '<ul class="list"><li><button type="button" class="list-row" id="p" {off}><span class="list-content"><span class="list-title">Wi-Fi</span></span></button></li></ul>',
     off: "disabled",
   },
   {
