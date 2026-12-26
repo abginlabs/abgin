@@ -139,7 +139,9 @@ for (const style of STYLES) {
       for (const width of [360, 760]) {
         await page.setViewportSize({ width, height: 900 });
         await root(page, "dir", width === 360 ? null : "rtl");
-        await expect(page.locator(".hero")).toHaveAttribute("data-taste-scene", new RegExp(`^${String(width)}-`));
+        // Some browsers keep a scroll bar beside the page, so the garden is as wide as what is left.
+        const room = await page.evaluate(() => document.documentElement.clientWidth);
+        await expect(page.locator(".hero")).toHaveAttribute("data-taste-scene", new RegExp(`^${String(room)}-`));
         await settled(page);
         for (const [word, contrast] of Object.entries(await wordContrast(page, ".hero-title, .hero-lead")))
           expect(contrast, `${word} at ${String(width)}`).toBeGreaterThanOrEqual(4.5);
