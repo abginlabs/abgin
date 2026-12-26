@@ -59,7 +59,7 @@ and your theme is back the moment the template is off.
 
 | Component | What it gets |
 |---|---|
-| Card | Grass along its top edge, drawn for its width and its corners. A card with an error or a warning stays plain |
+| Card | Grass along its top edge, drawn for its width and its corners, as high as the space above it allows. A card with an error or a warning stays plain |
 | Tile, stat, countdown, tab bar, footer | The same grass, smaller |
 | The first card with a main button | A goldfish on its edge, and an apple on the button |
 | Navbar | A branch in blossom below it, and a flower on your app's name |
@@ -75,6 +75,9 @@ and your theme is back the moment the template is off.
 Each of the six styles has its own grass. No picture covers a word, takes a click or is read aloud by a screen reader.
 People who ask for less motion get the pictures without the movement, and print and high contrast show none.
 
+It all works with a [class prefix](https://github.com/abginlabs/abgin/blob/main/docs/INSTALLATION.md) too, and on a page
+that loads one fixed style.
+
 ## Without a flash
 
 The taste comes with a script, so a slow connection may show your own theme for a moment first. A page that wants the
@@ -89,14 +92,18 @@ taste from its first frame loads the stylesheet too, and says which template it 
 <html data-theme-over="nowruz">
 ```
 
-A visitor who turned the taste off would see it for that first moment. One line in the head keeps their choice:
+A visitor who turned the taste off would see it for that first moment. A small script in the `<head>` keeps their choice:
 
 ```html
-<script type="module">
-  import { restoreTaste } from "@abgin/taste";
-  restoreTaste();
+<script>
+  try {
+    const choice = localStorage.getItem("abgin-taste");
+    if (choice === "off") document.documentElement.dataset.taste = choice;
+  } catch {}
 </script>
 ```
+
+It does what `restoreTaste()` from `@abgin/taste` does.
 
 ## An effect of its own
 

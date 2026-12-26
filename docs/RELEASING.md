@@ -8,7 +8,7 @@ and [release-readiness summary](RELEASE_READINESS.md).
 ## Configure Trusted Publishing
 
 After merging the workflow into `abginlabs/abgin`, use **Settings → Trusted Publisher → GitHub Actions** on
-each of the eleven npm package pages. Configure the following values for each package.
+each of the twelve npm package pages. Configure the following values for each package.
 
 | Setting | Value |
 |---|---|
@@ -28,10 +28,10 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 ### A package that isn't on npm yet
 
 npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. Nine
-packages are on npm since 0.3.0, and `@abgin/widgets` (D-115) and `@abgin/move` (D-116) join them with 0.5.0: each
-of these two needs its placeholder before 0.5.0 is tagged. A package added later needs a placeholder published by hand
-once, before the first release that includes it, as `@abgin/create` (D-111) and `@abgin/styles` had. In an empty folder, write a
-`package.json` with its name, such as `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
+packages are on npm since 0.3.0, and `@abgin/widgets` (D-115) and `@abgin/move` (D-116) since 0.5.0. `@abgin/taste`
+(D-119) comes next and has its placeholder. A package added later needs a placeholder published by hand once, before the
+first release that includes it. In an empty folder, write a `package.json` with its name, such as
+`"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
 ```sh
 npm publish --access public --tag placeholder
@@ -48,7 +48,7 @@ Set the next version once from the repository root.
 pnpm run release:version 0.5.2
 ```
 
-The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects. It also
+The command updates all twelve distribution manifests and the exact npm dependency pins in the example projects. It also
 gives the version to every page in `docs/pages` that is new or changed since the last release
 ([the version of a page](pages/README.md#the-version-of-a-page)), and the version and the day to the
 [changelog of the website](pages/README.md#the-changelog). Read `docs/pages/releases/<version>.ts` once more: its first
@@ -88,10 +88,11 @@ this order.
 | 5 | `@abgin/styles` | The six styles' CSS and their engine, on the published core and CSS |
 | 6 | `@abgin/widgets` | The widgets' CSS and scripts, on the published core |
 | 7 | `@abgin/move` | The free-move engine and its parts, on the published core and UI |
-| 8 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
-| 9 | `@abgin/icons` | SVG rendering and icon set adapters |
-| 10 | `@abgin/abgin` | Bundled standalone runtime and CSS |
-| 11 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
+| 8 | `@abgin/taste` | The tastes and the engine that puts them on, on the published core |
+| 9 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
+| 10 | `@abgin/icons` | SVG rendering and icon set adapters |
+| 11 | `@abgin/abgin` | Bundled standalone runtime and CSS |
+| 12 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
 
 The workflow publishes to `next` and waits up to five minutes per newly published version for npm to serve it.
 It checks registry integrity against the packed files, installs the exact versions from npm, and promotes stable

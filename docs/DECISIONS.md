@@ -1868,6 +1868,33 @@ Deviations from D-33 and their reasons:
   nothing. Each may add at most 1,200 bytes to the parent, and all scripts together may have 3,500.
 - **Asked for by the maintainer** on 2026-12-25, who looked at the first 38 designs and approved them, and the limits.
 
+### D-119 A taste is a folder of pictures, and one engine dresses the page (Accepted, 2026-12-26)
+
+- **Why:** people want their app to look like spring on the first day of spring, and like itself again two weeks later,
+  without touching a page.
+- **Decision:** `@abgin/taste` puts a taste on with one import. A taste is a template, a set of pictures and an effect,
+  and each of the three can be turned off alone. A taste is a folder with no code in it: `taste.json` names the pictures,
+  and the engine decides where they go. A new taste is therefore new drawings, and it gets every later improvement of
+  the places.
+- **Your HTML stays:** the engine finds Abgin's components by their classes. Nothing on the page moves; only an empty
+  state grows, for its picture.
+- **The template lies over the theme.** It is an ordinary theme file under `data-theme-over`, and `data-theme` stays as
+  the app wrote it, so the app's switch for light and dark keeps working. It sets no size, border, font or style, and the
+  build refuses one that does.
+- **Eight rules a taste keeps:**
+  1. No picture makes a word, a number or a field harder to read. An edge grows only as high as the space above it.
+  2. Errors, warnings, prices and buttons that delete are never dressed.
+  3. One figure and one dressed button in a view.
+  4. Nothing on the page moves.
+  5. Screen readers never hear of it, and it never takes a click.
+  6. An effect ends by itself after five seconds, and comes once in a visit.
+  7. With less motion the pictures stay and nothing moves. Print and high contrast show none.
+  8. A size limit counts for each taste, and a large picture loads only where the page has a place for it.
+- **People decide:** `configure({ taste: "off" })` for the app, and `data-taste-switch` for everyone who visits.
+- **An effect can stand alone.** Snow, rain, stars and petals each have a file of their own, and one of them beside a set
+  falls in place of the one the set brings.
+- **Asked for by the maintainer** on 2026-12-26, who chose the name and the first taste, Nowruz, and approved its look.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |
