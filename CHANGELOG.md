@@ -8,6 +8,11 @@
   `caspian-dark`, and its files are `@abgin/css/themes/caspian.css` and `caspian.theme.json`. Its colors are the same.
   The old name is gone.
 
+### Fixed
+
+- Glass that a script of your page moves in every frame no longer turns flat and stays flat, which happened on some page
+  loads.
+
 ## [0.5.1] - 2026-12-25
 
 Glass that is ready when it scrolls into view, more designs for the widgets, and small mistakes that came up while the
