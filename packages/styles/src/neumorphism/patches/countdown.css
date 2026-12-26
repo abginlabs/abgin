@@ -1,0 +1,7 @@
+/* Countdown, Neumorphism: the word under a number stands in the soft shadow of its block, so it takes more ink. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .countdown-label {
+    --ab-text-bare-muted: color-mix(in oklab, var(--ab-color-base-content) 20%, var(--ab-color-muted));
+  }
+}

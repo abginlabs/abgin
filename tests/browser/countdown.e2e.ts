@@ -268,6 +268,23 @@ test.describe("countdown", () => {
         const contrast = await wordContrast(page, ".countdown-digit, .countdown-label");
         for (const [name, ratio] of Object.entries(contrast)) expect(ratio, name).toBeGreaterThanOrEqual(4.5);
       });
+
+  test("in Neumorphism the words stay readable in the shadow of their numbers, also in a tinted theme", async ({
+    page,
+  }) => {
+    const themes = ["zomorrod", "sabzeh", "zarin", "sadaf"];
+    const sheets = [...SHEETS, ...themes.map((name) => `/packages/css/dist/themes/${name}.css`)];
+    await inStyle(page, "neumorphism", "light", sheets, CLOCK(LATER));
+    await mount(page);
+    for (const theme of themes) {
+      await page.evaluate((name) => {
+        document.documentElement.dataset["theme"] = `${name}-light`;
+        for (const animation of document.getAnimations()) animation.finish();
+      }, theme);
+      for (const [word, ratio] of Object.entries(await wordContrast(page, ".countdown-label")))
+        expect(ratio, `${word} in ${theme}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });
 
 test.describe("countdown to a date without a zone", () => {
