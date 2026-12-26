@@ -202,51 +202,50 @@
   /* The line lies across: the first version above it, the second below. */
   .compare-vertical {
     --ab-private-compare-across: 180deg;
-
-    & > .compare-item {
-      clip-path: inset(0 0 var(--ab-private-compare-rest));
-    }
-    & > .compare-item ~ .compare-item {
-      clip-path: inset(var(--ab-private-compare-cut) 0 0);
-    }
-    & > .compare-item > .compare-label {
-      inset-block: var(--ab-gap-group) auto;
-    }
-    & > .compare-item ~ .compare-item > .compare-label {
-      inset-block: auto var(--ab-gap-group);
-      inset-inline: var(--ab-gap-group) auto;
-    }
-    &::before,
-    &::after {
-      inset-inline: 0;
-      inline-size: auto;
-      translate: 0 -50%;
-    }
-    &::before {
-      inset-block: var(--ab-private-compare-cut) auto;
-      block-size: var(--ab-compare-line-size);
-    }
-    &::after {
-      inset-block: var(--ab-private-compare-place) auto;
-      block-size: var(--ab-compare-reach);
-      cursor: ns-resize;
-    }
-    & > .compare-range,
-    & > .compare-handle {
-      inset-block: var(--ab-private-compare-place) auto;
-      inset-inline: 0;
-      margin: 0 auto;
-      translate: 0 -50%;
-    }
-    /* Down is more, as the line goes. */
-    & > .compare-range {
-      writing-mode: vertical-lr;
-    }
-    & > .compare-handle {
-      flex-direction: column;
-      cursor: ns-resize;
-      touch-action: none;
-    }
+  }
+  .compare-vertical > .compare-item {
+    clip-path: inset(0 0 var(--ab-private-compare-rest));
+  }
+  .compare-vertical > .compare-item ~ .compare-item {
+    clip-path: inset(var(--ab-private-compare-cut) 0 0);
+  }
+  .compare-vertical > .compare-item > .compare-label {
+    inset-block: var(--ab-gap-group) auto;
+  }
+  .compare-vertical > .compare-item ~ .compare-item > .compare-label {
+    inset-block: auto var(--ab-gap-group);
+    inset-inline: var(--ab-gap-group) auto;
+  }
+  .compare-vertical::before,
+  .compare-vertical::after {
+    inset-inline: 0;
+    inline-size: auto;
+    translate: 0 -50%;
+  }
+  .compare-vertical::before {
+    inset-block: var(--ab-private-compare-cut) auto;
+    block-size: var(--ab-compare-line-size);
+  }
+  .compare-vertical::after {
+    inset-block: var(--ab-private-compare-place) auto;
+    block-size: var(--ab-compare-reach);
+    cursor: ns-resize;
+  }
+  .compare-vertical > .compare-range,
+  .compare-vertical > .compare-handle {
+    inset-block: var(--ab-private-compare-place) auto;
+    inset-inline: 0;
+    margin: 0 auto;
+    translate: 0 -50%;
+  }
+  /* Down is more, as the line goes. */
+  .compare-vertical > .compare-range {
+    writing-mode: vertical-lr;
+  }
+  .compare-vertical > .compare-handle {
+    flex-direction: column;
+    cursor: ns-resize;
+    touch-action: none;
   }
   .compare-vertical > .compare-handle:where(:empty)::before,
   .compare-vertical > .compare-handle:where(:empty)::after {
@@ -256,12 +255,11 @@
   }
   .compare-vertical:where([data-abgin-compare="dragging"]) {
     cursor: ns-resize;
-
-    & > .compare-handle:where(:empty)::before,
-    & > .compare-handle:where(:empty)::after {
-      translate: 0
-        calc(var(--ab-private-compare-arrow) * 0.16 * var(--ab-private-compare-step, 1) * var(--ab-motion-scale));
-    }
+  }
+  .compare-vertical:where([data-abgin-compare="dragging"]) > .compare-handle:where(:empty)::before,
+  .compare-vertical:where([data-abgin-compare="dragging"]) > .compare-handle:where(:empty)::after {
+    translate: 0
+      calc(var(--ab-private-compare-arrow) * 0.16 * var(--ab-private-compare-step, 1) * var(--ab-motion-scale));
   }
   .compare-vertical:where([data-abgin-compare]) {
     touch-action: auto;
@@ -272,15 +270,13 @@
   }
 
   /* Disabled: the line stays where it is, and nothing about it asks to be taken hold of. */
-  .compare:where(:has(> .compare-range:disabled)) {
-    & > .compare-handle {
-      opacity: var(--ab-state-disabled-opacity);
-      pointer-events: none;
-    }
-    & > .compare-item,
-    &::after {
-      cursor: auto;
-    }
+  .compare:where(:has(> .compare-range:disabled)) > .compare-handle {
+    opacity: var(--ab-state-disabled-opacity);
+    pointer-events: none;
+  }
+  .compare:where(:has(> .compare-range:disabled)) > .compare-item,
+  .compare:where(:has(> .compare-range:disabled))::after {
+    cursor: auto;
   }
 
   @media (forced-colors: active) {
