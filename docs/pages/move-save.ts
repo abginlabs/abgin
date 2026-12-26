@@ -4,7 +4,7 @@ import type { Page } from "./kit/page.ts";
 const cards = [note("Notes", "Call the printer.", [1, 1, 9]), note("To do", "Send the invoice.", [11, 4, 9])];
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.2",
   title: "Undo and save",
   route: "/docs/move/save/",
   source: "docs/move/history-and-saving.md",

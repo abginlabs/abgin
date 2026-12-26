@@ -9,7 +9,7 @@ const gaps = [
 ] as const;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.2",
   title: "Spacing",
   route: "/docs/styling/grouping/",
   source: "docs/GROUPING.md",
