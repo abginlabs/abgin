@@ -9,7 +9,7 @@
 // smaller area, places come closer together across the width, objects that would then cover each other step aside
 // (unless one was set on the other on purpose), and an area too short for them grows.
 
-import { nearestFree, overlapArea, overlaps, type Box } from "./geometry.ts";
+import { nearestFree, overlapArea, overlaps, readingOrder, type Box } from "./geometry.ts";
 import { areaAround, moveAreaOf, moveAreas, type MoveArea, type MoveItem } from "./area.ts";
 import { readLayout, type SavedLayout, type SavedObject } from "./saved.ts";
 
@@ -176,6 +176,11 @@ export function loadLayout(root: HTMLElement, input: unknown, options: LoadOptio
     const need = bottom + (ctrl.el.clientHeight - bounds.y1);
     if (need > ctrl.el.clientHeight + 0.5) ctrl.el.style.minBlockSize = `${Math.ceil(need)}px`;
     resume();
+    const read = readingOrder(found, ({ saved: { x, y, width, height } }) => ({ x, y, w: width, h: height }));
+    ctrl.arranged(
+      read.map((f) => f.item),
+      options.animate ? "app" : "area",
+    );
   }
   return true;
 }

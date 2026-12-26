@@ -5,6 +5,7 @@ export const release: Release = {
   lead: "A dock for your apps, a page that scrolls smoothly, and a line between two versions.",
   improved: [
     ["taste", "Turn the template off in one part, and that part keeps its own colors."],
+    ["move-areas", "Tiles fill the columns of a grid, and you hear their new order after a drag."],
     ["move-windows", "The windows can use your own dock, with your icons and their colors."],
   ],
   fixed: [

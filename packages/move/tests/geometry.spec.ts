@@ -10,13 +10,16 @@ import {
   nearestFree,
   overlapArea,
   overlaps,
+  pack,
   pulled,
   push,
+  readingOrder,
   slide,
   sweep,
   zoneBox,
   type Bounds,
   type Box,
+  type Cell,
 } from "../src/geometry.ts";
 
 const ROOM: Bounds = { x0: 0, y0: 0, x1: 400, y1: 300 };
@@ -120,6 +123,28 @@ describe("no room", () => {
   it("calls a place outside the area not clear", () => {
     expect(clear(box(350, 0), box(0, 0), [], ROOM, GAP)).toBe(false);
     expect(clear(box(250, 0), box(0, 0), [], ROOM, GAP)).toBe(true);
+  });
+});
+
+describe("tiles", () => {
+  const read = (boxes: Record<string, Box>): string =>
+    readingOrder(Object.keys(boxes), (name) => boxes[name] ?? box(0, 0)).join("");
+  it("are read in rows, each from the start", () => {
+    expect(read({ d: box(0, 60), b: box(60, 8), a: box(0, 0), c: box(120, 0) })).toBe("abcd");
+  });
+  it("beside a tall one, a second short one is in a row of its own", () => {
+    expect(read({ c: box(60, 60), b: box(60, 0), a: box(0, 0, 50, 110), d: box(0, 120) })).toBe("abcd");
+  });
+  it("fill the cells, and a small one takes the hole a wide one leaves", () => {
+    const tile = (cols: number, rows = 1): Cell => ({ cols, rows, col: 0, row: 0 });
+    const tiles = [tile(2), tile(2), tile(1), tile(1, 2)];
+    pack(tiles, 3, (col, row) => col === 0 && row === 2);
+    expect(tiles.map((t) => [t.col, t.row])).toEqual([
+      [0, 0],
+      [0, 1],
+      [2, 0],
+      [2, 1],
+    ]);
   });
 });
 

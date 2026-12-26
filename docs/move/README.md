@@ -89,7 +89,7 @@ or 11 kB with what it takes from `@abgin/core` and `@abgin/ui`. A page that alre
 | `@abgin/move/resize` | Sides and corners to pull, and Alt with the arrow keys. [Resize and snap](resize-and-snap.md) | 2.5 kB |
 | `@abgin/move/snap` | Snapping to edges, middles and steps. [Resize and snap](resize-and-snap.md) | 1.1 kB |
 | `@abgin/move/menu` | Your context menu on a right click, a long press or Shift+F10. [Menus](menu.md) | 0.7 kB, and 4 kB for the context menu of `@abgin/ui` if the page has none |
-| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up. [Menus](menu.md) | 1.6 kB |
+| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up, also as [a grid of tiles](areas.md#a-grid-of-tiles). [Menus](menu.md) | 2.9 kB |
 | `@abgin/move/drop` | Objects into folders and into other areas. [Dropping](drop.md) | 2.3 kB |
 | `@abgin/move/layout` | Where everything is, as JSON, and back. [History and saving](history-and-saving.md) | 1.4 kB |
 | `@abgin/move/history` | Undo and redo, with `/layout` inside. [History and saving](history-and-saving.md) | 2.3 kB |

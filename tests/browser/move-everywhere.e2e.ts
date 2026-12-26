@@ -153,8 +153,8 @@ test("unmounting leaves no listener, observer or part behind", async ({ page }) 
     const { contextMenu } = await import("@abgin/ui/context-menu");
     contextMenu.unmount(document);
   });
-  // What is left is the page's own, as on a page without the package, and the test's log of the 11 events.
-  await expect.poll(counts).toEqual([(before[0] ?? 0) + 11, before[1]]);
+  // What is left is the page's own, as on a page without the package, and the test's log of the 12 events.
+  await expect.poll(counts).toEqual([(before[0] ?? 0) + 12, before[1]]);
   await expect(page.locator("[data-move-part], [data-move-grip], .move-dock, .move-zone")).toHaveCount(0);
   await expect(page.locator("[aria-live]")).toHaveCount(0);
   const at = await place(page, "a").catch(() => null);

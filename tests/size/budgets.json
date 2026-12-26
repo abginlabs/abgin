@@ -1158,8 +1158,8 @@
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
-      "budget": 10900,
-      "accepted": 10851
+      "budget": 11400,
+      "accepted": 11324
     },
     "js-move-resize": {
       "what": "Move: what the resize part adds to the engine, with all it exports (@abgin/move/resize)",
@@ -1178,8 +1178,8 @@
     },
     "js-move-arrange": {
       "what": "Move: what the arrange part adds to the engine, with all it exports (@abgin/move/arrange)",
-      "budget": 1700,
-      "accepted": 1648
+      "budget": 3000,
+      "accepted": 2936
     },
     "js-move-drop": {
       "what": "Move: what the drop part adds to the engine, with all it exports (@abgin/move/drop)",
@@ -1213,8 +1213,8 @@
     },
     "move-all": {
       "what": "Move: every part and both stylesheets, JavaScript and CSS",
-      "budget": 31500,
-      "accepted": 31205
+      "budget": 33100,
+      "accepted": 33002
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",

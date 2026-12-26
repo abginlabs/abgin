@@ -4,8 +4,8 @@
 //
 //   moveArea.mount(document.querySelector(".move-area"));
 
-export { areaAround, CHANGE_EVENT, MOVE_EVENT, moveArea } from "./area.ts";
-export type { ChangeDetail, MovedBy, MoveDetail, Overlap } from "./area.ts";
+export { areaAround, CHANGE_EVENT, MOVE_EVENT, moveArea, ORDER_EVENT } from "./area.ts";
+export type { ChangeDetail, MovedBy, MoveDetail, OrderDetail, Overlap } from "./area.ts";
 export { moveAreaOf } from "./control.ts";
 export type { MoveAreaControl, MovePlace } from "./control.ts";
 export type { Bounds, Box } from "./geometry.ts";

@@ -3,6 +3,8 @@
 
 /** Sent by an area after objects moved. */
 export const MOVE_EVENT = "abgin:move";
+/** Sent by an area when its objects are in another order than before, after people moved them or undid a step. */
+export const ORDER_EVENT = "abgin:order";
 /** Sent by an area after an object's layer, lock or window state changed. */
 export const CHANGE_EVENT = "abgin:move-change";
 /** Sent by an area after objects were resized. */

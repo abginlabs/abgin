@@ -22,7 +22,10 @@
 // Cmd with A picks all, and Escape or a click on the empty area clears the picks. Picked objects move together. Tab
 // reaches an object; the arrow keys move it (Shift for longer steps), Space picks it, and buttons with
 // data-move-by="left|right|up|down" and data-move-for="<area id>" move the picked objects with single clicks or taps.
-// After each move the area sends abgin:move with the names and places of the objects that moved.
+// After each move the area sends abgin:move with the names and places of the objects that moved, and abgin:order with the
+// names of all when they are in another order now.
+//
+// data-move-columns makes the area a grid of tiles, which tidy() of ./arrange.ts fills and then keeps filled.
 //
 // Areas may sit inside objects of other areas, as an open folder on a desk does; each keeps its own objects and rules,
 // and the outer one leaves what happens inside the inner one alone.
@@ -48,11 +51,21 @@ import {
 import { createAnnouncer } from "@abgin/ui/announce";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { directionOf } from "@abgin/ui/direction";
-import { CHANGE_EVENT, MOVE_EVENT } from "./events.ts";
-import { clampGroup, moved, nearestFree, overlapArea, push, slide, type Bounds, type Box } from "./geometry.ts";
+import { CHANGE_EVENT, MOVE_EVENT, ORDER_EVENT } from "./events.ts";
+import {
+  clampGroup,
+  moved,
+  nearestFree,
+  overlapArea,
+  push,
+  readingOrder,
+  slide,
+  type Bounds,
+  type Box,
+} from "./geometry.ts";
 import { ENGLISH_LIST, wordsOf, type MoveWords, type WindowChange } from "./words.ts";
 
-export { CHANGE_EVENT, MOVE_EVENT };
+export { CHANGE_EVENT, MOVE_EVENT, ORDER_EVENT };
 
 export interface ChangeDetail {
   readonly what: "layer" | "lock" | "window";
@@ -69,6 +82,11 @@ export type MovedBy = "pointer" | "keyboard" | "button" | "area" | "menu" | "app
 export interface MoveDetail {
   readonly moved: readonly { readonly name: string; readonly x: number; readonly y: number }[];
   readonly by: MovedBy;
+}
+
+/** The names of all objects in the order people read them, from the top and the start. Windows float and don't count. */
+export interface OrderDetail {
+  readonly order: readonly string[];
 }
 
 /** How far a pointer must move before a press becomes a drag, in CSS pixels, as in the Glass gestures. */
@@ -171,6 +189,21 @@ export type Aim = { readonly into: MoveArea } | { readonly target: Target } | nu
 /** What ./drop.ts does when a drag is let go over a target. */
 export type Dropped = "taken" | "back";
 
+/** What keeps a grid of tiles: ./arrange.ts brings it, so only an area that is one pays for it. */
+export interface TileGrid {
+  /**
+   * Puts each tile into its cells and returns those that went elsewhere. After people moved one the order is read anew;
+   * when only the room changed (`by` null or "area") the tiles keep the order they had. A layout brings its own.
+   */
+  fill(by: MovedBy | null, order?: readonly MoveItem[]): readonly MoveItem[];
+  /** Where tiles go by a step of a whole tile, and the ones they change places with. How far it is doesn't count. */
+  step(
+    group: readonly MoveItem[],
+    dx: number,
+    dy: number,
+  ): readonly { readonly item: MoveItem; readonly x: number; readonly y: number }[];
+}
+
 /** What the other modules may hook into. */
 export interface MoveHooks {
   snap: Snapper | null;
@@ -190,6 +223,8 @@ export interface MoveHooks {
   moving: ((drag: Drag) => void) | null;
   /** A drag was let go on a free place and the rule placed the objects: they may still go elsewhere. */
   landed: ((drag: Drag) => void) | null;
+  /** The area is a grid of tiles, which tidy() of ./arrange.ts keeps. */
+  tiles: TileGrid | null;
 }
 
 /** A drag that comes from another area, with the pointer still down. */
@@ -250,6 +285,15 @@ export interface MoveArea {
   lower(items: readonly MoveItem[]): void;
   /** Moves objects to places under the area's rule, as one move, and tells the page. */
   place(places: readonly { readonly item: MoveItem; readonly x: number; readonly y: number }[], by: MovedBy): void;
+  /** The objects as people read them, windows aside. */
+  order(): readonly MoveItem[];
+  /**
+   * A layout was put back, with the objects in this order: a grid fills its columns again, at once for "area", and the
+   * page hears of another order.
+   */
+  arranged(order: readonly MoveItem[], by: MovedBy): void;
+  /** How long a CSS length is here, in CSS pixels. */
+  lengthOf(length: string): number;
   /** Sends an object to a place with a spring, or at once with reduced motion. */
   glide(item: MoveItem, x: number, y: number, velocity?: readonly [number, number]): void;
   /** Writes where an object stands, and how far it is lifted, now. */
@@ -440,6 +484,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     starting: null,
     moving: null,
     landed: null,
+    tiles: null,
   };
   let layer = 0;
   let low = 0;
@@ -492,6 +537,13 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const fromAttribute = area.dataset["moveGap"];
     if (fromAttribute) area.style.setProperty("--ab-move-gap", fromAttribute);
     gap = probe.offsetWidth;
+  }
+
+  function lengthOf(length: string): number {
+    probe.style.inlineSize = length;
+    const found = probe.offsetWidth;
+    probe.style.inlineSize = "";
+    return found;
   }
 
   function measureSizes(): void {
@@ -618,12 +670,21 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   // ---- The room changes: objects that no longer fit come inside, nearest free place first, and go back to where they
   // were put once there is room again.
 
+  let filled = 0;
+  /** Lets a grid put its tiles into their cells. An area that only gets taller, as by one more row, changes none. */
+  function fill(by: MovedBy | null): readonly MoveItem[] {
+    const width = area.clientWidth;
+    if (!hooks.tiles || (by === "area" && width === filled)) return [];
+    filled = width;
+    return hooks.tiles.fill(by);
+  }
+
   function relayout(by: MovedBy | null): void {
     if (sessions.size || paused) return;
+    const changed = [...fill(by)];
     measureArea();
     measureSizes();
     const placed: MoveItem[] = [];
-    const changed: MoveItem[] = [];
     const all = [...items.values()];
     // Objects that fit where they were put keep their place; the others come in after them, so they move around them.
     const fitsWanted = (item: MoveItem): boolean =>
@@ -734,8 +795,26 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   // ---- Telling: the event after a move, and words for a screen reader after a move from the keyboard or a button.
 
+  const order = (): MoveItem[] =>
+    readingOrder(
+      [...items.values()].filter((i) => !i.el.hasAttribute("data-move-window")),
+      restOf,
+    );
+  let told = "";
+  /** Tells the page the order of the objects when it is another one than before; at the start it is only kept. */
+  function tellOrder(quiet = false): void {
+    const names = order().map((i) => i.name);
+    const now = JSON.stringify(names);
+    if (now === told) return;
+    told = now;
+    if (!quiet)
+      area.dispatchEvent(new CustomEvent<OrderDetail>(ORDER_EVENT, { bubbles: true, detail: { order: names } }));
+  }
+
   /** Tells the page where objects went: where each comes to rest, from the start and top of the room, as placeOf(). */
   function send(group: readonly MoveItem[], by: MovedBy): void {
+    if (by !== "area") group = [...new Set([...group, ...fill(by)])];
+    if (!group.length) return;
     const detail: MoveDetail = {
       by,
       moved: group.map((item) => {
@@ -744,6 +823,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       }),
     };
     area.dispatchEvent(new CustomEvent<MoveDetail>(MOVE_EVENT, { bubbles: true, detail }));
+    if (by !== "area") tellOrder();
   }
 
   // ---- Placing objects where a page or a module asks, under the rule: in every rule but overlap, an object that would
@@ -761,8 +841,9 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     for (const { item, x, y } of places) {
       if (isLocked(item)) continue;
       const box = boxOf(item, x, y);
-      let [dx, dy] = clampGroup([box], bounds, 0, 0);
-      if (meets(item)) {
+      // A grid finds the cells by itself.
+      let [dx, dy] = hooks.tiles ? [0, 0] : clampGroup([box], bounds, 0, 0);
+      if (!hooks.tiles && meets(item)) {
         const free = nearestFree([moved(box, dx, dy)], walls, bounds, gap);
         if (free) {
           dx += free[0];
@@ -775,7 +856,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       glide(item, to.x, to.y);
       changed.push(item);
     }
-    if (changed.length) send(changed, by);
+    send(changed, by);
   }
 
   // ---- Moving by a step: the keyboard and the direction buttons. The same rules as a drag, then a short glide.
@@ -790,6 +871,15 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     measureSizes();
     // The page may have turned to right to left since it was measured last.
     dx *= sign;
+    if (hooks.tiles) {
+      const places = hooks.tiles.step(movable, dx, dy);
+      const others = places.map((p) => p.item).filter((item) => !movable.includes(item));
+      const names = nameList(movable);
+      raise(movable);
+      announcer.announce(others.length ? say().swapped(names, nameList(others)) : say().cantMove(names));
+      place(places, by);
+      return;
+    }
     const boxes = movable.map(restOf);
     const others = [...items.values()].filter((i) => !movable.includes(i) && meets(i));
     const walls = others.map(restOf);
@@ -1179,7 +1269,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     for (const other of session.others) {
       if (isLocked(other) || heldElsewhere(session, other)) continue;
       const near = (a: number, b: number): boolean => Math.max(a, b) <= Math.min(a, b) * SWAP_SIZE;
-      if (!near(other.w, item.w) || !near(other.h, item.h)) continue;
+      // In a grid the others make room, so a wide tile and a small one change places too.
+      if (!hooks.tiles && (!near(other.w, item.w) || !near(other.h, item.h))) continue;
       const cover = overlapArea(box, restOf(other));
       if (cover > most && cover >= SWAP_COVER * Math.min(other.w * other.h, item.w * item.h)) {
         most = cover;
@@ -1209,8 +1300,10 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     ghost.removeAttribute("data-move-no-room");
     ghost.style.setProperty("--ab-move-x", `${from[0]}px`);
     ghost.style.setProperty("--ab-move-y", `${from[1]}px`);
-    ghost.style.inlineSize = `${target.w}px`;
-    ghost.style.blockSize = `${target.h}px`;
+    // In a grid the other gets a new size by its cells, so there the outline shows the cell that becomes free.
+    const { w, h } = hooks.tiles ? item : target;
+    ghost.style.inlineSize = `${w}px`;
+    ghost.style.blockSize = `${h}px`;
     ghost.style.borderRadius = getComputedStyle(target.el).borderRadius;
   }
 
@@ -1291,7 +1384,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       for (const pair of pairs) {
         const walls = [...[...items.values()].filter((i) => i !== item && i !== target).map(restOf), ...placed];
         const box = boxOf(pair.item, pair.x, pair.y);
-        const free = nearestFree([box], walls, bounds, gap) ?? [0, 0];
+        const free = (hooks.tiles ? null : nearestFree([box], walls, bounds, gap)) ?? [0, 0];
         const at = moved(box, free[0], free[1]);
         placed.push(at);
         glide(pair.item, at.x, at.y, pair.v);
@@ -1724,7 +1817,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     .observe(area, {
       childList: true,
       attributes: true,
-      attributeFilter: ["dir", "data-move-overlap", "data-move-gap"],
+      attributeFilter: ["dir", "data-move-overlap", "data-move-gap", "data-move-columns", "data-move-row"],
     });
 
   scope.onDispose(() => {
@@ -1743,6 +1836,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   });
 
   sync();
+  tellOrder(true);
 
   const self: MoveArea = {
     el: area,
@@ -1767,6 +1861,12 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     raise,
     lower,
     place,
+    order,
+    arranged(order, by) {
+      hooks.tiles?.fill(by, order);
+      tellOrder();
+    },
+    lengthOf,
     glide,
     write,
     lift,
