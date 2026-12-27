@@ -942,6 +942,10 @@
           "types": "./dist/focus.d.ts",
           "default": "./dist/focus.js"
         },
+        "./gallery": {
+          "types": "./dist/gallery.d.ts",
+          "default": "./dist/gallery.js"
+        },
         "./input-format": {
           "types": "./dist/input-format.d.ts",
           "default": "./dist/input-format.js"
@@ -1220,6 +1224,7 @@
           "ConfirmDetail",
           "CountdownEndDetail",
           "ExpandDetail",
+          "GalleryDetail",
           "LoaderDetail",
           "OptionsDetail",
           "RefreshDetail",
@@ -1254,6 +1259,15 @@
           "rememberFocus",
           "rovingFocus",
           "tabbable"
+        ],
+        "./gallery": [
+          "GALLERY_EVENT",
+          "GalleryDetail",
+          "GalleryItem",
+          "GalleryOptions",
+          "closeGallery",
+          "gallery",
+          "openGallery"
         ],
         "./input-format": [
           "Context",
@@ -2118,6 +2132,34 @@
       "footer-title",
       "footer-xl",
       "footer-xs"
+    ],
+    "gallery": [
+      "gallery",
+      "gallery-bar",
+      "gallery-blur",
+      "gallery-caption",
+      "gallery-close",
+      "gallery-columns",
+      "gallery-count",
+      "gallery-curtain",
+      "gallery-dark",
+      "gallery-fade",
+      "gallery-foot",
+      "gallery-grid",
+      "gallery-in",
+      "gallery-iris",
+      "gallery-next",
+      "gallery-out",
+      "gallery-page",
+      "gallery-photo",
+      "gallery-previous",
+      "gallery-room",
+      "gallery-rows",
+      "gallery-sharp",
+      "gallery-slide",
+      "gallery-strip",
+      "gallery-track",
+      "gallery-view"
     ],
     "hero": [
       "hero",
@@ -3699,6 +3741,12 @@
     "--ab-footer-link-gap",
     "--ab-footer-padding",
     "--ab-footer-strong",
+    "--ab-gallery-filter",
+    "--ab-gallery-gap",
+    "--ab-gallery-picture-radius",
+    "--ab-gallery-radius",
+    "--ab-gallery-room",
+    "--ab-gallery-size",
     "--ab-gap-group",
     "--ab-gap-page",
     "--ab-gap-related",

@@ -1,0 +1,35 @@
+{
+  "name": "gallery",
+  "base": "gallery",
+  "category": "data",
+  "native": "<div> with an <a> around each <img>",
+  "optional": true,
+  "parts": [
+    "view",
+    "room",
+    "track",
+    "slide",
+    "photo",
+    "bar",
+    "count",
+    "close",
+    "in",
+    "out",
+    "previous",
+    "next",
+    "foot",
+    "caption",
+    "strip"
+  ],
+  "modifiers": {
+    "own": ["grid", "rows", "columns", "iris", "curtain", "sharp", "fade", "page", "dark", "blur"]
+  },
+  "exceptions": {
+    "color": "The pictures bring the color. What is around them takes --ab-gallery-room.",
+    "size": "The small pictures take --ab-gallery-size, and the large one fills the screen."
+  },
+  "javascript": "optional",
+  "module": "gallery",
+  "requires": ["badge", "button"],
+  "surfaces": []
+}

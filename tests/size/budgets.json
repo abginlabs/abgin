@@ -256,6 +256,16 @@
       "budget": 150,
       "accepted": 47
     },
+    "js-gallery": {
+      "what": "One behavior with its runtime: gallery",
+      "budget": 10800,
+      "accepted": 10663
+    },
+    "css-gallery": {
+      "what": "Optional component CSS: gallery (increment)",
+      "budget": 2250,
+      "accepted": 2184
+    },
     "js-sortable": {
       "what": "One behavior with its runtime: sortable",
       "budget": 9400,
@@ -1013,8 +1023,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 60000,
-      "accepted": 59377
+      "budget": 65300,
+      "accepted": 64686
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",

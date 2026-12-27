@@ -37,6 +37,11 @@
   the item will land. In the hand it stays calm, leans or stretches. `@abgin/ui/sortable` sends one event, `abgin:sort`,
   and lets React and Vue draw the new order themselves. Beside `wire:sort` of Livewire 4 it steps aside and only gives
   the look.
+- [`gallery`](docs/components/gallery.md): a press on a small photo opens the large one, and people swipe, zoom and pull it
+  back to its place. The photos are plain links, so any layout and any framework works, and a page without a script too.
+  It opens in five ways: out of its place, as an iris, a curtain, out of a blur, or fading. Around the photo are its own
+  colors, the page, the dark, or the page out of focus. Captions, a count, a row of small photos, the arrow keys, and
+  `openGallery` from `@abgin/ui/gallery` for photos from your own data.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

@@ -171,7 +171,7 @@ const cabin = (night: boolean): string => {
     [112, 122],
     [268, 24],
   ];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="${c.sky[0]!}"/><stop offset=".55" stop-color="${c.sky[1]!}"/><stop offset="1" stop-color="${c.sky[2]!}"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="${c.lake[0]!}"/><stop offset="1" stop-color="${c.lake[1]!}"/></linearGradient><radialGradient id="g"><stop stop-color="${c.light}" stop-opacity=".55"/><stop offset="1" stop-color="${c.light}" stop-opacity="0"/></radialGradient></defs><path fill="url(#s)" d="M0 0h640v300H0z"/>${night ? stars.map(([x, y], i) => `<circle cx="${String(x)}" cy="${String(y)}" r="${i % 3 ? "1.4" : "2.2"}" fill="${c.light}"/>`).join("") : ""}<circle cx="486" cy="92" r="92" fill="url(#g)"/><path fill="${c.light}" d="${night ? "M490 66a28 28 0 1 0 24 40 24 24 0 1 1-24-40z" : "M456 92a30 30 0 0 1 60 0 30 30 0 0 1-60 0z"}"/><path fill="${c.far}" d="M0 226l86-74 62 46 92-96 104 100 70-52 98 70 60-38 68 44v90H0z"/><path fill="${c.mid}" d="M0 258l120-48 96 34 118-52 126 56 92-30 88 34v60H0z"/><path fill="url(#l)" d="M0 292h640v108H0z"/><path fill="${c.near}" d="M0 270c90-26 210-30 320-8 120 24 220 22 320 4v42c-120 22-240 20-352 8C180 304 80 306 0 318z"/><g fill="${c.tree}">${tree(64, 286, 118)}${tree(112, 292, 86)}${tree(24, 296, 92)}${tree(392, 292, 96)}${tree(566, 292, 124)}${tree(612, 298, 88)}</g><path fill="${c.wall}" d="M206 228h122v70H206z"/><path fill="${c.roof}" d="M190 232l77-58 77 58zM304 178h16v32h-16z"/><g fill="${c.glass}"><path d="M222 246h28v24h-28zM284 246h28v24h-28z"/></g><path fill="${c.roof}" d="M257 252h20v46h-20zM235 246h2v24h-2zM297 246h2v24h-2z"/>${night ? `<g fill="url(#g)"><circle cx="236" cy="258" r="42"/><circle cx="298" cy="258" r="42"/></g>` : ""}<g fill="${night ? c.glass : c.light}" opacity="${night ? ".5" : ".55"}"><rect x="212" y="330" width="58" height="3" rx="1.5"/><rect x="246" y="344" width="74" height="3" rx="1.5"/><rect x="226" y="360" width="44" height="3" rx="1.5"/><rect x="452" y="326" width="70" height="3" rx="1.5"/><rect x="470" y="342" width="44" height="3" rx="1.5"/><rect x="440" y="360" width="84" height="3" rx="1.5"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="${c.sky[0]!}"/><stop offset=".55" stop-color="${c.sky[1]!}"/><stop offset="1" stop-color="${c.sky[2]!}"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="${c.lake[0]!}"/><stop offset="1" stop-color="${c.lake[1]!}"/></linearGradient><radialGradient id="g"><stop stop-color="${c.light}" stop-opacity=".55"/><stop offset="1" stop-color="${c.light}" stop-opacity="0"/></radialGradient></defs><path fill="url(#s)" d="M0 0h640v300H0z"/>${night ? stars.map(([x, y], i) => `<circle cx="${String(x)}" cy="${String(y)}" r="${i % 3 ? "1.4" : "2.2"}" fill="${c.light}"/>`).join("") : ""}<circle cx="486" cy="92" r="92" fill="url(#g)"/><path fill="${c.light}" d="${night ? "M490 66a28 28 0 1 0 24 40 24 24 0 1 1-24-40z" : "M456 92a30 30 0 0 1 60 0 30 30 0 0 1-60 0z"}"/><path fill="${c.far}" d="M0 226l86-74 62 46 92-96 104 100 70-52 98 70 60-38 68 44v90H0z"/><path fill="${c.mid}" d="M0 258l120-48 96 34 118-52 126 56 92-30 88 34v60H0z"/><path fill="url(#l)" d="M0 292h640v108H0z"/><path fill="${c.near}" d="M0 270c90-26 210-30 320-8 120 24 220 22 320 4v42c-120 22-240 20-352 8C180 304 80 306 0 318z"/><g fill="${c.tree}">${tree(64, 286, 118)}${tree(112, 292, 86)}${tree(24, 296, 92)}${tree(392, 292, 96)}${tree(566, 292, 124)}${tree(612, 298, 88)}</g><path fill="${c.wall}" d="M206 228h122v70H206z"/><path fill="${c.roof}" d="M190 232l77-58 77 58zM304 178h16v32h-16z"/><g fill="${c.glass}"><path d="M222 246h28v24h-28zM284 246h28v24h-28z"/></g><path fill="${c.roof}" d="M257 252h20v46h-20zM235 246h2v24h-2zM297 246h2v24h-2z"/>${night ? `<g fill="url(#g)"><circle cx="236" cy="258" r="42"/><circle cx="298" cy="258" r="42"/></g>` : ""}<g fill="${night ? c.glass : c.light}" opacity="${night ? ".5" : ".55"}"><rect x="212" y="330" width="58" height="3" rx="1.5"/><rect x="246" y="344" width="74" height="3" rx="1.5"/><rect x="226" y="360" width="44" height="3" rx="1.5"/><rect x="452" y="326" width="70" height="3" rx="1.5"/><rect x="470" y="342" width="44" height="3" rx="1.5"/><rect x="440" y="360" width="84" height="3" rx="1.5"/></g></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
 /** The two cabins as backgrounds, where the page's own pictures would be. */
@@ -1488,6 +1488,26 @@ ${SCROLL}`,
     </ul>
   </div>
 </footer>`,
+  },
+  gallery: {
+    layout: "fill",
+    hint: "Press a picture. Then swipe or drag to the next one, zoom with a click or two fingers, and pull it down.",
+    html: `<div class="gallery gallery-grid">
+  <button type="button" aria-label="A cabin by a lake on a summer day" data-gallery-src="${cabin(false)}" data-gallery-caption="The lake at noon"></button>
+  <button type="button" aria-label="The same cabin at night" data-gallery-src="${cabin(true)}" data-gallery-caption="The same place at eleven"></button>
+  <button type="button" aria-label="A sunset over hills" data-gallery-src="${CUTOUT_PICTURE}"></button>
+</div>`,
+    css: `/* The small pictures are backgrounds here. On your page each one is a link to the large picture with an <img> in it:
+   <a href="day-2000.jpg"><img src="day-500.jpg" alt="…" /></a> */
+.gallery > :nth-child(1) {
+  background: url("${cabin(false)}") center / cover;
+}
+.gallery > :nth-child(2) {
+  background: url("${cabin(true)}") center / cover;
+}
+.gallery > :nth-child(3) {
+  background: url("${CUTOUT_PICTURE}") center / cover;
+}`,
   },
   hero: {
     layout: "page",

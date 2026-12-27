@@ -1,0 +1,446 @@
+/* Gallery: a press on a small picture opens the large one, and people swipe through all of them, zoom and pull it away.
+   Each small picture is a link to the large one, so it works without a script too:
+     <div class="gallery gallery-grid">
+       <a href="valley-2000.jpg"><img src="valley-500.jpg" alt="Fog in the valley" /></a> …
+     </div>
+   @abgin/ui/gallery opens the view and moves it.
+   - The pictures on the page: any layout, or gallery-grid, gallery-rows, gallery-columns.
+   - How it opens: it grows out of the small picture, or gallery-iris, -curtain, -sharp, -fade.
+   - What is around the large picture: the colors of the picture itself, or gallery-page (the color of the page),
+     gallery-dark, gallery-blur (the page, out of focus). */
+
+@layer abgin.components {
+  .gallery {
+    --ab-gallery-gap: var(--ab-gap-related);
+    --ab-gallery-size: 11rem;
+    --ab-gallery-radius: calc(var(--ab-radius-container) * 0.6);
+  }
+  .gallery :where([data-gallery-src], a[href]:has(img)) {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-gallery-radius);
+    overflow: hidden;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gallery :where([data-gallery-src], a[href]:has(img)):focus-visible {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+  .gallery :where(a[href], [data-gallery-src]) > :where(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  @media (hover: hover) {
+    .gallery :where(a[href], [data-gallery-src]):where(:hover) > :where(img) {
+      scale: calc(1 + 0.035 * var(--ab-motion-scale));
+    }
+  }
+  /* The large picture came out of this one. */
+  .gallery [data-gallery-away] > img {
+    opacity: 0;
+    scale: none;
+    transition: none;
+  }
+  /* "+8" over the last one, when more pictures are in the gallery than on the page (the others have `hidden`). */
+  .gallery [data-gallery-more]::after {
+    content: attr(data-gallery-more);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: oklch(18% 0.01 265 / 0.5);
+    color: oklch(100% 0 0);
+    font-size: var(--ab-text-2xl);
+    font-weight: var(--ab-weight-semibold);
+  }
+  .gallery [hidden] {
+    display: none;
+  }
+
+  /* Three ways to lay them out. */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--ab-gallery-size), 45%), 1fr));
+    gap: var(--ab-gallery-gap);
+  }
+  .gallery-grid > * {
+    aspect-ratio: 1;
+  }
+  .gallery-rows {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ab-gallery-gap);
+  }
+  .gallery-rows > * {
+    flex: 1 1 auto;
+    block-size: var(--ab-gallery-size);
+  }
+  /* The last row keeps its size. */
+  .gallery-rows::after {
+    content: "";
+    flex: 1000 1 0;
+  }
+  .gallery-columns {
+    columns: var(--ab-gallery-size);
+    column-gap: var(--ab-gallery-gap);
+  }
+  .gallery-columns > * {
+    margin-block-end: var(--ab-gallery-gap);
+    break-inside: avoid;
+  }
+
+  /* The view. */
+  .gallery-view {
+    --ab-gallery-room: var(--ab-color-base-100);
+    --ab-gallery-picture-radius: calc(var(--ab-radius-container) * 0.6);
+    --ab-private-gallery-top: calc(var(--ab-space) * 18);
+    --ab-private-gallery-bottom: calc(var(--ab-space) * 32);
+    --ab-private-gallery-side: calc(var(--ab-space) * 20);
+
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: clip;
+    outline: none;
+    background: none;
+    color: var(--ab-color-base-content);
+    overscroll-behavior: contain;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gallery-view:where(:not([open])) {
+    display: none;
+  }
+  .gallery-view::backdrop {
+    background: none;
+  }
+  .gallery-view[data-single] {
+    --ab-private-gallery-bottom: calc(var(--ab-space) * 18);
+  }
+  @media (max-width: 40rem) {
+    /* On a phone the picture has the whole screen, and the rest floats over it. */
+    .gallery-view {
+      --ab-gallery-picture-radius: 0;
+      --ab-private-gallery-top: 0px;
+      --ab-private-gallery-bottom: 0px;
+      --ab-private-gallery-side: 0px;
+    }
+  }
+  :root:has(.gallery-view:modal) {
+    overflow: hidden;
+    scrollbar-gutter: var(--ab-scroll-gutter, stable);
+    padding-inline: var(--ab-private-scroll-room-left, 0) var(--ab-private-scroll-room-right, 0);
+  }
+
+  /* The script reads how it opens. */
+  .gallery-iris {
+    --ab-private-gallery-opening: iris;
+  }
+  .gallery-curtain {
+    --ab-private-gallery-opening: curtain;
+  }
+  .gallery-sharp {
+    --ab-private-gallery-opening: sharp;
+  }
+  .gallery-fade {
+    --ab-private-gallery-opening: fade;
+  }
+
+  .gallery-room {
+    position: absolute;
+    inset: 0;
+    background: var(--ab-gallery-room);
+  }
+  .gallery-page {
+    --ab-gallery-room: var(--ab-color-base-100);
+  }
+  .gallery-dark {
+    --ab-gallery-room: oklch(13% 0.008 265);
+  }
+  .gallery-view.gallery-dark {
+    color: oklch(96% 0.004 265);
+  }
+  /* The script puts the filter on, because only a page that uses it should pay for it. */
+  .gallery-blur {
+    --ab-gallery-filter: blur(28px) saturate(1.5);
+  }
+  .gallery-blur > .gallery-room {
+    background: color-mix(in oklab, var(--ab-gallery-room) 55%, transparent);
+  }
+  /* A few dots of the picture, drawn as large as the screen: a blur that needs no filter. */
+  .gallery-room > canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .gallery-room > canvas[data-on] {
+    opacity: 1;
+  }
+  .gallery-room:where(:has(> canvas))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklab, var(--ab-gallery-room) 46%, transparent);
+  }
+
+  .gallery-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: var(--ab-gap-section);
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    container-type: size;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery-slide {
+    position: relative;
+    display: grid;
+    flex: 0 0 100%;
+    place-items: center;
+    box-sizing: border-box;
+    padding: var(--ab-private-gallery-top) var(--ab-private-gallery-side) var(--ab-private-gallery-bottom);
+    /* Of a thousand pictures only the ones in sight are laid out. */
+    content-visibility: auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    /* The browser swipes from one to the next; a pull and a pinch are the script's. */
+    touch-action: pan-x;
+  }
+  .gallery-slide[data-zoomed] {
+    touch-action: none;
+  }
+  .gallery-photo {
+    --ab-private-gallery-ratio: 1.5;
+
+    position: relative;
+    inline-size: min(
+      100cqi - 2 * var(--ab-private-gallery-side),
+      (100cqb - var(--ab-private-gallery-top) - var(--ab-private-gallery-bottom)) * var(--ab-private-gallery-ratio)
+    );
+    aspect-ratio: var(--ab-private-gallery-ratio);
+    border-radius: var(--ab-gallery-picture-radius);
+    overflow: clip;
+    cursor: zoom-in;
+  }
+  .gallery-slide[data-zoomed] > .gallery-photo {
+    cursor: grab;
+  }
+  .gallery-view[data-dragging] .gallery-photo {
+    cursor: grabbing;
+  }
+  .gallery-photo > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .gallery-photo > img:last-child {
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .gallery-photo[data-loaded] > img:last-child {
+    opacity: 1;
+  }
+  .gallery-photo[data-error]::after {
+    content: attr(data-error);
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--ab-gap-group);
+    background: color-mix(in oklab, var(--ab-color-base-100) 85%, transparent);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-text-sm);
+    text-align: center;
+  }
+
+  .gallery-bar {
+    position: absolute;
+    inset: max(calc(var(--ab-space) * 3.5), env(safe-area-inset-top)) calc(var(--ab-space) * 4) auto;
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    pointer-events: none;
+  }
+  .gallery-bar > * {
+    pointer-events: auto;
+  }
+  .gallery-count {
+    --ab-badge-bg: color-mix(in oklab, var(--ab-gallery-room) 55%, transparent);
+    --ab-badge-fg: currentcolor;
+    --ab-badge-height: calc(var(--ab-space) * 8);
+    --ab-badge-padding: calc(var(--ab-space) * 3.5);
+    --ab-badge-font-size: var(--ab-text-sm);
+
+    margin-inline-end: auto;
+    font-variant-numeric: tabular-nums;
+    /* Each text has the direction of its own words: "2 of 4" stays so in a page from right to left. */
+    unicode-bidi: plaintext;
+  }
+  .gallery-view[data-single] :is(.gallery-count, .gallery-strip, .gallery-previous, .gallery-next) {
+    visibility: hidden;
+  }
+  .gallery-previous,
+  .gallery-next {
+    position: absolute;
+    inset-block: var(--ab-private-gallery-top) var(--ab-private-gallery-bottom);
+    align-self: center;
+    margin-block: auto;
+    block-size: fit-content;
+  }
+  .gallery-previous {
+    inset-inline-start: calc(var(--ab-space) * 4);
+  }
+  .gallery-next {
+    inset-inline-end: calc(var(--ab-space) * 4);
+  }
+  @media (hover: none), (max-width: 40rem) {
+    /* A finger swipes. The buttons stay for a screen reader. */
+    .gallery-previous,
+    .gallery-next {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+    .gallery-previous:focus-visible,
+    .gallery-next:focus-visible {
+      clip-path: none;
+    }
+  }
+  .gallery-close::before,
+  .gallery-in::before,
+  .gallery-out::before,
+  .gallery-previous::before,
+  .gallery-next::before {
+    --ab-private-gallery-sign: 0.95em;
+    --ab-private-gallery-line: 0.14em;
+
+    content: "";
+    inline-size: var(--ab-private-gallery-sign);
+    block-size: var(--ab-private-gallery-sign);
+  }
+  /* @include cross {.gallery-close::before} */
+  .gallery-in::before {
+    background:
+      linear-gradient(currentcolor, currentcolor) center / 100% var(--ab-private-gallery-line) no-repeat,
+      linear-gradient(currentcolor, currentcolor) center / var(--ab-private-gallery-line) 100% no-repeat;
+  }
+  .gallery-out::before {
+    background: linear-gradient(currentcolor, currentcolor) center / 100% var(--ab-private-gallery-line) no-repeat;
+  }
+  .gallery-previous::before,
+  .gallery-next::before {
+    --ab-private-gallery-sign: 1.35em;
+  }
+  /* @include chevron {.gallery-previous::before, .gallery-next::before} */
+  .gallery-previous::before {
+    --ab-private-chevron-turn: 180deg;
+  }
+
+  .gallery-foot {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    justify-items: center;
+    gap: var(--ab-gap-related);
+    padding: calc(var(--ab-space) * 3) calc(var(--ab-space) * 4)
+      max(calc(var(--ab-space) * 4), env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .gallery-caption {
+    margin: 0;
+    max-inline-size: calc(var(--ab-space) * 120);
+    min-block-size: var(--ab-text-lg);
+    font-size: var(--ab-text-sm);
+    line-height: var(--ab-leading-tight);
+    text-align: center;
+    text-wrap: balance;
+    unicode-bidi: plaintext;
+  }
+  @media (max-width: 40rem) {
+    .gallery-foot {
+      background: linear-gradient(
+        to top,
+        var(--ab-gallery-room),
+        color-mix(in oklab, var(--ab-gallery-room) 70%, transparent) 60%,
+        transparent
+      );
+      padding-block-start: calc(var(--ab-space) * 12);
+    }
+  }
+  /* The small ones in a row. It stands still for nobody: it follows the finger that swipes the large ones. */
+  .gallery-strip {
+    --ab-private-gallery-between: 4px;
+
+    position: relative;
+    inline-size: 100%;
+    block-size: calc(var(--ab-space) * 12);
+    overflow: clip;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: pointer;
+    mask: linear-gradient(to right, transparent, oklch(0% 0 0) 18%, oklch(0% 0 0) 82%, transparent);
+  }
+  .gallery-strip > i {
+    --ab-private-gallery-away: calc(var(--i) - var(--p, 0));
+    --ab-private-gallery-near: max(0, 1 - max(var(--ab-private-gallery-away), -1 * var(--ab-private-gallery-away)));
+
+    position: absolute;
+    inset: calc(var(--ab-space) * 1) auto calc(var(--ab-space) * 1) calc(50% - var(--ab-space) * 4.5);
+    inline-size: calc(var(--ab-space) * 9);
+    border-radius: calc(var(--ab-space) * 1.5);
+    background: center / cover no-repeat color-mix(in oklab, currentcolor 10%, transparent);
+    opacity: calc(0.62 + 0.38 * var(--ab-private-gallery-near));
+    transform: translateX(
+        calc(
+          var(--ab-direction-sign, 1) *
+            (
+              var(--ab-private-gallery-away) * (100% + var(--ab-private-gallery-between)) +
+                clamp(-1, var(--ab-private-gallery-away), 1) * var(--ab-space) * 2
+            )
+        )
+      )
+      scale(calc(1 + 0.16 * var(--ab-private-gallery-near)));
+  }
+
+  /* One tap: only the picture. A zoomed one keeps the buttons that lead out of it. */
+  .gallery-bar,
+  .gallery-foot,
+  .gallery-count,
+  .gallery-out,
+  .gallery-previous,
+  .gallery-next {
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility calc(var(--ab-duration-fast) * var(--ab-motion-scale));
+  }
+  .gallery-view[data-bare] :is(.gallery-bar, .gallery-foot),
+  .gallery-view[data-zoomed] :is(.gallery-foot, .gallery-count, .gallery-previous, .gallery-next),
+  .gallery-view:not([data-zoomed]) .gallery-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
