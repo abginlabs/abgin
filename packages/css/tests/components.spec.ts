@@ -119,6 +119,7 @@ const OPTIONAL = [
   "tabbar",
   "tile",
   "timeline",
+  "to-top",
   "tree",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
@@ -381,6 +382,7 @@ describe("the component registry (D-88)", () => {
       ["input-group", ["progress"]],
       ["sidebar", ["tooltip"]],
       ["tabbar", ["indicator"]],
+      ["to-top", ["button"]],
       ["toast", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);
@@ -703,6 +705,10 @@ describe("component stylesheets", () => {
           // One pixel of the device as it is drawn. A length, so the scale can be worked out from it.
           ...(name === "mockup" ? ["--ab-private-mockup-px"] : []),
           ...(name === "meter" ? ["--ab-meter-value"] : []),
+          // How far the page is read, on the drawing alone, and whether the button is there, which changes twice.
+          ...(name === "to-top"
+            ? ["--ab-private-to-top-value", "--ab-private-to-top-percent", "--ab-to-top-after"]
+            : []),
           ...(name === "button" ? PART_TOKENS : []),
         ]),
       );

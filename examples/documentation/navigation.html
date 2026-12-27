@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/css/components/dock.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
     <link rel="stylesheet" href="@abgin/css/components/steps.css" />
+    <link rel="stylesheet" href="@abgin/css/components/to-top.css" />
     <link rel="stylesheet" href="@abgin/css/components/tree.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/navigation.ts"></script>
@@ -243,6 +244,32 @@
           </button>
         </div>
         <p id="dock-status" role="status">Files is in front.</p>
+      </section>
+
+      <section aria-labelledby="navigation-notes-title">
+        <h2 id="navigation-notes-title">Release notes</h2>
+        <div
+          class="stack"
+          role="region"
+          aria-label="Release notes"
+          tabindex="0"
+          style="max-block-size: 16rem; overflow: auto"
+        >
+          <p>Search now finds a file by a word inside it, and shows the line it stands on.</p>
+          <p>The calendar keeps your place when you turn the phone.</p>
+          <p>People you share a folder with can answer a note without opening the file.</p>
+          <p>A chart can be saved as a picture, with or without its title.</p>
+          <p>Long lists open twice as fast on older phones.</p>
+          <p>Reminders arrive at the time of the place you are in.</p>
+          <p>The app reads right to left where your language does.</p>
+          <p>A folder shows who changed something in it last, and when.</p>
+          <p>We also fixed a menu that opened behind the search field.</p>
+          <div class="to-top to-top-inside to-top-ring" id="to-top">
+            <a class="btn btn-circle" href="#navigation-notes-title" aria-label="Back to the first note">
+              <span data-icon="arrow-up"></span>
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   </body>

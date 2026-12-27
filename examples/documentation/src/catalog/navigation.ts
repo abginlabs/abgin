@@ -6,6 +6,7 @@ import { modal } from "@abgin/ui/modal";
 import { pageControl } from "@abgin/ui/page-control";
 import { popover } from "@abgin/ui/popover";
 import { tabs } from "@abgin/ui/tabs";
+import { toTop } from "@abgin/ui/to-top";
 import { toolbar } from "@abgin/ui/toolbar";
 import { tree } from "@abgin/ui/tree";
 import { drawIcons } from "./icons.ts";
@@ -70,6 +71,11 @@ scope.listen(back, "click", () => {
 scope.listen(next, "click", () => {
   goTo(Math.min(steps.length - 1, current() + 1));
 });
+
+// The button in the release notes comes after a few of them, and moves only their box.
+const notes = document.querySelector<HTMLElement>("#to-top")!;
+toTop.mount(notes);
+scope.onDispose(() => toTop.unmount(notes));
 
 // The dock says which app was pressed. Here an app needs a moment to start; then it is in front.
 const apps = document.querySelector<HTMLElement>("#dock")!;

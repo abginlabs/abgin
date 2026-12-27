@@ -631,6 +631,11 @@
       "hash": "8370e0dc533cd0de",
       "first": "0.4.0"
     },
+    "to-top": {
+      "since": "next",
+      "hash": "4b2c7d4aad5cdbfc",
+      "first": "next"
+    },
     "toast": {
       "since": "0.4.0",
       "hash": "01ff16afc45a4eb0",

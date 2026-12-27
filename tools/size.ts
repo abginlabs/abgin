@@ -424,6 +424,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   compare: ["compare", "behavior", "fraction"],
   "smooth-scroll": ["smooth-scroll", "behavior"],
   dock: ["dock", "behavior"],
+  "to-top": ["toTop", "behavior"],
   chart: ["chart", "behavior", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],

@@ -1043,6 +1043,10 @@
           "types": "./dist/theme-switch.d.ts",
           "default": "./dist/theme-switch.js"
         },
+        "./to-top": {
+          "types": "./dist/to-top.d.ts",
+          "default": "./dist/to-top.js"
+        },
         "./toast": {
           "types": "./dist/toast.d.ts",
           "default": "./dist/toast.js"
@@ -1392,6 +1396,9 @@
           "restoreTheme",
           "themePair",
           "themeSwitch"
+        ],
+        "./to-top": [
+          "toTop"
         ],
         "./toast": [
           "Toast",
@@ -2773,6 +2780,21 @@
       "timeline-warning",
       "timeline-xl",
       "timeline-xs"
+    ],
+    "to-top": [
+      "to-top",
+      "to-top-center",
+      "to-top-drop",
+      "to-top-flip",
+      "to-top-inside",
+      "to-top-launch",
+      "to-top-level",
+      "to-top-number",
+      "to-top-pop",
+      "to-top-read",
+      "to-top-ring",
+      "to-top-roll",
+      "to-top-start"
     ],
     "toast": [
       "toast",
@@ -4419,6 +4441,12 @@
     "--ab-timeline-step-before-face",
     "--ab-timeline-step-before-fill",
     "--ab-timeline-track",
+    "--ab-to-top-after",
+    "--ab-to-top-bottom",
+    "--ab-to-top-color",
+    "--ab-to-top-margin",
+    "--ab-to-top-ring",
+    "--ab-to-top-shadow",
     "--ab-toast-bg",
     "--ab-toast-border",
     "--ab-toast-color",

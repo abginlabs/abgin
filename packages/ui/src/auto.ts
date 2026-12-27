@@ -45,6 +45,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
   "theme-switch": ["[data-theme-switch]", async () => (await import("./theme-switch.ts")).themeSwitch],
+  "to-top": ["to-top", async () => (await import("./to-top.ts")).toTop],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
   tree: ["tree", async () => (await import("./tree.ts")).tree],

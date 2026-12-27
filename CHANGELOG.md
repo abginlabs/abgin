@@ -18,6 +18,11 @@
   the width of the real device and shrinks to its place, so a page in an `<iframe>` shows its true mobile view. Settings
   turn it on its side, take the frame away, make it silver or of the page's own style, and set any other screen size. It
   needs no script.
+- [`to-top`](docs/components/to-top.md): a small button that brings people back to the top of a long page, or to any part
+  of it. It comes and goes in six ways: it rises, pops, rolls, flips, drops or takes off like a rocket. A ring, the percent
+  or a level shows how far one has read, of the page or of one article. It shows after a distance, after a part of the
+  page, or only on the way up, and works in a box that scrolls too. The percent follows the scroll in CSS, and
+  `@abgin/ui/to-top` says when the button comes and goes.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.
