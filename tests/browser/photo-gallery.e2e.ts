@@ -31,13 +31,15 @@ const calm = (page: Page) =>
     const still = !document.getAnimations().some((each) => each.effect?.getTiming().fill === "both");
     return still && (row as HTMLElement | null)?.style.scrollSnapType === "";
   });
-async function drag(page: Page, dx: number, dy: number): Promise<void> {
+/** With `held` the finger stands still before it lets go, so the end of the drag is no flick. */
+async function drag(page: Page, dx: number, dy: number, held = false): Promise<void> {
   const box = await page.locator(".gallery-slide:not([inert]) > .gallery-photo").boundingBox();
   if (!box) throw new Error("There is no photo.");
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + dx, y + dy, { steps: 8 });
+  if (held) await page.waitForTimeout(150);
   await page.mouse.up();
 }
 
@@ -94,7 +96,8 @@ test("a drag goes to the next photo, a press zooms, and a pull puts it back", as
   await expect(view(page)).not.toHaveAttribute("data-zoomed");
   await expect.poll(async () => (await photo.boundingBox())?.width).toBeCloseTo(before?.width ?? 0, 0);
 
-  await drag(page, 0, 30);
+  await drag(page, 0, 30, true);
+  await calm(page);
   await expect(view(page), "a short pull is not enough").toBeVisible();
   await drag(page, 10, 300);
   await expect(view(page)).toHaveCount(0);

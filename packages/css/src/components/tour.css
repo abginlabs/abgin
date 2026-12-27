@@ -111,8 +111,11 @@
   }
   .tour-close {
     position: absolute;
-    inset-block-start: calc(var(--ab-space) * 2.5);
-    inset-inline-end: calc(var(--ab-space) * 2.5);
+    /* Farther in where the card is very round, so the curve leaves it its room. */
+    --ab-private-tour-corner: max(calc(var(--ab-space) * 2.5), calc(var(--ab-tour-radius) * 0.33));
+
+    inset-block-start: var(--ab-private-tour-corner);
+    inset-inline-end: var(--ab-private-tour-corner);
   }
   /* @include cross {.tour-close::before} */
   .tour-close::before {
