@@ -2017,6 +2017,24 @@ Deviations from D-33 and their reasons:
 - **Nobody has to drag** (WCAG 2.2, 2.5.7): a press on the handle picks up, and the arrow keys or a second tap move.
 - **Calm and the soft slot are the defaults.** Leaning, stretching, the line and the free room are classes.
 
+### D-128 A gallery is made of links, and the browser swipes (Accepted, 2026-12-27)
+
+- **Why:** people want to see a photo large in an album, a shop, an article and a chat, and each of them has a layout and a
+  framework of its own.
+- **Decision:** a small photo is a link to the large one. The script reads the links when one is pressed, so nothing has to
+  be told when an app draws new ones, and the page works without it.
+- **The browser moves the row under a finger** with its own scrolling and scroll snap, which stays smooth when the page is
+  busy. The script takes what the browser has no gesture for: a pinch, a zoomed photo, a pull up or down, the mouse. It
+  also takes a swipe outward from the first and the last photo, where a browser would leave the page.
+- **No library inside.** PhotoSwipe is free, but brings 21 KB with its lightbox and must know the size of every photo in
+  advance. Fancybox has a license of its own, and lightGallery is GPL or paid. None of them takes on the styles.
+- **The colors around the photo are a drawing of it with a few dots,** drawn as large as the screen. A CSS blur behind a
+  moving photo cost nine of ten frames on a computer without a graphics card.
+- **Only the open photo and its neighbors load large,** and only the ones in sight are laid out, so 300 photos open as
+  smoothly as three.
+- **Growing out of its place and the colors of the photo are the defaults,** the choice of the maintainer on 2026-12-27,
+  who tried the five openings and the four rooms.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

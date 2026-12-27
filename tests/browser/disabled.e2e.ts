@@ -359,6 +359,7 @@ const CONTENT: Record<string, string> = {
   "navbar-mega": "site navigation, as in the navbar: hide a group of pages people can't open",
   "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
+  gallery: "photos that are links; one that must not open has data-gallery-ignore",
   sortable: "a list; an item people can't move is data-sort-locked",
   tour: "a panel; its buttons are buttons",
   mockup: "content; a picture of a device, and what is in it has its own disabled look",

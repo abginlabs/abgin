@@ -32,6 +32,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "range-pair": ["range-pair", async () => (await import("./range-pair.ts")).rangePair],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
   "smooth-scroll": ["[data-smooth-scroll]", async () => (await import("./smooth-scroll.ts")).smoothScroll],
+  gallery: ["gallery", async () => (await import("./gallery.ts")).gallery],
   sortable: ["sortable", async () => (await import("./sortable.ts")).sortable],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   "input-format": ["input-format", async () => (await import("./input-format.ts")).inputFormat],

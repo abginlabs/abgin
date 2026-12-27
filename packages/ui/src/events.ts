@@ -15,6 +15,7 @@ import type { ExpandDetail, SelectDetail } from "./data-table.ts";
 import type { DockDetail } from "./dock.ts";
 import type { ValueDetail } from "./input-format.ts";
 import type { LoaderDetail } from "./loader.ts";
+import type { GalleryDetail } from "./gallery.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
 import type { SheetDetail } from "./sheet.ts";
@@ -30,6 +31,7 @@ export type {
   ConfirmDetail,
   CountdownEndDetail,
   ExpandDetail,
+  GalleryDetail,
   LoaderDetail,
   OptionsDetail,
   RefreshDetail,
@@ -74,6 +76,8 @@ export interface AbginEventMap {
   "abgin:sheet": CustomEvent<SheetDetail>;
   /** A sidebar collapsed or expanded. Sent on the sidebar. */
   "abgin:sidebar": CustomEvent<SidebarToggleDetail>;
+  /** A photo is open, the first one or the next. Sent on the gallery, or on the body for photos of your own data. */
+  "abgin:gallery": CustomEvent<GalleryDetail>;
   /** An item was dropped in another place; cancel it when your app draws the new order. Sent on the list it lands in. */
   "abgin:sort": CustomEvent<SortDetail>;
   /** A tab bar's dock minimized or expanded. Sent on the dock. */

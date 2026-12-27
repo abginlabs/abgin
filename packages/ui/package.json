@@ -212,6 +212,10 @@
       "types": "./dist/smooth-scroll.d.ts",
       "default": "./dist/smooth-scroll.js"
     },
+    "./gallery": {
+      "types": "./dist/gallery.d.ts",
+      "default": "./dist/gallery.js"
+    },
     "./sortable": {
       "types": "./dist/sortable.d.ts",
       "default": "./dist/sortable.js"

@@ -114,6 +114,7 @@ is `@abgin/css/components.json`.
 | [FAB openings](fab-openings.md) | `fab-quarter`, `fab-half`, `fab-row`, `fab-morph` | `@abgin/css/components/fab-openings.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Footer](footer.md) | `footer` | `@abgin/css/components/footer.css` |
+| [Gallery](gallery.md) | `gallery` | `@abgin/css/components/gallery.css`, and `@abgin/ui/gallery`, which opens the photos |
 | [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
 | [Image shapes](cutout.md) | `cutout` | `@abgin/css/components/cutout.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |

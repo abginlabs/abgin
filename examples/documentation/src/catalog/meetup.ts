@@ -5,6 +5,7 @@
 import { startLook } from "@abgin/styles/look";
 import { compare } from "@abgin/ui/compare";
 import { countdown } from "@abgin/ui/countdown";
+import { gallery } from "@abgin/ui/gallery";
 import { drawIcons } from "./icons.ts";
 
 // The doors open twelve days from today at six in the evening, so the example always has time left. A real page
@@ -18,4 +19,11 @@ countdown.mount(clock);
 
 compare.mount(document.querySelector(".compare") as HTMLElement);
 startLook(document.getElementById("look") as HTMLFormElement);
+
+// The build gives the pictures names of their own, and writes them into each <img> but not into a link. Your page links
+// to a larger picture than the one it shows.
+const walk = document.querySelector("#pictures .gallery") as HTMLElement;
+for (const link of walk.querySelectorAll("a")) link.href = link.querySelector("img")?.src ?? link.href;
+gallery.mount(walk);
+
 drawIcons();

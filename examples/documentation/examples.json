@@ -522,7 +522,15 @@
     {
       "id": "meetup",
       "page": "meetup.html",
-      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/meetup.css", "src/catalog/meetup.ts"],
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/icons.ts",
+        "src/catalog/meetup.css",
+        "src/catalog/meetup.ts",
+        "assets/boat.jpg",
+        "assets/haze.jpg",
+        "assets/valley.jpg"
+      ],
       "components": {
         "chat": {
           "anchor": "questions",
@@ -539,6 +547,10 @@
         "cutout": {
           "anchor": "place",
           "interaction": "static"
+        },
+        "gallery": {
+          "anchor": "pictures",
+          "interaction": "enhanced"
         },
         "look-switch": {
           "anchor": "look",

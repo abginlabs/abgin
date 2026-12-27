@@ -206,6 +206,11 @@
       "hash": "5f51ee70018eafca",
       "first": "0.4.0"
     },
+    "gallery": {
+      "since": "next",
+      "hash": "d1195e050fa45523",
+      "first": "next"
+    },
     "grouping": {
       "since": "next",
       "hash": "0be4a7c0f2ac69c9",
