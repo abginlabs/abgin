@@ -443,7 +443,7 @@
     },
     "select": {
       "since": "next",
-      "hash": "6cb88a1040cadef1",
+      "hash": "35a372c14ffb7c52",
       "first": "0.4.0"
     },
     "setup-angular": {

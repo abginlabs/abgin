@@ -36,7 +36,8 @@ its present choice, not as its longest option.
 ### Only the list
 
 Put `select-list` on a select that has a look of its own, such as one in a sentence or in an [input group](input-group.md).
-The closed box stays yours, and the list matches your style. Don't set `appearance` on it yourself, or the browser draws its
+The closed box stays yours, and the list matches your style. The box shows the browser's arrow; if you draw your own, hide
+that one with `select::picker-icon { display: none }`. Don't set `appearance` on it yourself, or the browser draws its
 own list again.
 
 ```html

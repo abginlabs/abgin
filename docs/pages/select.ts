@@ -59,7 +59,7 @@ export const page: Page = {
     },
     {
       title: "In a sentence",
-      note: "Only the list gets a look, the box stays yours.",
+      note: "Only the list gets a look. If you draw an arrow of your own, hide the browser's: select::picker-icon { display: none }",
       code: `<p>I am making <select class="[[select-list]]" aria-label="What are you making?">
   <option>a music player</option>
   <option>a bank</option>
