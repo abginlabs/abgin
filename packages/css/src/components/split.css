@@ -1,0 +1,264 @@
+/* Split: areas side by side, or one above the other, and a line between them that people drag.
+     <div class="split">
+       <nav class="split-pane" style="--ab-split-size: 16rem; --ab-split-min: 10rem" aria-label="Folders">…</nav>
+       <main class="split-pane">…</main>
+     </div>
+   The sizes are plain CSS, so the page stands right before any script, and a media query can change them. A pane keeps the
+   unit it is written in when the window changes: 16rem stays 16rem, 30% stays 30%, and a pane without a size takes the rest.
+   @abgin/ui/split adds the lines and moves them.
+   - split-vertical: one above the other.
+   - The line: thin, or split-grip (with a grabber on it), split-gap (panes with room between), split-quiet (it shows when
+     the mouse comes near).
+   - split-stack: on a phone the panes stand one under the other, without lines.
+   - split-rail, on a pane that can close: it leaves a narrow strip, for icons. The words beside them are a split-label. */
+
+@layer abgin.components {
+  .split {
+    --ab-split-line: var(--ab-color-border);
+    --ab-split-active: var(--ab-color-primary);
+    --ab-split-room: var(--ab-border-width);
+    /* How far from the line it can be taken. */
+    --ab-split-reach: calc(var(--ab-space) * 1.5);
+    --ab-split-radius: 0;
+
+    display: flex;
+    /* Said, because a card stacks what is in it. */
+    flex-direction: row;
+    min-inline-size: 0;
+    min-block-size: 0;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .split-vertical {
+    flex-direction: column;
+  }
+
+  .split-pane {
+    /* Its own, not those of the split it stands in. */
+    --ab-split-size: initial;
+    --ab-split-min: initial;
+    --ab-split-max: initial;
+    --ab-split-rail: 3.5rem;
+    /* The script writes these. */
+    --ab-private-split-now: initial;
+    --ab-private-split-grow: initial;
+    --ab-private-split-hold: initial;
+    --ab-private-split-basis: var(--ab-private-split-now, var(--ab-split-size, 0px));
+    --ab-private-split-most: min(var(--ab-private-split-now, var(--ab-split-size, 100%)), var(--ab-split-max, 100%));
+
+    box-sizing: border-box;
+    flex: var(--ab-private-split-grow, 1) 1 var(--ab-private-split-basis);
+    min-inline-size: var(--ab-split-min, 0);
+    max-inline-size: var(--ab-private-split-most);
+    border-radius: var(--ab-split-radius);
+    /* What changes in one pane is no work for the others. */
+    contain: layout style;
+  }
+  .split-pane:where(:not(.split)) {
+    overflow: auto;
+  }
+  .split-vertical > .split-pane {
+    min-inline-size: 0;
+    max-inline-size: none;
+    min-block-size: var(--ab-split-min, 0);
+    max-block-size: var(--ab-private-split-most);
+  }
+  .split-pane[data-split-closed] {
+    --ab-private-split-now: 0px;
+  }
+  .split-rail[data-split-closed] {
+    --ab-private-split-now: var(--ab-split-rail);
+  }
+  .split-pane:is([data-split-closed], [data-split-moving]) {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+  .split-pane[data-split-closed]:where(:not(.split-rail, [data-split-moving])) {
+    visibility: hidden;
+  }
+  /* While it closes, what is in it keeps its width and slides under the line. */
+  .split-pane[data-split-moving]:where(:not(.split-rail)) > * {
+    min-inline-size: var(--ab-private-split-hold, 0);
+  }
+  .split-vertical > .split-pane[data-split-moving]:where(:not(.split-rail)) > * {
+    min-inline-size: 0;
+  }
+
+  /* Words that have no room in the strip. They stay there for a screen reader. */
+  .split-label {
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .split-rail[data-split-closed] .split-label {
+    opacity: 0;
+  }
+
+  .split-handle {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    /* The grabber is wider than a thin line, and still in its middle. */
+    place-content: center;
+    inline-size: var(--ab-split-room);
+    background-color: var(--ab-split-line);
+    /* The line itself shows the focus. */
+    outline: none;
+    box-shadow: none;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .split-vertical > .split-handle {
+    inline-size: auto;
+    block-size: var(--ab-split-room);
+    cursor: row-resize;
+  }
+  /* The place where a hand can take it is wider than the line. */
+  .split-handle::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--ab-split-reach) * -1);
+  }
+  .split-vertical > .split-handle::before {
+    inset: calc(var(--ab-split-reach) * -1) 0;
+  }
+  @media (pointer: coarse) {
+    .split {
+      --ab-split-reach: calc(var(--ab-space) * 4.5);
+    }
+  }
+  /* The line that lights up when it is taken. */
+  .split-handle::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc((100% - var(--ab-space) * 0.75) / 2);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-split-active);
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .split-vertical > .split-handle::after {
+    inset: calc((100% - var(--ab-space) * 0.75) / 2) 0;
+  }
+  @media (hover: hover) {
+    .split-handle:hover::after {
+      opacity: 0.6;
+      /* A mouse on its way to the other side doesn't light it. */
+      transition-delay: calc(var(--ab-duration-fast) * var(--ab-motion-scale));
+    }
+  }
+  .split-handle:is([data-split-held], :focus-visible)::after {
+    opacity: 1;
+    transition-delay: initial;
+  }
+  .split-handle[data-split-corner] {
+    cursor: move;
+  }
+  .split-handle[data-split-end="min"],
+  .split-handle[data-split-end="max"] {
+    cursor: e-resize;
+  }
+  .split-handle[data-split-end="max"] {
+    cursor: w-resize;
+  }
+  .split-vertical > .split-handle[data-split-end="min"] {
+    cursor: s-resize;
+  }
+  .split-vertical > .split-handle[data-split-end="max"] {
+    cursor: n-resize;
+  }
+  .split-handle[aria-disabled="true"] {
+    cursor: default;
+    touch-action: auto;
+  }
+  .split-handle[aria-disabled="true"]::after {
+    display: none;
+  }
+
+  /* The grabber on the line. */
+  /* @include grabber split-grabber */
+  .split-grabber {
+    --ab-private-grabber-width: calc(var(--ab-space) * 1.25);
+    --ab-private-grabber-thick: calc(var(--ab-space) * 8);
+
+    position: relative;
+    z-index: 1;
+    display: none;
+    translate: var(--ab-private-split-pull, 0) 0;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .split-vertical > .split-handle > .split-grabber {
+    --ab-private-grabber-width: calc(var(--ab-space) * 8);
+    --ab-private-grabber-thick: calc(var(--ab-space) * 1.25);
+
+    translate: 0 var(--ab-private-split-pull, 0);
+  }
+  :is(.split-grip, .split-gap) > .split-handle > .split-grabber {
+    display: block;
+  }
+  .split-handle:is(:hover, :focus-visible) > .split-grabber {
+    scale: 1 1.2;
+  }
+  .split-vertical > .split-handle:is(:hover, :focus-visible) > .split-grabber {
+    scale: 1.2 1;
+  }
+  .split-handle[data-split-held] > .split-grabber {
+    background-color: var(--ab-split-active);
+    scale: 1.2 1.5;
+  }
+  .split-vertical > .split-handle[data-split-held] > .split-grabber {
+    scale: 1.5 1.2;
+  }
+
+  .split-gap {
+    --ab-split-line: transparent;
+    --ab-split-room: var(--ab-gap-group);
+    --ab-split-radius: var(--ab-radius-container);
+
+    /* Each pane may be a surface with a shadow. */
+    overflow: visible;
+  }
+  .split-gap > .split-handle:not(:focus-visible)::after,
+  .split-gap > .split-handle[data-split-held]::after {
+    display: none;
+  }
+  .split-gap > .split-handle:focus-visible > .split-grabber {
+    background-color: var(--ab-split-active);
+  }
+  .split-quiet {
+    --ab-split-line: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .split-handle {
+      background-color: CanvasText;
+    }
+    .split-handle::after,
+    .split-grabber {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .split-stack {
+      flex-direction: column;
+    }
+    .split-stack > .split-pane {
+      flex: none;
+      min-inline-size: 0;
+      max-inline-size: none;
+      min-block-size: 0;
+      max-block-size: none;
+      visibility: visible;
+    }
+    .split-stack > .split-rail[data-split-closed] .split-label {
+      opacity: 1;
+    }
+    .split-stack > :is(.split-handle, [data-split-closed]:not(.split-rail)) {
+      display: none;
+    }
+  }
+}

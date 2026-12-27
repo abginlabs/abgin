@@ -3,22 +3,17 @@ import { openGallery } from "@abgin/ui/gallery";
 
 /** Lets the first gallery change with its settings, and its code with it, and opens three photos from data. */
 export function start(page: HTMLElement, scope: Scope) {
+  // The website gives the pictures other addresses, so the data takes them from the links of the first sample.
   const own = page.querySelector<HTMLElement>("#gallery-own");
   if (own)
     scope.listen(own, "click", () => {
-      openGallery(
-        [
-          {
-            src: "/valley.jpg",
-            small: "/valley-small.jpg",
-            alt: "Fog between two granite walls",
-            caption: "First light",
-          },
-          { src: "/boat.jpg", small: "/boat-small.jpg", alt: "A wooden boat on a green mountain lake" },
-          { src: "/haze.jpg", small: "/haze-small.jpg", alt: "Hills fading into morning mist" },
-        ],
-        { look: "gallery-iris" },
-      );
+      const links = page.querySelectorAll<HTMLAnchorElement>("#gallery-try a");
+      const photos = [0, 5, 7].flatMap((n) => {
+        const link = links[n];
+        const img = link?.querySelector("img");
+        return link && img ? [{ src: link.href, small: img.src, alt: img.alt }] : [];
+      });
+      openGallery(photos, { look: "gallery-iris" });
     });
 
   const form = page.querySelector<HTMLFormElement>("#gallery-settings");

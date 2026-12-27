@@ -2046,6 +2046,22 @@ Deviations from D-33 and their reasons:
 | D-40 | npm scope and unscoped package ownership | Authenticated maintainer verification is open |
 | D-41 | Documentation license | Maintainer approval is open |
 
+### D-129 The sizes of split panes live in the stylesheet (Accepted, 2026-12-27)
+
+- **Why:** a split with sizes that a script works out is wrong until the script has run, and has to be measured again after
+  every change of the window.
+- **Decision:** a pane has its size, its smallest and its largest size as custom properties, in any unit. Flexbox does the
+  layout. The script only writes what people chose, in the unit the pane was written in, so nothing is measured when the
+  window changes, and a media query can still change everything.
+- **The line is a window splitter,** the pattern of the W3C: a separator with the focus, moved by the arrow keys. Enter
+  closes the pane beside it, Home and End go as far as it can.
+- **No library inside.** react-resizable-panels and allotment are for React, Splitpanes is for Vue, and Split.js has no
+  keyboard. No browser has an element for it.
+- **A pane that no longer fits closes by itself** when it may close, and comes back when there is room, in place of panes
+  that stick out of the window.
+- **The thin line is the default,** the choice of the maintainer on 2026-12-27, who tried it beside the grabber, the room
+  between cards and the hidden line.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

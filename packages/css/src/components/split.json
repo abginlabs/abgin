@@ -1,0 +1,19 @@
+{
+  "name": "split",
+  "base": "split",
+  "category": "layout",
+  "native": "<div> around the panes",
+  "optional": true,
+  "parts": ["pane", "label", "handle", "grabber"],
+  "modifiers": {
+    "own": ["vertical", "grip", "gap", "quiet", "stack", "rail"]
+  },
+  "exceptions": {
+    "color": "The panes bring the color. The line takes --ab-split-line and --ab-split-active.",
+    "size": "Each pane takes --ab-split-size, and the split has the size of its place."
+  },
+  "javascript": "optional",
+  "module": "split",
+  "requires": [],
+  "surfaces": []
+}

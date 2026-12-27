@@ -322,6 +322,10 @@
         "mockup": {
           "anchor": "mockup",
           "interaction": "static"
+        },
+        "split": {
+          "anchor": "split",
+          "interaction": "enhanced"
         }
       },
       "features": {

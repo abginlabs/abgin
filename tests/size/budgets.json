@@ -266,6 +266,16 @@
       "budget": 2250,
       "accepted": 2184
     },
+    "js-split": {
+      "what": "One behavior with its runtime: split",
+      "budget": 7150,
+      "accepted": 7017
+    },
+    "css-split": {
+      "what": "Optional component CSS: split (increment)",
+      "budget": 1050,
+      "accepted": 1004
+    },
     "js-sortable": {
       "what": "One behavior with its runtime: sortable",
       "budget": 9400,
@@ -1023,13 +1033,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 65300,
-      "accepted": 64686
+      "budget": 69000,
+      "accepted": 68460
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3250,
-      "accepted": 3154
+      "budget": 3300,
+      "accepted": 3260
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1078,8 +1088,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4450,
-      "accepted": 4361
+      "budget": 4500,
+      "accepted": 4461
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1218,8 +1228,8 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 33150,
-      "accepted": 33021
+      "budget": 33250,
+      "accepted": 33164
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",

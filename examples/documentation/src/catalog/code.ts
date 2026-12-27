@@ -1,5 +1,6 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { mountClipboard } from "@abgin/ui/clipboard";
+import { split } from "@abgin/ui/split";
 import { drawIcons } from "./icons.ts";
 
 drawIcons();
@@ -27,6 +28,7 @@ for (const [index, text] of sourceLines.entries()) {
 }
 
 mountClipboard(document, scope);
+split.mount(document.querySelector<HTMLElement>("#split .split")!);
 annotation.hidden = false;
 copyControls.hidden = false;
 window.addEventListener(

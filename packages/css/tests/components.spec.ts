@@ -111,6 +111,7 @@ const OPTIONAL = [
   "skeleton",
   "sortable",
   "spinner-kinds",
+  "split",
   "stack",
   "stat",
   "status",

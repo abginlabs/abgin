@@ -42,6 +42,11 @@
   It opens in five ways: out of its place, as an iris, a curtain, out of a blur, or fading. Around the photo are its own
   colors, the page, the dark, or the page out of focus. Captions, a count, a row of small photos, the arrow keys, and
   `openGallery` from `@abgin/ui/gallery` for photos from your own data.
+- [`split`](docs/components/split.md): two or more areas with a line between them that people drag, as in an editor or a mail
+  app. The sizes are plain CSS in any unit, so the page stands right before a script. A pane pushes its neighbors, can snap
+  shut to nothing or to a strip of icons, and closes by itself when the window is too narrow. The line is thin, has a
+  grabber, is a gap between cards, or hides. `@abgin/ui/split` also brings the keys, stops, buttons for a pane, sizes that
+  the browser remembers, `toggleSplit`, `splitTo` and `setSplit`, and sends `abgin:split`.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

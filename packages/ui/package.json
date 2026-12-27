@@ -224,6 +224,10 @@
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"
     },
+    "./split": {
+      "types": "./dist/split.d.ts",
+      "default": "./dist/split.js"
+    },
     "./status": {
       "types": "./dist/status.d.ts",
       "default": "./dist/status.js"
