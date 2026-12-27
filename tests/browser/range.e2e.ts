@@ -74,3 +74,26 @@ test("the fill runs from the bottom up to the thumb, in the color of the range",
   expect(distance(below, fill), `below the thumb: ${below.join(",")}`).toBeLessThan(40);
   expect(distance(above, fill), `above the thumb: ${above.join(",")}`).toBeGreaterThan(100);
 });
+
+for (const dir of ["ltr", "rtl"])
+  test(`the shadow of the thumb is whole all round, and the page gets no wider, ${dir}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(
+      page,
+      ["/packages/css/dist/standard.css", "/packages/styles/dist/neumorphism.css"],
+      `<div dir="${dir}" style="padding-block: 40px"><input class="range range-xl" type="range" value="0" id="r"></div>`,
+    );
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-style", "neumorphism");
+    });
+    const box = await page.locator("#r").boundingBox();
+    if (!box) throw new Error("no range");
+    const middle = dir === "ltr" ? box.x + 14 : box.x + box.width - 14;
+    // Three pixels below the box of the range: under the thumb, and far from it.
+    const strip = async (x: number): Promise<Buffer> =>
+      page.screenshot({ clip: { x, y: box.y + box.height + 2, width: 1, height: 1 } });
+    expect(await strip(middle)).not.toEqual(await strip(box.x + box.width / 2));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(
+      0,
+    );
+  });

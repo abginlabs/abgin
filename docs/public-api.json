@@ -4194,6 +4194,8 @@
     "--ab-range-color",
     "--ab-range-face",
     "--ab-range-fill",
+    "--ab-range-fill-face",
+    "--ab-range-fill-size",
     "--ab-range-high",
     "--ab-range-lens-scale",
     "--ab-range-low",

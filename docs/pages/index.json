@@ -538,7 +538,7 @@
     },
     "sortable": {
       "since": "next",
-      "hash": "38190ddef080db5f",
+      "hash": "7a74c024277bb124",
       "first": "next"
     },
     "spinner": {
@@ -548,7 +548,7 @@
     },
     "split": {
       "since": "next",
-      "hash": "28a946206109e320",
+      "hash": "1c1041e734bd6822",
       "first": "next"
     },
     "stack": {
@@ -653,7 +653,7 @@
     },
     "to-top": {
       "since": "next",
-      "hash": "4b2c7d4aad5cdbfc",
+      "hash": "6943ed126a7bdc2d",
       "first": "next"
     },
     "toast": {

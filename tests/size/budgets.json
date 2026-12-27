@@ -713,8 +713,8 @@
     },
     "css-range": {
       "what": "One component's CSS: range (increment)",
-      "budget": 1300,
-      "accepted": 1227
+      "budget": 1800,
+      "accepted": 1778
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
@@ -903,8 +903,8 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 12600,
-      "accepted": 12352
+      "budget": 13100,
+      "accepted": 13043
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
@@ -918,8 +918,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 24500,
-      "accepted": 24465
+      "budget": 25050,
+      "accepted": 25006
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -943,8 +943,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 28150,
-      "accepted": 28103
+      "budget": 28650,
+      "accepted": 28601
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -973,8 +973,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 25650,
-      "accepted": 25627
+      "budget": 26200,
+      "accepted": 26177
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1098,13 +1098,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 24600,
-      "accepted": 24555
+      "budget": 25100,
+      "accepted": 25054
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 28200,
-      "accepted": 28157
+      "budget": 28750,
+      "accepted": 28692
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1213,8 +1213,8 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 5450,
-      "accepted": 5360
+      "budget": 5500,
+      "accepted": 5490
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
@@ -1223,18 +1223,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 27700,
-      "accepted": 27555
+      "budget": 28200,
+      "accepted": 28131
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 33250,
-      "accepted": 33164
+      "budget": 33700,
+      "accepted": 33610
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 36050,
-      "accepted": 35910
+      "budget": 36550,
+      "accepted": 36449
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

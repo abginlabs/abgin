@@ -163,7 +163,7 @@
         "background-repeat",
         "background-size",
         "block-size",
-        "border-image",
+        "border-image-outset",
         "margin-block-start"
       ]
     },
