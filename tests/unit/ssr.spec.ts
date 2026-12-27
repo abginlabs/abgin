@@ -161,6 +161,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/sheet",
       "@abgin/ui/sidebar",
       "@abgin/ui/smooth-scroll",
+      "@abgin/ui/sortable",
       "@abgin/ui/status",
       "@abgin/ui/stepper",
       "@abgin/ui/swipe",

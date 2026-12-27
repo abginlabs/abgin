@@ -2002,6 +2002,21 @@ Deviations from D-33 and their reasons:
   while, and 72% to 74% of those with three or four steps.
 - **Glide is the default,** the choice of the maintainer on 2026-12-27, who tried the five lights.
 
+### D-127 Sorting never touches the page until the item lands (Accepted, 2026-12-27)
+
+- **Why:** people sort playlists, boards and tables in every framework, and React, Vue and Livewire draw a list from their
+  own data. A script that moves elements while people drag fights with them.
+- **Decision:** a copy of the item floats in the top layer, and the others only slide aside with `translate`. At the end the
+  list sends one event. The script moves the element, or, when the event is canceled, waits until the app has drawn the
+  new order and lets everything glide there. It watches for the change itself, not for a frame: React may draw later.
+- **No library inside.** SortableJS is free, but brings 15 KB and no keyboard, and its item in the hand can't take on the
+  styles. Livewire 4 and Alpine carry it already, so beside `wire:sort` and `x-sort` this script stays out and the
+  stylesheet dresses their classes.
+- **It is not a part of Move.** Move leaves things where people put them. In a list a free place means nothing.
+- **The place comes from one measure of the lists at the start,** so a list of a thousand rows stays smooth.
+- **Nobody has to drag** (WCAG 2.2, 2.5.7): a press on the handle picks up, and the arrow keys or a second tap move.
+- **Calm and the soft slot are the defaults.** Leaning, stretching, the line and the free room are classes.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

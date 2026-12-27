@@ -61,6 +61,7 @@
 @import "@abgin/css/components/status-motion.css";
 @import "@abgin/css/components/stepper.css";
 @import "@abgin/css/components/swap.css";
+@import "@abgin/css/components/sortable.css";
 @import "@abgin/css/components/swipe.css";
 @import "@abgin/css/components/tile.css";
 @import "@abgin/css/components/timeline.css";
@@ -78,6 +79,7 @@
 @import "@abgin/styles/glass/segmented.css";
 @import "@abgin/styles/glass/sheet.css";
 @import "@abgin/styles/glass/sidebar.css";
+@import "@abgin/styles/glass/sortable.css";
 @import "@abgin/styles/glass/stepper.css";
 @import "@abgin/styles/glass/tabbar.css";
 @import "@abgin/styles/glass/tour.css";

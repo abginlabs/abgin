@@ -531,6 +531,11 @@
       "hash": "b61deb27245bedde",
       "first": "next"
     },
+    "sortable": {
+      "since": "next",
+      "hash": "38190ddef080db5f",
+      "first": "next"
+    },
     "spinner": {
       "since": "next",
       "hash": "3db82c70a45cc97b",

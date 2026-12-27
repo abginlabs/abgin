@@ -212,6 +212,10 @@
       "types": "./dist/smooth-scroll.d.ts",
       "default": "./dist/smooth-scroll.js"
     },
+    "./sortable": {
+      "types": "./dist/sortable.d.ts",
+      "default": "./dist/sortable.js"
+    },
     "./stepper": {
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"

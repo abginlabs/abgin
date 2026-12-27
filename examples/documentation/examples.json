@@ -402,6 +402,10 @@
           "anchor": "profile",
           "interaction": "enhanced"
         },
+        "sortable": {
+          "anchor": "languages",
+          "interaction": "enhanced"
+        },
         "swipe": {
           "anchor": "devices",
           "interaction": "enhanced"

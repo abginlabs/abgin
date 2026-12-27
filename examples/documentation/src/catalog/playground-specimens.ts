@@ -2013,6 +2013,30 @@ ${SCROLL}`,
   </div>
 </fieldset>`,
   },
+  sortable: {
+    phone: true,
+    layout: "fill",
+    options: ["tilt", "stretch", "line", "plain"],
+    hint: "Drag a song by its dots, or press Space on them and use the arrow keys.",
+    html: `<ul class="list sortable" aria-label="Tonight’s set">
+  <li class="list-row">
+    <button type="button" class="sortable-handle" aria-label="Move Harbor lights"></button>
+    <span class="list-content"><span class="list-title">Harbor lights</span><span class="list-subtitle">Opens in the dark</span></span>
+  </li>
+  <li class="list-row">
+    <button type="button" class="sortable-handle" aria-label="Move Paper boats"></button>
+    <span class="list-content"><span class="list-title">Paper boats</span><span class="list-subtitle">Capo on the second fret</span></span>
+  </li>
+  <li class="list-row">
+    <button type="button" class="sortable-handle" aria-label="Move The long way home"></button>
+    <span class="list-content"><span class="list-title">The long way home</span><span class="list-subtitle">Nora takes the solo</span></span>
+  </li>
+  <li class="list-row">
+    <button type="button" class="sortable-handle" aria-label="Move Slow train"></button>
+    <span class="list-content"><span class="list-title">Slow train</span><span class="list-subtitle">Piano to the front</span></span>
+  </li>
+</ul>`,
+  },
   tour: {
     height: 340,
     layout: "fill",

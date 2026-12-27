@@ -19,6 +19,7 @@ import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
 import type { SheetDetail } from "./sheet.ts";
 import type { SidebarToggleDetail } from "./sidebar.ts";
+import type { SortDetail } from "./sortable.ts";
 import type { TabbarDetail } from "./tabbar.ts";
 import type { TabSelectDetail } from "./tabs.ts";
 import type { ThemeDetail } from "./theme-switch.ts";
@@ -37,6 +38,7 @@ export type {
   SelectDetail,
   SheetDetail,
   SidebarToggleDetail,
+  SortDetail,
   TabbarDetail,
   TabSelectDetail,
   ThemeDetail,
@@ -72,6 +74,8 @@ export interface AbginEventMap {
   "abgin:sheet": CustomEvent<SheetDetail>;
   /** A sidebar collapsed or expanded. Sent on the sidebar. */
   "abgin:sidebar": CustomEvent<SidebarToggleDetail>;
+  /** An item was dropped in another place; cancel it when your app draws the new order. Sent on the list it lands in. */
+  "abgin:sort": CustomEvent<SortDetail>;
   /** A tab bar's dock minimized or expanded. Sent on the dock. */
   "abgin:tabbar": CustomEvent<TabbarDetail>;
   /** A light and dark switch changed the theme of its region. Sent on the switch. */

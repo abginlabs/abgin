@@ -256,6 +256,21 @@
       "budget": 150,
       "accepted": 47
     },
+    "js-sortable": {
+      "what": "One behavior with its runtime: sortable",
+      "budget": 9400,
+      "accepted": 9276
+    },
+    "css-sortable": {
+      "what": "Optional component CSS: sortable (increment)",
+      "budget": 1200,
+      "accepted": 1127
+    },
+    "css-glass-sortable": {
+      "what": "Optional glass rules: sortable (increment)",
+      "budget": 100,
+      "accepted": 29
+    },
     "js-loader": {
       "what": "One behavior with its runtime: loader",
       "budget": 3150,
@@ -998,8 +1013,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 54300,
-      "accepted": 53731
+      "budget": 60000,
+      "accepted": 59377
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1078,8 +1093,8 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8650,
-      "accepted": 8468
+      "budget": 8700,
+      "accepted": 8656
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
@@ -1108,8 +1123,8 @@
     },
     "style-clay-fixed-core": {
       "what": "Style: Clay, the core of its fixed build",
-      "budget": 3850,
-      "accepted": 3833
+      "budget": 3900,
+      "accepted": 3866
     },
     "style-clay-largest-slice": {
       "what": "Style: Clay, its largest component slice",
@@ -1118,13 +1133,13 @@
     },
     "style-jelly-core": {
       "what": "Style: Jelly, the core every page of it loads",
-      "budget": 5400,
-      "accepted": 5207
+      "budget": 5450,
+      "accepted": 5406
     },
     "style-jelly-fixed-core": {
       "what": "Style: Jelly, the core of its fixed build",
-      "budget": 4350,
-      "accepted": 4248
+      "budget": 4400,
+      "accepted": 4358
     },
     "style-jelly-largest-slice": {
       "what": "Style: Jelly, its largest component slice",
