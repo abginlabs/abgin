@@ -86,6 +86,7 @@
     position: relative;
   }
   .combobox > .combobox-native {
+    appearance: none; /* or a press on its label opens the select's own list too */
     position: absolute;
     inset: 0;
     inline-size: 100%;

@@ -73,6 +73,12 @@
   both were on a page. Search and replace `list-item` with `list-row` in your HTML. No other class of Abgin shares its name
   with a Tailwind utility that changes how it looks, and a test looks after that from now on.
 
+- **The list a [`select`](docs/components/select.md) opens has the look of your style.** It was the browser's own and looked
+  plain beside everything else. Now it is a panel with rounded rows, a check at the chosen one and quiet headings, still
+  the browser's own select and without a script, in Chrome and Edge from 135 and Safari 27 with a mouse. Firefox, phones
+  and forced colors keep their own list. Where the list is drawn, an arrow key no longer changes the choice of a closed
+  select: Enter or Space opens it, and in Chrome and Edge the arrow key does too. The new class `select-list` gives the list alone to a select with a look of its own.
+
 ### Fixed
 
 - Button: `aria-busy="true"` no longer makes the button wider or pushes its label aside. The spinner stands in the middle,

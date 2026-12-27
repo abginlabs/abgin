@@ -1,0 +1,18 @@
+/* Select, glass: the list it opens is an overlay of glass, frosted over a glass surface too, because it lies in the top
+   layer. The values are set on the select, which its list inherits from; in another style that style's own stay. */
+
+@layer abgin.design {
+  :where(.select, .select-list):where(
+    :not(
+      [data-style]:not([data-style="glass"], [data-style="standard"]),
+      [data-style]:not([data-style="glass"], [data-style="standard"]) *
+    ),
+    [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"],
+    [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"] *
+  ) {
+    --ab-surface-overlay-fill: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
+    --ab-surface-overlay-shadow: var(--ab-private-control-edge);
+    --ab-surface-overlay-backdrop: var(--ab-private-overlay-filter);
+    --ab-shape-smoothing: var(--ab-private-if-glass) var(--ab-glass-corner-smoothing);
+  }
+}

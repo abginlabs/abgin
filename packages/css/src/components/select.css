@@ -1,4 +1,7 @@
-/* Select: <select class="select">. The list of options is the browser's. */
+/* Select: <select class="select">, and the list it opens. Where the browser lets a page draw that list (appearance:
+   base-select; Chrome 135, Safari 27) and people use a mouse, it is a panel in the look of the style, still the browser's
+   own select with its keys, its form and its words for screen readers. On a phone the phone's own list opens, and any
+   other browser shows its own. A select with .select-list alone has only the list from here: the box is the page's. */
 
 @layer abgin.components {
   /* @include text-control */
@@ -46,6 +49,179 @@
   .select:where(:not([multiple], [size]:not([size="1"]))) > :where(option, optgroup) {
     background-color: var(--ab-color-base-100);
     color: var(--ab-color-base-content);
+  }
+
+  /* The list it opens: the browser's own select, drawn as a panel. It takes the overlay of the style, and grows a little
+     as it comes. */
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) {
+        --ab-part-color: var(--ab-select-color); /* a style's chosen row takes it */
+        --ab-select-inset: calc(var(--ab-space) * 1.5);
+        --ab-select-list-size: 24rem;
+        --ab-select-list-max: 21rem;
+        --ab-select-list-radius: min(
+          var(--ab-radius-container),
+          calc(
+            (var(--ab-select-inset) + var(--ab-select-padding, var(--ab-control-padding-md)) * 0.75) /
+              var(--ab-private-corner-room)
+          )
+        );
+
+        appearance: base-select;
+      }
+      /* The box keeps one line, as it always had: a long choice ends with dots before the chevron. The line is as high
+         as the box, so the next one stays out of sight; one pixel less, or whole pixels put the words too high. */
+      .select:where(:not([multiple], [size]:not([size="1"]))) {
+        --ab-private-select-line: max(
+          1em * var(--ab-leading-normal),
+          max(var(--ab-select-height), var(--ab-select-target)) - var(--ab-space) - 3 * var(--ab-border-width)
+        );
+
+        display: -webkit-inline-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        align-content: center;
+        line-height: var(--ab-private-select-line);
+        overflow: clip;
+        overflow-clip-margin: content-box;
+      }
+      /* This box has a chevron of its own. */
+      .select::picker-icon {
+        display: none;
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"])))::picker(select) {
+        appearance: base-select;
+        max-inline-size: min(var(--ab-select-list-size), 100vi - var(--ab-space) * 4);
+        max-block-size: min(var(--ab-select-list-max), 100dvb - var(--ab-space) * 4);
+        /* stylelint-disable-next-line abgin/named-gap -- the list belongs to its box: closer than any gap */
+        margin-block: var(--ab-space);
+        padding: var(--ab-select-inset);
+        border: var(--ab-border-width) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+        border-radius: var(--ab-select-list-radius);
+        corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
+        background-color: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+        box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
+        backdrop-filter: var(--ab-surface-overlay-backdrop,);
+        color: var(--ab-color-base-content);
+        font: var(--ab-weight-regular) var(--ab-select-font-size, var(--ab-control-text-md)) / var(--ab-leading-normal)
+          var(--ab-font-sans);
+        letter-spacing: normal;
+        overscroll-behavior: contain;
+        scroll-padding-block: var(--ab-select-inset);
+        scrollbar-width: thin;
+        opacity: 0;
+        scale: calc(1 - 0.06 * var(--ab-motion-scale));
+        transition:
+          opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+          scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+          display calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete,
+          overlay calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete;
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))):open::picker(select) {
+        opacity: 1;
+        scale: 1;
+      }
+      @starting-style {
+        :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))):open::picker(select) {
+          opacity: 0;
+          scale: calc(1 - 0.06 * var(--ab-motion-scale));
+        }
+      }
+
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option {
+        --ab-private-select-mark: 0.9em; /* the shared check leaves room around its strokes */
+        --ab-private-select-wash: 0%;
+        --ab-private-select-inner-radius: max(
+          var(--ab-radius-indicator),
+          calc(var(--ab-select-list-radius) - var(--ab-select-inset))
+        );
+        --ab-private-select-hover: linear-gradient(
+          color-mix(in oklab, currentcolor var(--ab-private-select-wash), transparent) 0 100%
+        );
+
+        display: flex;
+        align-items: center;
+        gap: var(--ab-gap-tight);
+        min-block-size: max(calc(var(--ab-select-height, var(--ab-control-height-md)) * 0.85), var(--ab-target-min));
+        padding-block: calc(var(--ab-space) * 0.5);
+        padding-inline: calc(var(--ab-select-padding, var(--ab-control-padding-md)) * 0.75);
+        border-radius: var(--ab-private-select-inner-radius);
+        background: var(--ab-private-select-hover);
+        box-shadow: none;
+        color: var(--ab-color-base-content);
+        font-size: var(--ab-select-font-size, var(--ab-control-text-md));
+        font-weight: var(--ab-weight-regular);
+        text-indent: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option:is(:hover, :focus-visible) {
+        --ab-private-select-wash: calc(var(--ab-state-hover-mix) * 100%);
+        outline: 0;
+      }
+      /* The chosen one: a wash, heavier text and the check, or what a style makes of it (docs/LOOK_CONTRACT.md). */
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option:checked {
+        background-color: var(
+          --ab-item-chosen-fill,
+          color-mix(
+            in oklab,
+            var(--ab-select-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
+            transparent
+          )
+        );
+        background-image: var(--ab-private-select-hover), var(--ab-item-chosen-face, none);
+        box-shadow: var(--ab-item-chosen-depth, none);
+        color: var(--ab-item-chosen-ink, var(--ab-color-base-content));
+        font-weight: var(--ab-weight-semibold);
+        text-shadow: var(--ab-item-chosen-ink-shadow, none);
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option:disabled {
+        --ab-private-select-wash: 0%;
+        color: var(--ab-color-muted);
+        cursor: not-allowed;
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option::checkmark {
+        content: "";
+        order: 1;
+        flex: none;
+        inline-size: var(--ab-private-select-mark);
+        block-size: var(--ab-private-select-mark);
+        margin-inline-start: auto;
+      }
+      /* @include check {:is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) option::checkmark} */
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) optgroup {
+        --ab-private-select-own: 0.5em; /* the browser's room before a heading */
+
+        border: 0;
+        background: none;
+        color: var(--ab-color-muted);
+        font-size: var(--ab-text-xs);
+        font-weight: var(--ab-weight-semibold);
+        /* Over the words of its rows. */
+        text-indent: calc(var(--ab-select-padding, var(--ab-control-padding-md)) * 0.75 - var(--ab-private-select-own));
+      }
+      /* Safari alone (nothing else hangs punctuation yet) counts the open list as lines of the box, so a short choice got
+         dots too, and it has no room of its own before a heading. */
+      @supports (hanging-punctuation: first) {
+        .select:where(:not([multiple], [size]:not([size="1"]))):open {
+          -webkit-line-clamp: none;
+          white-space: nowrap;
+        }
+        :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) optgroup {
+          text-indent: 0;
+        }
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) optgroup + optgroup {
+        margin-block-start: var(--ab-gap-related);
+      }
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) hr {
+        margin: var(--ab-select-inset);
+        border: 0;
+        border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+      }
+    }
   }
 
   /* Gradients are not painted in forced colors: the system draws its own arrow. */

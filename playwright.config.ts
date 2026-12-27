@@ -142,6 +142,7 @@ export default defineConfig({
         "refresh.e2e.ts",
         "sample-app.e2e.ts",
         "screen.e2e.ts",
+        "select.e2e.ts",
         "showcase.e2e.ts",
         "skeleton.e2e.ts",
         "smooth-scroll.e2e.ts",

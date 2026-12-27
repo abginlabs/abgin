@@ -49,7 +49,7 @@ A small choice or an action can be an addon too:
 
 ```html
 <div class="input input-group" dir="ltr">
-  <select class="input-addon" name="country" aria-label="Country code">
+  <select class="input-addon select-list" name="country" aria-label="Country code">
     <option>+49</option>
     <option>+98</option>
   </select>
@@ -193,7 +193,7 @@ them, and the caret stays with what you typed.
 
 ```html
 <div class="input input-group" dir="ltr">
-  <select class="input-addon" aria-label="Country code">
+  <select class="input-addon select-list" aria-label="Country code">
     <option data-mask="### ### ####">+1</option>
     <option data-mask="## ## ## ## ##">+33</option>
   </select>
@@ -240,7 +240,7 @@ Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: 
 | Class | Meaning |
 |---|---|
 | `input-group` | Base class, together with `input` |
-| `input-addon` | A cell of its own behind a line: text, a `<select>` or a `<button>` |
+| `input-addon` | A cell of its own behind a line: text, a `<select>` or a `<button>`. Add [`select-list`](select.md#only-the-list) to a `<select>` for a list in your style |
 | `input-float` | A `<label>` with a `<span>` and the control: the label inside the field |
 | `input-bar` | A row over or under a textarea |
 | `input-action` | A small button with a picture of yours |

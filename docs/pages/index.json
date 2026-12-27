@@ -247,8 +247,8 @@
       "first": "0.4.0"
     },
     "input-group": {
-      "since": "0.4.0",
-      "hash": "a622b88b0996e46f",
+      "since": "next",
+      "hash": "c2214bb565e6b053",
       "first": "0.4.0"
     },
     "input-kinds": {
@@ -442,8 +442,8 @@
       "first": "0.4.0"
     },
     "select": {
-      "since": "0.4.0",
-      "hash": "e4c394ae7a6aa583",
+      "since": "next",
+      "hash": "6cb88a1040cadef1",
       "first": "0.4.0"
     },
     "setup-angular": {

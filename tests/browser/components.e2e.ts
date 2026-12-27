@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { SHEET_STYLE, sheet, SHEETS } from "./component-sheets.ts";
-import { CSS, open } from "./helpers.ts";
+import { chooseNext, CSS, open } from "./helpers.ts";
 
 const NAMES = Object.keys(SHEETS);
 const ROLES = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"];
@@ -842,7 +842,7 @@ test.describe("native behavior", () => {
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await expect(page.locator("#size")).toBeFocused();
-      await page.keyboard.press("ArrowDown");
+      await chooseNext(page);
       await page.keyboard.press("Tab");
       await page.keyboard.press("Space");
       await expect(page.locator("#terms")).toBeChecked();

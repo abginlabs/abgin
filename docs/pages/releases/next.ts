@@ -4,6 +4,7 @@ export const release: Release = {
   date: "next",
   lead: "Your page on a phone, a dock for your apps, and a page that scrolls smoothly.",
   improved: [
+    ["select input-group", "The list a select opens has the look of your style, in Chrome, Edge and Safari 27."],
     ["taste", "Turn the template off in one part, and that part keeps its own colors."],
     ["move-areas", "Tiles fill the columns of a grid, and you hear their new order after a drag."],
     ["move-windows", "The windows can use your own dock, with your icons and their colors."],
@@ -18,5 +19,5 @@ export const release: Release = {
     ["move-windows", "A list inside a window can be sorted by dragging again."],
   ],
   renamed: [["list-item", "list-row"]],
-  quiet: "move",
+  quiet: "combobox move",
 };

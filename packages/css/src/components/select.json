@@ -3,6 +3,7 @@
   "base": "select",
   "category": "forms",
   "native": "<select>",
+  "parts": ["list"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
@@ -17,5 +18,9 @@
       "selector": ".select",
       "role": "container"
     }
+  ],
+  "roles": [
+    { "selector": ".select", "role": "item" },
+    { "selector": ".select-list", "role": "item" }
   ]
 }

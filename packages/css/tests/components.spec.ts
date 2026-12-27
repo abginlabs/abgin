@@ -228,7 +228,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the frame of a mockup, the buttons in a field, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the frame of a mockup, the buttons in a field, the list of a select, and the groups that get a region", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -258,6 +258,7 @@ describe("the component registry (D-88)", () => {
       "range",
       "search",
       "segmented",
+      "select",
       "sheet",
       "sidebar",
       "sortable",
