@@ -142,6 +142,7 @@ With reduced motion the panes change at once.
   `separator` with the focus, and says where it is between 0 and 100 percent.
 - Give each pane an `aria-label` or a heading. The line takes its name from it: "Resize Folders".
 - Nobody has to drag: keys, a button and two presses do the same.
+- A pane that scrolls and holds nothing Tab stops at becomes a stop itself, so people can scroll it with the arrow keys.
 - A closed pane can't be reached with Tab, and a focus inside goes to the line. With `split-rail` the strip stays usable.
 
 ## Direction

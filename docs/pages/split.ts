@@ -106,7 +106,6 @@ Listening on port 4600`)}</section>
     {
       title: "A pane that goes away",
       note: "Any button on the page opens and closes it. The button knows whether it is open.",
-      columns: true,
       code: `<button class="btn btn-sm" type="button" [[data-split-toggle="details"]]>Details</button>
 
 <div class="split card" style="inline-size: 100%; block-size: 15rem">

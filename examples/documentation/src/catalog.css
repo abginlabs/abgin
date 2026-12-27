@@ -67,3 +67,20 @@ main > form {
   gap: var(--ab-gap-related);
   line-height: 1.4;
 }
+
+/* The files beside the code: how tall the window is, and how wide the pane of files may get. */
+.example-split {
+  block-size: 18rem;
+}
+
+.example-split > #project-files {
+  --ab-split-size: 12rem;
+  --ab-split-min: 9rem;
+  --ab-split-max: 18rem;
+}
+
+/* Long release notes that scroll in their own box. */
+.example-notes {
+  max-block-size: 16rem;
+  overflow: auto;
+}

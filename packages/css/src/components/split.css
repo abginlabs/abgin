@@ -56,6 +56,7 @@
   }
   .split-pane:where(:not(.split)) {
     overflow: auto;
+    outline-offset: calc(var(--ab-focus-width) * -1); /* inside, as the split cuts what is outside */
   }
   .split-vertical > .split-pane {
     min-inline-size: 0;

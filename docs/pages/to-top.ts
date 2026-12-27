@@ -133,7 +133,7 @@ ${box("to-top-try", `<div class="to-top to-top-inside to-top-ring">${link()}</di
     },
     {
       title: "Go to a part",
-      note: "The address says where. With [smooth scroll](/docs/styling/smooth-scroll/) on the page, it moves there with your stop.",
+      note: "The address says where. With Smooth scroll on the page, it moves there with your stop.",
       codeOnly: true,
       code: `<div class="to-top">
   <a class="btn btn-circle btn-xl" [[href="#rooms"]] aria-label="Back to the rooms">{{arrow-up}}</a>

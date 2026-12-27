@@ -90,14 +90,8 @@ configure({
         <h2 id="split-title">The files beside the code</h2>
         <p>Drag the line, or use the arrow keys on it. Pull it all the way to close the files.</p>
         <p><button class="btn btn-sm" type="button" data-split-toggle="project-files">Files</button></p>
-        <div class="split split-grip card" data-persist="example-code" style="block-size: 18rem">
-          <nav
-            class="split-pane"
-            id="project-files"
-            aria-label="Files"
-            data-split-closes
-            style="--ab-split-size: 12rem; --ab-split-min: 9rem; --ab-split-max: 18rem"
-          >
+        <div class="split split-grip card example-split" data-persist="example-code">
+          <nav class="split-pane" id="project-files" aria-label="Files" data-split-closes>
             <ul class="menu">
               <li><a class="menu-item" href="#split" aria-current="page">preview.ts</a></li>
               <li><a class="menu-item" href="#split">theme.ts</a></li>

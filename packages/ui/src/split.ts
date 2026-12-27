@@ -333,6 +333,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     const buttons = (pane: HTMLElement): NodeListOf<HTMLElement> | [] =>
       pane.id ? doc.querySelectorAll<HTMLElement>(`[data-split-toggle="${CSS.escape(pane.id)}"]`) : [];
     const made = new Set<HTMLElement>();
+    /** Panes that Tab reaches because this script says so. */
+    const reached = new Set<HTMLElement>();
     const tell = (): void => {
       const list = panes();
       const { from: now, limits } = measure();
@@ -359,9 +361,18 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           handle.setAttribute("aria-label", word("data-label-handle", nameOf(pane)).trim());
         if (!handle.hasAttribute("tabindex")) handle.tabIndex = 0;
       });
-      for (const pane of list)
+      for (const pane of list) {
         for (const button of buttons(pane))
           button.setAttribute("aria-expanded", String(!pane.hasAttribute("data-split-closed")));
+        // A pane that scrolls and holds nothing Tab stops at is a stop itself, so the arrow keys can scroll it.
+        const scrolls = pane.scrollHeight > pane.clientHeight + 1 || pane.scrollWidth > pane.clientWidth + 1;
+        if (reached.has(pane) || !pane.hasAttribute("tabindex")) {
+          if (scrolls && !pane.querySelector("a[href], button, input, select, textarea, summary, [tabindex]")) {
+            pane.tabIndex = 0;
+            reached.add(pane);
+          } else if (reached.delete(pane)) pane.removeAttribute("tabindex");
+        }
+      }
     };
 
     /** A line between every two panes, also when an app adds or takes away a pane. */
@@ -662,6 +673,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     scope.onDispose(() => {
       parts.delete(root);
       for (const handle of made) handle.remove();
+      for (const pane of reached) pane.removeAttribute("tabindex");
     });
 
     // --- Pointers. Where two lines meet, one hand moves both. ---

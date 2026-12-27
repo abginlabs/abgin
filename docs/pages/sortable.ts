@@ -86,7 +86,7 @@ ${list(songs, ` id="sortable-try"`)}`,
       title: "A grid",
       note: "Pictures, tiles or widgets. The arrow keys go in all four directions.",
       wide: true,
-      code: `<div class="[[sortable]]" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem">
+      code: `<div class="[[sortable]]" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.75rem">
   <div data-sort-id="1">…</div>
   …
 </div>`,
