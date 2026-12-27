@@ -3,11 +3,15 @@ import { command } from "@abgin/ui/command";
 import { contextMenu } from "@abgin/ui/context-menu";
 import { drawer } from "@abgin/ui/drawer";
 import { tooltip } from "@abgin/ui/tooltip";
+import { tour } from "@abgin/ui/tour";
 
 const scope = createScope();
 contextMenu.mount(document);
 drawer.mount(document);
 tooltip.mount(document);
+const around = document.querySelector<HTMLElement>("#around")!;
+tour.mount(around);
+scope.onDispose(() => tour.unmount(around));
 scope.onDispose(() => contextMenu.unmount(document));
 scope.onDispose(() => drawer.unmount(document));
 scope.onDispose(() => tooltip.unmount(document));

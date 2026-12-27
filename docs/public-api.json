@@ -1067,6 +1067,10 @@
           "types": "./dist/tooltip.d.ts",
           "default": "./dist/tooltip.js"
         },
+        "./tour": {
+          "types": "./dist/tour.d.ts",
+          "default": "./dist/tour.js"
+        },
         "./tree": {
           "types": "./dist/tree.d.ts",
           "default": "./dist/tree.js"
@@ -1223,6 +1227,7 @@
           "TabSelectDetail",
           "TabbarDetail",
           "ThemeDetail",
+          "TourDetail",
           "ValueDetail"
         ],
         "./field": [
@@ -1431,6 +1436,14 @@
           "TooltipOptions",
           "tooltip",
           "tooltips"
+        ],
+        "./tour": [
+          "TourDetail",
+          "TourStep",
+          "startTour",
+          "tour",
+          "tourEnd",
+          "tourStart"
         ],
         "./tree": [
           "TREE_ATTRIBUTE",
@@ -2882,6 +2895,24 @@
       "tooltip-warning",
       "tooltip-xl",
       "tooltip-xs"
+    ],
+    "tour": [
+      "tour",
+      "tour-blur",
+      "tour-clear",
+      "tour-close",
+      "tour-comet",
+      "tour-count",
+      "tour-dots",
+      "tour-fade",
+      "tour-foot",
+      "tour-gray",
+      "tour-iris",
+      "tour-light",
+      "tour-line",
+      "tour-liquid",
+      "tour-ring",
+      "tour-shade"
     ],
     "tree": [
       "tree",
@@ -4549,6 +4580,17 @@
     "--ab-tooltip-stretch",
     "--ab-tooltip-tracking",
     "--ab-tooltip-travel",
+    "--ab-tour-bg",
+    "--ab-tour-border",
+    "--ab-tour-color",
+    "--ab-tour-face",
+    "--ab-tour-fg",
+    "--ab-tour-filter",
+    "--ab-tour-max-size",
+    "--ab-tour-padding",
+    "--ab-tour-radius",
+    "--ab-tour-shade",
+    "--ab-tour-shadow",
     "--ab-tree-chevron",
     "--ab-tree-color",
     "--ab-tree-depth",

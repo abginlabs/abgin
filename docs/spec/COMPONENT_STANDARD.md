@@ -321,6 +321,7 @@ fail when a component has neither the classes nor a reason.
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
+| tour | An overlay has no semantic color of its own. Its light takes --ab-tour-color. | The card has one size, like a small popover; --ab-tour-max-size gives it another. |
 | toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 
 Every other component takes both. A component that takes colors names its default in section 2.1.
@@ -1101,6 +1102,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
+| Tour | `tour`, `tour-liquid`, `tour-iris`, `tour-comet`, `tour-fade`, `tour-blur`, `tour-gray`, `tour-clear`, `tour-dots`, `tour-line`, `tour-light`, `tour-shade`, `tour-ring`, `tour-foot`, `tour-count`, `tour-close` | `<div popover="manual">` with a `<div>` for each step | Required (the light, the buttons, the keyboard) | overlay | none | Implemented optional |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |

@@ -28,6 +28,10 @@
   the real percent, and anything else can stand there too. `@abgin/ui/loader` opens it when the page, its fonts, its
   pictures and your own data are there, and after ten seconds in any case. It works in a page of any kind, and
   `loader-inside` covers one part of the page.
+- [`tour`](docs/components/tour.md): a guide that lights up one part of the page after another. The steps are plain HTML, or a
+  list for `startTour`. The light glides, stretches like a drop, closes like an iris, flies like a comet or fades, and the
+  rest of the page gets dark, blurred or gray, or stays as it is. A step can wait until people press the part, a missing
+  part is skipped, and a tour can go on on the next page.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

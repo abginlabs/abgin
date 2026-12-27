@@ -22,6 +22,7 @@ import type { SidebarToggleDetail } from "./sidebar.ts";
 import type { TabbarDetail } from "./tabbar.ts";
 import type { TabSelectDetail } from "./tabs.ts";
 import type { ThemeDetail } from "./theme-switch.ts";
+import type { TourDetail } from "./tour.ts";
 
 export type {
   ColumnsDetail,
@@ -39,6 +40,7 @@ export type {
   TabbarDetail,
   TabSelectDetail,
   ThemeDetail,
+  TourDetail,
   ValueDetail,
 };
 
@@ -74,6 +76,8 @@ export interface AbginEventMap {
   "abgin:tabbar": CustomEvent<TabbarDetail>;
   /** A light and dark switch changed the theme of its region. Sent on the switch. */
   "abgin:theme": CustomEvent<ThemeDetail>;
+  /** A tour shows a step, or is over. Sent on the tour. */
+  "abgin:tour": CustomEvent<TourDetail>;
   /** A formatted field has a new value. Sent on the field. */
   "abgin:value": CustomEvent<ValueDetail>;
 }

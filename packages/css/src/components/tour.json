@@ -1,0 +1,19 @@
+{
+  "name": "tour",
+  "base": "tour",
+  "category": "overlays",
+  "native": "<div popover=\"manual\"> with a <div> for each step",
+  "optional": true,
+  "parts": ["light", "shade", "ring", "foot", "count", "close"],
+  "modifiers": {
+    "own": ["liquid", "iris", "comet", "fade", "blur", "gray", "clear", "dots", "line"]
+  },
+  "exceptions": {
+    "color": "An overlay has no semantic color of its own. Its light takes --ab-tour-color.",
+    "size": "The card has one size, like a small popover; --ab-tour-max-size gives it another."
+  },
+  "javascript": "required",
+  "module": "tour",
+  "requires": ["button"],
+  "surfaces": [{ "selector": ".tour", "role": "overlay" }]
+}

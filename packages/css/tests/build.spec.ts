@@ -128,6 +128,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".toggle", role: "control", layer: false },
         { selector: ".toolbar", role: "bar" },
         { selector: ".tooltip", role: "overlay" },
+        { selector: ".tour", role: "overlay" },
       ],
     });
   });

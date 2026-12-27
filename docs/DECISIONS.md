@@ -1986,6 +1986,22 @@ Deviations from D-33 and their reasons:
 - **A page that is ready within 0.3 s was not waited for,** so the cover only fades. `data-loader-least` asks for more.
 - **Curtain is the default,** the choice of the maintainer on 2026-12-27, who tried the eight openings.
 
+### D-126 The tour is written as HTML and has a light of its own (Accepted, 2026-12-27)
+
+- **Why:** people want to show others around in their app, with little to set up, and in any framework.
+- **Decision:** each step is an element that names its part with a selector. So every framework and every template can
+  write it, and the words stay in the page. A list for `startTour` makes the same element.
+- **No library inside.** Shepherd and Intro.js are under the AGPL or need a paid license. Driver.js is free, but brings
+  15 KB, its own card and its own buttons, and would not take on the styles.
+- **The light is a hole in one shade,** cut with `clip-path`, and is measured from its part in every frame. A spring only
+  moves what is left of the way. So the light stays on a part that scrolls, grows or moves.
+- **The card stands where the light says,** so the script places it, and not the anchor positioning of the browser: it
+  travels with the light, and on a phone it stands at the edge.
+- **It never starts by itself** unless `data-tour-auto` asks for it, and it always says how many steps there are. In 550
+  million tours that Chameleon looked at, people finished 67% of those they started and 31% of those that came after a
+  while, and 72% to 74% of those with three or four steps.
+- **Glide is the default,** the choice of the maintainer on 2026-12-27, who tried the five lights.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

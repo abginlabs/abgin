@@ -49,6 +49,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "to-top": ["to-top", async () => (await import("./to-top.ts")).toTop],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
+  tour: ["tour", async () => (await import("./tour.ts")).tour],
   tree: ["tree", async () => (await import("./tree.ts")).tree],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {

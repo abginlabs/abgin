@@ -172,6 +172,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/toggle",
       "@abgin/ui/toolbar",
       "@abgin/ui/tooltip",
+      "@abgin/ui/tour",
       "@abgin/ui/tree",
       "@abgin/widgets",
       "@abgin/widgets/about",

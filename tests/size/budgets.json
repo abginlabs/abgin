@@ -241,6 +241,21 @@
       "budget": 2000,
       "accepted": 1918
     },
+    "js-tour": {
+      "what": "One behavior with its runtime: tour",
+      "budget": 6300,
+      "accepted": 6182
+    },
+    "css-tour": {
+      "what": "Optional component CSS: tour (increment)",
+      "budget": 1700,
+      "accepted": 1644
+    },
+    "css-glass-tour": {
+      "what": "Optional glass rules: tour (increment)",
+      "budget": 150,
+      "accepted": 47
+    },
     "js-loader": {
       "what": "One behavior with its runtime: loader",
       "budget": 3150,
@@ -983,8 +998,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 51000,
-      "accepted": 50348
+      "budget": 54300,
+      "accepted": 53731
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1088,8 +1103,8 @@
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
-      "budget": 4900,
-      "accepted": 4877
+      "budget": 4950,
+      "accepted": 4915
     },
     "style-clay-fixed-core": {
       "what": "Style: Clay, the core of its fixed build",
@@ -1118,8 +1133,8 @@
     },
     "style-neumorphism-core": {
       "what": "Style: Neumorphism, the core every page of it loads",
-      "budget": 3400,
-      "accepted": 3294
+      "budget": 3450,
+      "accepted": 3402
     },
     "style-neumorphism-fixed-core": {
       "what": "Style: Neumorphism, the core of its fixed build",

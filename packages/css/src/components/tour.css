@@ -1,0 +1,253 @@
+/* Tour: a guide that lights up one part of the page after another and explains it. The steps are plain HTML:
+     <div class="tour" popover="manual" id="welcome">
+       <div data-tour-for="#search"><h3>Find anything</h3><p>…</p></div>
+       <div data-tour-for="#orders"><h3>Your orders</h3><p>…</p></div>
+     </div>
+     <button data-tour-start="welcome">Show me around</button>
+   @abgin/ui/tour adds the light, the buttons and the count, and moves all of them.
+   - How the light travels: it glides, or tour-liquid, -iris, -comet, -fade.
+   - The rest of the page: dark, or tour-blur, -gray, -clear (only the ring).
+   - How far people are: "2 of 4", or tour-dots, tour-line. */
+
+@layer abgin.components {
+  .tour {
+    --ab-tour-max-size: 21rem;
+  }
+  /* @include panel tour */
+  .tour {
+    --ab-private-tour-grow: 0.92;
+    /* It always floats over the shade, so its shadow is a plain dark one in every style. */
+    --ab-tour-shadow: 0 2px 6px oklch(15% 0.02 265 / 0.16), 0 18px 44px oklch(15% 0.02 265 / 0.28);
+    --ab-tour-padding: max(
+      calc(var(--ab-space) * 5),
+      round(down, calc(var(--ab-tour-radius) * var(--ab-private-corner-room)), 1px)
+    );
+
+    position: fixed;
+    inset: 0 auto auto 0;
+    inline-size: var(--ab-tour-max-size);
+    padding: var(--ab-tour-padding);
+  }
+  /* On a phone, and wherever no side of the part has room, it stands at the bottom or the top edge. */
+  .tour[data-docked] {
+    --ab-tour-max-size: 30rem;
+  }
+  .tour > :where(:not(.tour-foot, .tour-close)) {
+    padding-inline-end: calc(var(--ab-space) * 7);
+  }
+  .tour > :where(:not(.tour-foot, .tour-close)) > :where(:first-child) {
+    margin-block-start: 0;
+  }
+  .tour > :where(:not(.tour-foot, .tour-close)) > :where(:last-child) {
+    margin-block-end: 0;
+  }
+  .tour > :where(:not(.tour-foot, .tour-close)) > :where(h2, h3, h4) {
+    margin-block: 0 var(--ab-gap-tight);
+    font-size: var(--ab-text-lg);
+    line-height: var(--ab-leading-tight);
+  }
+  .tour > [hidden] {
+    display: none;
+  }
+  @keyframes ab-tour-words {
+    from {
+      opacity: 0;
+      translate: calc(
+        var(--ab-private-tour-way, 1) * var(--ab-space) * 3.5 * var(--ab-direction-sign, 1) * var(--ab-motion-scale)
+      );
+    }
+  }
+  .tour[data-step] > :where(:not(.tour-foot, .tour-close)) {
+    animation: ab-tour-words calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized) both;
+  }
+
+  /* The rest of the page. @abgin/ui/tour gives these to the shade: --ab-tour-shade is its color, and --ab-tour-filter
+     what it does to the page behind it. */
+  .tour-blur {
+    --ab-tour-shade: oklch(18% 0.02 265 / 0.36);
+    --ab-tour-filter: blur(7px);
+  }
+  .tour-gray {
+    --ab-tour-shade: oklch(18% 0.02 265 / 0.46);
+    --ab-tour-filter: grayscale(1);
+  }
+  .tour-clear {
+    --ab-tour-shade: transparent;
+  }
+
+  /* How the light travels: @abgin/ui/tour reads this. */
+  .tour-liquid {
+    --ab-private-tour-travel: liquid;
+  }
+  .tour-iris {
+    --ab-private-tour-travel: iris;
+  }
+  .tour-comet {
+    --ab-private-tour-travel: comet;
+  }
+  .tour-fade {
+    --ab-private-tour-travel: fade;
+  }
+
+  /* The card goes away while the light flies, for the ways where it does not go along. */
+  .tour[data-away] {
+    opacity: 0;
+    scale: calc(1 - 0.08 * var(--ab-motion-scale));
+    pointer-events: none;
+  }
+
+  .tour-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ab-gap-tight);
+    margin-block-start: var(--ab-gap-group);
+  }
+  .tour-count {
+    margin-inline-end: auto;
+    color: var(--ab-color-muted, color-mix(in oklab, currentcolor 70%, transparent));
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: plaintext;
+  }
+  .tour-close {
+    position: absolute;
+    inset-block-start: calc(var(--ab-space) * 2.5);
+    inset-inline-end: calc(var(--ab-space) * 2.5);
+  }
+  /* @include cross {.tour-close::before} */
+  .tour-close::before {
+    content: "";
+    inline-size: calc(var(--ab-space) * 2.5);
+    block-size: calc(var(--ab-space) * 2.5);
+  }
+  /* The dots, and the words "2 of 4", which a screen reader reads in any case. */
+  .tour-count[aria-hidden] {
+    display: none;
+  }
+  .tour-dots .tour-count[aria-hidden] {
+    display: flex;
+    gap: var(--ab-gap-tight);
+  }
+  .tour:is(.tour-dots, .tour-line) .tour-count:not([aria-hidden]) {
+    position: absolute;
+    inline-size: var(--ab-border-width);
+    block-size: var(--ab-border-width);
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tour-count > i {
+    --ab-private-tour-dot: calc(var(--ab-space) * 1.75);
+
+    inline-size: var(--ab-private-tour-dot);
+    block-size: var(--ab-private-tour-dot);
+    border-radius: var(--ab-private-tour-dot);
+    background: currentcolor;
+    opacity: 0.35;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .tour-count > i[data-on] {
+    inline-size: calc(var(--ab-private-tour-dot) * 3);
+    background: var(--ab-tour-color, var(--ab-color-primary));
+    opacity: 1;
+  }
+  .tour-line::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    block-size: calc(var(--ab-space) * 0.75);
+    background: var(--ab-tour-color, var(--ab-color-primary));
+    transform-origin: calc(50% - 50% * var(--ab-direction-sign, 1));
+    scale: var(--ab-private-tour-done, 0) 1;
+    transition: scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+
+  /* The light: the whole window, under the card. The shade has a hole where the part is, and the ring stands around it. */
+  .tour-light {
+    --ab-private-tour-light: var(--ab-tour-color, var(--ab-color-primary));
+    --ab-private-tour-line: 2px;
+    --ab-private-tour-spark: 18px;
+    --ab-private-tour-glow:
+      0 0 0 var(--ab-private-tour-line) var(--ab-private-tour-light),
+      0 0 0 6px color-mix(in oklab, var(--ab-private-tour-light) 28%, transparent),
+      0 0 36px 4px color-mix(in oklab, var(--ab-private-tour-light) 50%, transparent);
+    --ab-private-tour-tail: 0 0 26px 8px var(--ab-private-tour-light);
+
+    position: fixed;
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: clip;
+    background: none;
+    pointer-events: none;
+  }
+  .tour-shade {
+    position: absolute;
+    inset: 0;
+    background: var(--ab-tour-shade, oklch(18% 0.02 265 / 0.62));
+    pointer-events: auto;
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .tour-light:is([data-off], [data-dim]) > .tour-shade,
+  .tour-light:is([data-off], [data-dim]) > .tour-ring {
+    opacity: 0;
+  }
+  .tour-ring {
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-shadow: var(--ab-private-tour-glow);
+    pointer-events: auto;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .tour-light[data-free] > .tour-ring,
+  .tour-light[data-none] > .tour-ring {
+    pointer-events: none;
+  }
+  .tour-light:is([data-none], [data-flies]) > .tour-ring {
+    opacity: 0;
+  }
+  /* It lands: one wave goes out. Where people have to press the part, waves go on. */
+  @keyframes ab-tour-wave {
+    from {
+      outline-offset: 0;
+      outline-color: var(--ab-private-tour-light);
+    }
+    to {
+      outline-offset: calc(var(--ab-space) * 5.5);
+      outline-color: transparent;
+    }
+  }
+  .tour-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    outline: var(--ab-private-tour-line) solid transparent;
+  }
+  .tour-light[data-landed] > .tour-ring::after {
+    animation: ab-tour-wave calc(var(--ab-duration-slow) * 2.4 * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  .tour-light[data-landed][data-free] > .tour-ring::after {
+    animation-duration: calc(var(--ab-duration-slow) * 4 * var(--ab-motion-scale));
+    animation-iteration-count: infinite;
+  }
+  .tour-light > i {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: var(--ab-private-tour-spark);
+    block-size: var(--ab-private-tour-spark);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--ab-private-tour-light) 30%, oklch(100% 0 0));
+    box-shadow: var(--ab-private-tour-tail);
+    opacity: 0;
+  }
+  @media print {
+    .tour,
+    .tour-light {
+      display: none;
+    }
+  }
+}
