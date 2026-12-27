@@ -703,7 +703,7 @@ reasoning for the components whose needs are not obvious.
 |---|---|---|---|
 | Button | `<button>`, `<a>` | None | Native semantics |
 | Input | `<input>`, `<textarea>` | None | Native; `field-sizing` auto-growth is progressive (Newly available 2026-06) |
-| Select | `<select>` | None | Native; customizable select (`appearance: base-select`) is progressive (Limited: not in Firefox) |
+| Select | `<select>` | None | Native; the list is drawn with `appearance: base-select` where the browser and a mouse allow it (Limited: not in Firefox; D-130) |
 | Toggle | `<input type="checkbox" role="switch" switch>` | Optional | A native checkbox with the switch role. `@abgin/ui/toggle` lets you drag the knob and keeps its speed when you flip it twice; without it the knob still slides. Safari's `switch` attribute adds the haptic tick on iPhone (Limited) |
 | Checkbox, radio | `<input>` | None | Native |
 | Field (label, hint, and error wrapper) | `<label>` | Optional | Static. `@abgin/ui/field` writes the error of a `field-validate` in your words, connects it to the control, and moves the focus to the first wrong field |

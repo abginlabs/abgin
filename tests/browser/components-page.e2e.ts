@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { pageErrors } from "./helpers.ts";
+import { chooseNext, pageErrors } from "./helpers.ts";
 
 const PAGE = "/apps/playground/dist/components.html";
 const names = (
@@ -204,7 +204,7 @@ test("the page works with the keyboard", async ({ page }) => {
   // Firefox makes the panel itself a tab stop while it scrolls.
   if (await page.locator("#controls").evaluate((el) => el === document.activeElement)) await page.keyboard.press("Tab");
   await expect(page.locator("#component")).toBeFocused();
-  await page.keyboard.press("ArrowDown");
+  await chooseNext(page);
   await expect(page.locator("#notes")).not.toBeEmpty();
   expect(await page.locator("#component").inputValue()).not.toBe("button");
 });

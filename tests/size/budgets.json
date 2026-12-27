@@ -718,8 +718,8 @@
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
-      "budget": 1900,
-      "accepted": 1813
+      "budget": 2900,
+      "accepted": 2837
     },
     "css-spinner": {
       "what": "One component's CSS: spinner (increment)",
@@ -810,6 +810,11 @@
       "what": "Glass rules of one component: drawer (increment)",
       "budget": 350,
       "accepted": 11
+    },
+    "css-glass-select": {
+      "what": "Glass rules of one component: select (increment)",
+      "budget": 100,
+      "accepted": 27
     },
     "css-glass-dropdown": {
       "what": "Glass rules of one component: dropdown (increment)",
@@ -903,8 +908,8 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 13100,
-      "accepted": 13043
+      "budget": 14050,
+      "accepted": 13997
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
@@ -918,8 +923,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 25050,
-      "accepted": 25006
+      "budget": 25750,
+      "accepted": 25677
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -943,8 +948,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 28650,
-      "accepted": 28601
+      "budget": 29300,
+      "accepted": 29260
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -973,8 +978,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 26200,
-      "accepted": 26177
+      "budget": 26900,
+      "accepted": 26848
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1098,13 +1103,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 25100,
-      "accepted": 25054
+      "budget": 25750,
+      "accepted": 25706
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 28750,
-      "accepted": 28692
+      "budget": 29350,
+      "accepted": 29288
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1173,8 +1178,8 @@
     },
     "style-neumorphism-fixed-core": {
       "what": "Style: Neumorphism, the core of its fixed build",
-      "budget": 2750,
-      "accepted": 2676
+      "budget": 2800,
+      "accepted": 2759
     },
     "style-neumorphism-largest-slice": {
       "what": "Style: Neumorphism, its largest component slice",
@@ -1223,18 +1228,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 28200,
-      "accepted": 28131
+      "budget": 28950,
+      "accepted": 28886
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 33700,
-      "accepted": 33610
+      "budget": 34550,
+      "accepted": 34459
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 36550,
-      "accepted": 36449
+      "budget": 37250,
+      "accepted": 37174
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

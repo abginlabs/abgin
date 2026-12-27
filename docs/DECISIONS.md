@@ -2062,6 +2062,20 @@ Deviations from D-33 and their reasons:
 - **The thin line is the default,** the choice of the maintainer on 2026-12-27, who tried it beside the grabber, the room
   between cards and the hidden line.
 
+### D-130 The browser's select, with a list in the look of the style (Accepted, 2026-12-27)
+
+- **The list is drawn with `appearance: base-select`, and no script.** The maintainer found the open list ugly on the page of
+  the styles. It was the browser's own, which a page can't style. A list built by a script would need its own keys, form
+  value and words for screen readers; here the browser keeps all of them. It opens in the top layer, so no card cuts it.
+- **Where a browser can't do it, its own list stays.** Firefox has no `base-select` yet. Phones and tablets keep the list of
+  the device on purpose, and forced colors keep the one of the system. Who needs the same list everywhere uses a combobox.
+- **An arrow key doesn't change the choice of a closed select there.** In Chrome it opens the list, in Safari's engine it does
+  nothing; Enter, Space and a letter work in both. That is how the browsers built it, and it is not changed back.
+- **The closed box looks as it did.** Its text stays on one line and ends with dots, which needs `-webkit-line-clamp`, because
+  the box holds more than its text now. Safari counts the open list as lines too, so it goes without the clamp while the
+  list is open.
+- **`select-list` gives the list to a select that keeps a look of its own,** in a sentence or an input group.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

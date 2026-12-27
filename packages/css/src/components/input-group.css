@@ -161,6 +161,9 @@
     padding-inline-end: calc(var(--ab-private-input-group-arrow) * 4 + var(--ab-private-input-group-at));
     cursor: pointer;
   }
+  .input-group select::picker-icon {
+    display: none;
+  }
   .input-group select.input-addon {
     --ab-private-input-group-at: var(--ab-private-input-group-pad);
   }

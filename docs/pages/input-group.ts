@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Input group",
   lead: "Puts icons, units, buttons and a counter inside a field.",
   tile: {
@@ -117,7 +117,7 @@ export const page: Page = {
   <input class="input-format" [[data-format="money" data-currency="EUR"]] value="1234.5" aria-label="Price" />
 </div>
 <div class="input input-group" dir="ltr">
-  <select class="input-addon" aria-label="Country code">
+  <select class="input-addon select-list" aria-label="Country code">
     <option [[data-mask="### ### ####"]]>+98</option>
     <option [[data-mask="## ## ## ## ##"]]>+33</option>
   </select>

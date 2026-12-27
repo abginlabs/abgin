@@ -104,3 +104,16 @@ export function pointsTo(target: Locator, pseudo = "::before"): Promise<number> 
     return (Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI) + 360) % 360;
   }, pseudo);
 }
+
+/**
+ * Chooses the next option of the focused select with the arrow key. Where the page draws the open list
+ * (docs/components/select.md), Enter opens it and chooses; elsewhere one press of the arrow key changes the choice.
+ */
+export async function chooseNext(page: Page): Promise<void> {
+  const drawn = await page.evaluate(
+    () => getComputedStyle(document.activeElement!).getPropertyValue("appearance") === "base-select",
+  );
+  if (drawn) await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowDown");
+  if (drawn) await page.keyboard.press("Enter");
+}

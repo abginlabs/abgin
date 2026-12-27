@@ -15,6 +15,34 @@ Use a native select when a user chooses from a predefined list.
 [Try it in the playground](../../examples/documentation/playground.html?component=select), with every color, size, and
 look, and its code for HTML, React, and Vue.
 
+### The list it opens
+
+The list is still the browser's own select, so forms, typing to search and screen readers work as people know them, and it
+needs no script. Its look depends on the browser:
+
+| Where | The list you see |
+|---|---|
+| Chrome and Edge 135, Safari 27, with a mouse | A panel in your style: rounded rows, a check at the chosen one, quiet headings over groups |
+| Firefox, and older browsers | The browser's own, in the colors of your theme |
+| A phone or a tablet | The one of the device, which is made for a finger |
+| High contrast (forced colors) | The one of the system |
+
+Where Abgin draws the list, Enter and Space open it, and in Chrome and Edge an arrow key too. The choice of a closed select
+no longer changes with an arrow key, as it does in the browser's own list on Windows and Linux. A press on the label opens the list as well.
+
+A long option wraps in the list, and ends with dots in the closed box. If you set `inline-size: auto`, the box is as wide as
+its present choice, not as its longest option.
+
+### Only the list
+
+Put `select-list` on a select that has a look of its own, such as one in a sentence or in an [input group](input-group.md).
+The closed box stays yours, and the list matches your style. Don't set `appearance` on it yourself, or the browser draws its
+own list again.
+
+```html
+<h1>I am making <select class="select-list" aria-label="What"><option>a music player</option><option>a bank</option></select></h1>
+```
+
 Try the [native select in the form example](../../examples/documentation/data-entry.html#select) to choose one option with the browser's built-in controls.
 
 ## Classes
@@ -24,6 +52,7 @@ Element: `<select>`. JavaScript: none.
 | Class | Meaning |
 |---|---|
 | `select` | Base class |
+| `select-list` | On a select without `select`: only the list it opens gets the look |
 | `select-primary`, `select-secondary`, `select-accent`, `select-neutral`, `select-info`, `select-success`, `select-warning`, `select-error` | Semantic color |
 | `select-xs`, `select-sm`, `select-md`, `select-lg`, `select-xl` | Size; `md` is the default |
 
@@ -38,8 +67,7 @@ the control or on anything around it. Use `multiple` or a `size` greater than on
 | Keyboard focus | A focus ring fades in |
 | Invalid | The border turns to the error color |
 | Disabled | Faded, nothing answers the pointer |
-
-The list that opens is the browser's own, and moves the way the system does.
+| The list opens | It grows a little and fades in, and fades out again. The browser's own list moves the way the system does |
 
 ## Customize it
 
@@ -56,6 +84,10 @@ The list that opens is the browser's own, and moves the way the system does.
 | `--ab-select-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
 | `--ab-select-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
 | `--ab-select-radius` | `--ab-radius-control` | The corners |
+| `--ab-select-inset` | 1.5 × `--ab-space` | The list: the room between its edge and its rows |
+| `--ab-select-list-size` | `24rem` | The list: how wide it gets at most. It is never narrower than its select |
+| `--ab-select-list-max` | `21rem` | The list: how tall it gets before it scrolls |
+| `--ab-select-list-radius` | `--ab-radius-container`, less where its words are close to the corner | The list: its corners |
 
 ## Style slots
 
@@ -75,19 +107,22 @@ such as Clay or Skeuo sets them to draw its own.
 
 ## Accessibility
 
-- Associate the native element with a visible label. The browser provides keyboard behavior and announcements.
+- Associate the native element with a visible label. The browser provides keyboard behavior and announcements, also where
+  Abgin draws the list.
+- Keep words in every option. A picture alone says nothing to a screen reader.
 - `disabled` and the invalid styles work as for an input. `readonly` applies to supported input types and textareas.
 
 ## Direction
 
-The closed control places its chevron at the inline end. The opened option list follows the browser’s native direction
-handling.
+The closed control places its chevron at the inline end. In the list the words start on the right and the check stands on
+the left. The browser's own list follows its own rules.
 
 ## Standard and glass
 
-The select has the `container` surface role and uses the same CSS in both appearances.
+The select has the `container` surface role and uses the same CSS in both appearances. The list it opens is an overlay: with
+glass it is frosted, also over another glass surface, because it opens above the page.
 
 ## Unsupported
 
-`soft`, `link`, and shape modifiers are unavailable. The opened option list uses theme colors where the browser permits
-styling.
+`soft`, `link`, and shape modifiers are unavailable. A list you can search, or that looks the same in Firefox, is a
+[combobox](combobox.md).

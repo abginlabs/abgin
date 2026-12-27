@@ -1,9 +1,9 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Select",
-  lead: "One choice from a list that opens, drawn by the device itself.",
+  lead: "One choice from a list that opens, in the look of your style.",
   tile: {
     also: "dropdown options",
     html: `<select class="select"><option>Shiraz</option></select>`,
@@ -58,6 +58,15 @@ export const page: Page = {
 </div>`,
     },
     {
+      title: "In a sentence",
+      note: "Only the list gets a look, the box stays yours.",
+      code: `<p>I am making <select class="[[select-list]]" aria-label="What are you making?">
+  <option>a music player</option>
+  <option>a bank</option>
+  <option>a calm journal</option>
+</select></p>`,
+    },
+    {
       title: "Disabled",
       columns: true,
       code: `<div class="field">
@@ -69,6 +78,7 @@ export const page: Page = {
     },
   ],
   classes: [
+    ["The list alone", "select-list"],
     ["Color", classesOf("select", colors)],
     ["Size", classesOf("select", sizes)],
   ],
@@ -86,13 +96,25 @@ export const page: Page = {
         ["--ab-select-font-size", "The size of the text"],
         ["--ab-select-radius", "The corners"],
         ["--ab-select-shadow", "Its depth"],
+        ["--ab-select-list-size", "How wide the list gets at most"],
+        ["--ab-select-list-max", "How tall the list gets before it scrolls"],
+        ["--ab-select-list-radius", "The corners of the list"],
+        ["--ab-select-inset", "The room around its rows"],
+      ],
+    },
+    {
+      title: "Browsers",
+      points: [
+        "Chrome and Edge from 135 and Safari 27 show the list in your style.",
+        "Firefox and older browsers show their own list, in the colors of your theme.",
+        "Phones and tablets keep the list of the device, because it is made for a finger.",
       ],
     },
     {
       title: "Accessibility",
       points: [
         "Give it a label people can see.",
-        "The list that opens is the one of the device, so it works with every keyboard and screen reader.",
+        "It is the browser's own select, so forms, typing to search and screen readers work without a script.",
         "For a long list people want to search, use a combobox around the same select.",
       ],
     },
