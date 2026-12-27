@@ -214,6 +214,26 @@ test.describe("toast", () => {
     expect(await page.locator(".toast-region").evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
   });
 
+  test("the page's own styles for its sections don't pull it out of the corner, however long the page is", async ({
+    page,
+  }) => {
+    const long = `<style>
+        section { position: relative; min-block-size: 200vh; margin: 40px; }
+        body > * { position: relative; }
+      </style><section></section><section id="long"></section>`;
+    await toasterPage(page, long);
+    await page.locator("#long").evaluate((el) => {
+      el.scrollIntoView({ block: "end" });
+    });
+    await show(page, { message: "Saved", duration: Infinity });
+    await expect(page.locator(".toast")).toHaveCount(1);
+    const r = await rect(page, ".toast");
+    const { width, height } = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    expect(height - r.bottom).toBeLessThan(40);
+    expect(height - r.bottom).toBeGreaterThan(0);
+    expect(width - r.right).toBeLessThan(40);
+  });
+
   test("a message in another language takes the direction of its own text", async ({ page }) => {
     await toasterPage(page, "", { max: 3 });
     await show(page, { message: "پرونده ذخیره شد", duration: Infinity });

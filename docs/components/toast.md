@@ -22,14 +22,14 @@ toaster.show({
 The toaster generates the DOM below. Applications can style these elements.
 
 ```html
-<section class="toast-region" popover="manual" aria-label="Notifications" data-placement="block-end end">
+<div class="toast-region" role="region" popover="manual" aria-label="Notifications" data-placement="block-end end">
   <div aria-live="polite">
     <div class="toast toast-success" dir="auto">
       <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
       <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
     </div>
   </div>
-</section>
+</div>
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=toast), with every color, size, and
@@ -127,7 +127,12 @@ next toast, or back to where it was.
 
 ## Responsive
 
-The region fits inside the viewport and accounts for safe areas. Only the toasts intercept pointer events.
+The region stays in its corner of the window, however far the page is scrolled and whatever the page's own styles say
+about its sections. It fits inside the viewport and accounts for safe areas. Only the toasts intercept pointer events.
+
+A page in a frame has the frame as its window. In a frame as tall as its content the corner can be out of sight, so let
+the page around it show the toasts: `createToaster(scope, { document: parent.document })`. That page then needs the
+toast's styles, and both have to come from the same address.
 
 ## Direction
 
