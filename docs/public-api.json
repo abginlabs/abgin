@@ -962,6 +962,10 @@
           "types": "./dist/knob.d.ts",
           "default": "./dist/knob.js"
         },
+        "./loader": {
+          "types": "./dist/loader.d.ts",
+          "default": "./dist/loader.js"
+        },
         "./menu": {
           "types": "./dist/menu.d.ts",
           "default": "./dist/menu.js"
@@ -1208,6 +1212,7 @@
           "ConfirmDetail",
           "CountdownEndDetail",
           "ExpandDetail",
+          "LoaderDetail",
           "OptionsDetail",
           "RefreshDetail",
           "RowsDetail",
@@ -1270,6 +1275,13 @@
           "KNOB_ATTRIBUTE",
           "KNOB_PROPERTY",
           "knob"
+        ],
+        "./loader": [
+          "LoaderDetail",
+          "loader",
+          "loaderClose",
+          "loaderOpen",
+          "loaderWait"
         ],
         "./menu": [
           "MENU_ITEMS",
@@ -2237,6 +2249,21 @@
       "list-trailing",
       "list-xl",
       "list-xs"
+    ],
+    "loader": [
+      "loader",
+      "loader-breathe",
+      "loader-doors",
+      "loader-draw",
+      "loader-fade",
+      "loader-fill",
+      "loader-inside",
+      "loader-iris",
+      "loader-percent",
+      "loader-stairs",
+      "loader-through",
+      "loader-tiles",
+      "loader-wave"
     ],
     "look-switch": [
       "look-switch",
@@ -3769,6 +3796,13 @@
     "--ab-list-row-height",
     "--ab-list-row-padding",
     "--ab-list-separator",
+    "--ab-loader-color",
+    "--ab-loader-content",
+    "--ab-loader-layer",
+    "--ab-loader-logo",
+    "--ab-loader-most",
+    "--ab-loader-time",
+    "--ab-loader-value",
     "--ab-look-switch-main",
     "--ab-look-switch-page",
     "--ab-material-adaptivity",

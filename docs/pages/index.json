@@ -281,6 +281,11 @@
       "hash": "15390bb10f5a088e",
       "first": "0.4.0"
     },
+    "loader": {
+      "since": "next",
+      "hash": "bf37f79191aee642",
+      "first": "next"
+    },
     "look-switch": {
       "since": "0.4.0",
       "hash": "c66a653057654762",

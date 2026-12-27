@@ -121,6 +121,7 @@ is `@abgin/css/components.json`.
 | [Input group](input-group.md) | `input-group`, with `input` | `@abgin/css/components/input-group.css`, `@abgin/styles/glass/input-group.css`, `@abgin/ui/input-group` for the buttons and the counter, and `@abgin/ui/input-rules` for password rules |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Page loader](loader.md) | `loader` | `@abgin/css/components/loader.css`, and `@abgin/ui/loader`, which opens it when the page is there |
 | [Look switcher](look-switch.md) | `look-switch` | `@abgin/css/components/look-switch.css`, with [chips](chip.md) and a [swap](swap.md), and `@abgin/styles/look` to switch |
 | [Mega menu](navbar-mega.md) | `navbar-mega` | `@abgin/css/components/navbar-mega.css`, in a [navbar](navbar.md) |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |

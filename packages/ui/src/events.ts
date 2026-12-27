@@ -14,6 +14,7 @@ import type { ColumnsDetail, RowsDetail } from "./data-table-parts.ts";
 import type { ExpandDetail, SelectDetail } from "./data-table.ts";
 import type { DockDetail } from "./dock.ts";
 import type { ValueDetail } from "./input-format.ts";
+import type { LoaderDetail } from "./loader.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
 import type { SheetDetail } from "./sheet.ts";
@@ -27,6 +28,7 @@ export type {
   ConfirmDetail,
   CountdownEndDetail,
   ExpandDetail,
+  LoaderDetail,
   OptionsDetail,
   RefreshDetail,
   RowsDetail,
@@ -52,6 +54,8 @@ export interface AbginEventMap {
   "abgin:dock": CustomEvent<DockDetail>;
   /** A row of a data table opened or closed its details. Sent on the table. */
   "abgin:expand": CustomEvent<ExpandDetail>;
+  /** A page loader starts to open, or covers the page again. Sent on the loader. */
+  "abgin:loader": CustomEvent<LoaderDetail>;
   /** A combobox wants options for what was typed. Sent on the combobox. */
   "abgin:options": CustomEvent<OptionsDetail>;
   /** A pull to refresh asks for new content. Sent on the refresh region. */

@@ -298,6 +298,7 @@ fail when a component has neither the classes nor a reason.
 | kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
+| loader | It has the color of the page; --ab-loader-color gives it another. | It is as large as the window, or as the box it stands in. |
 | mockup | It is a picture of a device: mockup-silver and mockup-material change what it is made of, and --ab-mockup-body takes any color. | It is as wide as its place, up to the real size of the device; --ab-mockup-size makes it smaller. |
 | look-switch | It shows the colors a visitor can choose, each in its own dot; its controls take their own colors. | Its chips, its button and its switch take their own sizes. |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -1083,6 +1084,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
 | Spinner kinds | `spinner-dots`, `spinner-bars`, `spinner-pulse`, `spinner-orbit`, `spinner-morph` | a `spinner` element | None | none | none | Implemented optional |
+| Page loader | `loader`, `loader-fade`, `loader-doors`, `loader-iris`, `loader-stairs`, `loader-wave`, `loader-tiles`, `loader-through`, `loader-inside`, `loader-breathe`, `loader-draw`, `loader-fill`, `loader-percent` | `<div role="status">`, first in the `<body>` | Optional (opens it when the page is there; without it a time does) | none | none | Implemented optional |
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |

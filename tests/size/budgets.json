@@ -241,6 +241,11 @@
       "budget": 2000,
       "accepted": 1918
     },
+    "js-loader": {
+      "what": "One behavior with its runtime: loader",
+      "budget": 3150,
+      "accepted": 3065
+    },
     "js-smooth-scroll": {
       "what": "One behavior with its runtime: smooth-scroll",
       "budget": 3900,
@@ -455,6 +460,11 @@
       "what": "Optional component CSS: back to top (increment)",
       "budget": 1800,
       "accepted": 1723
+    },
+    "css-loader": {
+      "what": "Optional component CSS: page loader (increment)",
+      "budget": 1600,
+      "accepted": 1510
     },
     "css-glass-command": {
       "what": "Optional glass rules: command palette (increment)",
@@ -973,8 +983,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 49400,
-      "accepted": 48525
+      "budget": 51000,
+      "accepted": 50348
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1153,8 +1163,8 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 5250,
-      "accepted": 5107
+      "budget": 5450,
+      "accepted": 5360
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
@@ -1163,18 +1173,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 27500,
-      "accepted": 27386
+      "budget": 27700,
+      "accepted": 27555
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 33000,
-      "accepted": 32907
+      "budget": 33150,
+      "accepted": 33021
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 35800,
-      "accepted": 35723
+      "budget": 36050,
+      "accepted": 35910
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

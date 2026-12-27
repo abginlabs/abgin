@@ -92,6 +92,7 @@ const OPTIONAL = [
   "kbd",
   "knob",
   "list",
+  "loader",
   "look-switch",
   "meter",
   "mockup",
@@ -708,6 +709,10 @@ describe("component stylesheets", () => {
           // How far the page is read, on the drawing alone, and whether the button is there, which changes twice.
           ...(name === "to-top"
             ? ["--ab-private-to-top-value", "--ab-private-to-top-percent", "--ab-to-top-after"]
+            : []),
+          // How much of the page has come, the same as a whole number for the counter, and the hole that opens.
+          ...(name === "loader"
+            ? ["--ab-loader-value", "--ab-private-loader-percent", "--ab-private-loader-hole"]
             : []),
           ...(name === "button" ? PART_TOKENS : []),
         ]),

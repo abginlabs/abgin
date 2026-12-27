@@ -96,6 +96,10 @@
       "types": "./dist/keyboard.d.ts",
       "default": "./dist/keyboard.js"
     },
+    "./loader": {
+      "types": "./dist/loader.d.ts",
+      "default": "./dist/loader.js"
+    },
     "./menu": {
       "types": "./dist/menu.d.ts",
       "default": "./dist/menu.js"
