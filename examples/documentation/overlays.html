@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
     <link rel="stylesheet" href="@abgin/css/components/fab.css" />
     <link rel="stylesheet" href="@abgin/css/components/fab-openings.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tour.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/tour.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -183,6 +185,26 @@
           </div>
           <p class="command-empty">No results</p>
         </dialog>
+      </section>
+
+      <section id="tour" aria-labelledby="tour-title">
+        <h2 id="tour-title">Get to know this page</h2>
+        <p>Three steps. The arrow keys move the tour, and Escape ends it.</p>
+        <button type="button" class="btn btn-primary" data-tour-start="around">Show me around</button>
+        <div class="tour" popover="manual" id="around">
+          <div data-tour-for="#drawer .example-row">
+            <h3>Read the review</h3>
+            <p>The notes and the filters open at the side, and the page stays where it is.</p>
+          </div>
+          <div data-tour-for="#context-menu .list">
+            <h3>Your files</h3>
+            <p>Right-click one to rename or share it.</p>
+          </div>
+          <div data-tour-for="#command .btn">
+            <h3>Find anything</h3>
+            <p>This button looks through all pages and actions.</p>
+          </div>
+        </div>
       </section>
 
       <section id="fab-openings" aria-labelledby="jump-title">

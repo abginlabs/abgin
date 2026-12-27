@@ -426,6 +426,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "smooth-scroll": ["smooth-scroll", "behavior"],
   dock: ["dock", "behavior"],
   "to-top": ["toTop", "behavior"],
+  tour: ["tour", "behavior", "position", "overlay", ...FOCUS],
   chart: ["chart", "behavior", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],

@@ -252,6 +252,10 @@
         "tooltip": {
           "anchor": "tooltip",
           "interaction": "enhanced"
+        },
+        "tour": {
+          "anchor": "tour",
+          "interaction": "enhanced"
         }
       }
     },

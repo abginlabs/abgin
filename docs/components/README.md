@@ -147,6 +147,7 @@ is `@abgin/css/components.json`.
 | [Tile](tile.md) | `tile`, `tile-group` | `@abgin/css/components/tile.css` |
 | [Knob](knob.md) | `knob` | `@abgin/css/components/knob.css`, and `@abgin/ui/knob` to draw the dial and turn it |
 | [Timeline](timeline.md) | `timeline` | `@abgin/css/components/timeline.css` |
+| [Tour](tour.md) | `tour`, with `button` | `@abgin/css/components/tour.css`, `@abgin/styles/glass/tour.css`, and `@abgin/ui/tour`, which moves the light |
 | [Tree view](tree.md) | `tree` | `@abgin/css/components/tree.css`, and `@abgin/ui/tree` for the arrow keys |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/styles/glass/sheet.css`, and `@abgin/ui/sheet` |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/styles/glass/tabbar.css`, and `@abgin/ui/tabbar` |

@@ -256,6 +256,10 @@
       "types": "./dist/tooltip.d.ts",
       "default": "./dist/tooltip.js"
     },
+    "./tour": {
+      "types": "./dist/tour.d.ts",
+      "default": "./dist/tour.js"
+    },
     "./tree": {
       "types": "./dist/tree.d.ts",
       "default": "./dist/tree.js"

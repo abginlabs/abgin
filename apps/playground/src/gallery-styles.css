@@ -64,6 +64,7 @@
 @import "@abgin/css/components/swipe.css";
 @import "@abgin/css/components/tile.css";
 @import "@abgin/css/components/timeline.css";
+@import "@abgin/css/components/tour.css";
 @import "@abgin/css/components/tree.css";
 @import "@abgin/css/components/tabbar.css";
 @import "@abgin/styles/glass/appbar.css";
@@ -79,6 +80,7 @@
 @import "@abgin/styles/glass/sidebar.css";
 @import "@abgin/styles/glass/stepper.css";
 @import "@abgin/styles/glass/tabbar.css";
+@import "@abgin/styles/glass/tour.css";
 @import "@abgin/styles/glass/tree.css";
 @import "@abgin/styles/glass/input-group.css";
 @import "@abgin/styles/glass/knob.css";

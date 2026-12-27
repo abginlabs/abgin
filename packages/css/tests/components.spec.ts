@@ -121,6 +121,7 @@ const OPTIONAL = [
   "tile",
   "timeline",
   "to-top",
+  "tour",
   "tree",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
@@ -264,6 +265,7 @@ describe("the component registry (D-88)", () => {
       "toggle",
       "toolbar",
       "tooltip",
+      "tour",
       "tree",
     ]);
     for (const c of components)
@@ -385,6 +387,7 @@ describe("the component registry (D-88)", () => {
       ["tabbar", ["indicator"]],
       ["to-top", ["button"]],
       ["toast", ["button"]],
+      ["tour", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);
   });

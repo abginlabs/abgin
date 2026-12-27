@@ -661,6 +661,11 @@
       "hash": "793f079ffb0a2baf",
       "first": "0.4.0"
     },
+    "tour": {
+      "since": "next",
+      "hash": "b4dfbcb3b67a4991",
+      "first": "next"
+    },
     "tree": {
       "since": "0.4.0",
       "hash": "f9d05528d6565a9b",

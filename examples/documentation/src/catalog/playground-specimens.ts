@@ -2013,6 +2013,32 @@ ${SCROLL}`,
   </div>
 </fieldset>`,
   },
+  tour: {
+    height: 340,
+    layout: "fill",
+    options: ["liquid", "iris", "comet", "fade", "blur", "gray", "clear", "dots", "line"],
+    hint: "Press Show me around. Then choose another light and press it again.",
+    html: `<div class="card">
+  <div class="card-body">
+    <h3 class="card-title" id="kiln">The kiln: 1,040 °C</h3>
+    <p>Two more hours, then it cools until the morning.</p>
+    <div class="card-actions">
+      <button type="button" class="btn btn-primary" data-tour-start="welcome">Show me around</button>
+      <button type="button" class="btn" id="log">Open the log</button>
+    </div>
+  </div>
+</div>
+<div class="tour" popover="manual" id="welcome">
+  <div data-tour-for="#kiln">
+    <h3>See how hot it is</h3>
+    <p>It tells the temperature every ten minutes.</p>
+  </div>
+  <div data-tour-for="#log" data-tour-next="click">
+    <h3>Now you: open the log</h3>
+    <p>Every firing stands there, with its time.</p>
+  </div>
+</div>`,
+  },
   popover: {
     height: 300,
     html: `<button type="button" class="btn" popovertarget="share">Share</button>
