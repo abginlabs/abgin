@@ -12,6 +12,7 @@ export const release: Release = {
     ["button spinner", "A busy button keeps its width: the spinner stands in the middle, in place of the label."],
     ["list widget-list", "Rows keep their layout beside Tailwind, which has a `list-item` of its own."],
     ["toast", "It stays in the corner of the window, whatever a page says about its sections."],
+    ["range", "The soft shadow of its handle is whole, and the filled part starts round."],
     ["move-windows", "A list inside a window can be sorted by dragging again."],
   ],
   renamed: [["list-item", "list-row"]],

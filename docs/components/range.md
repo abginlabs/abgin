@@ -72,6 +72,7 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-fill` | the color | The filled part of the track |
 | `--ab-range-track` | a soft gray from the text color | The empty part of the track |
 | `--ab-range-track-size` | 30% of the thumb | How thick the track is |
+| `--ab-range-fill-size` | as thick as the track | How thick the filled part is |
 | `--ab-range-thumb` | base 100 | The fill of the thumb |
 | `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
 | `--ab-range-target` | `24px`, `44px` for a finger | The height that reacts to a press |
@@ -87,6 +88,7 @@ such as Clay or Skeuo sets them to draw its own.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-range-face` | Unset | The range: its painted face |
+| `--ab-range-fill-face` | Unset | The filled part where the track draws it: the color stops from its middle to its edge |
 | `--ab-range-progress-depth`, `--ab-range-progress-face` | Unset | The progress: its shadow and painted face |
 | `--ab-range-thumb-depth`, `--ab-range-thumb-face`, `--ab-range-thumb-fill`, `--ab-range-thumb-filter`, `--ab-range-thumb-inline-size`, `--ab-range-thumb-radius`, `--ab-range-thumb-scale` | Unset | The thumb: its shadow, painted face, fill color, filter, width, corners and scale |
 | `--ab-range-track-depth` | Unset | The track: its shadow |
@@ -125,8 +127,8 @@ Variants, shapes, and tick marks.
 
 ## Limits
 
-The fill uses Firefox’s native range progress pseudo-element. In browsers with the WebKit range styling hooks, the thumb
-draws the fill. Genuine Safari verification remains open. The fill’s start is square in those browsers: CSS cannot know
-the value, and any fixed rounding of the start would also cut into the thumb when it sits there. Firefox rounds it. A
+Firefox has a part of its own for the filled part. In Chrome and Edge 116 and Safari 26, and later ones, the track draws
+it: a view timeline tells the track where the thumb is, with no script. An older Chrome or Safari lets the thumb draw it.
+There the start of the fill is square, and a style's soft shadow around the thumb is cut at the edges of the range. A
 vertical range needs a browser with vertical form controls (Chrome 124, Safari 17.4, Firefox 120); an older one shows it
 lying down.

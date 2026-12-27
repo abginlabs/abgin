@@ -711,6 +711,8 @@ describe("component stylesheets", () => {
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
           // Without its script, an icon of a dock grows as a number moves; it does not inherit.
           ...(name === "dock" ? ["--ab-private-dock-near"] : []),
+          // Where the browser's view timelines say the thumb is, and from which end; they do not inherit.
+          ...(name === "range" ? ["--ab-private-range-share", "--ab-private-range-turned"] : []),
           // One pixel of the device as it is drawn. A length, so the scale can be worked out from it.
           ...(name === "mockup" ? ["--ab-private-mockup-px"] : []),
           ...(name === "meter" ? ["--ab-meter-value"] : []),

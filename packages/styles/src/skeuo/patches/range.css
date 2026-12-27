@@ -7,7 +7,7 @@
     --sk-tone: var(--ab-range-fill);
     --sk-cap-long: calc(var(--ab-range-size) * 1.45);
     --sk-cap-short: calc(var(--ab-range-size) * 0.72);
-    --sk-fill: max(2px, calc(var(--ab-range-track-size) * 0.4));
+    --ab-range-fill-size: max(2px, calc(var(--ab-range-track-size) * 0.4));
     --sk-tick: light-dark(oklch(55% 0.015 265 / 0.55), oklch(85% 0.01 275 / 0.35));
     --ab-range-track: var(--sk-groove);
     --ab-range-thumb: var(--sk-metal-mid);
@@ -32,12 +32,26 @@
     --ab-range-track-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .range::-moz-range-progress {
-    block-size: var(--sk-fill);
+    block-size: var(--ab-range-fill-size);
     --ab-range-progress-depth: 0 0 6px color-mix(in oklab, var(--sk-tone) 80%, transparent);
   }
 
-  /* The cap. In Chromium the thumb also paints the line behind it (its border image), so the line takes the thin
-     height here, and the glow round both comes from one drop shadow. */
+  /* The track paints the line of light with its glow, which reaches a little over the edges of the groove. */
+  @supports (timeline-scope: --a) {
+    [data-style="skeuo"] .range::-webkit-slider-runnable-track {
+      --sk-glow: calc(var(--ab-range-size) * 0.3);
+      --ab-range-fill-size: calc(var(--ab-range-track-size) + var(--sk-glow) * 2);
+      --ab-range-fill-face:
+        var(--sk-tone) 13%, color-mix(in oklab, var(--sk-tone) 50%, transparent) 16%,
+        color-mix(in oklab, var(--sk-tone) 14%, transparent) 50%, transparent;
+      border-image-outset: var(--sk-glow) 0;
+    }
+    [data-style="skeuo"] .range-vertical::-webkit-slider-runnable-track {
+      border-image-outset: 0 var(--sk-glow);
+    }
+  }
+
+  /* The cap. */
   [data-style="skeuo"] .range::-webkit-slider-thumb {
     --ab-range-thumb-inline-size: var(--sk-cap-short);
     block-size: var(--sk-cap-long);
@@ -58,8 +72,6 @@
         transparent calc(50% + 3px)
       ),
       var(--sk-sheen), var(--sk-metal);
-    border-image: linear-gradient(calc(90deg * var(--ab-direction-sign)), var(--sk-tone) 50%, transparent 0) 0 1 /
-      calc(50% - var(--sk-fill) / 2) 100vw / 0 100vw;
     --ab-range-thumb-depth:
       inset 0 1px 0 var(--sk-metal-lit), inset 0 -1px 0 oklch(0% 0 0 / 0.15), 0 0 0 1px var(--sk-edge);
     --ab-range-thumb-filter: drop-shadow(0 0 3px color-mix(in oklab, var(--sk-tone) 55%, transparent))
@@ -93,10 +105,6 @@
       calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32)
         calc(100% - var(--sk-cap-short) / 2 + 0.5px);
     background-repeat: repeat-y;
-  }
-  [data-style="skeuo"] .range-vertical::-webkit-slider-thumb {
-    border-image: linear-gradient(0deg, var(--sk-tone) 50%, transparent 0) 1 0 / 100vw calc(50% - var(--sk-fill) / 2) /
-      100vw 0;
   }
 
   /* Held, the cap is gripped: a touch darker, never bigger. */
