@@ -1,5 +1,5 @@
-// Knob (docs/components/knob.md): a range input that @abgin/ui/knob turns into a dial. Without the script it is a plain
-// slider; with it the needle follows the value through 270 degrees, a drag up or right turns it up, the wheel turns it
+// Knob (docs/components/knob.md): a range input drawn as a dial from the first paint, and a plain slider where scripts are
+// off. With @abgin/ui/knob the needle follows the value through 270 degrees, a drag up or right turns it up, the wheel turns it
 // only while it has the focus, and the keyboard and what a screen reader hears stay the range input's own.
 
 import { expect, test, type Page } from "@playwright/test";
@@ -26,22 +26,41 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-test("without the script it is a plain slider; with it, a dial whose needle shows the value", async ({ page }) => {
+test("it is a dial of the same size before its script, and the needle shows the value then or once it runs", async ({
+  page,
+}) => {
   const errors = pageErrors(page);
   await open(page, SHEETS, KNOB());
-  const plain = await page.locator("#i").evaluate((el) => getComputedStyle(el).appearance);
-  expect(plain).not.toBe("none");
+  const knob = page.locator("#k");
+  const look = (): Promise<string> =>
+    knob.evaluate((el) => {
+      const { width, height } = el.getBoundingClientRect();
+      return [width, height, getComputedStyle(el.querySelector("input")!).appearance].join(" ");
+    });
+  const before = await look();
+  expect(before).toContain("none");
+  // The page says the value itself, so nothing waits for the script.
+  await knob.evaluate((el) => {
+    el.style.setProperty("--ab-knob-value", "0.4");
+  });
+  const arc = (): Promise<string> => knob.evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
+  const drawn = await arc();
+  expect(drawn).toContain("conic-gradient");
   await mount(page);
-  await expect(page.locator("#k")).toHaveAttribute("data-abgin-knob", "dial");
-  expect(await page.locator("#i").evaluate((el) => getComputedStyle(el).appearance)).toBe("none");
+  await expect(knob).toHaveAttribute("data-abgin-knob", "dial");
+  expect(await look()).toBe(before);
+  expect(await arc()).toBe(drawn);
   expect(await needle(page)).toBeCloseTo(0.4, 3);
-  // The cap is round and the arc is drawn around it.
-  const cap = await page.locator("#i").boundingBox();
-  expect(cap && Math.abs(cap.width - cap.height)).toBeLessThan(1);
-  expect(await page.locator("#k").evaluate((el) => getComputedStyle(el, "::before").backgroundImage)).toContain(
-    "conic-gradient",
-  );
   expect(errors).toEqual([]);
+});
+
+test.describe("where scripts are off", () => {
+  test.use({ javaScriptEnabled: false });
+  test("it is a plain slider", async ({ page }) => {
+    await page.goto("/tests/browser/fixtures/blank.html");
+    await page.setContent(SHEETS.map((href) => `<link rel="stylesheet" href="${href}">`).join("") + KNOB());
+    expect(await page.locator("#i").evaluate((el) => getComputedStyle(el).appearance)).not.toBe("none");
+  });
 });
 
 test("the keyboard is the range input's: arrows step, Home and End go to the ends", async ({ page }) => {
@@ -101,7 +120,7 @@ test("the wheel turns it only while it has the focus, so scrolling past it never
   expect(await value(page)).toBe("40");
 });
 
-test("disabled, a drag changes nothing; unmounted, it is a plain slider again", async ({ page }) => {
+test("disabled, a drag changes nothing; unmounted, the page is as it was", async ({ page }) => {
   await open(page, SHEETS, KNOB("disabled"));
   await mount(page);
   const box = await page.locator("#k").boundingBox();

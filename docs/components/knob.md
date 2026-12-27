@@ -6,11 +6,12 @@ people set once and read at a glance, a range is plainer.
 
 **Any screen.** A knob is turned by dragging up and down, so it works with a finger as with a mouse.
 
-**Works without JavaScript.** The knob is a range input in a wrapper. Without `@abgin/ui/knob` it is a plain slider
-that works with the mouse, touch and the keyboard. With it, it becomes a dial.
+**A dial from the first moment.** The stylesheet draws the dial, so the page never shows a slider first, and nothing
+moves when the script arrives. `@abgin/ui/knob` turns it. In a browser with scripts switched off the knob is a plain
+slider that works with the mouse, touch and the keyboard.
 
 ```html
-<div class="knob">
+<div class="knob" style="--ab-knob-value: 0.4">
   <input class="knob-input" type="range" min="0" max="100" value="40" aria-label="Gain" />
   <span class="knob-value" aria-hidden="true">40</span>
   <span class="knob-label" aria-hidden="true">Gain</span>
@@ -24,11 +25,15 @@ for (const element of document.querySelectorAll(".knob")) knob.mount(element);
 // or let @abgin/ui/auto mount every knob, now and later
 ```
 
+Write `--ab-knob-value` in your HTML, as above, and the needle and the arc are right before the script has loaded. It is
+the part of the way from `min` to `max`: `(value - min) / (max - min)`. Leave it out and the dial waits with an empty
+arc and no needle until the script reads the input. From then on the script keeps it up to date.
+
 [Try it in the playground](../../examples/documentation/playground.html?component=knob), with every color and size.
 
 ## Classes
 
-Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript: optional, `@abgin/ui/knob`.
+Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript: `@abgin/ui/knob` turns it.
 
 | Class | Meaning |
 |---|---|
@@ -75,7 +80,7 @@ A drag fires `input` as it goes and one `change` when you let go, as a slider do
 | `--ab-knob-cap`, `--ab-knob-cap-shadow` | the surface and the first elevation | The cap you turn |
 | `--ab-knob-needle`, `--ab-knob-needle-width` | the text color of the knob | The needle on the cap, and its width |
 | `--ab-knob-needle-from`, `--ab-knob-needle-length` | 12% and 26% of the cap | Where the needle starts from the centre, and how long it is |
-| `--ab-knob-value` | set by the script | How far it is turned, 0 to 1. Set it yourself only to show a knob nobody turns |
+| `--ab-knob-value` | set by the script | How far it is turned, 0 to 1. Set it in your HTML, so it is right before the script has loaded |
 
 The script sets `--ab-knob-value` and `data-abgin-knob` on the wrapper. Design languages draw their own dial
 from those: a machined knob in Skeuo, a puffy ball in Clay, a lens in Glass.
@@ -110,7 +115,7 @@ such as Clay or Skeuo sets them to draw its own.
 ## Direction
 
 Clockwise is always more, in right-to-left pages too, as on any physical knob, and so is a drag up or to the right.
-Before the script runs, the slider follows the page's direction, as a range does.
+Where scripts are off, the slider follows the page's direction, as a range does.
 
 ## Standard and glass
 

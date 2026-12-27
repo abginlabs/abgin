@@ -1640,7 +1640,10 @@ ${SCROLL}`,
     <span class="knob-label" aria-hidden="true">Mix</span>
   </div>
 </div>`,
-    css: `[aria-label="Mixer"] { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
+    css: `[aria-label="Mixer"] { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }
+/* Where each knob points before the script has loaded, from 0 to 1. */
+[aria-label="Mixer"] > :first-child { --ab-knob-value: 0.4; }
+[aria-label="Mixer"] > :last-child { --ab-knob-value: 0.75; }`,
     states: { disabled: disabled("input") },
   },
   "look-switch": {

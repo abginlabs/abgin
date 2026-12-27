@@ -1,14 +1,12 @@
 /* Knob: <div class="knob"> around an <input class="knob-input" type="range">, with an optional <span class="knob-value">
-   and <span class="knob-label">. Without @abgin/ui/knob it is a plain slider, usable as it is. With it the wrapper gets
-   data-abgin-knob and --ab-knob-value (0 to 1), and this draws a dial: the input is the cap, its thumb carries the
-   needle and turns from -135 degrees (min) to +135 degrees (max), and the wrapper's ::before is the arc of the value.
+   and <span class="knob-label">. It is a dial from the first paint: the input is the cap, its thumb carries the needle and
+   turns from -135 degrees (min) to +135 degrees (max), and the wrapper's ::before is the arc of the value. --ab-knob-value
+   (0 to 1) says where it points: @abgin/ui/knob writes it, or the page does in its HTML, so it is right before the script
+   has loaded. Until then a knob without it shows an empty arc and no needle. Where scripts are off it is a plain slider.
    Clockwise is more in both directions of writing, as on any physical knob. Keyboard, value, and what a screen reader
    hears are the range input's own. */
 
 @layer abgin.components {
-  .knob[data-abgin-knob]::before {
-    box-shadow: var(--ab-knob-before-depth, revert-layer);
-  }
   .knob {
     --ab-knob-color: var(--ab-color-primary);
     --ab-private-knob-vivid: initial;
@@ -31,9 +29,11 @@
     --ab-knob-needle-from: 12%;
     --ab-knob-needle-length: 26%;
     --ab-private-knob-cap: calc(var(--ab-knob-size) - 2 * (var(--ab-knob-arc) + var(--ab-knob-gap)));
-    /* Before the script runs it is a slider, at least this long. */
+    /* Where scripts are off it is a slider, at least this long. */
     --ab-private-knob-slider: 8rem;
-    --ab-private-knob-turn: calc(-135deg + 270deg * var(--ab-knob-value, 0.5));
+    --ab-knob-value: initial;
+    /* Invalid without a value, and so is the needle that uses it: then the cap has none. */
+    --ab-private-knob-turn: calc(-135deg + 270deg * var(--ab-knob-value));
 
     display: inline-grid;
     justify-items: center;
@@ -72,113 +72,6 @@
     text-shadow: var(--ab-knob-label-ink-shadow, revert-layer);
   }
 
-  /* The dial, once the script runs. */
-  .knob[data-abgin-knob] {
-    position: relative;
-    cursor: ns-resize;
-    touch-action: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  /* The arc: the value in the color, the rest of the 270 degrees in the track. */
-  .knob[data-abgin-knob]::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    inline-size: var(--ab-knob-size);
-    block-size: var(--ab-knob-size);
-    margin-inline: auto;
-    border-radius: var(--ab-radius-pill);
-    background: conic-gradient(
-      from 225deg,
-      var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0.5)),
-      var(--ab-knob-track) 0 270deg,
-      transparent 0
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - var(--ab-knob-arc) - var(--ab-border-width) / 2),
-      oklch(0% 0 0) calc(100% - var(--ab-knob-arc))
-    );
-    pointer-events: none;
-  }
-
-  /* The cap: the input itself, round. It takes no pointer: the wrapper turns it, so the browser does not slide it. */
-  .knob[data-abgin-knob] .knob-input {
-    appearance: none;
-    box-sizing: border-box;
-    inline-size: var(--ab-private-knob-cap);
-    block-size: var(--ab-private-knob-cap);
-    margin: calc(var(--ab-knob-arc) + var(--ab-knob-gap));
-    padding: 0;
-    border: 0;
-    border-radius: var(--ab-radius-pill);
-    background: var(--ab-knob-cap);
-    background-color: var(--ab-knob-input-fill, var(--ab-knob-cap));
-    --ab-knob-input-motion: initial; /* a style's motion for it (the Look Contract) */
-    --ab-private-knob-input-motion: var(--ab-knob-input-motion);
-
-    background-image: var(--ab-knob-input-face, none);
-    box-shadow: var(
-      --ab-knob-input-depth,
-      var(--ab-knob-cap-shadow),
-      inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent)
-    );
-    scale: var(--ab-knob-input-scale, none);
-    transition: var(
-      --ab-private-knob-input-motion,
-      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
-    );
-    pointer-events: none;
-  }
-  .knob[data-abgin-knob] .knob-input::-webkit-slider-runnable-track {
-    block-size: 100%;
-    border: 0;
-    background: none;
-  }
-  .knob[data-abgin-knob] .knob-input::-moz-range-track {
-    block-size: 100%;
-    border: 0;
-    background: none;
-  }
-  .knob[data-abgin-knob] .knob-input::-moz-range-progress {
-    background: none;
-  }
-  /* The thumb is as wide as the track, so the browser never moves it; it carries the needle and turns. */
-  .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
-    appearance: none;
-    inline-size: var(--ab-private-knob-cap);
-    block-size: var(--ab-private-knob-cap);
-    border: 0;
-    border-radius: var(--ab-knob-thumb-radius, var(--ab-radius-pill));
-    background: linear-gradient(var(--ab-knob-needle), var(--ab-knob-needle)) 50%
-      calc(50% - var(--ab-knob-needle-from) - var(--ab-knob-needle-length) / 2) / var(--ab-knob-needle-width)
-      var(--ab-knob-needle-length) no-repeat;
-    box-shadow: none;
-    rotate: var(--ab-private-knob-turn);
-  }
-  .knob[data-abgin-knob] .knob-input::-moz-range-thumb {
-    box-sizing: border-box;
-    inline-size: var(--ab-private-knob-cap);
-    block-size: var(--ab-private-knob-cap);
-    border: 0;
-    border-radius: var(--ab-radius-pill);
-    background: linear-gradient(var(--ab-knob-needle), var(--ab-knob-needle)) 50%
-      calc(50% - var(--ab-knob-needle-from) - var(--ab-knob-needle-length) / 2) / var(--ab-knob-needle-width)
-      var(--ab-knob-needle-length) no-repeat;
-    rotate: var(--ab-private-knob-turn);
-  }
-  /* The focus ring sits in the gap between the cap and the arc. */
-  .knob[data-abgin-knob] .knob-input:focus-visible {
-    outline-offset: calc(var(--ab-knob-gap) * 0.3);
-    box-shadow: var(--ab-knob-input-depth, var(--ab-knob-cap-shadow));
-  }
-  .knob[data-abgin-knob]:has(.knob-input:disabled, .knob-input[aria-disabled="true"]) {
-    opacity: var(--ab-state-disabled-opacity);
-    cursor: not-allowed;
-  }
-
   /* @colors */
 
   /* The smallest is still a 44 px target, the least a finger can hit. */
@@ -198,22 +91,129 @@
     --ab-knob-size: 9rem;
   }
 
-  @media (forced-colors: active) {
-    .knob[data-abgin-knob]::before {
+  /* The dial. */
+  @media not (scripting: none) {
+    .knob {
+      position: relative;
+      cursor: ns-resize;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* The arc: the value in the color, the rest of the 270 degrees in the track. */
+    .knob::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: var(--ab-knob-size);
+      block-size: var(--ab-knob-size);
+      margin-inline: auto;
+      border-radius: var(--ab-radius-pill);
       background: conic-gradient(
         from 225deg,
-        Highlight 0 calc(270deg * var(--ab-knob-value, 0.5)),
-        GrayText 0 270deg,
+        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0)),
+        var(--ab-knob-track) 0 270deg,
         transparent 0
       );
-      forced-color-adjust: none;
+      mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--ab-knob-arc) - var(--ab-border-width) / 2),
+        oklch(0% 0 0) calc(100% - var(--ab-knob-arc))
+      );
+      box-shadow: var(--ab-knob-before-depth, revert-layer);
+      pointer-events: none;
     }
-    .knob[data-abgin-knob] .knob-input {
-      border: var(--ab-border-width) solid CanvasText;
-    }
-  }
 
-  .knob-input::-webkit-slider-thumb {
-    filter: var(--ab-knob-thumb-filter, none);
+    /* The cap: the input itself, round. It takes no pointer: the wrapper turns it, so the browser does not slide it. */
+    .knob .knob-input {
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: var(--ab-private-knob-cap);
+      block-size: var(--ab-private-knob-cap);
+      margin: calc(var(--ab-knob-arc) + var(--ab-knob-gap));
+      padding: 0;
+      border: 0;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-knob-cap);
+      background-color: var(--ab-knob-input-fill, var(--ab-knob-cap));
+      --ab-knob-input-motion: initial; /* a style's motion for it (the Look Contract) */
+      --ab-private-knob-input-motion: var(--ab-knob-input-motion);
+
+      background-image: var(--ab-knob-input-face, none);
+      box-shadow: var(
+        --ab-knob-input-depth,
+        var(--ab-knob-cap-shadow),
+        inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent)
+      );
+      scale: var(--ab-knob-input-scale, none);
+      transition: var(
+        --ab-private-knob-input-motion,
+        scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+      );
+      pointer-events: none;
+    }
+    .knob .knob-input::-webkit-slider-runnable-track {
+      block-size: 100%;
+      border: 0;
+      background: none;
+    }
+    .knob .knob-input::-moz-range-track {
+      block-size: 100%;
+      border: 0;
+      background: none;
+    }
+    .knob .knob-input::-moz-range-progress {
+      background: none;
+    }
+    /* The thumb is as wide as the track, so the browser never moves it; it carries the needle and turns. */
+    .knob .knob-input::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: var(--ab-private-knob-cap);
+      block-size: var(--ab-private-knob-cap);
+      border: 0;
+      border-radius: var(--ab-knob-thumb-radius, var(--ab-radius-pill));
+      background: linear-gradient(var(--ab-private-knob-turn), var(--ab-knob-needle), var(--ab-knob-needle)) 50%
+        calc(50% - var(--ab-knob-needle-from) - var(--ab-knob-needle-length) / 2) / var(--ab-knob-needle-width)
+        var(--ab-knob-needle-length) no-repeat;
+      box-shadow: none;
+      filter: var(--ab-knob-thumb-filter, none);
+      rotate: var(--ab-private-knob-turn);
+    }
+    .knob .knob-input::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: var(--ab-private-knob-cap);
+      block-size: var(--ab-private-knob-cap);
+      border: 0;
+      border-radius: var(--ab-radius-pill);
+      background: linear-gradient(var(--ab-private-knob-turn), var(--ab-knob-needle), var(--ab-knob-needle)) 50%
+        calc(50% - var(--ab-knob-needle-from) - var(--ab-knob-needle-length) / 2) / var(--ab-knob-needle-width)
+        var(--ab-knob-needle-length) no-repeat;
+      rotate: var(--ab-private-knob-turn);
+    }
+    /* The focus ring sits in the gap between the cap and the arc. */
+    .knob .knob-input:focus-visible {
+      outline-offset: calc(var(--ab-knob-gap) * 0.3);
+      box-shadow: var(--ab-knob-input-depth, var(--ab-knob-cap-shadow));
+    }
+    .knob:has(.knob-input:disabled, .knob-input[aria-disabled="true"]) {
+      opacity: var(--ab-state-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      .knob::before {
+        background: conic-gradient(
+          from 225deg,
+          Highlight 0 calc(270deg * var(--ab-knob-value, 0)),
+          GrayText 0 270deg,
+          transparent 0
+        );
+        forced-color-adjust: none;
+      }
+      .knob .knob-input {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+    }
   }
 }

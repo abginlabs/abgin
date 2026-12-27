@@ -1,6 +1,6 @@
 // Knob: `<div class="knob">` around an `<input class="knob-input" type="range">`, with an optional `.knob-value` and
-// `.knob-label`. Without this script it is a plain slider. With it, the stylesheet draws a dial: the input becomes the cap,
-// turned through 270 degrees from -135 (min) to +135 (max), and the wrapper draws the arc of the value. Clockwise is more,
+// `.knob-label`. The stylesheet draws the dial from the first paint (a plain slider where scripts are off): the input is the
+// cap, turned through 270 degrees from -135 (min) to +135 (max), and the wrapper draws the arc of the value. Clockwise is more,
 // in both directions of writing. The range input stays the source of truth: the keyboard, the value, and what a screen
 // reader hears are its own. This passes the value on as `--ab-knob-value` from 0 to 1 on the wrapper, on a spring, and lets
 // you turn the knob by dragging up or down (or right or left), finer while you hold Shift, and with the mouse wheel while
@@ -13,9 +13,12 @@ import { animate, createSpring, motionScale, readSpring } from "@abgin/core/moti
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { fractionOf, turnTo } from "./fraction.ts";
 
-/** Marks a mounted knob, `dial`, and `dial dragging` while you turn it. The stylesheet draws the dial only then. */
+/** Marks a mounted knob, `dial`, and `dial dragging` while you turn it. */
 export const KNOB_ATTRIBUTE = "data-abgin-knob";
-/** The custom property that holds where the needle points, from 0 (min) to 1 (max). */
+/**
+ * The custom property that holds where the needle points, from 0 (min) to 1 (max). A page can write it in its HTML too, so
+ * the needle is right before this script has loaded.
+ */
 export const KNOB_PROPERTY = "--ab-knob-value";
 
 /** CSS px of pointer travel for the whole range, and with Shift held. */
@@ -45,6 +48,7 @@ export const knob: Behavior = /* @__PURE__ */ defineBehavior({
     if (!input) return;
     const shown = element.querySelector<HTMLElement>(`.${prefix}knob-value`);
     const shownBefore = shown?.textContent ?? null;
+    const valueBefore = element.style.getPropertyValue(KNOB_PROPERTY);
 
     const needle = createSpring({ value: fractionOf(input) });
     let stop: (() => void) | null = null;
@@ -179,7 +183,7 @@ export const knob: Behavior = /* @__PURE__ */ defineBehavior({
       observer.disconnect();
       press = null;
       element.removeAttribute(KNOB_ATTRIBUTE);
-      element.style.removeProperty(KNOB_PROPERTY);
+      element.style.setProperty(KNOB_PROPERTY, valueBefore);
       if (element.getAttribute("style") === "") element.removeAttribute("style");
       if (shown && shownBefore !== null) shown.textContent = shownBefore;
     });
