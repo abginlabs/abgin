@@ -1031,6 +1031,10 @@
           "types": "./dist/sortable.d.ts",
           "default": "./dist/sortable.js"
         },
+        "./split": {
+          "types": "./dist/split.d.ts",
+          "default": "./dist/split.js"
+        },
         "./status": {
           "types": "./dist/status.d.ts",
           "default": "./dist/status.js"
@@ -1234,6 +1238,7 @@
           "SheetDetail",
           "SidebarToggleDetail",
           "SortDetail",
+          "SplitDetail",
           "TabSelectDetail",
           "TabbarDetail",
           "ThemeDetail",
@@ -1403,6 +1408,13 @@
           "reorder",
           "sortTo",
           "sortable"
+        ],
+        "./split": [
+          "SplitDetail",
+          "setSplit",
+          "split",
+          "splitTo",
+          "toggleSplit"
         ],
         "./status": [
           "STATUS_ATTRIBUTE",
@@ -2685,6 +2697,19 @@
       "spinner-morph",
       "spinner-orbit",
       "spinner-pulse"
+    ],
+    "split": [
+      "split",
+      "split-gap",
+      "split-grabber",
+      "split-grip",
+      "split-handle",
+      "split-label",
+      "split-pane",
+      "split-quiet",
+      "split-rail",
+      "split-stack",
+      "split-vertical"
     ],
     "stack": [
       "stack",
@@ -4306,6 +4331,15 @@
     "--ab-space",
     "--ab-spinner-color",
     "--ab-spinner-size",
+    "--ab-split-active",
+    "--ab-split-line",
+    "--ab-split-max",
+    "--ab-split-min",
+    "--ab-split-radius",
+    "--ab-split-rail",
+    "--ab-split-reach",
+    "--ab-split-room",
+    "--ab-split-size",
     "--ab-spring-bouncy",
     "--ab-spring-bouncy-damping",
     "--ab-spring-bouncy-duration",

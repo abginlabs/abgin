@@ -144,6 +144,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}"><div class="mockup-screen probe">x</div></div>`;
     case "gallery":
       return `<div class="${cls}"><a class="probe" href="#x">x</a></div>`;
+    case "split":
+      return `<div class="${cls}"><div class="split-pane probe">x</div></div>`;
     case "sortable":
       return `<ul class="${cls}"><li class="probe">x</li></ul>`;
     case "tour":

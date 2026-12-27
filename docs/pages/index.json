@@ -208,7 +208,7 @@
     },
     "gallery": {
       "since": "next",
-      "hash": "d1195e050fa45523",
+      "hash": "bf817a0154ed4041",
       "first": "next"
     },
     "grouping": {
@@ -545,6 +545,11 @@
       "since": "next",
       "hash": "3db82c70a45cc97b",
       "first": "0.4.0"
+    },
+    "split": {
+      "since": "next",
+      "hash": "28a946206109e320",
+      "first": "next"
     },
     "stack": {
       "since": "0.4.0",

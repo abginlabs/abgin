@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
     <link rel="stylesheet" href="@abgin/css/components/mockup.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/split.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
   <body>
@@ -83,6 +84,32 @@ configure({
             </div>
           </div>
           <div class="mockup-status" aria-hidden="true">9:41</div>
+        </div>
+      </section>
+      <section id="split" aria-labelledby="split-title">
+        <h2 id="split-title">The files beside the code</h2>
+        <p>Drag the line, or use the arrow keys on it. Pull it all the way to close the files.</p>
+        <p><button class="btn btn-sm" type="button" data-split-toggle="project-files">Files</button></p>
+        <div class="split split-grip card" data-persist="example-code" style="block-size: 18rem">
+          <nav
+            class="split-pane"
+            id="project-files"
+            aria-label="Files"
+            data-split-closes
+            style="--ab-split-size: 12rem; --ab-split-min: 9rem; --ab-split-max: 18rem"
+          >
+            <ul class="menu">
+              <li><a class="menu-item" href="#split" aria-current="page">preview.ts</a></li>
+              <li><a class="menu-item" href="#split">theme.ts</a></li>
+              <li><a class="menu-item" href="#split">README.md</a></li>
+            </ul>
+          </nav>
+          <section class="split-pane" aria-label="preview.ts" style="--ab-split-min: 9rem">
+            <!-- prettier-ignore -->
+            <pre class="code-scroll" dir="ltr"><code>import { configure } from "@abgin/core/config";
+
+configure({ style: "glass" });</code></pre>
+          </section>
         </div>
       </section>
       <section id="icon" aria-labelledby="icon-title">

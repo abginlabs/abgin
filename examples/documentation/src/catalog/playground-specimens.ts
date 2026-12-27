@@ -2373,6 +2373,36 @@ ${SCROLL}`,
       },
     },
   },
+  split: {
+    layout: "fill",
+    height: 380,
+    hint: "Drag the line, or move it with the arrow keys. Pull it all the way to close the files, and press it twice to put it back.",
+    html: `<div class="split card">
+  <nav class="split-pane" aria-label="Files" data-split-closes>
+    <ul class="menu">
+      <li><a class="menu-item" href="#" aria-current="page">server.js</a></li>
+      <li><a class="menu-item" href="#">cities.js</a></li>
+      <li><a class="menu-item" href="#">README.md</a></li>
+    </ul>
+  </nav>
+  <main class="split-pane" aria-label="Code">
+    <p>Warmer than yesterday, colder than it feels.</p>
+  </main>
+</div>`,
+    css: `.split {
+  block-size: 20rem;
+}
+.split > :first-child {
+  --ab-split-size: 11rem;
+  --ab-split-min: 8rem;
+}
+.split > :last-child {
+  --ab-split-min: 8rem;
+}
+.split p {
+  margin: 1rem;
+}`,
+  },
   stack: {
     layout: "fill",
     hint: "Pick horizontal for a row. The spacer pushes Save to the far end.",
