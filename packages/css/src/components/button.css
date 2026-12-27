@@ -268,38 +268,36 @@
     display: var(--ab-private-btn-ring, revert-layer);
   }
 
-  /* Busy: a spinner before the label; in icon-only buttons it takes the place of the icon. */
+  /* Busy: a spinner in the middle. What the button says keeps its room, unseen but still read, so the button keeps its
+     size and nothing around it moves. A progress fill (button-extra.css) brings the label back. */
   .btn:where([aria-busy="true"]) {
-    --ab-private-label-flow: inline-flex; /* the spinner stands before the label */
-
     cursor: progress;
+    position: relative; /* a place of its own, as a floating button has, wins */
+    text-shadow: none;
+    -webkit-text-fill-color: transparent; /* only the letters: borders and the ring keep the text's color */
   }
-  .btn-block:where([aria-busy="true"]) {
-    --ab-private-label-flow: flex;
+  /* All but the canvas Glass draws the button on. */
+  .btn:where([aria-busy="true"]) > :where(:not(.spinner, [data-abgin-layer])) {
+    opacity: 0;
   }
-  .btn:where([aria-busy="true"])::before {
-    content: "";
-    flex: none;
-    inline-size: 1em;
-    block-size: 1em;
+  .btn:where([aria-busy="true"])::before,
+  .btn[aria-busy="true"] > :where(.spinner) {
+    inset: 0;
+    position: absolute;
+    margin: auto;
   }
   /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
   /* @include busy-ring {.btn:where([aria-busy="true"])::before} */
-  /* Another kind of spinner (spinner-kinds.css) in the button stands in for the ring: <button class="btn"
-     aria-busy="true"><span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span>Saving</button>. The
-     button sizes it to its text. */
-  .btn:where([aria-busy="true"]):has(> .spinner)::before {
-    content: none;
+  .btn:where([aria-busy="true"]:not(:has(> .spinner)))::before {
+    inline-size: 1em;
+    block-size: 1em;
+    content: "";
   }
+  /* Another kind of spinner (spinner-kinds.css) in the button stands in for the ring: <button class="btn"
+     aria-busy="true"><span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span>Save</button>. With
+     btn-spinner it is sized to the button's text. */
   .spinner.btn-spinner {
     --ab-spinner-size: 1em;
-  }
-  /* The spinner takes the place of the icons, and of everything in an icon-only button. A class and an attribute, so
-     the display of an icon (icon.css) can't bring it back. With feedback or a progress fill
-     (button-extra.css) they stay. */
-  .btn[aria-busy="true"]:not([data-progress], [data-feedback]) > :where(svg, img, .btn-bead),
-  .btn:where(.btn-square, .btn-circle)[aria-busy="true"]:not([data-progress], [data-feedback]) > :not(.spinner) {
-    display: none;
   }
 
   /* Its label is trimmed to its letters: so are the words of a swap in it (swap.css). */
@@ -515,6 +513,10 @@
     }
     .btn:where([aria-pressed="true"])::after {
       border-color: Highlight;
+    }
+    /* The label is hidden in the color of the button: transparent is not one of the system's. */
+    .btn:where([aria-busy="true"]) {
+      -webkit-text-fill-color: ButtonFace;
     }
     .btn:where([aria-busy="true"])::before {
       border-color: ButtonText;

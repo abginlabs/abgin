@@ -522,8 +522,8 @@
       "first": "next"
     },
     "spinner": {
-      "since": "0.4.0",
-      "hash": "a803ee46207601ba",
+      "since": "next",
+      "hash": "3db82c70a45cc97b",
       "first": "0.4.0"
     },
     "stack": {

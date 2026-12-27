@@ -30,8 +30,8 @@ in a `<span>` of its own, as above: the span is trimmed to the capitals and the 
 it always did, a little low in some fonts. In a browser without `text-box`, every button keeps that look.
 
 An SVG without a `width` of its own is drawn at icon size, 1.25 times the text, or `--ab-icon-size`. The `icon` class
-from the [icon](icon.md) stylesheet sizes it too, and so does a `width` you give it. While the button is busy, the
-spinner takes the place of the icons.
+from the [icon](icon.md) stylesheet sizes it too, and so does a `width` you give it. While the button is busy, a
+spinner stands in the middle, in place of the icons and the label.
 
 An icon at the end can sit in a round bead, like the arrow of a Continue button. Wrap it in `btn-bead`, last in the
 button. The bead hugs the round end of a pill and is a faint circle of the text color, so it suits every color and
@@ -64,7 +64,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 | `btn-block` | Fills the available inline size |
 | `btn-wide` | Larger minimum inline size |
 | `btn-bead` | A round bead at the end of the button that holds its trailing icon |
-| `btn-spinner` | On a [spinner](spinner.md) of another kind in a busy button, in place of the ring: the button sizes it to its text |
+| `btn-spinner` | On a [spinner](spinner.md) of another kind in a busy button, in the middle in place of the ring: the button sizes it to its text |
 
 ## States
 
@@ -73,8 +73,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
-| Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
-| Busy, at its size | `busy()` from `@abgin/ui/button`, with `button-extra.css` | A spinner in the middle, where the label was; the button keeps its width |
+| Busy | `aria-busy="true"`, or `busy()` from `@abgin/ui/button` | A spinner in the middle, where the label was. The button keeps its width, and nothing around it moves |
 | Done | `done()` | A tick pops in for a moment, then the label comes back |
 | Failed | `failed()` | A cross, and the button shakes its head once, then the label comes back |
 | Progress | `progress(button, 0.4)` | A fill grows from the start under the label |
@@ -85,8 +84,8 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 `@abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
 for a spinner, a tick, or a cross, and the button keeps its size, so nothing around it moves. It only draws: your code
 says when the work starts and how it ended. The look is in the [button extras](button-extra.md) stylesheet,
-`@abgin/css/components/button-extra.css`, so pages without it don't pay for it; without it a busy button shows the
-spinner beside its label, and done and failed show nothing.
+`@abgin/css/components/button-extra.css`, so pages without it don't pay for it; without it a busy button still shows its
+spinner, and done and failed show nothing.
 
 ```js
 import { busy, done, failed, idle, progress } from "@abgin/ui/button";
@@ -131,7 +130,7 @@ The same script runs the [careful actions](button-extra.md#careful-actions): a b
 | Hover | The fill changes a little |
 | Press | The button gives way a little, like a key, and springs back. In Glass, a button with its own glass also lights up from the middle, as iPhone glass lights up under your finger, and its fill stays as it was on hover so the light reads |
 | Keyboard focus | A focus ring with a soft halo around it |
-| Busy | A spinner turns in the place of the icons |
+| Busy | A spinner turns in the middle, and the label steps aside for it |
 | Done | A tick pops in on the snappy spring |
 | Failed | A cross pops in, and the button shakes its head once, as a field with a wrong value does |
 | Progress | The fill moves to its new share |

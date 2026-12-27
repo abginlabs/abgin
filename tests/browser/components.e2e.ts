@@ -1071,7 +1071,7 @@ test.describe("native behavior", () => {
       `<button type="button" class="btn" aria-busy="true" id="a">Saving</button><button type="button" class="btn btn-square" aria-busy="true" aria-label="Loading" id="b"><svg width="16" height="16"></svg></button><span class="spinner" aria-hidden="true" id="c"></span>`,
     );
     await expect(page.locator("#a")).toHaveAccessibleName("Saving");
-    await expect(page.locator("#b svg")).toBeHidden();
+    await expect(page.locator("#b svg")).toHaveCSS("opacity", "0");
     const names = await page.evaluate(() => [
       getComputedStyle(document.getElementById("a") as Element, "::before").animationName,
       getComputedStyle(document.getElementById("c") as Element).animationName,
@@ -1084,16 +1084,53 @@ test.describe("native behavior", () => {
     expect(tree).toEqual([null, null, "true"]);
   });
 
-  test("a busy button shows the spinner in the place of its icons, also with the icon stylesheet", async ({ page }) => {
+  test("a button that turns busy keeps its size and its label's place, with the spinner in the middle", async ({
+    page,
+  }) => {
+    const icon = `<svg class="icon" viewBox="0 0 24 24"></svg>`;
     await open(
       page,
-      [CSS.all, "/packages/css/dist/components/icon.css"],
-      `<button type="button" class="btn btn-circle" aria-busy="true" aria-label="Add" id="a"><svg class="icon" viewBox="0 0 24 24"></svg></button>
-       <button type="button" class="btn" aria-busy="true" id="b"><svg class="icon" viewBox="0 0 24 24"></svg>Download</button>
-       <button type="button" class="btn" aria-busy="true" id="c">Next<svg viewBox="0 0 24 24"></svg></button>`,
+      [CSS.all, "/packages/css/dist/components/icon.css", "/packages/css/dist/components/spinner-kinds.css"],
+      `<button type="button" class="btn">Save changes</button>
+       <button type="button" class="btn">${icon}<span>Upload</span></button>
+       <button type="button" class="btn"><span>Next</span>${icon}</button>
+       <button type="button" class="btn btn-circle" aria-label="Add">${icon}</button>
+       <button type="button" class="btn btn-block">Pay</button>
+       <button type="button" class="btn" id="dots">Send</button>
+       <button type="button" class="btn" style="position: fixed; inset: auto 24px 24px auto">Up</button>`,
     );
-    for (const id of ["a", "b", "c"]) await expect(page.locator(`#${id} svg`), id).toBeHidden();
-    await expect(page.locator("#b")).toHaveText("Download");
+    // Where each button is, and where its letters are in it.
+    const places = () =>
+      page.locator(".btn").evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const { x, y, width, height } = button.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(button.querySelector("span:not(.spinner)") ?? button.lastChild ?? button);
+          return [x, y, width, height, range.getBoundingClientRect().x].map((v) => Math.round(v * 4) / 4);
+        }),
+      );
+    const before = await places();
+    const middle = await page.locator(".btn").evaluateAll((buttons) => {
+      for (const button of buttons) button.setAttribute("aria-busy", "true");
+      // Another kind of spinner stands where the ring would.
+      const dots = document.getElementById("dots") as Element;
+      dots.insertAdjacentHTML(
+        "afterbegin",
+        `<span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span>`,
+      );
+      const [box, dot] = [dots.getBoundingClientRect(), (dots.firstChild as Element).getBoundingClientRect()];
+      return {
+        dots: [box.x + box.width / 2 - dot.x - dot.width / 2, box.y + box.height / 2 - dot.y - dot.height / 2],
+        rings: buttons.filter((b) => b !== dots).map((b) => getComputedStyle(b, "::before").position),
+        ink: buttons.map((b) => getComputedStyle(b).webkitTextFillColor),
+        icons: buttons.flatMap((b) => [...b.querySelectorAll("svg")]).map((svg) => getComputedStyle(svg).opacity),
+      };
+    });
+    expect(await places()).toEqual(before);
+    for (const off of middle.dots) expect(Math.abs(off)).toBeLessThan(1);
+    expect(new Set(middle.rings)).toEqual(new Set(["absolute"]));
+    expect(new Set(middle.ink)).toEqual(new Set(["rgba(0, 0, 0, 0)"]));
+    expect(new Set(middle.icons)).toEqual(new Set(["0"]));
   });
 
   test("a bare SVG in a button takes the size of an icon; the icon class and a width of its own win", async ({

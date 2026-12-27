@@ -9,6 +9,7 @@ export const release: Release = {
     ["move-windows", "The windows can use your own dock, with your icons and their colors."],
   ],
   fixed: [
+    ["button spinner", "A busy button keeps its width: the spinner stands in the middle, in place of the label."],
     ["list widget-list", "Rows keep their layout beside Tailwind, which has a `list-item` of its own."],
     ["toast", "It stays in the corner of the window, whatever a page says about its sections."],
     ["move-windows", "A list inside a window can be sorted by dragging again."],

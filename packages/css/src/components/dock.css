@@ -138,6 +138,10 @@
   }
 
   /* Starting: the button's own ring, around the icon and not in its place, so people see which app it is. */
+  .dock > .dock-item[aria-busy="true"] > * {
+    -webkit-text-fill-color: currentcolor;
+    opacity: 1;
+  }
   .dock > .dock-item[aria-busy="true"]::before {
     position: absolute;
     inset: 13%;
@@ -145,7 +149,6 @@
     block-size: auto;
   }
   .dock > .dock-item[aria-busy="true"] > :where(svg, img) {
-    display: block;
     scale: 0.68;
   }
   .dock-item > :where(svg, img) {

@@ -93,7 +93,7 @@ test.describe("end bead", () => {
         await computed(page, `color-mix(in oklab, ${text} 16%, transparent)`),
       );
     }
-    await expect(page.locator("#busy .btn-bead")).toBeHidden();
+    await expect(page.locator("#busy .btn-bead")).toHaveCSS("opacity", "0");
   });
 });
 
