@@ -10,7 +10,7 @@ import { SPECIMENS } from "../../examples/documentation/src/catalog/playground-s
 const root = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, root), "utf8");
 const registry = JSON.parse(read("packages/css/dist/components.json")) as {
-  components: { name: string; base: string; modifiers: { layout: string[]; own: string[] } }[];
+  components: { name: string; base: string; optional: boolean; modifiers: { layout: string[]; own: string[] } }[];
 };
 const manifest = JSON.parse(read("packages/css/dist/classes.json")) as {
   components: Record<string, { classes: string[] }>;
@@ -24,6 +24,12 @@ const icons = new Set(
 describe("the component playground", () => {
   it("has markup for every component, and for nothing else", () => {
     expect(Object.keys(SPECIMENS).sort()).toEqual(registry.components.map((c) => c.name).sort());
+  });
+
+  it("draws every component: its page has the stylesheet of each optional one", () => {
+    const page = read("examples/documentation/playground-stage.html");
+    const missing = registry.components.filter((c) => c.optional && !page.includes(`/components/${c.name}.css`));
+    expect(missing.map((c) => c.name)).toEqual([]);
   });
 
   for (const component of registry.components) {
