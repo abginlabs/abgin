@@ -6,7 +6,7 @@ const spinner = (names: string, name: string) =>
   `<span class="spinner ${names}" role="img" aria-label="${name}"></span>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Spinner",
   lead: "Says that something is busy, when nobody knows how long it takes.",
   tile: {
@@ -38,10 +38,10 @@ export const page: Page = {
     },
     {
       title: "In a button",
-      note: "A busy button draws the ring by itself. For another kind, put it in.",
-      code: `<button class="btn btn-primary" [[aria-busy="true"]]>Saving</button>
+      note: "A busy button shows the ring in place of its label and keeps its width. For another kind, put it in.",
+      code: `<button class="btn btn-primary" [[aria-busy="true"]]>Save</button>
 <button class="btn" aria-busy="true">
-  <span class="spinner btn-spinner [[spinner-dots]]" aria-hidden="true"></span>Sending
+  <span class="spinner btn-spinner [[spinner-dots]]" aria-hidden="true"></span>Send
 </button>`,
     },
     {

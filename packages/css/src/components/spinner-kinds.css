@@ -122,13 +122,14 @@
     /* The faint part, where a kind has one: the color a quarter strong, as the track of the ring. */
     --ab-private-spinner-track: color-mix(in oklab, currentcolor 25%, transparent);
     --ab-private-spinner-stroke: max(2px, calc(var(--ab-private-spinner-kind) * 0.125));
+
+    position: relative; /* a busy button places its spinner itself (button.css) */
   }
   .spinner-dots.spinner-dots,
   .spinner-bars.spinner-bars,
   .spinner-pulse.spinner-pulse,
   .spinner-orbit.spinner-orbit,
   .spinner-morph.spinner-morph {
-    position: relative;
     border: 0;
     animation-name: none;
   }

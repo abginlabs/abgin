@@ -52,7 +52,8 @@ It keeps turning with reduced motion, because it reports that something is happe
 
 - Hide the decorative spinner with `aria-hidden="true"`. Set `aria-busy="true"` on the region being updated and use a
   `role="status"` message where an announcement is useful.
-- A button with `<button class="btn" aria-busy="true">` draws its own spinner.
+- A button with `<button class="btn" aria-busy="true">` draws its own spinner in the middle and keeps its size. Its label
+  is out of sight, and a screen reader still reads it.
 - Reduced motion replaces rotation with a fade.
 
 ## Direction

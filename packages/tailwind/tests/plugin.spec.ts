@@ -20,12 +20,12 @@ const selectors = (out: string): string[] => [...out.matchAll(/^\s*([^@\s{}][^{}
 
 describe("@abgin/tailwind", () => {
   it("emits the rules of the classes a project uses, each once", async () => {
-    const out = await build(css(), ["btn", "btn-square"]);
+    const out = await build(css(), ["btn", "btn-square", "btn-bead"]);
     expect(out).toContain(".btn {");
     expect(out).toContain(".btn-square");
     expect(out).not.toMatch(/\.card\b/);
     expect(out).not.toMatch(/\.btn-primary\b/);
-    // `.btn:where(.btn-square, .btn-circle)` names two classes; it is registered under one of them only.
+    // `.btn:where(.btn-square, .btn-circle) > .btn-bead` names several classes; it is registered under one of them only.
     const list = selectors(out).filter((s) => s.includes("btn-circle"));
     expect(list.length).toBeGreaterThan(0);
     expect(new Set(list).size).toBe(list.length);

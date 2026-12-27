@@ -42,6 +42,10 @@
 
 ### Fixed
 
+- Button: `aria-busy="true"` no longer makes the button wider or pushes its label aside. The spinner stands in the middle,
+  the label keeps its room out of sight, and a screen reader still reads it. It is the look `busy()` always had. A
+  spinner you put in the button yourself, such as `spinner-dots`, stands in the middle too. To show words beside a
+  spinner, leave `aria-busy` off the button. In forced colors, done and failed show their mark now.
 - Move: a list inside a window can be sorted by dragging again. Move stopped every drag of the browser in its area; now it
   leaves alone what a window or another object with a handle holds, and anything with `draggable="true"`.
 - Move: after a page turned from left to right to right to left, the first arrow key moved an object the wrong way.

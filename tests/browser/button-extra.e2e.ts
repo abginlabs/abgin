@@ -189,13 +189,13 @@ test("busy keeps the button's width and shows a spinner in the middle; done and 
     const box = e.getBoundingClientRect();
     const spin = getComputedStyle(e, "::before");
     return {
-      color: getComputedStyle(e).color,
+      ink: getComputedStyle(e).webkitTextFillColor,
       width: parseFloat(spin.inlineSize),
       position: spin.position,
       middle: box.width / 2,
     };
   });
-  expect(look.color).toBe("rgba(0, 0, 0, 0)");
+  expect(look.ink).toBe("rgba(0, 0, 0, 0)");
   expect(look.position).toBe("absolute");
   expect(look.width).toBeGreaterThan(0);
   // Done: a tick, no longer busy, and after the hold the label again.

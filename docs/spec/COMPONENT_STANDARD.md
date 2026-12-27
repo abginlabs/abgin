@@ -786,7 +786,7 @@ The examples show markup only. The components are documented in [docs/components
   <svg aria-hidden="true" focusable="false"><!-- icon --></svg>
 </button>
 <a class="btn btn-link" href="/terms">Terms</a>
-<button class="btn btn-primary" aria-busy="true">Saving</button>
+<button class="btn btn-primary" aria-busy="true">Save changes</button>
 ```
 
 ### 10.2 Input

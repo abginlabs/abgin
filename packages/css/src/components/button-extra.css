@@ -149,23 +149,22 @@
     rotate: 180deg;
   }
 
-  /* Feedback, from @abgin/ui/button, which sets these attributes on a button. Busy, done and failed take the place of
-     the label, which keeps its room, so the button keeps its size; what it says comes back after. The mark is drawn in
-     the label's color. Without this stylesheet a busy button shows the spinner of button.css. */
-  :is([data-feedback]) {
+  /* Feedback, from @abgin/ui/button, which sets these attributes on a button. Done and failed take the place of the
+     label as the spinner of a busy button does (button.css): the label keeps its room, so the button keeps its size, and
+     it comes back after. The mark is drawn in the label's color. */
+  :is([data-feedback="done"], [data-feedback="failed"]) {
     position: relative;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
     text-shadow: none;
   }
   /* Unseen, but still read: a label in a span of its own is still the button's name. */
-  :is([data-feedback]) > * {
+  :is([data-feedback="done"], [data-feedback="failed"]) > :not([data-abgin-layer]) {
     opacity: 0;
   }
-  :is([data-feedback])::before {
+  :is([data-feedback="done"], [data-feedback="failed"])::before {
     position: absolute;
     inset: 0;
     margin: auto;
-    color: var(--ab-btn-fg, var(--ab-color-base-content));
   }
   /* Done: a tick pops in. Failed: a cross, and the button shakes its head once, as a field with a wrong value does. */
   :is([data-feedback="done"], [data-feedback="failed"])::before {
@@ -222,8 +221,15 @@
     /* The fill keeps inside the button's corners. */
     overflow: clip;
   }
-  /* The fill says it is working: no spinner. */
-  [data-progress]::before {
+  /* The fill says it is working: the label stays, and there is no spinner. */
+  :is([data-progress])[aria-busy="true"] {
+    -webkit-text-fill-color: currentcolor;
+  }
+  :is([data-progress])[aria-busy="true"] > * {
+    opacity: 1;
+  }
+  :is([data-progress])[aria-busy="true"]::before,
+  :is([data-progress])[aria-busy="true"] > [class*="spinner"] {
     display: none;
   }
   :is([data-progress])::after {
@@ -447,6 +453,12 @@
   }
 
   @media (forced-colors: active) {
+    :is([data-feedback="done"], [data-feedback="failed"]) {
+      --ab-btn-fg: ButtonText;
+      background-color: ButtonFace;
+      box-shadow: none;
+      forced-color-adjust: none;
+    }
     .btn-external::after {
       background-color: ButtonText;
     }
