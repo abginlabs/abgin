@@ -1,5 +1,5 @@
-// Calendar (docs/components/calendar.md): the month of an `<input type="date">`, as a grid of days. Without a script the
-// input shows. @abgin/ui/calendar draws the month in the language and calendar of the page, chooses a day on a click or
+// Calendar (docs/components/calendar.md): the month of an `<input type="date">`, as a grid of days. Until the script comes
+// its place is kept; the input shows if no script comes. @abgin/ui/calendar draws the month in the language and calendar of the page, chooses a day on a click or
 // Enter, moves with the keys, and keeps in step with the input.
 
 import { expect, test, type Page } from "@playwright/test";
@@ -36,10 +36,29 @@ const listen = (page: Page): Promise<void> =>
 const heard = (page: Page): Promise<string[]> => page.evaluate(() => (window as unknown as { heard: string[] }).heard);
 
 test.describe("without a script", () => {
-  test("the date input shows, and nothing else", async ({ page }) => {
-    await open(page, SHEETS, markup());
-    await expect(page.locator("#cal input")).toBeVisible();
-    await expect(page.locator("#cal .calendar-grid")).toHaveCount(0);
+  test("the month's place is kept, so nothing moves when it comes", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 11, 14, 10));
+    const two = `<div class="calendar" data-months="2"><input type="date" aria-label="From"><input type="date" aria-label="To"></div>`;
+    await open(page, SHEETS, markup() + two);
+    const boxes = (): Promise<number[][]> =>
+      page.locator(".calendar").evaluateAll((all) =>
+        all.map((each) => {
+          const { x, y, width, height } = each.getBoundingClientRect();
+          return [x, y, width, height].map(Math.round);
+        }),
+      );
+    const before = await boxes();
+    expect(before[0]?.[3]).toBeGreaterThan(300);
+    // The input waits there unseen, and people reach it with the keyboard already.
+    const input = page.locator("#cal input");
+    expect(Number(await input.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(1);
+    await input.focus();
+    await expect(input).toBeFocused();
+    await page.evaluate(async () => {
+      const { calendar } = await import("@abgin/ui/calendar");
+      for (const element of document.querySelectorAll<HTMLElement>(".calendar")) calendar.mount(element);
+    });
+    expect(await boxes()).toEqual(before);
   });
 });
 

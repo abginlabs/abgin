@@ -14,6 +14,7 @@ export const release: Release = {
     ["toast", "It stays in the corner of the window, whatever a page says about its sections."],
     ["range", "The soft shadow of its handle is whole, and the filled part starts round."],
     ["knob", "A round dial from the first moment: no slider shows while the page loads."],
+    ["calendar", "It keeps its place while the page loads, so nothing moves when the month comes."],
     ["move-windows", "A list inside a window can be sorted by dragging again."],
   ],
   renamed: [["list-item", "list-row"]],

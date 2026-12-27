@@ -25,8 +25,9 @@ for (const element of document.querySelectorAll(".calendar")) calendar.mount(ele
 ```
 
 The input keeps the value, so a form sends it as `yyyy-mm-dd`, whatever the calendar shows. `min` and `max` work as
-usual. Without the script, people get the browser's own date input instead, so nobody is left without a way to pick a
-date.
+usual. While the page loads, the month's place is kept, with a soft dot for each day, so nothing moves when it comes. If
+the script never comes, or scripts are switched off, people get the browser's own date input instead, so nobody is left
+without a way to pick a date.
 
 ## What the script draws
 
