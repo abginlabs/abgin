@@ -10,6 +10,7 @@ export const release: Release = {
   ],
   fixed: [
     ["list widget-list", "Rows keep their layout beside Tailwind, which has a `list-item` of its own."],
+    ["toast", "It stays in the corner of the window, whatever a page says about its sections."],
     ["move-windows", "A list inside a window can be sorted by dragging again."],
   ],
   renamed: [["list-item", "list-row"]],

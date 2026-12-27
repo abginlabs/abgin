@@ -145,8 +145,12 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
     // New, or removed by something that replaced the page: what was shown is shown again.
     regionScope?.dispose();
     regionScope = own.child();
-    region = doc.createElement("section");
+    // Not a <section>, and with its position on it: pages style their own sections and what stands in the body, as with
+    // `section { position: relative; min-height: 100vh }`, and that would pull the region out of the corner of the window.
+    region = doc.createElement("div");
+    region.style.cssText = "position: fixed !important";
     region.className = cls("toast-region");
+    region.setAttribute("role", "region");
     region.setAttribute("aria-label", label);
     region.setAttribute("popover", "manual");
     region.setAttribute(`data-${prefix}placement`, options.placement ?? "block-end end");
