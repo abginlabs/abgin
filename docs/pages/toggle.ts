@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Toggle",
   lead: "Turns a setting on or off, and it takes effect at once.",
   tile: {

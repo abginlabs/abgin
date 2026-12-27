@@ -14,7 +14,7 @@ const row = (name: string) => `  <li class="list-row">
   </li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Skeleton",
   lead: "Holds the place of what is still loading, so nothing jumps when it arrives.",
   tile: {

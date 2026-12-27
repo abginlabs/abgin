@@ -15,7 +15,7 @@ const music = app("Music", "secondary", "music");
 const settings = app("Settings", "neutral", "settings");
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Dock",
   lead: "Your apps in one bar, one click away.",
   tile: {

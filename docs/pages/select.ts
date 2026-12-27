@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Select",
   lead: "One choice from a list that opens, in the look of your style.",
   tile: {

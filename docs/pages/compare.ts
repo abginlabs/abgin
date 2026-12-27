@@ -12,7 +12,7 @@ const card = `    <div class="card">
     </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Compare",
   lead: "Two versions of the same thing, and a line to drag between them.",
   tile: {

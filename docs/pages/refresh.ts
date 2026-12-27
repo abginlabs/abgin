@@ -15,7 +15,7 @@ ${mail("Navid Karimi", "Photos of the garden")}
   </ul>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Pull to refresh",
   lead: "Pull a list down to get what is new. For phones and tablets.",
   tile: {

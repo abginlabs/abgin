@@ -34,7 +34,7 @@ const guest = (id: string, name: string, seats: string) =>
   `<tr data-sort-id="${id}"><td style="inline-size: 3rem"><button type="button" class="sortable-handle" aria-label="Move ${name}"></button></td><td>${name}</td><td>${seats}</td></tr>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Sortable",
   lead: "People put a list in their own order, with a mouse, a finger or the keyboard.",
   tile: {

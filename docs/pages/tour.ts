@@ -42,7 +42,7 @@ const live = (id: string, steps: readonly string[], names = "", more = "") =>
   `${app(id)}\n${go(id)}\n${box(id, steps, names, more)}`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Tour",
   lead: "A guide that lights up one part of the page after another, and says what it is for.",
   tile: {
