@@ -14,6 +14,10 @@
   an app is open, a line says that it is in front, and a ring turns while it starts. Each icon is an Abgin button, so
   every style draws it in its own material. Where there is little room the icons get smaller. `@abgin/ui/dock` makes the
   wave and sends `abgin:dock` when an icon is pressed.
+- [`mockup`](docs/components/mockup.md): a phone, a tablet, a laptop, a window or a browser around anything. The screen has
+  the width of the real device and shrinks to its place, so a page in an `<iframe>` shows its true mobile view. Settings
+  turn it on its side, take the frame away, make it silver or of the page's own style, and set any other screen size. It
+  needs no script.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

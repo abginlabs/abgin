@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/mockup.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
@@ -55,6 +56,34 @@ configure({
         </div>
         <p id="copy-status" role="status" aria-atomic="true" dir="auto"></p>
         <p>Select the final code to copy it manually if your browser blocks Clipboard access.</p>
+      </section>
+      <section id="mockup" aria-labelledby="mockup-title">
+        <h2 id="mockup-title">See the preview</h2>
+        <p>The same sign-in card in a window and on a phone.</p>
+        <div class="mockup mockup-window">
+          <div class="mockup-bar"><span class="mockup-title">Preview</span></div>
+          <div class="mockup-screen">
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title">Sign in</h3>
+                <p>We send a code to your phone.</p>
+                <button class="btn btn-primary" type="button">Send the code</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup mockup-phone">
+          <div class="mockup-screen">
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title">Sign in</h3>
+                <p>We send a code to your phone.</p>
+                <button class="btn btn-primary btn-block" type="button">Send the code</button>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-status" aria-hidden="true">9:41</div>
+        </div>
       </section>
       <section id="icon" aria-labelledby="icon-title">
         <h2 id="icon-title">Add icons from any set</h2>

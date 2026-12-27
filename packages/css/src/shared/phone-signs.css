@@ -1,0 +1,7 @@
+/* The signs at the end of a phone's status bar: the signal, the wireless network, the battery. One picture in the color
+   of the text, 78 by 14. */
+.CLASS {
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 14'%3E%3Cpath d='M1 8.5h2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V9.500a1 1 0 0 1 1-1zM6.300 6h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM11.600 3.500h2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V4.500a1 1 0 0 1 1-1zM16.900 1h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM51 3.500h16a1.500 1.500 0 0 1 1.500 1.500v4a1.500 1.500 0 0 1-1.500 1.500H51A1.500 1.500 0 0 1 49.500 9V5A1.500 1.500 0 0 1 51 3.500zM75.500 5v4c1-.3 1.700-1.100 1.700-2s-.7-1.700-1.700-2z'/%3E%3Cg fill='none' stroke='black'%3E%3Crect x='47.500' y='1.500' width='26' height='11' rx='3.500' opacity='.45'/%3E%3Cpath d='M26.500 5.200a9.500 9.500 0 0 1 13 0M29 8a5.800 5.800 0 0 1 8 0' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='33' cy='11.300' r='1.600'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}

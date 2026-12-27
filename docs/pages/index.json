@@ -296,6 +296,11 @@
       "hash": "342ed6368b0e01c3",
       "first": "0.4.0"
     },
+    "mockup": {
+      "since": "next",
+      "hash": "b82debb5cd01f6a5",
+      "first": "next"
+    },
     "modal": {
       "since": "0.4.0",
       "hash": "6362972fed38f9f1",

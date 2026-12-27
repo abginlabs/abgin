@@ -1,0 +1,24 @@
+/* Mockup, glass: with mockup-material the body of the device is a pane of glass, and the page shows through its edge.
+   A window and a browser are content, and stay solid, as a card does. */
+
+@layer abgin.design {
+  .mockup-material {
+    --ab-mockup-body: var(
+      --ab-private-in-glass,
+      color-mix(
+        in oklab,
+        var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%),
+        var(--ab-surface-container-fill, var(--ab-color-base-100))
+      )
+    );
+    --ab-private-mockup-rim: var(--ab-private-in-glass, var(--ab-private-control-edge), var(--ab-elevation-3));
+    --ab-mockup-shadow: var(
+      --ab-private-mockup-rim,
+      0 0 0 var(--ab-border-width) var(--ab-surface-container-edge, var(--ab-color-border)),
+      var(--ab-surface-container-shadow, var(--ab-elevation-3))
+    );
+  }
+  .mockup-material::before {
+    --ab-surface-container-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+  }
+}

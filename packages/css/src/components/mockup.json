@@ -1,0 +1,32 @@
+{
+  "name": "mockup",
+  "base": "mockup",
+  "category": "data",
+  "native": "<div> around the content, or around an <iframe>",
+  "optional": true,
+  "parts": ["screen", "status", "bar", "address", "title"],
+  "modifiers": {
+    "own": [
+      "phone",
+      "tablet",
+      "laptop",
+      "window",
+      "browser",
+      "hole",
+      "long",
+      "landscape",
+      "desktop",
+      "signs",
+      "bare",
+      "full",
+      "silver",
+      "material"
+    ]
+  },
+  "exceptions": {
+    "color": "It is a picture of a device: mockup-silver and mockup-material change what it is made of, and --ab-mockup-body takes any color.",
+    "size": "It is as wide as its place, up to the real size of the device; --ab-mockup-size makes it smaller."
+  },
+  "javascript": "none",
+  "surfaces": []
+}

@@ -22,6 +22,7 @@
 @import "@abgin/css/components/command.css";
 @import "@abgin/css/components/context-menu.css";
 @import "@abgin/css/components/data-table.css";
+@import "@abgin/css/components/mockup.css";
 @import "@abgin/css/components/date-field.css";
 @import "@abgin/css/components/display-text.css";
 @import "@abgin/css/components/dock.css";
@@ -79,6 +80,7 @@
 @import "@abgin/styles/glass/tree.css";
 @import "@abgin/styles/glass/input-group.css";
 @import "@abgin/styles/glass/knob.css";
+@import "@abgin/styles/glass/mockup.css";
 @import "@abgin/styles/glass/swap.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";
