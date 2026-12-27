@@ -171,3 +171,19 @@ test("the browser remembers, a framework may draw again, and an app sets the siz
   await expect(page.locator("#split > .split-handle")).toHaveCount(1);
   expect(await widths(page)).toEqual([120, 681]);
 });
+
+test("Tab reaches a pane that scrolls and holds nothing to stop at", async ({ page }) => {
+  const long = `<p style="block-size: 400px">Text</p>`;
+  await show(
+    page,
+    `<div class="split card" id="split" style="block-size: 200px"><section class="split-pane" id="text" aria-label="Text">${long}</section><section class="split-pane" id="link" aria-label="Link"><a href="#x">One</a>${long}</section><section class="split-pane" id="short" aria-label="Short">Text</section></div>`,
+  );
+  await expect(page.locator("#text")).toHaveAttribute("tabindex", "0");
+  await expect(page.locator("#link")).not.toHaveAttribute("tabindex");
+  await expect(page.locator("#short")).not.toHaveAttribute("tabindex");
+  // With room for all of it, it is no stop any more.
+  await page.locator("#split").evaluate((each) => {
+    each.style.blockSize = "600px";
+  });
+  await expect(page.locator("#text")).not.toHaveAttribute("tabindex");
+});
