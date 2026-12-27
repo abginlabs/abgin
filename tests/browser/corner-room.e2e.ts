@@ -13,7 +13,7 @@ const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 const LEFT = 0.7;
 const WIDGETS = "/packages/widgets/dist";
 const SHEETS = [
-  ...["list", "stat", "sheet", "context-menu", "combobox", "command"].map(
+  ...["list", "stat", "sheet", "context-menu", "combobox", "command", "tour"].map(
     (name) => `/packages/css/dist/components/${name}.css`,
   ),
   `${WIDGETS}/base.css`,
@@ -34,6 +34,7 @@ const BOXES = `
     body > * { flex: none; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
     .sheet, .command, .drawer { position: static; display: block; inline-size: 20rem; margin: 0; }
+    .tour { position: relative; inline-size: 20rem; }
     .modal-box, .list, .accordion, .alert, .toast, .table-scroll { inline-size: 20rem; }
     .widget { inline-size: 9.75rem; }
   </style>
@@ -47,6 +48,7 @@ const BOXES = `
   <div class="sheet" data-box><div class="sheet-header"><button type="button" class="btn btn-circle" aria-label="Close">${icon}</button><h2 class="sheet-title">Share</h2></div><div class="sheet-body"><p>Everyone with the link can see it.</p></div></div>
   <div class="sheet sheet-actions" data-box><div class="sheet-body"><p>Delete this photo?</p><button type="button" class="btn">Delete</button><button type="button" class="btn" value="cancel">Cancel</button></div></div>
   <div class="drawer" data-box><h2>Filters</h2><p>Only new orders.</p></div>
+  <div class="tour" data-box><button type="button" class="btn btn-sm btn-ghost btn-circle tour-close" aria-label="End"></button><div><h3>Find anything</h3><p>Orders, people and places.</p></div><div class="tour-foot"><span class="tour-count">1 of 3</span><button type="button" class="btn btn-sm btn-primary">Next</button></div></div>
   <div class="dropdown-menu" data-box>${menu}</div>
   <div class="context-menu" data-box>${menu}</div>
   <ul class="combobox-list" role="listbox" data-box>${rows.map((row) => `<li class="combobox-option" role="option">${row}</li>`).join("")}</ul>
@@ -129,6 +131,7 @@ const ELSEWHERE: Readonly<Record<string, string>> = {
   ".select": "a field",
   ".textarea": "a field",
   ".tooltip": "a line of text centered in a small box",
+  ".sortable-lift": "the row or card in the hand, which keeps its own corners and room",
   ".date-field-panel": "a script builds it, and its days are round",
 };
 
