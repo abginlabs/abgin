@@ -674,6 +674,15 @@ const CUTOUTS = `<div class="stack stack-horizontal">${["circle", "squircle", "f
   .map((shape) => `<img class="cutout cutout-${shape}" src="${PICTURE}" alt="Hills at sunset, ${shape}" width="64" />`)
   .join("")}</div>`;
 
+/** A window and a phone: the edge says what belongs inside, and the bar is not part of the page. */
+const MOCKUPS = `<div class="mockup mockup-window">
+  <div class="mockup-bar"><span class="mockup-title">Holidays</span></div>
+  <div class="mockup-screen" style="padding: var(--ab-gap-group)"><p>Two nights by the lake, with breakfast.</p></div>
+</div>
+<div class="mockup mockup-phone" style="--ab-mockup-size: 10rem">
+  <img class="mockup-screen" src="${PICTURE}" alt="Hills at sunset on a phone" />
+</div>`;
+
 /** One picture in two versions: the eye completes each of them behind the line. */
 const COMPARE = `<div class="compare">
   <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in gray" style="filter: grayscale(1)" />
@@ -1122,6 +1131,7 @@ export const BLOCKS: readonly Block[] = [
     look: "The steps are clear: the page, a quiet region on it, a raised card, and what opens over it. Each step looks different from the one below.",
     parts: [
       ["Page, region, card, menu", LADDER],
+      ["A window and a phone, and what is in them", MOCKUPS],
       ["Page, card, menu", LAYERS],
       [
         "A dialog",

@@ -2,7 +2,7 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "A dock for your apps, a page that scrolls smoothly, and a line between two versions.",
+  lead: "Your page on a phone, a dock for your apps, and a page that scrolls smoothly.",
   improved: [
     ["taste", "Turn the template off in one part, and that part keeps its own colors."],
     ["move-areas", "Tiles fill the columns of a grid, and you hear their new order after a drag."],

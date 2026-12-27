@@ -1,0 +1,471 @@
+/* Mockup: a phone, a tablet, a laptop, a window or a browser around anything.
+     <div class="mockup mockup-phone">
+       <iframe class="mockup-screen" src="/shop" title="The shop on a phone" loading="lazy"></iframe>
+     </div>
+   The screen has the real width of the device (402 by 874 on a phone), and the whole device shrinks to the room it has.
+   So a page in an iframe shows its true mobile view, and nothing needs a script. The screen may also be a <div> with
+   anything in it, or an <img>.
+   - Which one: mockup-phone (with mockup-hole: a small round camera), mockup-tablet (with mockup-long: longer),
+     mockup-laptop, mockup-window, mockup-browser. A window and a browser are as tall as what is in them; with
+     mockup-desktop the page in them is 1280 by 800 and shrinks too.
+   - Settings: mockup-landscape turns it on its side, mockup-bare takes the frame away, mockup-full lets the content run
+     under the camera, mockup-silver is a light frame, mockup-material one of the page's style.
+   - mockup-status, after the screen: the time and the signs. mockup-bar, before the screen of a window or a browser:
+     its buttons, with a mockup-title or a mockup-address in it. mockup-signs puts other buttons at its end. */
+
+@layer abgin.components {
+  /* One pixel of the device, as long as it is drawn here. A length, so the scale can be read from it. */
+  @property --ab-private-mockup-px {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .mockup {
+    /* The screen in its own pixels, upright. Numbers, so they can be counted with. */
+    --ab-mockup-width: 402;
+    --ab-mockup-height: 874;
+    --ab-mockup-corner: 58;
+    /* The dark edge around the screen, and the metal around that. */
+    --ab-mockup-bezel: 8;
+    --ab-mockup-rim: 6;
+    --ab-mockup-body: oklch(36% 0.012 255);
+    --ab-mockup-glass: oklch(12% 0.005 255);
+    /* What shows around the camera: the color of the page inside. */
+    --ab-mockup-page: var(--ab-color-base-100);
+    --ab-mockup-shadow: 0 1px 2px oklch(20% 0.02 255 / 0.2), 0 1.5rem 3rem -1rem oklch(20% 0.02 255 / 0.35);
+    /* One pixel of the page, which is one pixel of the device at its real size. */
+    --ab-private-mockup-one: 1px;
+    --ab-private-mockup-w: var(--ab-mockup-width);
+    --ab-private-mockup-h: var(--ab-mockup-height);
+    --ab-private-mockup-side: 0;
+    --ab-private-mockup-foot: 0;
+    --ab-private-mockup-top: 0;
+    --ab-private-mockup-line: 32;
+    --ab-private-mockup-frame: calc(var(--ab-mockup-bezel) + var(--ab-mockup-rim));
+    --ab-private-mockup-all: calc(
+      var(--ab-private-mockup-w) + (var(--ab-private-mockup-frame) + var(--ab-private-mockup-side)) * 2
+    );
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-content: center;
+    box-sizing: border-box;
+    container-type: inline-size;
+    /* Never wider than the real thing. Its own width is worked out from its place, so it never pushes a column open; the
+       smallest width keeps it in sight where a place asks its content how wide to be. */
+    inline-size: var(--ab-mockup-size, 100%);
+    min-inline-size: calc(var(--ab-space) * 12);
+    max-inline-size: min(100%, calc(var(--ab-private-mockup-all) * var(--ab-private-mockup-one)));
+  }
+  .mockup > *,
+  .mockup::before,
+  .mockup::after,
+  .mockup-status::before,
+  .mockup-status::after {
+    --ab-private-mockup-px: calc(100cqi / var(--ab-private-mockup-all));
+  }
+
+  /* The screen: laid out at its real size, then drawn smaller around its middle. The margins take back the room it
+     doesn't fill, and add the frame. */
+  .mockup-screen {
+    display: block;
+    box-sizing: border-box;
+    inline-size: calc(var(--ab-private-mockup-w) * var(--ab-private-mockup-one));
+    block-size: calc(var(--ab-private-mockup-h) * var(--ab-private-mockup-one));
+    margin-inline: calc(var(--ab-private-mockup-w) * (var(--ab-private-mockup-px) - var(--ab-private-mockup-one)) / 2);
+    margin-block: calc(
+        var(--ab-private-mockup-h) * (var(--ab-private-mockup-px) - var(--ab-private-mockup-one)) / 2 +
+          var(--ab-private-mockup-frame) * var(--ab-private-mockup-px)
+      )
+      calc(
+        var(--ab-private-mockup-h) * (var(--ab-private-mockup-px) - var(--ab-private-mockup-one)) / 2 +
+          (var(--ab-private-mockup-frame) + var(--ab-private-mockup-foot)) * var(--ab-private-mockup-px)
+      );
+    padding: calc(var(--ab-private-mockup-top) * var(--ab-private-mockup-one)) 0 0;
+    border: 0;
+    border-radius: calc(var(--ab-mockup-corner) * var(--ab-private-mockup-one));
+    box-shadow: 0 0 0 calc(var(--ab-mockup-bezel) * var(--ab-private-mockup-one)) var(--ab-mockup-glass);
+    background-color: var(--ab-mockup-page);
+    color: var(--ab-color-base-content);
+    /* A length by a length is a number, by way of the angle between them. Not kept in a property: everything in the screen
+       would inherit it, and be worked out again with each step of a resize. */
+    scale: tan(atan2(var(--ab-private-mockup-px), var(--ab-private-mockup-one)));
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  /* The keyboard is on the screen: the ring goes around the device, where it keeps its width. */
+  .mockup-screen:focus-visible {
+    outline: none;
+  }
+  .mockup:has(> .mockup-screen:focus-visible)::before,
+  .mockup-window:has(> .mockup-screen:focus-visible),
+  .mockup-browser:has(> .mockup-screen:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+  .mockup-screen:where(img, video, canvas) {
+    object-fit: cover;
+  }
+  .mockup-screen:where(div) {
+    container-type: inline-size;
+  }
+  .mockup-screen > :where(iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  /* The body behind the screen. */
+  .mockup::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(var(--ab-private-mockup-side) * var(--ab-private-mockup-px))
+      calc(var(--ab-private-mockup-foot) * var(--ab-private-mockup-px));
+    border-radius: calc((var(--ab-mockup-corner) + var(--ab-private-mockup-frame)) * var(--ab-private-mockup-px));
+    background: linear-gradient(
+      115deg,
+      color-mix(in oklab, var(--ab-mockup-body), oklch(100% 0 0) 38%),
+      var(--ab-mockup-body) 22% 78%,
+      color-mix(in oklab, var(--ab-mockup-body), oklch(100% 0 0) 24%)
+    );
+    box-shadow: var(--ab-mockup-shadow);
+  }
+
+  /* The camera. A press goes through it. */
+  .mockup::after {
+    --ab-private-mockup-lens: radial-gradient(
+      circle closest-side,
+      oklch(42% 0.07 260) 18%,
+      oklch(22% 0.03 260) 42%,
+      transparent 60%
+    );
+
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(
+      (var(--ab-private-mockup-frame) + var(--ab-private-mockup-cam-at)) * var(--ab-private-mockup-px)
+    );
+    inset-inline: 0;
+    inline-size: calc(var(--ab-private-mockup-cam-w) * var(--ab-private-mockup-px));
+    block-size: calc(var(--ab-private-mockup-cam-h) * var(--ab-private-mockup-px));
+    margin-inline: auto;
+    border-radius: var(--ab-radius-pill);
+    background: var(--ab-private-mockup-lens) right / auto 100% no-repeat var(--ab-mockup-glass);
+    pointer-events: none;
+  }
+
+  /* A phone. What is in it starts under the camera, as a page in a browser does. */
+  .mockup-phone {
+    --ab-private-mockup-cam-w: 124;
+    --ab-private-mockup-cam-h: 36;
+    --ab-private-mockup-cam-at: 12;
+    --ab-private-mockup-top: 58;
+    --ab-private-mockup-line: 60;
+  }
+  .mockup-phone.mockup-hole {
+    --ab-mockup-width: 412;
+    --ab-mockup-height: 915;
+    --ab-mockup-corner: 42;
+    --ab-private-mockup-cam-w: 24;
+    --ab-private-mockup-cam-h: 24;
+    --ab-private-mockup-cam-at: 14;
+    --ab-private-mockup-top: 52;
+    --ab-private-mockup-line: 52;
+  }
+  /* Its keys, on the metal. */
+  .mockup-phone:not(.mockup-bare) {
+    background:
+      linear-gradient(var(--ab-mockup-body)) 0 22% / 1% 7% no-repeat,
+      linear-gradient(var(--ab-mockup-body)) 0 33.5% / 1% 7% no-repeat,
+      linear-gradient(var(--ab-mockup-body)) 100% 29% / 1% 11% no-repeat;
+  }
+  .mockup-phone:not(.mockup-bare)::before {
+    inset-inline: 0.7%;
+  }
+
+  .mockup-tablet {
+    --ab-mockup-width: 820;
+    --ab-mockup-height: 1180;
+    --ab-mockup-corner: 26;
+    --ab-mockup-bezel: 34;
+    --ab-mockup-rim: 5;
+    --ab-private-mockup-cam-w: 12;
+    --ab-private-mockup-cam-h: 12;
+    --ab-private-mockup-cam-at: -23;
+  }
+  .mockup-tablet:has(> .mockup-status) {
+    --ab-private-mockup-top: 32;
+  }
+  .mockup-tablet.mockup-long {
+    --ab-mockup-width: 800;
+    --ab-mockup-height: 1280;
+    --ab-mockup-corner: 16;
+    --ab-mockup-bezel: 28;
+    --ab-private-mockup-cam-at: -20;
+  }
+
+  /* On its side: the long side lies, and the camera goes to the start. */
+  .mockup-landscape {
+    --ab-private-mockup-w: var(--ab-mockup-height);
+    --ab-private-mockup-h: var(--ab-mockup-width);
+  }
+  .mockup-phone.mockup-landscape::after {
+    inset-block: 0;
+    inset-inline: calc((var(--ab-private-mockup-frame) + var(--ab-private-mockup-cam-at)) * var(--ab-private-mockup-px))
+      auto;
+    inline-size: calc(var(--ab-private-mockup-cam-h) * var(--ab-private-mockup-px));
+    block-size: calc(var(--ab-private-mockup-cam-w) * var(--ab-private-mockup-px));
+    margin: auto 0;
+    background-position: top;
+    background-size: 100% auto;
+  }
+  .mockup-phone.mockup-landscape:not(.mockup-full) > .mockup-screen {
+    padding-block-start: 0;
+    padding-inline: calc(var(--ab-private-mockup-top) * var(--ab-private-mockup-one));
+  }
+  .mockup-phone.mockup-landscape:not(.mockup-bare) {
+    background:
+      linear-gradient(var(--ab-mockup-body)) 22% 100% / 7% 1% no-repeat,
+      linear-gradient(var(--ab-mockup-body)) 33.5% 100% / 7% 1% no-repeat,
+      linear-gradient(var(--ab-mockup-body)) 29% 0 / 11% 1% no-repeat;
+  }
+  .mockup-phone.mockup-landscape:not(.mockup-bare)::before {
+    inset: 0.7% 0;
+  }
+
+  /* A laptop: the lid, and the edge of its keyboard below. */
+  .mockup-laptop {
+    --ab-mockup-width: 1280;
+    --ab-mockup-height: 800;
+    --ab-mockup-corner: 14;
+    --ab-mockup-bezel: 20;
+    --ab-mockup-rim: 4;
+    --ab-private-mockup-side: 120;
+    --ab-private-mockup-foot: 26;
+  }
+  .mockup-laptop::before {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    box-shadow: none;
+  }
+  .mockup-laptop::after {
+    inset-block: auto 0;
+    inline-size: auto;
+    block-size: calc(var(--ab-private-mockup-foot) * var(--ab-private-mockup-px));
+    border-radius: 0 0 calc(22 * var(--ab-private-mockup-px)) calc(22 * var(--ab-private-mockup-px));
+    background:
+      radial-gradient(
+          ellipse 50% 100% at 50% 0,
+          color-mix(in oklab, var(--ab-mockup-body), oklch(0% 0 0) 35%) 96%,
+          transparent
+        )
+        50% 0 / 13% 48% no-repeat,
+      linear-gradient(
+        color-mix(in oklab, var(--ab-mockup-body), oklch(100% 0 0) 45%),
+        var(--ab-mockup-body) 45%,
+        color-mix(in oklab, var(--ab-mockup-body), oklch(0% 0 0) 35%)
+      );
+    box-shadow: var(--ab-mockup-shadow);
+  }
+
+  .mockup-silver {
+    --ab-mockup-body: oklch(76% 0.008 255);
+  }
+
+  /* The style's own material: the frame of a card, and a light edge. */
+  .mockup-material {
+    --ab-mockup-bezel: 2;
+    --ab-mockup-rim: 16;
+    --ab-mockup-body: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-mockup-glass: color-mix(in oklab, var(--ab-color-base-content) 10%, var(--ab-color-base-100));
+    --ab-mockup-shadow:
+      0 0 0 var(--ab-border-width) var(--ab-surface-container-edge, var(--ab-color-border)),
+      var(--ab-surface-container-shadow, var(--ab-elevation-3));
+  }
+  .mockup-material::before {
+    background: var(--ab-container-face, none) var(--ab-mockup-body);
+    backdrop-filter: var(--ab-surface-container-backdrop,);
+  }
+
+  /* No frame: the screen alone. */
+  .mockup-bare {
+    --ab-mockup-bezel: 0;
+    --ab-mockup-rim: 0;
+    --ab-private-mockup-side: 0;
+    --ab-private-mockup-foot: 0;
+  }
+  .mockup-bare:not(:has(> .mockup-status)),
+  .mockup-full {
+    --ab-private-mockup-top: 0;
+  }
+  .mockup-bare::after {
+    content: none;
+  }
+  .mockup-bare::before {
+    background: none;
+  }
+
+  /* The status bar of a phone or a tablet, over the screen: the time, the signs, and the line at the foot that swipes the
+     app away. What is in the screen scrolls under it. */
+  .mockup-status {
+    position: absolute;
+    z-index: 1;
+    inset: calc(var(--ab-private-mockup-frame) * var(--ab-private-mockup-px));
+    display: flex;
+    justify-content: space-between;
+    padding-inline: calc(34 * var(--ab-private-mockup-px));
+    border-radius: calc(var(--ab-mockup-corner) * var(--ab-private-mockup-px));
+    background: linear-gradient(var(--ab-mockup-page) 0 0) top / 100%
+      calc(var(--ab-private-mockup-top) * var(--ab-private-mockup-px)) no-repeat;
+    color: var(--ab-color-base-content);
+    font-size: calc(17 * var(--ab-private-mockup-px));
+    font-weight: var(--ab-weight-semibold);
+    line-height: calc(var(--ab-private-mockup-line) * var(--ab-private-mockup-px));
+    pointer-events: none;
+  }
+  .mockup-status::after {
+    content: "";
+    inline-size: calc(78 * var(--ab-private-mockup-px));
+    block-size: 1lh;
+  }
+  .mockup-status::before {
+    content: "";
+    position: absolute;
+    inset-block-end: calc(8 * var(--ab-private-mockup-px));
+    inset-inline: 0;
+    inline-size: calc(140 * var(--ab-private-mockup-px));
+    block-size: calc(5 * var(--ab-private-mockup-px));
+    margin-inline: auto;
+    border-radius: var(--ab-radius-pill);
+    background-color: currentcolor;
+  }
+  /* @include phone-signs {.mockup-status::after} */
+  .mockup-landscape > .mockup-status {
+    display: none;
+  }
+
+  /* A window and a browser: cards of the page's style. Their bar keeps its size, so its words can be read. */
+  .mockup-window,
+  .mockup-browser {
+    --ab-mockup-bezel: 0;
+    --ab-mockup-rim: 0;
+    --ab-mockup-corner: 0;
+    --ab-mockup-width: 1280;
+    --ab-mockup-height: 800;
+    --ab-mockup-shadow: var(--ab-surface-container-shadow, var(--ab-elevation-3));
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: var(--ab-mockup-size, 100%);
+    overflow: clip;
+    border: var(--ab-border-width) solid var(--ab-surface-container-edge, var(--ab-color-border));
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    background-image: var(--ab-container-face, none);
+    box-shadow: var(--ab-mockup-shadow);
+  }
+  .mockup-window::before,
+  .mockup-window::after,
+  .mockup-browser::before,
+  .mockup-browser::after {
+    content: none;
+  }
+  .mockup-window:not(.mockup-desktop) > .mockup-screen,
+  .mockup-browser:not(.mockup-desktop) > .mockup-screen {
+    inline-size: 100%;
+    block-size: auto;
+    margin: 0;
+    scale: none;
+    background-color: transparent;
+  }
+
+  .mockup-bar {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, calc(var(--ab-space) * 112)) 1fr;
+    align-items: center;
+    gap: var(--ab-gap-group);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: calc(var(--ab-space) * 12);
+    padding-block: var(--ab-gap-related);
+    padding-inline: var(--ab-gap-group);
+    border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+    background-color: var(--ab-surface-bar-fill, var(--ab-color-base-200));
+    font-size: var(--ab-text-sm);
+  }
+  /* Three round buttons at the start of the bar. */
+  .mockup-bar::before {
+    --ab-private-mockup-dot: calc(var(--ab-space) * 3);
+
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: calc(var(--ab-private-mockup-dot) * 4.5);
+    block-size: var(--ab-private-mockup-dot);
+    background:
+      radial-gradient(
+          circle closest-side,
+          color-mix(in oklab, var(--ab-color-error), oklch(90% 0.05 90) 30%) 94%,
+          transparent
+        )
+        0 0 / var(--ab-private-mockup-dot) 100% no-repeat,
+      radial-gradient(
+          circle closest-side,
+          color-mix(in oklab, var(--ab-color-warning), oklch(90% 0.05 90) 30%) 94%,
+          transparent
+        )
+        50% 0 / var(--ab-private-mockup-dot) 100% no-repeat,
+      radial-gradient(
+          circle closest-side,
+          color-mix(in oklab, var(--ab-color-success), oklch(90% 0.05 90) 30%) 94%,
+          transparent
+        )
+        100% 0 / var(--ab-private-mockup-dot) 100% no-repeat;
+  }
+  /* The other kind: three signs at the end. */
+  .mockup-signs > .mockup-bar::before {
+    grid-area: 1 / 3;
+    justify-self: end;
+    inline-size: calc(var(--ab-space) * 15);
+    block-size: calc(var(--ab-space) * 5);
+    background: none;
+  }
+  /* @include window-signs {.mockup-signs > .mockup-bar::before} */
+
+  .mockup-title,
+  .mockup-address {
+    grid-area: 1 / 2;
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: inherit;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mockup-title {
+    font-weight: var(--ab-weight-semibold);
+  }
+  .mockup-signs > .mockup-bar > .mockup-title {
+    grid-column: 1 / 3;
+    text-align: start;
+  }
+  .mockup-address {
+    padding: calc(var(--ab-space) * 1.5) var(--ab-gap-group);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-surface-well-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-well-shadow, none);
+    unicode-bidi: isolate;
+  }
+
+  @media (forced-colors: active) {
+    .mockup::before {
+      border: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}

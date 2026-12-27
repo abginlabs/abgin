@@ -297,6 +297,7 @@ fail when a component has neither the classes nor a reason.
 | kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
+| mockup | It is a picture of a device: mockup-silver and mockup-material change what it is made of, and --ab-mockup-body takes any color. | It is as wide as its place, up to the real size of the device; --ab-mockup-size makes it smaller. |
 | look-switch | It shows the colors a visitor can choose, each in its own dot; its controls take their own colors. | Its chips, its button and its switch take their own sizes. |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
@@ -1046,6 +1047,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Countdown | `countdown`, `countdown-unit`, `countdown-value`, `countdown-digit`, `countdown-text`, `countdown-label` | `<div role="timer">` with a part for each unit: its number and its word | Optional (counts down every second, rolls the digits, says the numbers to a screen reader) | none | size | Implemented optional |
 | Compare | `compare`, `compare-item`, `compare-range`, `compare-handle`, `compare-label`, `compare-vertical` | `<input type="range">` beside the two versions | Required (moves the line, adds the handle) | none | none | Implemented optional |
+| Mockup | `mockup`, `mockup-phone`, `mockup-tablet`, `mockup-laptop`, `mockup-window`, `mockup-browser`, `mockup-hole`, `mockup-long`, `mockup-signs`, `mockup-landscape`, `mockup-bare`, `mockup-full`, `mockup-desktop`, `mockup-silver`, `mockup-material`, `mockup-screen`, `mockup-status`, `mockup-bar`, `mockup-title`, `mockup-address` | <div> around the content, or around an <iframe> | None | container, bar | none | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
 | Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |

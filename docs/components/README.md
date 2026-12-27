@@ -123,6 +123,7 @@ is `@abgin/css/components.json`.
 | [Look switcher](look-switch.md) | `look-switch` | `@abgin/css/components/look-switch.css`, with [chips](chip.md) and a [swap](swap.md), and `@abgin/styles/look` to switch |
 | [Mega menu](navbar-mega.md) | `navbar-mega` | `@abgin/css/components/navbar-mega.css`, in a [navbar](navbar.md) |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |
+| [Mockup](mockup.md) | `mockup` | `@abgin/css/components/mockup.css`, `@abgin/styles/glass/mockup.css` for a frame of glass |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
 | [Pull to refresh](refresh.md) | `refresh` | `@abgin/css/components/refresh.css`, and `@abgin/ui/refresh` for the pull |
 | [Rating](rating.md) | `rating` | `@abgin/css/components/rating.css` |

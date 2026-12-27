@@ -94,6 +94,7 @@ const OPTIONAL = [
   "list",
   "look-switch",
   "meter",
+  "mockup",
   "navbar-mega",
   "page-control",
   "picker",
@@ -193,8 +194,12 @@ describe("the component registry (D-88)", () => {
       // calendar and a tree on the page itself get the opaque fill of a region in glass. Buttons in a field get a fill that shows
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
       // in glass a band of light crosses it as it turns on. The handle of a compare is a button that lies on a picture, so
-      // it keeps its glass inside glass.
-      if (["calendar", "compare", "display-text", "field", "input-group", "knob", "swap", "tree"].includes(c.name))
+      // it keeps its glass inside glass. The frame of a mockup is a pane of glass when it is of the page's own material.
+      if (
+        ["calendar", "compare", "display-text", "field", "input-group", "knob", "mockup", "swap", "tree"].includes(
+          c.name,
+        )
+      )
         expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(glassOf(c), c.name).toBeNull();
       else {
@@ -217,7 +222,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the buttons in a field, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the frame of a mockup, the buttons in a field, and the groups that get a region", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -239,6 +244,7 @@ describe("the component registry (D-88)", () => {
       "join",
       "knob",
       "menu",
+      "mockup",
       "modal",
       "navbar",
       "popover",
@@ -694,6 +700,8 @@ describe("component stylesheets", () => {
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
           // Without its script, an icon of a dock grows as a number moves; it does not inherit.
           ...(name === "dock" ? ["--ab-private-dock-near"] : []),
+          // One pixel of the device as it is drawn. A length, so the scale can be worked out from it.
+          ...(name === "mockup" ? ["--ab-private-mockup-px"] : []),
           ...(name === "meter" ? ["--ab-meter-value"] : []),
           ...(name === "button" ? PART_TOKENS : []),
         ]),

@@ -1945,6 +1945,18 @@ Deviations from D-33 and their reasons:
   want to save one short list.
 - **Asked for by the maintainer** on 2026-12-26.
 
+### D-123 A mockup lays its screen out at the real size, and CSS alone makes it smaller (Accepted, 2026-12-27)
+
+- **Why:** a frame around a squeezed page says nothing about a phone. People want to see the mobile view of a page.
+- **Decision:** the screen has the width and height of the device in its own pixels, and `scale` draws it as wide as its
+  place. The scale is the width of the place, in container units, over the width of the device. CSS can't divide a
+  length by a length in every browser yet, but `tan(atan2(a, b))` gives the same number.
+- **No script.** A script that measures would draw every device twice, first too large.
+- **The windows keep a readable bar.** Only the page under it gets smaller, and only with `mockup-desktop`.
+- **The names say what you see,** a hole or a long tablet. No class has the name of a maker or a model, and the shapes
+  are our own (AGENTS.md).
+- **Asked for by the maintainer** on 2026-12-27, who tried it in the six styles and approved it.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

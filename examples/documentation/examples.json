@@ -306,6 +306,10 @@
         "kbd": {
           "anchor": "kbd",
           "interaction": "static"
+        },
+        "mockup": {
+          "anchor": "mockup",
+          "interaction": "static"
         }
       },
       "features": {

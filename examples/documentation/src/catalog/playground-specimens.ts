@@ -893,6 +893,65 @@ ${SCROLL}`,
       },
     },
   },
+  mockup: {
+    height: 660,
+    options: ["hole", "landscape", "bare", "silver", "material"],
+    hint: "The screen has the real size of a phone and is drawn smaller. Try its options.",
+    html: `<div class="mockup mockup-phone">
+  <div class="mockup-screen">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Cabin by the lake</h3>
+        <p>Two nights for two, with breakfast.</p>
+        <button class="btn btn-primary btn-block" type="button">Reserve</button>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-status" aria-hidden="true">9:41</div>
+</div>`,
+    css: `.mockup {
+  --ab-mockup-size: 18rem;
+}
+.mockup-screen {
+  padding-inline: var(--ab-gap-group);
+}`,
+    kinds: {
+      window: {
+        title: "Window",
+        about: "As tall as what is in it, with dots at the start of its bar or signs at the end.",
+        layout: "fill",
+        options: ["signs"],
+        html: `<div class="mockup mockup-window">
+  <div class="mockup-bar"><span class="mockup-title">Holidays</span></div>
+  <div class="mockup-screen">
+    <h3>Cabin by the lake</h3>
+    <p>Two nights for two, with breakfast.</p>
+    <button class="btn btn-primary" type="button">Reserve</button>
+  </div>
+</div>`,
+        css: `.mockup-screen {
+  padding: var(--ab-gap-section);
+}`,
+      },
+      browser: {
+        title: "Browser",
+        about: "A window with an address in its bar.",
+        layout: "fill",
+        options: ["signs"],
+        html: `<div class="mockup mockup-browser">
+  <div class="mockup-bar"><span class="mockup-address">cabins.example</span></div>
+  <div class="mockup-screen">
+    <h3>Cabin by the lake</h3>
+    <p>Two nights for two, with breakfast.</p>
+    <button class="btn btn-primary" type="button">Reserve</button>
+  </div>
+</div>`,
+        css: `.mockup-screen {
+  padding: var(--ab-gap-section);
+}`,
+      },
+    },
+  },
   "context-menu": {
     layout: "fill",
     height: 300,
