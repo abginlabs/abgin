@@ -23,6 +23,11 @@
   or a level shows how far one has read, of the page or of one article. It shows after a distance, after a part of the
   page, or only on the way up, and works in a box that scrolls too. The percent follows the scroll in CSS, and
   `@abgin/ui/to-top` says when the button comes and goes.
+- [`loader`](docs/components/loader.md): a cover with your logo while the page loads. It opens in eight ways: a curtain, a
+  fade, doors, an iris, stairs, a wave, tiles, or through the logo itself. The logo can breathe, draw itself or fill with
+  the real percent, and anything else can stand there too. `@abgin/ui/loader` opens it when the page, its fonts, its
+  pictures and your own data are there, and after ten seconds in any case. It works in a page of any kind, and
+  `loader-inside` covers one part of the page.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

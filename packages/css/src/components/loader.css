@@ -1,0 +1,360 @@
+/* Page loader: a cover on top of the page, first in the body, until the page is ready. It is drawn with the first paint,
+   before any script or framework has started:
+     <body>
+       <div class="loader" role="status">
+         <img class="loader-breathe" src="logo.svg" alt="Loading" width="96" height="96" />
+       </div>
+       … the page …
+   The page under it is never hidden, only covered, so the browser goes on loading and drawing it. @abgin/ui/loader opens
+   the cover when everything is there. Without that script it opens by itself after --ab-loader-most.
+   - How it opens: like a curtain, or loader-fade, -doors, -iris, -stairs, -wave, -tiles, -through.
+   - In the middle: whatever stands in it. loader-breathe, loader-draw and loader-fill move a logo, loader-percent is a
+     number, and a <progress> in it shows how far the page is.
+   - loader-inside covers the box it stands in, not the page. */
+
+@layer abgin.components {
+  /* How much of the page has come, from 0 to 1. The script says it, and everything in the loader can use it. */
+  @property --ab-loader-value {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+  @property --ab-private-loader-percent {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+  /* The hole of iris and through, from 0 to 1. */
+  @property --ab-private-loader-hole {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .loader {
+    --ab-loader-value: 0;
+    --ab-loader-color: var(--ab-color-base-100);
+    --ab-loader-content: var(--ab-color-base-content);
+    /* The second layer of curtain and iris. */
+    --ab-loader-layer: var(--ab-color-primary);
+    --ab-loader-time: calc(var(--ab-duration-slow) * 3.4);
+    --ab-loader-most: 10s;
+    --ab-private-loader-curve: cubic-bezier(0.76, 0, 0.18, 1);
+    --ab-private-loader-way: normal;
+    /* What is seen between two layers that meet, if they don't overlap. */
+    --ab-private-loader-seam: 1px;
+    /* The middle, where the hole opens. The script writes the place of the logo here. */
+    --ab-private-loader-x: 50%;
+    --ab-private-loader-y: 50%;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    isolation: isolate;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--ab-gap-group);
+    overflow: clip;
+    color: var(--ab-loader-content);
+    text-align: center;
+    transition: --ab-loader-value calc(var(--ab-duration-slow) * 0.8 * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  :root:has(.loader:not(.loader-inside, [data-loader])),
+  :root:has(.loader[data-loader="closing"]:not(.loader-inside)) {
+    overflow: hidden;
+  }
+  /* Over one part of the page. */
+  :where(:has(> .loader-inside)) {
+    position: relative;
+  }
+  .loader-inside {
+    position: absolute;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .loader[data-loader="open"] {
+    display: none;
+  }
+
+  /* One way to leave for every part of the cover. Each part says where it goes, when it starts (from) and how long it
+     needs (for), as shares of the whole time. To close, everything goes the same way back. */
+  @keyframes ab-loader-go {
+    to {
+      visibility: var(--ab-private-loader-seen, visible);
+      opacity: var(--ab-private-loader-opacity, 1);
+      translate: var(--ab-private-loader-to, 0);
+      scale: var(--ab-private-loader-scale, 1);
+      rotate: var(--ab-private-loader-turn, 0deg);
+    }
+  }
+  .loader[data-loader="closing"] {
+    --ab-private-loader-way: reverse;
+  }
+  .loader:is([data-loader="opening"], [data-loader="closing"]),
+  .loader:is([data-loader="opening"], [data-loader="closing"])::before,
+  .loader:is([data-loader="opening"], [data-loader="closing"])::after,
+  .loader:is([data-loader="opening"], [data-loader="closing"]) > * {
+    animation-name: var(--ab-private-loader-motion, ab-loader-go);
+    animation-duration: calc(var(--ab-loader-time) * var(--ab-private-loader-for, 1));
+    animation-timing-function: var(--ab-private-loader-curve);
+    animation-delay: calc(var(--ab-loader-time) * var(--ab-private-loader-from, 0));
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-direction: var(--ab-private-loader-way);
+  }
+  .loader[data-loader] {
+    pointer-events: none;
+  }
+
+  /* No script came: it goes by itself. */
+  .loader:not([data-abgin-loader]) {
+    --ab-private-loader-seen: hidden;
+    --ab-private-loader-opacity: 0;
+
+    animation: ab-loader-go var(--ab-duration-slow) var(--ab-loader-most) forwards;
+  }
+  /* What people with reduced motion see, and everyone on a page that was ready at once. */
+  .loader[data-loader="fading"] {
+    --ab-private-loader-seen: hidden;
+    --ab-private-loader-opacity: 0;
+
+    animation: ab-loader-go var(--ab-duration-normal) both;
+  }
+
+  /* What is in the middle leaves first. */
+  .loader > * {
+    --ab-private-loader-motion: initial;
+    --ab-private-loader-to: 0;
+    --ab-private-loader-opacity: 0;
+    --ab-private-loader-scale: 0.86;
+    --ab-private-loader-for: 0.45;
+  }
+  .loader[data-loader="closing"] > * {
+    --ab-private-loader-from: 0.55;
+  }
+
+  /* Curtain, doors and wave are drawn by two layers, and move them alone: the browser does that apart from the page,
+     which has the most to do just now. */
+  .loader::before,
+  .loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ab-loader-color);
+  }
+  /* The others are one surface. */
+  .loader:is(.loader-fade, .loader-iris, .loader-stairs, .loader-tiles, .loader-through) {
+    background: var(--ab-loader-color);
+  }
+  .loader:is(.loader-fade, .loader-iris, .loader-stairs, .loader-tiles, .loader-through)::before,
+  .loader:is(.loader-fade, .loader-iris, .loader-stairs, .loader-tiles, .loader-through)::after {
+    content: none;
+  }
+
+  /* Curtain: the front layer goes up, and the colored one behind it follows. */
+  .loader::before {
+    --ab-private-loader-to: 0 -101%;
+    --ab-private-loader-for: 0.78;
+    --ab-private-loader-from: 0.22;
+
+    background: var(--ab-loader-layer);
+  }
+  .loader::after {
+    --ab-private-loader-to: 0 -101%;
+    --ab-private-loader-for: 0.72;
+  }
+  .loader[data-loader="closing"]::before {
+    --ab-private-loader-from: 0;
+  }
+  .loader[data-loader="closing"]::after {
+    --ab-private-loader-from: 0.28;
+  }
+
+  /* Fade: the cover melts, and comes a little nearer. */
+  .loader-fade {
+    --ab-private-loader-opacity: 0;
+    --ab-private-loader-scale: 1.06;
+  }
+
+  /* Doors: two halves go to the sides. */
+  .loader:is(.loader-doors, .loader-iris) {
+    --ab-private-loader-curve: cubic-bezier(0.62, 0, 0.36, 1);
+  }
+  .loader-doors::before {
+    --ab-private-loader-to: -50.5%;
+
+    clip-path: inset(0 calc(50% - var(--ab-private-loader-seam)) 0 0);
+  }
+  .loader-doors::after {
+    --ab-private-loader-to: 50.5%;
+
+    clip-path: inset(0 0 0 50%);
+  }
+  .loader:is(.loader-doors, .loader-wave)::before,
+  .loader:is(.loader-doors, .loader-wave)::after {
+    --ab-private-loader-for: 1;
+    --ab-private-loader-from: 0;
+
+    background: var(--ab-loader-color);
+  }
+
+  /* Wave: the cover is pulled up, and its lower edge hangs behind like water. */
+  @keyframes ab-loader-hang {
+    0% {
+      scale: 1 0;
+    }
+    45% {
+      scale: 1 1;
+    }
+    to {
+      translate: 0 -264%;
+      scale: 1 0;
+    }
+  }
+  .loader-wave {
+    --ab-private-loader-curve: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  .loader-wave::before {
+    /* Exactly as far as the edge, or a line would show between them. */
+    --ab-private-loader-to: 0 -100%;
+  }
+  .loader-wave::after {
+    --ab-private-loader-motion: ab-loader-hang;
+
+    inset: calc(100% - 2 * var(--ab-private-loader-seam)) -30% auto;
+    /* Its way up is the height of the cover: 100 / 38 of its own. */
+    block-size: 38%;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    transform-origin: top;
+    scale: 1 0;
+  }
+
+  /* Iris: a hole opens in the middle, with a ring of the second layer around it. */
+  @keyframes ab-loader-hole {
+    to {
+      --ab-private-loader-hole: 1;
+    }
+  }
+  .loader-iris {
+    --ab-private-loader-motion: ab-loader-hole;
+    --ab-private-loader-size: calc(var(--ab-private-loader-hole) * var(--ab-private-loader-far, 78vmax));
+  }
+  .loader-iris:is([data-loader="opening"], [data-loader="closing"]) {
+    background: radial-gradient(
+      circle at var(--ab-private-loader-x) var(--ab-private-loader-y),
+      var(--ab-loader-layer) calc(var(--ab-private-loader-size) * 1.18),
+      var(--ab-loader-color) calc(var(--ab-private-loader-size) * 1.18 + var(--ab-private-loader-seam))
+    );
+    mask: radial-gradient(
+      circle at var(--ab-private-loader-x) var(--ab-private-loader-y),
+      transparent var(--ab-private-loader-size),
+      oklch(0% 0 0) calc(var(--ab-private-loader-size) + var(--ab-private-loader-seam))
+    );
+  }
+
+  /* Through the logo: its shape becomes a window that grows until one is through. The script writes the picture, its
+     place and its width. */
+  .loader-through {
+    --ab-private-loader-w: 96px;
+    --ab-private-loader-size: calc(
+      var(--ab-private-loader-w) * (1 + 40 * var(--ab-private-loader-hole) * var(--ab-private-loader-hole))
+    );
+    --ab-private-loader-opacity: 0;
+  }
+  .loader-through:is([data-loader="opening"], [data-loader="closing"]) {
+    --ab-private-loader-curve: cubic-bezier(0.6, 0, 0.7, 1);
+
+    mask:
+      var(--ab-loader-logo, none)
+        calc(var(--ab-private-loader-x) - var(--ab-private-loader-size) * var(--ab-private-loader-left, 0.5))
+        calc(var(--ab-private-loader-y) - var(--ab-private-loader-size) * var(--ab-private-loader-top, 0.5)) /
+        var(--ab-private-loader-size) var(--ab-private-loader-size) no-repeat exclude,
+      linear-gradient(oklch(0% 0 0), oklch(0% 0 0));
+    /* The rest of the cover goes at the end. */
+    animation-name: ab-loader-hole, ab-loader-go;
+    animation-duration: var(--ab-loader-time), calc(var(--ab-loader-time) * 0.3);
+    animation-delay: calc(var(--ab-loader-time) * 0), calc(var(--ab-loader-time) * var(--ab-private-loader-from, 0.7));
+  }
+  .loader-through[data-loader="closing"] {
+    --ab-private-loader-from: 0;
+  }
+
+  /* Stairs and tiles: pieces, which the script puts in just before they move. Each waits for its turn. */
+  .loader:is(.loader-stairs, .loader-tiles):is([data-loader="opening"], [data-loader="closing"]) {
+    background: none;
+  }
+  .loader.loader > [data-piece] {
+    --ab-private-loader-to: 0 -101%;
+    --ab-private-loader-opacity: 1;
+    --ab-private-loader-scale: 1;
+    --ab-private-loader-for: 0.62;
+    --ab-private-loader-from: calc(0.38 * var(--ab-private-loader-order, 0));
+
+    position: absolute;
+    inset-block-start: calc(var(--ab-private-loader-row, 0) * 100% / var(--ab-private-loader-rows, 1));
+    inset-inline-start: calc(var(--ab-private-loader-column, 0) * 100% / var(--ab-private-loader-columns, 1));
+    z-index: -1;
+    inline-size: calc(100% / var(--ab-private-loader-columns, 1) + var(--ab-private-loader-seam));
+    block-size: calc(100% / var(--ab-private-loader-rows, 1) + var(--ab-private-loader-seam));
+    background: var(--ab-loader-color);
+  }
+  .loader-tiles.loader-tiles > [data-piece] {
+    --ab-private-loader-to: 0;
+    --ab-private-loader-opacity: 0;
+    --ab-private-loader-scale: 0.2;
+    --ab-private-loader-turn: calc(90deg * var(--ab-direction-sign, 1));
+  }
+
+  /* A logo in the middle. */
+  @keyframes ab-loader-breathe {
+    50% {
+      opacity: 0.72;
+      scale: calc(1 + 0.08 * var(--ab-motion-scale));
+    }
+  }
+  .loader-breathe {
+    animation: ab-loader-breathe calc(var(--ab-duration-loop) * 2.5) var(--ab-ease-loop) infinite;
+  }
+  /* Its lines draw themselves: for an <svg> with strokes. */
+  @keyframes ab-loader-draw {
+    0% {
+      stroke-dashoffset: calc(1 * var(--ab-motion-scale));
+    }
+    55%,
+    80% {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: calc(-1 * var(--ab-motion-scale));
+    }
+  }
+  .loader-draw :is(path, circle, line, polyline, rect, ellipse) {
+    stroke-dasharray: 1;
+    animation: ab-loader-draw calc(var(--ab-duration-loop) * 3.5) var(--ab-ease-loop) infinite;
+  }
+  /* It fills from the bottom as the page comes. */
+  .loader-fill {
+    mask: linear-gradient(
+      to top,
+      oklch(0% 0 0) calc(var(--ab-loader-value) * 100%),
+      oklch(0% 0 0 / 0.18) calc(var(--ab-loader-value) * 100% + var(--ab-private-loader-seam))
+    );
+  }
+  .loader-percent {
+    font-variant-numeric: tabular-nums;
+  }
+  .loader-percent::after {
+    --ab-private-loader-percent: calc(var(--ab-loader-value) * 100);
+
+    counter-reset: ab-loader var(--ab-private-loader-percent);
+    content: counter(ab-loader) "%";
+  }
+
+  @media print {
+    .loader {
+      display: none;
+    }
+  }
+}

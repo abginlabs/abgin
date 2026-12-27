@@ -146,6 +146,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/input-rules",
       "@abgin/ui/keyboard",
       "@abgin/ui/knob",
+      "@abgin/ui/loader",
       "@abgin/ui/menu",
       "@abgin/ui/meter",
       "@abgin/ui/modal",

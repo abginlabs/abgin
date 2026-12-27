@@ -147,6 +147,7 @@
         "empty-state",
         "indicator",
         "meter",
+        "loader",
         "progress",
         "refresh",
         "skeleton",

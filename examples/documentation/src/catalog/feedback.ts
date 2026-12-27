@@ -1,4 +1,5 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { loader, loaderClose, loaderOpen, loaderWait } from "@abgin/ui/loader";
 import { meter } from "@abgin/ui/meter";
 import { createToaster } from "@abgin/ui/toast";
 
@@ -50,6 +51,20 @@ function showReviewers() {
     peopleStatus.textContent = "Three reviewers loaded.";
   }, 1500);
 }
+
+// The report is covered until its numbers have come, a moment later, as if from a server.
+const report = document.querySelector<HTMLElement>("#loader")!;
+const numbers = () => {
+  loaderWait(new Promise((resolve) => setTimeout(resolve, 1200)), report);
+};
+numbers();
+loader.mount(report);
+scope.onDispose(() => loader.unmount(report));
+scope.listen(document.querySelector<HTMLElement>("#report-again")!, "click", async () => {
+  await loaderClose(report);
+  numbers();
+  await loaderOpen(report);
+});
 
 function showCompletionNotice() {
   toaster.show({

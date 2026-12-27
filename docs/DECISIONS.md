@@ -1972,6 +1972,20 @@ Deviations from D-33 and their reasons:
   box the script scrolls, because a link in a box moves the page as well.
 - **Asked for by the maintainer** on 2026-12-27, who tried the six motions and approved them.
 
+### D-125 The page loader covers the page and never hides it (Accepted, 2026-12-27)
+
+- **Why:** people want to open their page with their logo and a motion, and want to be sure that the page is there then.
+- **Decision:** the loader is plain HTML, first in the body, drawn by CSS with the first paint. So it is there before any
+  framework has started, and works with all of them. `@abgin/ui/loader` opens it.
+- **The page under it stays visible.** A cover on top left the time to the largest picture (LCP) as it was, 392 ms and
+  380 ms without it. A page hidden with `opacity` or `visibility` needed 1,570 ms.
+- **When it opens:** after the load event, the fonts, the pictures that aren't lazy, something to see in the body, and
+  the promises of `loaderWait`. The load event alone comes too early for an app that draws itself with a script.
+- **It always opens.** The script stops waiting after `--ab-loader-most`. When the script never comes, an animation in CSS
+  opens it after the same time.
+- **A page that is ready within 0.3 s was not waited for,** so the cover only fades. `data-loader-least` asks for more.
+- **Curtain is the default,** the choice of the maintainer on 2026-12-27, who tried the eight openings.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

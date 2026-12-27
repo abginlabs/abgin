@@ -2258,6 +2258,25 @@ ${SCROLL}`,
   <span>Loading results</span>
 </div>`,
   },
+  loader: {
+    layout: "fill",
+    options: ["fade", "doors", "iris", "stairs", "wave", "tiles", "through"],
+    hint: "It covers the card for two seconds, then opens. Choose another opening to see it again.",
+    html: `<div class="card">
+  <div class="card-body">
+    <h3 class="card-title">A day on the water</h3>
+    <p>The boat leaves at nine. There is tea on deck, and the island comes into view before noon.</p>
+  </div>
+  <div class="loader loader-inside" role="status" data-loader-wait>
+    <span class="loader-breathe" role="img" aria-label="Loading"><span data-icon="search"></span></span>
+  </div>
+</div>`,
+    css: `.loader {
+  --ab-loader-color: var(--ab-color-neutral);
+  --ab-loader-content: var(--ab-color-neutral-content);
+  --ab-loader-most: 2s;
+}`,
+  },
   "spinner-kinds": {
     // The six kinds side by side, the ring first; a row in each size; and two in buttons, where they take its color.
     hint: "The ring, then dots, bars, pulse, orbit and morph. Each takes the sizes and colors of the spinner.",
