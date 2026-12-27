@@ -5,7 +5,7 @@
 @layer abgin.design {
   /* @include lens */
   /* Without weight, so a style's own values for the cap win (glass is gated by its weight, not by a scope). */
-  :where(.knob[data-abgin-knob] .knob-input) {
+  :where(.knob .knob-input) {
     --ab-knob-input-fill: color-mix(
       in oklab,
       var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
@@ -13,10 +13,13 @@
     );
     --ab-knob-input-depth: var(--ab-private-lens-edge, var(--ab-knob-cap-shadow));
   }
-  .knob[data-abgin-knob] .knob-input {
-    backdrop-filter: var(--ab-private-lens-filter);
+  /* Not where scripts are off: there it is a plain slider. */
+  @media not (scripting: none) {
+    .knob .knob-input {
+      backdrop-filter: var(--ab-private-lens-filter);
+    }
   }
-  :where(.knob[data-abgin-knob]:where([data-abgin-knob~="dragging"], :active) .knob-input) {
+  :where(.knob:where([data-abgin-knob~="dragging"], :active) .knob-input) {
     --ab-knob-input-scale: var(--ab-private-lens-scale);
   }
 }

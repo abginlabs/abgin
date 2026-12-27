@@ -14,11 +14,11 @@
     --ab-knob-needle-length: 14%;
   }
   /* The rope: round ends would need a script; a soft inner shade makes it puffy. */
-  [data-style="clay"] .knob[data-abgin-knob]::before {
+  [data-style="clay"] .knob::before {
     --ab-knob-before-depth: inset 0 2px 3px oklch(100% 0 0 / 0.5), inset 0 -2px 4px oklch(0% 0 0 / 0.08);
   }
   /* The ball. */
-  [data-style="clay"] .knob[data-abgin-knob] .knob-input {
+  [data-style="clay"] .knob .knob-input {
     --ab-knob-input-fill: var(--cl-white);
     --ab-knob-input-face: var(--cl-face);
     --ab-knob-input-depth:
@@ -28,7 +28,7 @@
       inset calc(-4px * var(--cl-sx)) calc(-6px * var(--cl-sy)) 10px
         color-mix(in oklch, var(--cl-knob-tone) 22%, transparent);
   }
-  [data-style="clay"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
+  [data-style="clay"] .knob .knob-input::-webkit-slider-thumb {
     --ab-knob-thumb-radius: var(--ab-radius-pill);
   }
 }

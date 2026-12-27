@@ -11,7 +11,7 @@
     --ab-knob-needle-length: 16%;
   }
   /* The band: its color, with a wet light along it. */
-  [data-style="jelly"] .knob[data-abgin-knob]::before {
+  [data-style="jelly"] .knob::before {
     background:
       radial-gradient(
         farthest-side,
@@ -21,20 +21,20 @@
       ),
       conic-gradient(
         from 225deg,
-        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0.5)),
+        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0)),
         var(--ab-knob-track) 0 270deg,
         transparent 0
       );
   }
   /* The drop. */
-  [data-style="jelly"] .knob[data-abgin-knob] .knob-input {
+  [data-style="jelly"] .knob .knob-input {
     --jl-tone: var(--jl-clear);
     --jl-height: 0.8;
     --ab-knob-input-fill: transparent;
     --ab-knob-input-face: var(--jl-face);
     --ab-knob-input-depth: var(--jl-object);
   }
-  [data-style="jelly"] .knob[data-abgin-knob] .knob-input:focus-visible {
+  [data-style="jelly"] .knob .knob-input:focus-visible {
     --ab-knob-input-depth: var(--jl-object);
   }
 }

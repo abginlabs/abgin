@@ -1,19 +1,19 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Knob",
   lead: "A dial to turn, as on a mixing desk.",
   tile: {
     also: "dial rotary",
-    html: `<div class="knob knob-lg"><input class="knob-input" type="range" value="65" /></div>`,
+    html: `<div class="knob knob-lg" style="--ab-knob-value: 0.65"><input class="knob-input" type="range" value="65" /></div>`,
   },
   sheets: ["knob"],
   samples: [
     {
       title: "Basic",
-      note: "Drag up or down. With Shift it turns five times finer.",
-      code: `<div class="[[knob]]">
+      note: "Drag up or down, with Shift five times finer. `--ab-knob-value`, from 0 to 1, shows the value before the script has loaded.",
+      code: `<div class="[[knob]]" [[style="--ab-knob-value: 0.4"]]>
   <input class="[[knob-input]]" type="range" value="40" aria-label="Gain" />
 </div>`,
     },
@@ -21,7 +21,7 @@ export const page: Page = {
       title: "Colors",
       code: each(
         colors,
-        (color) => `<div class="knob [[knob-${color}]]">
+        (color) => `<div class="knob [[knob-${color}]]" style="--ab-knob-value: 0.6">
   <input class="knob-input" type="range" value="60" aria-label="${label(color)}" />
 </div>`,
       ),
@@ -30,19 +30,19 @@ export const page: Page = {
       title: "Sizes",
       code: each(
         sizes,
-        (size) => `<div class="knob [[knob-${size}]]">
+        (size) => `<div class="knob [[knob-${size}]]" style="--ab-knob-value: 0.6">
   <input class="knob-input" type="range" value="60" aria-label="${sizeNames[size]}" />
 </div>`,
       ),
     },
     {
       title: "With a name and a value",
-      code: `<div class="knob">
+      code: `<div class="knob" style="--ab-knob-value: 0.4">
   <input class="knob-input" type="range" value="40" aria-label="Bass" />
   <span class="[[knob-value]]" aria-hidden="true">40</span>
   <span class="[[knob-label]]" aria-hidden="true">Bass</span>
 </div>
-<div class="knob">
+<div class="knob" style="--ab-knob-value: 0.75">
   <input class="knob-input" type="range" value="75" aria-label="Treble" />
   <span class="[[knob-value]]" aria-hidden="true">75</span>
   <span class="[[knob-label]]" aria-hidden="true">Treble</span>
@@ -50,7 +50,8 @@ export const page: Page = {
     },
     {
       title: "Smallest and largest number",
-      code: `<div class="knob">
+      note: "`--ab-knob-value` is the part of the way from min to max: 5.5 of 12 here.",
+      code: `<div class="knob" style="--ab-knob-value: 0.458">
   <input class="knob-input" type="range" [[min="16" max="28" step="0.5"]] value="21.5" aria-label="Heating" />
   <span class="knob-value" aria-hidden="true">21.5</span>
   <span class="knob-label" aria-hidden="true">Heating</span>
@@ -66,6 +67,7 @@ export const page: Page = {
     {
       title: "Customize",
       settings: [
+        ["--ab-knob-value", "Where it points before the script has loaded, 0 to 1"],
         ["--ab-knob-color", "The arc and the needle"],
         ["--ab-knob-size", "The size of the dial"],
         ["--ab-knob-arc", "How wide the arc is"],
