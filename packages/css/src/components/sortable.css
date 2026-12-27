@@ -1,0 +1,251 @@
+/* Sortable: a list whose items people put in another order. It goes with any component that has children in a row, a
+   column or a grid:
+     <ul class="list sortable"> … <li class="list-row"><button class="sortable-handle"></button> … </li></ul>
+     <div class="sortable" data-sort-group="tasks"> … <article class="card">…</article></div>
+   @abgin/ui/sortable moves the items, or Livewire and Alpine do with their own sorting (wire:sort, x-sort).
+   - What shows where it will land: a slot, or sortable-line, sortable-plain (only the room).
+   - How the item is carried: calm, or sortable-tilt (it leans), sortable-stretch (it stretches with the speed). */
+
+@layer abgin.components {
+  .sortable {
+    --ab-sortable-color: var(--ab-color-primary);
+  }
+  /* The others make room. */
+  .sortable:is([data-abgin-sortable="sorting"], [data-abgin-sortable="over"]) > * {
+    transition: translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .sortable > [data-sort-lifted] {
+    opacity: 0;
+    transition: none;
+  }
+  /* With no handle the whole item is one. A finger that rests on it picks it up and selects no text. */
+  .sortable[data-abgin-sortable]:where(:not(:has(.sortable-handle)))
+    > :where(:not([data-sort-locked], .sortable-empty)) {
+    cursor: grab;
+    -webkit-touch-callout: none;
+  }
+  @media (pointer: coarse) {
+    .sortable[data-abgin-sortable]:where(:not(:has(.sortable-handle)))
+      > :where(:not([data-sort-locked], .sortable-empty)) {
+      user-select: none;
+    }
+  }
+  .sortable > :where([tabindex="0"]:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  :root[data-sort-dragging],
+  :root[data-sort-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  /* A list of a group that would take the item, and one that has no room left. */
+  .sortable[data-sort-group] {
+    outline: calc(var(--ab-border-width) * 2) solid transparent;
+    outline-offset: var(--ab-sortable-offset, 0);
+    transition: outline-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sortable[data-sort-group][data-abgin-sortable="over"] {
+    outline-color: color-mix(in oklab, var(--ab-sortable-color) 45%, transparent);
+  }
+  .sortable[data-sort-group][data-sort-refused] {
+    outline-color: var(--ab-color-error);
+  }
+
+  /* The handle draws its own grip, six dots; an icon inside takes its place. */
+  .sortable-handle {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-inline-size: var(--ab-target-min);
+    min-block-size: var(--ab-target-min);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ab-radius-control) * 0.6);
+    background: none;
+    color: var(--ab-color-muted);
+    font: inherit;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @media (pointer: coarse) {
+    .sortable-handle {
+      min-inline-size: var(--ab-target-coarse);
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  .sortable-handle:where(:empty)::before {
+    --ab-private-sortable-dot: calc(var(--ab-space) * 1.5);
+
+    content: "";
+    inline-size: calc(var(--ab-private-sortable-dot) * 2);
+    block-size: calc(var(--ab-private-sortable-dot) * 3);
+    background: radial-gradient(
+        circle,
+        currentcolor calc(var(--ab-private-sortable-dot) * 0.25),
+        transparent calc(var(--ab-private-sortable-dot) * 0.34)
+      )
+      0 0 / var(--ab-private-sortable-dot) var(--ab-private-sortable-dot);
+  }
+  @media (hover: hover) {
+    .sortable-handle:where(:hover) {
+      color: var(--ab-color-base-content);
+    }
+  }
+  .sortable-handle:where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+  }
+  .sortable > [data-sort-locked] .sortable-handle {
+    visibility: hidden;
+  }
+
+  /* What an empty list says. */
+  .sortable > .sortable-empty {
+    display: none;
+    margin: 0;
+    padding: var(--ab-gap-group);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-sm);
+    text-align: center;
+  }
+  .sortable > .sortable-empty:only-child {
+    display: block;
+  }
+  .sortable[data-abgin-sortable="over"] > .sortable-empty {
+    visibility: hidden;
+  }
+
+  /* While something moves: a layer over the whole page with the slot and the item in it. */
+  .sortable-layer {
+    --ab-sortable-tilt: 0;
+    --ab-sortable-stretch: var(--ab-style-sortable-stretch, 0);
+
+    position: fixed;
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: clip;
+    background: none;
+    color: inherit;
+    pointer-events: none;
+  }
+  .sortable-tilt {
+    --ab-sortable-tilt: 9;
+  }
+  .sortable-stretch {
+    --ab-sortable-stretch: 0.16;
+  }
+  .sortable-lane,
+  .sortable-slot,
+  .sortable-lift {
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+  }
+  .sortable-slot {
+    border: calc(var(--ab-border-width) * 1.5) solid
+      var(--ab-surface-well-edge, color-mix(in oklab, var(--ab-sortable-color) 40%, transparent));
+    border-radius: var(--ab-private-sortable-radius, var(--ab-radius-control));
+    background: var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-sortable-color) 9%, transparent));
+    box-shadow: var(--ab-surface-well-shadow, none);
+    transition:
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sortable-slot[data-new] {
+    opacity: 0;
+    scale: calc(1 - 0.08 * var(--ab-motion-scale));
+    transition: none;
+  }
+  .sortable-slot[data-off],
+  .sortable-plain > .sortable-lane > .sortable-slot {
+    opacity: 0;
+  }
+  .sortable-line > .sortable-lane > .sortable-slot {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+  .sortable-line > .sortable-lane > .sortable-slot::before {
+    --ab-private-sortable-line: calc(var(--ab-space) * 0.75);
+
+    content: "";
+    position: absolute;
+    inset: calc(50% - var(--ab-private-sortable-line) / 2) 0 auto;
+    block-size: var(--ab-private-sortable-line);
+    border-radius: var(--ab-private-sortable-line);
+    background: var(--ab-sortable-color);
+    box-shadow: 0 0 0 var(--ab-private-sortable-line) color-mix(in oklab, var(--ab-sortable-color) 22%, transparent);
+  }
+
+  /* The item in the hand floats as a menu does. A row that has no surface of its own gets one. */
+  .sortable-lift {
+    border-radius: var(--ab-private-sortable-radius, var(--ab-radius-control));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
+    color: var(--ab-color-base-content);
+    will-change: translate;
+    transition:
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sortable-lift[data-up] {
+    /* A wide row grows by less, so it stays in its list. */
+    scale: calc(1 + var(--ab-sortable-lift, 0.03) * var(--ab-private-sortable-share, 1));
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
+  }
+  .sortable-lift[data-up][data-bare] {
+    background: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+    box-shadow:
+      0 0 0 var(--ab-border-width) var(--ab-surface-overlay-edge, var(--ab-color-border)),
+      var(--ab-surface-overlay-shadow, 0 0 transparent),
+      var(--ab-elevation-3);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
+  }
+  .sortable-lift[data-keys] {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  /* Livewire and Alpine sort with SortableJS. It marks the place it keeps free and the item in the hand with these. Its
+     place is hidden with an inline style, which only an animation can win over. */
+  @keyframes ab-sortable-place {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+  .sortable > [class~="sortable-ghost"] {
+    border-radius: var(--ab-radius-control);
+    background: var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-sortable-color) 9%, transparent));
+    box-shadow: var(
+      --ab-surface-well-shadow,
+      inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-sortable-color) 40%, transparent)
+    );
+    animation: ab-sortable-place calc(var(--ab-duration-fast) * var(--ab-motion-scale)) infinite;
+  }
+  .sortable > [class~="sortable-ghost"] > * {
+    visibility: hidden;
+  }
+  [class~="sortable-drag"] {
+    border-radius: var(--ab-radius-control);
+    background: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+  }
+
+  @media (forced-colors: active) {
+    .sortable-slot,
+    .sortable-lift {
+      border: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}

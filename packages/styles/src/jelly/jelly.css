@@ -688,6 +688,7 @@
     --ab-private-ink-neutral: var(--jl-ink-all);
     /* An icon, a dot or a check needs less of it than a word does, and keeps more of its color. */
     --ab-style-mark-ink: calc(1 - 0.35 * var(--ab-private-dark));
+    --ab-style-sortable-stretch: 0.12;
     /* Pills: buttons, chips and fields are as round as the dial allows, and square where data-shape says so. */
     --jl-pill: calc(var(--ab-radius-control) * 3);
     --ab-surface-well-radius: var(--jl-pill);

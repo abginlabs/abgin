@@ -139,6 +139,7 @@ is `@abgin/css/components.json`.
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
 | [Status dot](status.md) | `status` | `@abgin/css/components/status.css`, with an [indicator](indicator.md) on a picture |
 | [Status motions](status-motion.md) | `status-ping`, `status-pulse`, `status-bounce`, `status-blink`, `status-live` | `@abgin/css/components/status-motion.css` |
+| [Sortable](sortable.md) | `sortable` | `@abgin/css/components/sortable.css`, `@abgin/styles/glass/sortable.css`, and `@abgin/ui/sortable`, or the sorting of Livewire or Alpine |
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/styles/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swap](swap.md) | `swap`, `swap-theme` | `@abgin/css/components/swap.css`, `@abgin/styles/glass/swap.css` for the light that crosses it, and `@abgin/ui/theme-switch` for the light and dark switch |

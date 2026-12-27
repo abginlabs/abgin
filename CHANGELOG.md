@@ -32,6 +32,11 @@
   list for `startTour`. The light glides, stretches like a drop, closes like an iris, flies like a comet or fades, and the
   rest of the page gets dark, blurred or gray, or stays as it is. A step can wait until people press the part, a missing
   part is skipped, and a tour can go on on the next page.
+- [`sortable`](docs/components/sortable.md): people put a list, a board, a grid or the rows of a table in their own order,
+  with a mouse, a finger or the keyboard, and from one list to another. The others make room, and a soft slot shows where
+  the item will land. In the hand it stays calm, leans or stretches. `@abgin/ui/sortable` sends one event, `abgin:sort`,
+  and lets React and Vue draw the new order themselves. Beside `wire:sort` of Livewire 4 it steps aside and only gives
+  the look.
 - `data-move-dock="apps"` on a Move area with windows: they use the dock with that id in place of their own. A press opens
   a minimized window, brings one to the front, or minimizes the one in front, and the marks follow. The dock works
   without Move too.

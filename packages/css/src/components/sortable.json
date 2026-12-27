@@ -1,0 +1,23 @@
+{
+  "name": "sortable",
+  "base": "sortable",
+  "category": "data",
+  "native": "<ul>, <ol>, <div>, <tbody>",
+  "optional": true,
+  "parts": ["handle", "empty", "layer", "lane", "slot", "lift"],
+  "modifiers": {
+    "own": ["tilt", "stretch", "line", "plain"]
+  },
+  "exceptions": {
+    "color": "It has no color of its own. The slot and the line take --ab-sortable-color.",
+    "size": "It has the size of the list it sorts."
+  },
+  "javascript": "optional",
+  "module": "sortable",
+  "surfaces": [
+    {
+      "selector": ".sortable-lift",
+      "role": "overlay"
+    }
+  ]
+}

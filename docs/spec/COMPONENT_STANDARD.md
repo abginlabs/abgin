@@ -317,6 +317,7 @@ fail when a component has neither the classes nor a reason.
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
+| sortable | It has no color of its own. The slot and the line take --ab-sortable-color. | It has the size of the list it sorts. |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
@@ -1040,6 +1041,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
 | Chart | `chart`, `chart-bars`, `chart-line`, `chart-split`, `chart-heat`, `chart-days`, `chart-values`, `chart-plain`, `chart-scale`, `chart-average`, `chart-legend`, `chart-name`, `chart-name-row` | `<div>` read as a list, with an `<i>` for each number: its name and the number in words | Optional (draws the numbers of `data-values`, with a scale, names, a tooltip and the arrow keys) | none | color, size | Implemented optional |
 | Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-typing` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
+| Sortable | `sortable`, `sortable-handle`, `sortable-empty`, `sortable-tilt`, `sortable-stretch`, `sortable-line`, `sortable-plain`, `sortable-layer`, `sortable-lane`, `sortable-slot`, `sortable-lift` | `<ul>`, `<ol>`, `<div>`, `<tbody>` with a `<button>` as the handle | Optional (drag, keyboard and touch; Livewire and Alpine bring their own) | overlay (the item in the hand) | none | Implemented optional |
 | Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-row`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |

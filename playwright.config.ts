@@ -70,7 +70,7 @@ export default defineConfig({
     {
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
       // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
-      // of the stepper, the sideways scroll of swipe actions, the pieces of a swap and the light and dark switch, the bubbles of a chat, the row of filter chips, the speed dial, the mega menu, the shapes of status dots and of pictures, the wheels of a countdown, the marks of a chart, the line of a compare, the wave of a dock, a button back to the top, the openings of a page loader, the light of a tour, the screens of a mockup, the stops of a smooth scroll, the look switcher, the long press of the context menu, the wheels of the
+      // of the stepper, the sideways scroll of swipe actions, the pieces of a swap and the light and dark switch, the bubbles of a chat, the row of filter chips, the speed dial, the mega menu, the shapes of status dots and of pictures, the wheels of a countdown, the marks of a chart, the line of a compare, the wave of a dock, a button back to the top, the openings of a page loader, the light of a tour, the drag of a sortable list, the screens of a mockup, the stops of a smooth scroll, the look switcher, the long press of the context menu, the wheels of the
       // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
@@ -145,6 +145,7 @@ export default defineConfig({
         "showcase.e2e.ts",
         "skeleton.e2e.ts",
         "smooth-scroll.e2e.ts",
+        "sortable.e2e.ts",
         "to-top.e2e.ts",
         "stat.e2e.ts",
         "status.e2e.ts",

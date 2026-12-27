@@ -1,6 +1,7 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
 import { sheet } from "@abgin/ui/sheet";
+import { sortable } from "@abgin/ui/sortable";
 import { swipe } from "@abgin/ui/swipe";
 import { drawIcons } from "./icons.ts";
 
@@ -12,6 +13,10 @@ appbar.mount(bar);
 scope.onDispose(() => appbar.unmount(bar));
 sheet.mount(document);
 scope.onDispose(() => sheet.unmount(document));
+
+const languages = document.querySelector<HTMLElement>("#languages .sortable")!;
+sortable.mount(languages);
+scope.onDispose(() => sortable.unmount(languages));
 
 // Swipe a paired device to disconnect it or forget it.
 for (const row of document.querySelectorAll<HTMLElement>(".swipe")) {

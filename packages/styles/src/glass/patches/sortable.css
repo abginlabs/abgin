@@ -1,0 +1,7 @@
+/* Sortable, glass: the item in the hand is an overlay surface, like a popover. Its own bright rim is the only edge. */
+
+@layer abgin.design {
+  .sortable-lift {
+    --ab-surface-overlay-edge: var(--ab-private-if-glass) transparent;
+  }
+}

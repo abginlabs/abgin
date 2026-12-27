@@ -116,6 +116,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".select", role: "container" },
         { selector: ".sheet", role: "overlay" },
         { selector: ".sidebar", role: "bar" },
+        { selector: ".sortable-lift", role: "overlay" },
         { selector: ".stepper", role: "bar" },
         { selector: ".tabbar", role: "bar" },
         { selector: ".tabbar-accessory", role: "bar" },

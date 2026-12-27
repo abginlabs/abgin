@@ -1023,6 +1023,10 @@
           "types": "./dist/smooth-scroll.d.ts",
           "default": "./dist/smooth-scroll.js"
         },
+        "./sortable": {
+          "types": "./dist/sortable.d.ts",
+          "default": "./dist/sortable.js"
+        },
         "./status": {
           "types": "./dist/status.d.ts",
           "default": "./dist/status.js"
@@ -1224,6 +1228,7 @@
           "SelectDetail",
           "SheetDetail",
           "SidebarToggleDetail",
+          "SortDetail",
           "TabSelectDetail",
           "TabbarDetail",
           "ThemeDetail",
@@ -1376,6 +1381,14 @@
           "createScrollMotion",
           "smoothScroll",
           "smoothScrollTo"
+        ],
+        "./sortable": [
+          "SORTABLE_ATTRIBUTE",
+          "SORT_EVENT",
+          "SortDetail",
+          "reorder",
+          "sortTo",
+          "sortable"
         ],
         "./status": [
           "STATUS_ATTRIBUTE",
@@ -2594,6 +2607,19 @@
     "skeleton": [
       "skeleton",
       "skeleton-circle"
+    ],
+    "sortable": [
+      "sortable",
+      "sortable-empty",
+      "sortable-handle",
+      "sortable-lane",
+      "sortable-layer",
+      "sortable-lift",
+      "sortable-line",
+      "sortable-plain",
+      "sortable-slot",
+      "sortable-stretch",
+      "sortable-tilt"
     ],
     "spinner": [
       "spinner",
@@ -4224,6 +4250,11 @@
     "--ab-skeleton-fill",
     "--ab-skeleton-radius",
     "--ab-skeleton-size",
+    "--ab-sortable-color",
+    "--ab-sortable-lift",
+    "--ab-sortable-offset",
+    "--ab-sortable-stretch",
+    "--ab-sortable-tilt",
     "--ab-space",
     "--ab-spinner-color",
     "--ab-spinner-size",
@@ -4310,6 +4341,7 @@
     "--ab-style-glow",
     "--ab-style-mark-ink",
     "--ab-style-radius-floor",
+    "--ab-style-sortable-stretch",
     "--ab-style-type-body-leading-scale",
     "--ab-style-type-body-weight-shift",
     "--ab-style-type-label-caps",

@@ -12,10 +12,12 @@
     <link rel="stylesheet" href="@abgin/css/components/color-well.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sortable.css" />
     <link rel="stylesheet" href="@abgin/css/components/swipe.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/search.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/appbar.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/sheet.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/sortable.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <link rel="stylesheet" href="./src/catalog/settings.css" />
     <script type="module" src="./src/catalog/settings.ts"></script>
@@ -143,6 +145,28 @@
               ></a>
             </li>
           </ul>
+        </section>
+
+        <section id="languages" class="list-section" aria-labelledby="languages-title">
+          <h2 id="languages-title" class="list-header">Languages you read</h2>
+          <ul class="list sortable" aria-labelledby="languages-title">
+            <li class="list-row">
+              <button type="button" class="sortable-handle" aria-label="Move English"></button>
+              <span class="list-content"><span class="list-title">English</span></span>
+              <span class="list-trailing">Apps</span>
+            </li>
+            <li class="list-row">
+              <button type="button" class="sortable-handle" aria-label="Move German"></button>
+              <span class="list-content"><span class="list-title">German</span></span>
+              <span class="list-trailing">Mail</span>
+            </li>
+            <li class="list-row">
+              <button type="button" class="sortable-handle" aria-label="Move Japanese"></button>
+              <span class="list-content"><span class="list-title">Japanese</span></span>
+              <span class="list-trailing">News</span>
+            </li>
+          </ul>
+          <p class="list-footer">Apps use the first language they know. Drag a language by its dots to move it up.</p>
         </section>
 
         <section class="list-section" aria-labelledby="look-title">
