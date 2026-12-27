@@ -608,8 +608,8 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 1800,
-      "accepted": 1630
+      "budget": 2050,
+      "accepted": 2010
     },
     "css-date-field": {
       "what": "Optional component CSS: date field (increment)",

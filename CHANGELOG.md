@@ -79,6 +79,9 @@
   the label keeps its room out of sight, and a screen reader still reads it. It is the look `busy()` always had. A
   spinner you put in the button yourself, such as `spinner-dots`, stands in the middle too. To show words beside a
   spinner, leave `aria-busy` off the button. In forced colors, done and failed show their mark now.
+- Calendar: its place is kept while the page loads, with a soft dot for each day. Until its script had loaded, the page
+  showed a small date input, and everything below it jumped down when the month came. The input still shows where scripts
+  are switched off, and after a few seconds if the script never comes.
 - Knob: it is a round dial from the first moment. Until its script had loaded, the page showed a plain slider of another
   size, which then jumped. Now the stylesheet draws the dial in every style; write `--ab-knob-value` (0 to 1) on the knob
   in your HTML and the needle is right too before the script arrives. Only a browser with scripts switched off shows the

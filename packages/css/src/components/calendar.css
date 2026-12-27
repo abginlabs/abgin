@@ -1,5 +1,5 @@
 /* Calendar: the month of a date picker on iPhone, with the days in a grid and arrows to the months around it.
-   <div class="calendar"> holds an <input type="date">, which keeps the value and is what you see without a script.
+   <div class="calendar"> holds an <input type="date">, which keeps the value and is what you see where scripts are off.
    @abgin/ui/calendar draws the month from it in the language and the calendar of the page, such as the Persian calendar
    for Persian, and makes the days a grid you move through with the arrow keys. The classes below are what it draws, so
    a page can also print a month on the server. */
@@ -35,6 +35,7 @@
 
     display: inline-grid;
     gap: var(--ab-calendar-gap);
+    vertical-align: top;
     box-sizing: border-box;
     max-inline-size: min(100%, var(--ab-calendar-max));
     padding: var(--ab-calendar-padding, var(--ab-private-region-room, 0));
@@ -246,6 +247,50 @@
     .calendar-header:where(:nth-last-child(2))
     .calendar-button::before {
     scale: 1;
+  }
+
+  /* Until the script has loaded, the month's place is kept with a soft dot for each day, so the page does not move when it
+     comes. The input waits there unseen, open to the keyboard and to a screen reader, and shows up if no script comes. */
+  @media not (scripting: none) {
+    .calendar:where(:not([data-abgin-calendar], :has(> .calendar-grid))) {
+      grid-template-rows: none;
+    }
+    .calendar:where(:not([data-abgin-calendar], :has(> .calendar-grid)))::before {
+      --ab-private-calendar-row: calc(
+        var(--ab-type-footnote-size) * var(--ab-type-footnote-leading) + var(--ab-space) + var(--ab-calendar-gap)
+      );
+
+      content: "";
+      grid-area: 1 / 1;
+      min-inline-size: calc(
+        var(--ab-calendar-day) * 7 * var(--ab-private-calendar-months, 1) + var(--ab-gap-section) *
+          (var(--ab-private-calendar-months, 1) - 1)
+      );
+      block-size: calc(var(--ab-calendar-day) * 6);
+      margin-block-start: calc(var(--ab-calendar-day) + var(--ab-private-calendar-row));
+      background: radial-gradient(
+          circle closest-side,
+          color-mix(in oklab, var(--ab-color-base-content) 9%, transparent) 40%,
+          transparent 44%
+        )
+        0 0 / calc(100% / 7 / var(--ab-private-calendar-months, 1)) var(--ab-calendar-day);
+    }
+    .calendar:where([data-months="2"]) {
+      --ab-private-calendar-months: 2;
+    }
+    .calendar:where([data-months="3"]) {
+      --ab-private-calendar-months: 3;
+    }
+    .calendar:where(:not([data-abgin-calendar], :has(> .calendar-grid))) > :where(input[type="date"]) {
+      grid-area: 1 / 1;
+      place-self: start;
+      --ab-private-calendar-from-shift: 0px;
+      animation: ab-calendar-month calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard)
+        calc(var(--ab-duration-loop) * 6) backwards;
+    }
+    .calendar:where(:not([data-abgin-calendar], :has(> .calendar-grid))) > :where(input + input) {
+      margin-block-start: var(--ab-calendar-day);
+    }
   }
 
   /* A day before min or after max, or one the page blocks, shows, but you cannot choose it. */
