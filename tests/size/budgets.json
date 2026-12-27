@@ -236,6 +236,11 @@
       "budget": 3700,
       "accepted": 3496
     },
+    "js-to-top": {
+      "what": "One behavior with its runtime: to-top",
+      "budget": 2000,
+      "accepted": 1918
+    },
     "js-smooth-scroll": {
       "what": "One behavior with its runtime: smooth-scroll",
       "budget": 3900,
@@ -445,6 +450,11 @@
       "what": "Optional component CSS: mockup (increment)",
       "budget": 2500,
       "accepted": 2386
+    },
+    "css-to-top": {
+      "what": "Optional component CSS: back to top (increment)",
+      "budget": 1800,
+      "accepted": 1723
     },
     "css-glass-command": {
       "what": "Optional glass rules: command palette (increment)",
@@ -968,8 +978,8 @@
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3150,
-      "accepted": 3055
+      "budget": 3250,
+      "accepted": 3154
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1018,8 +1028,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4350,
-      "accepted": 4271
+      "budget": 4450,
+      "accepted": 4361
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1153,13 +1163,13 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 27350,
-      "accepted": 27291
+      "budget": 27500,
+      "accepted": 27386
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 32900,
-      "accepted": 32871
+      "budget": 33000,
+      "accepted": 32907
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",

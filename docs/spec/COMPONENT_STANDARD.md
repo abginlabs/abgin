@@ -287,6 +287,7 @@ fail when a component has neither the classes nor a reason.
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
+| to-top | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-sm to btn-xl give it its size, and btn-circle its round shape. |
 | fab-openings | They are ways for a fab to open, and take the colors of its button, such as btn-primary. | They are ways for a fab to open, and take the size of its button, such as btn-xl. |
 | empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
@@ -1066,6 +1067,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
 | Pagination | `pagination` | `<nav>` with links | None | none | color, size | Required |
 | Steps | `steps`, `steps-vertical` | `<ol>` with `aria-current="step"` on the current item | None | none | color, size | Implemented optional |
+| Back to top | `to-top`, `to-top-pop`, `to-top-roll`, `to-top-flip`, `to-top-drop`, `to-top-launch`, `to-top-ring`, `to-top-number`, `to-top-level`, `to-top-center`, `to-top-start`, `to-top-inside`, `to-top-read` | `<a href="#top">` with `btn`, in a `<div>` | Optional (lets it come and go, moves a box that scrolls) | none | none | Implemented optional |
 | Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
 | Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
 | Page control | `page-control`, `page-control-dot` | `<nav>` of links to the pages of a row that scrolls sideways | Optional (lights the dot of the page on show, glides to a page, arrow keys) | none | color | Implemented optional |

@@ -1,0 +1,361 @@
+/* To top: a small button that brings people back to the top of a long page, or to any part of it. It is a link in a
+   to-top, and the link is a button:
+     <div class="to-top to-top-ring">
+       <a class="btn btn-circle btn-xl" href="#top" aria-label="Back to top"><svg …></svg></a>
+     </div>
+   The link's address says where it goes, so href="#rooms" goes to the part with that id. The button classes give it its
+   color, its size and its shape, and words in it make it a longer one. @abgin/ui/to-top tells it when to come and when
+   to go; without that script it is always there. How far one has read is CSS alone.
+   - When it shows: after one screen; --ab-to-top-after sets another distance. data-to-top-from on a part of the page:
+     when that part is gone. data-to-top="up" on the to-top: only while people scroll back up.
+   - How it comes and goes: it rises, or to-top-pop, -roll, -flip, -drop, -launch.
+   - What it shows of the way: to-top-ring, to-top-number, to-top-level. to-top-read on an article measures only that.
+   - Where it stands: at the end of the bottom edge; to-top-center, to-top-start. to-top-inside, as the last thing in a
+     box that scrolls, stands in that box and follows it. */
+
+@layer abgin.components {
+  /* How far the page is read, from 0 to 1, and the same as whole percents for the number. They don't inherit, so only
+     the drawing follows the scroll. */
+  @property --ab-private-to-top-value {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --ab-private-to-top-percent {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+  /* A length, so the script reads one screen in pixels. */
+  @property --ab-to-top-after {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .to-top {
+    --ab-to-top-after: 100vb;
+    /* stylelint-disable-next-line abgin/named-gap -- from the edge of the screen, clear of its round corners */
+    --ab-to-top-margin: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --ab-to-top-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    --ab-to-top-ring: calc(var(--ab-space) * 0.75);
+    --ab-to-top-shadow: var(--ab-elevation-3);
+    /* What it follows: the page, from its top to its end. */
+    --ab-private-to-top-line: scroll(root);
+    /* Toward the edge it stands at: 1 to the right, -1 to the left. */
+    --ab-private-to-top-side: var(--ab-direction-sign, 1);
+    --ab-private-to-top-stack: 0px;
+
+    position: fixed;
+    z-index: 30;
+    inset-block-end: calc(var(--ab-to-top-bottom) + var(--ab-private-to-top-stack));
+    inset-inline-end: var(--ab-to-top-margin);
+    display: flex;
+    pointer-events: none;
+  }
+  .to-top-start {
+    --ab-private-to-top-side: calc(-1 * var(--ab-direction-sign, 1));
+
+    inset-inline: var(--ab-to-top-margin) auto;
+  }
+  .to-top-center {
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+  /* In a box that scrolls: the last thing in it, which keeps no room of its own. */
+  .to-top-inside {
+    --ab-to-top-after: 10rem;
+    --ab-to-top-margin: var(--ab-gap-group);
+    --ab-to-top-bottom: var(--ab-gap-group);
+    --ab-private-to-top-line: scroll(nearest);
+
+    position: sticky;
+    inset-inline: auto;
+    align-items: flex-end;
+    justify-content: flex-end;
+    block-size: 0;
+    inline-size: auto;
+    margin-inline: var(--ab-to-top-margin);
+  }
+  .to-top-inside.to-top-start {
+    justify-content: flex-start;
+  }
+  .to-top-inside.to-top-center {
+    justify-content: center;
+  }
+  /* It makes room for a floating button in the same corner, and for a tab bar at the bottom. */
+  :where(:root:has([class~="fab"]:not([class~="fab-start"], [class~="fab-dial"] > *)))
+    .to-top:not(.to-top-start, .to-top-center, .to-top-inside),
+  :where(:root:has([class~="fab-start"])) .to-top-start:not(.to-top-inside) {
+    --ab-private-to-top-stack: calc(var(--ab-control-height-xl) + var(--ab-gap-group));
+  }
+  :where(:root:has([class~="tabbar-fixed"])) .to-top:not(.to-top-inside) {
+    --ab-to-top-bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 3.875rem + 0.75rem);
+  }
+
+  .to-top > :any-link {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    pointer-events: auto;
+    --ab-btn-shadow: var(--ab-private-btn-halo, 0 0 transparent), var(--ab-to-top-shadow);
+  }
+
+  /* The ways to come and go. Each one says where the button waits, out of sight, and how it moves in and out, with its
+     place and its size on curves of their own. A curve that starts past 1 comes from the other side of where the button
+     waits. */
+  .to-top {
+    /* Rise: like something that comes up in water, on the spring of the style. */
+    --ab-private-to-top-off: translateY(calc(140% * var(--ab-motion-scale)));
+    --ab-private-to-top-size: calc(1 - 0.3 * var(--ab-motion-scale));
+    --ab-private-to-top-in: var(--ab-spring-bouncy-duration);
+    --ab-private-to-top-in-curve: var(--ab-spring-bouncy);
+    --ab-private-to-top-out: var(--ab-duration-slow);
+    --ab-private-to-top-out-curve: cubic-bezier(0.5, -0.3, 0.9, 0.5);
+    /* The size on the same curves, unless a motion says otherwise. */
+    --ab-private-to-top-size-in-curve: var(--ab-private-to-top-in-curve);
+    --ab-private-to-top-size-out-curve: var(--ab-private-to-top-out-curve);
+    /* It fades only at the end of its way. */
+    --ab-private-to-top-fade-curve: cubic-bezier(0.9, 0, 1, 0.6);
+  }
+  /* Pop: from a dot, a little too large, then right. */
+  .to-top-pop {
+    --ab-private-to-top-off: none;
+    --ab-private-to-top-size: calc(1 - var(--ab-motion-scale));
+    --ab-private-to-top-in: calc(var(--ab-duration-slow) * 1.8);
+    --ab-private-to-top-in-curve: linear(
+      0,
+      0.5 12%,
+      1.06 24%,
+      1.24 33%,
+      1.16 44%,
+      0.94 58%,
+      0.9 66%,
+      1.02 80%,
+      1.03 86%,
+      1
+    );
+    --ab-private-to-top-out-curve: cubic-bezier(0.5, -0.9, 0.8, 0.4);
+  }
+  /* Roll: a wheel that turns as far as it rolls, half a turn for the way in from the edge. */
+  .to-top-roll {
+    --ab-private-to-top-off: translateX(
+        calc((100% + var(--ab-to-top-margin)) * var(--ab-private-to-top-side) * var(--ab-motion-scale))
+      )
+      rotate(calc(200deg * var(--ab-private-to-top-side) * var(--ab-motion-scale)));
+    --ab-private-to-top-size: 1;
+    --ab-private-to-top-in: calc(var(--ab-duration-slow) * 2.4);
+    --ab-private-to-top-in-curve: linear(0, 0.35 14%, 0.72 30%, 0.98 46%, 1.09 58%, 1.1 64%, 1.02 78%, 0.985 86%, 1);
+    --ab-private-to-top-out: calc(var(--ab-duration-slow) * 1.5);
+    --ab-private-to-top-out-curve: cubic-bezier(0.55, -0.25, 0.9, 0.6);
+  }
+  /* Flip: a coin that turns three times half round on its way to you, and shows its back once as it goes. */
+  .to-top-flip {
+    --ab-private-to-top-depth: calc(var(--ab-space) * 80);
+    --ab-private-to-top-off: perspective(var(--ab-private-to-top-depth)) rotateY(calc(180deg * var(--ab-motion-scale)));
+    --ab-private-to-top-size: calc(1 - 0.7 * var(--ab-motion-scale));
+    --ab-private-to-top-in: calc(var(--ab-duration-slow) * 2.6);
+    --ab-private-to-top-in-curve: linear(0, -4 0%, -1.7 20%, -0.2 42%, 0.6 62%, 0.93 82%, 1);
+    --ab-private-to-top-size-in-curve: linear(0, 0.5 14%, 0.95 31%, 1.14 42%, 1.08 51%, 0.98 61%, 1 70%, 1);
+    --ab-private-to-top-out: calc(var(--ab-duration-slow) * 1.2);
+    --ab-private-to-top-out-curve: var(--ab-ease-loop);
+  }
+  /* Drop: a ball falls in, squashes where it lands, and bounces twice. It waits below, where it fell out, and comes from
+     three times as far above. */
+  .to-top-drop {
+    --ab-private-to-top-off: translateY(
+      calc((100% + var(--ab-to-top-bottom) + var(--ab-private-to-top-stack)) * var(--ab-motion-scale))
+    );
+    --ab-private-to-top-size: calc(1 + 0.12 * var(--ab-motion-scale)) calc(1 - 0.18 * var(--ab-motion-scale));
+    --ab-private-to-top-in: calc(var(--ab-duration-slow) * 2.6);
+    --ab-private-to-top-in-curve: linear(
+      0,
+      4 0%,
+      3.72 11%,
+      2.92 22%,
+      1 36%,
+      1.55 45%,
+      1.74 53%,
+      1.55 61%,
+      1 70%,
+      1.2 77%,
+      1.27 82%,
+      1.2 87%,
+      1 94%,
+      1
+    );
+    --ab-private-to-top-size-in-curve: linear(
+      0,
+      1.35 0%,
+      1.35 34%,
+      0 39%,
+      1.2 47%,
+      1 66%,
+      0.45 73%,
+      1.05 80%,
+      1 91%,
+      0.8 95%,
+      1
+    );
+    --ab-private-to-top-out: calc(var(--ab-duration-slow) * 1.3);
+    --ab-private-to-top-out-curve: cubic-bezier(0.5, -0.8, 0.85, 0.6);
+  }
+  /* Launch: it ducks, stretches and is gone through the top, as the page goes there too. It comes from below. */
+  .to-top-launch {
+    --ab-private-to-top-off: translateY(calc(-70vb * var(--ab-motion-scale)));
+    --ab-private-to-top-size: calc(1 - 0.35 * var(--ab-motion-scale)) calc(1 + 0.5 * var(--ab-motion-scale));
+    --ab-private-to-top-in: calc(var(--ab-duration-slow) * 2);
+    --ab-private-to-top-in-curve: linear(0, 1.25 0%, 1.12 14%, 1.03 30%, 0.985 45%, 0.978 53%, 0.99 68%, 1.003 84%, 1);
+    --ab-private-to-top-size-in-curve: linear(0, 0.3 0%, 0.7 20%, 1.15 45%, 0.95 70%, 1);
+    --ab-private-to-top-out: calc(var(--ab-duration-slow) * 2.2);
+    --ab-private-to-top-out-curve: linear(0, -0.02 12%, -0.03 24%, -0.025 32%, 0.03 42%, 0.16 54%, 0.4 68%, 0.7 84%, 1);
+    --ab-private-to-top-size-out-curve: linear(0, -0.4 14%, -0.6 24%, -0.4 32%, 0.6 46%, 1);
+  }
+
+  /* The script says on the to-top whether the button is there: data-seen="true" or "false". The button moves by itself
+     then, with a transition, which turns round where it is when people change their mind. Before the first time there is
+     no data-seen, and the button is just not there. */
+  .to-top[data-abgin-to-top] > :any-link {
+    transition:
+      var(
+        --ab-private-btn-motion,
+        --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard)
+      ),
+      opacity
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-duration-fast) - var(--ab-duration-reduced)) * var(--ab-motion-scale)
+        )
+        var(--ab-ease-standard),
+      transform calc(var(--ab-private-to-top-in) * var(--ab-motion-scale)) var(--ab-private-to-top-in-curve),
+      scale calc(var(--ab-private-to-top-in) * var(--ab-motion-scale)) var(--ab-private-to-top-size-in-curve);
+  }
+  .to-top[data-abgin-to-top]:not([data-seen="true"]) > :any-link {
+    visibility: hidden;
+    opacity: 0;
+    scale: var(--ab-private-to-top-size);
+    transition: none;
+  }
+  .to-top[data-abgin-to-top]:not([data-seen="true"]) > :any-link:not(:active) {
+    transform: var(--ab-private-to-top-off);
+  }
+  .to-top[data-abgin-to-top][data-seen="false"] > :any-link {
+    transition:
+      opacity
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-private-to-top-out) - var(--ab-duration-reduced)) *
+            var(--ab-motion-scale)
+        )
+        var(--ab-private-to-top-fade-curve),
+      visibility
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-private-to-top-out) - var(--ab-duration-reduced)) *
+            var(--ab-motion-scale)
+        ),
+      transform calc(var(--ab-private-to-top-out) * var(--ab-motion-scale)) var(--ab-private-to-top-out-curve),
+      scale calc(var(--ab-private-to-top-out) * var(--ab-motion-scale)) var(--ab-private-to-top-size-out-curve);
+  }
+  /* Until the script has come the button waits, so it doesn't show and go again on every new page. Where no script
+     comes, it is there after a moment, and stays. */
+  @keyframes ab-to-top-wait {
+    0%,
+    99% {
+      visibility: hidden;
+    }
+  }
+  .to-top:not([data-abgin-to-top]) > :any-link {
+    animation: ab-to-top-wait calc(var(--ab-duration-loop) * 2);
+  }
+
+  /* How far the page is read: the browser follows the scroll by itself, without a script. In the color of the page's
+     main actions on a plain button, and in the color of the words on one that has a color itself. */
+  @keyframes ab-to-top-read {
+    from {
+      --ab-private-to-top-value: 0;
+    }
+    to {
+      --ab-private-to-top-value: 1;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    :is(.to-top-ring, .to-top-number, .to-top-level) > :any-link {
+      --ab-private-to-top-ink: var(
+        --ab-to-top-color,
+        color-mix(in oklab, currentColor calc(var(--ab-part-vivid, 0) * 100%), var(--ab-color-primary))
+      );
+    }
+    :is(.to-top-number, .to-top-level) > :any-link::before,
+    .to-top-ring > :any-link::after {
+      --ab-private-to-top-percent: calc(var(--ab-private-to-top-value) * 100);
+
+      animation: ab-to-top-read var(--ab-duration-normal) linear both;
+      animation-timeline: var(--ab-private-to-top-read-line, var(--ab-private-to-top-line));
+      animation-range: var(--ab-private-to-top-read-range, normal);
+    }
+    .to-top-ring > :any-link::after {
+      content: "";
+      position: absolute;
+      inset: var(--ab-to-top-ring);
+      padding: var(--ab-to-top-ring);
+      border-radius: inherit;
+      background: conic-gradient(
+        var(--ab-private-to-top-ink) calc(var(--ab-private-to-top-value) * 1turn),
+        color-mix(in oklab, currentColor 18%, transparent) 0
+      );
+      mask:
+        linear-gradient(oklch(0% 0 0), oklch(0% 0 0)) content-box exclude,
+        linear-gradient(oklch(0% 0 0), oklch(0% 0 0));
+      pointer-events: none;
+    }
+    .to-top-level > :any-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(
+        to top,
+        color-mix(in oklab, var(--ab-private-to-top-ink) 28%, transparent) calc(var(--ab-private-to-top-value) * 100%),
+        transparent 0
+      );
+      pointer-events: none;
+    }
+    .to-top-number > :any-link {
+      flex-direction: column;
+      gap: 0;
+    }
+    .to-top-number > :any-link::before {
+      counter-reset: ab-to-top var(--ab-private-to-top-percent);
+      content: counter(ab-to-top) "%";
+      order: 1;
+      font-size: var(--ab-text-min);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* to-top-read on an article: from its first line at the top of the screen to its last one at the bottom. */
+    :where(:root:has(.to-top-read)) {
+      timeline-scope: --ab-private-to-top-article;
+    }
+    .to-top-read {
+      view-timeline: --ab-private-to-top-article block;
+    }
+    :where(:root:has(.to-top-read)) .to-top:not(.to-top-inside) {
+      --ab-private-to-top-read-line: --ab-private-to-top-article;
+      --ab-private-to-top-read-range: contain 0% contain 100%;
+    }
+  }
+
+  /* A link to the top or to a part jumps there. While the pointer or the keyboard is on the button, the browser moves the
+     page there instead; @abgin/ui/smooth-scroll takes over where the page has it. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduced"]):has(.to-top > :any-link:is(:hover, :focus)) {
+      scroll-behavior: smooth;
+    }
+  }
+  @media print {
+    .to-top {
+      display: none;
+    }
+  }
+}

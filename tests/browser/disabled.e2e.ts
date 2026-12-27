@@ -369,6 +369,7 @@ const CONTENT: Record<string, string> = {
   steps: "content; a step people can't open yet is plain text instead of a link",
   swipe: "a row that slides; its actions are buttons",
   table: "content",
+  "to-top": "it holds a link to a place on the page, which is always there to go to",
   toast: "content; its actions are buttons",
   "button-extra": "parts inside a button, which has its own",
   "fab-openings": "other ways a speed dial opens; its buttons are buttons, which have their own",

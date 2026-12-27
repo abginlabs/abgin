@@ -1957,6 +1957,21 @@ Deviations from D-33 and their reasons:
   are our own (AGENTS.md).
 - **Asked for by the maintainer** on 2026-12-27, who tried it in the six styles and approved it.
 
+### D-124 Back to top: a small script says when, and CSS does the rest (Accepted, 2026-12-27)
+
+- **Why:** people want a button that comes and goes with a motion of its own, and shows how far one has read.
+- **Decision:** `@abgin/ui/to-top` writes one attribute, `data-seen`, when the button has to come or go. The motion is a
+  transition. The percent is a scroll-driven animation in CSS, so nothing runs in a script while the page scrolls except
+  one comparison.
+- **We tried it without any script.** A scroll-driven animation can switch a custom property, and a container style query
+  can start the transition from it. Chrome does that well. Firefox 159 never starts the transition, and in WebKit 27 the
+  button went out of sight at some places. So the script says when.
+- **The percent is animated on the drawing alone,** on the pseudo-element. On the box it cost six times as much in every
+  frame, since the browser worked out the whole button again.
+- **It is a link.** The keyboard, the address and the focus are the browser's, and `href` says where it goes. Only in a
+  box the script scrolls, because a link in a box moves the page as well.
+- **Asked for by the maintainer** on 2026-12-27, who tried the six motions and approved them.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

@@ -2576,6 +2576,24 @@ ul[aria-label="Team"] li > span {
   <a class="tabbar-search" href="#" aria-label="Search"><span data-icon="search"></span></a>
 </div>`,
   },
+  "to-top": {
+    layout: "fill",
+    options: ["ring", "number", "level", "pop", "roll", "flip", "drop", "launch", "center", "start"],
+    hint: "Scroll the list, and the button comes. Choose one motion and one way to show how far you are.",
+    html: `<div role="region" aria-label="Recently played" tabindex="0">
+  ${SCROLL.replaceAll("\n", "\n  ")}
+  <div class="to-top to-top-inside to-top-ring">
+    <a class="btn btn-circle btn-xl" href="#" aria-label="Back to the first song"><span data-icon="arrow-up"></span></a>
+  </div>
+</div>`,
+    css: `[role="region"] {
+  block-size: 20rem;
+  overflow-y: auto;
+}
+.to-top {
+  --ab-to-top-after: 4rem;
+}`,
+  },
   "data-table": {
     layout: "fill",
     height: 520,
