@@ -12,13 +12,13 @@ const colors = [
 ];
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Button",
   lead: "Starts an action, like sending an invoice or saving a change.",
   tile: {
     also: "action submit press",
   },
-  sheets: ["button-extra", "indicator", "kbd"],
+  sheets: ["button-extra", "indicator", "kbd", "spinner-kinds"],
   samples: [
     {
       title: "Basic",
@@ -65,6 +65,19 @@ export const page: Page = {
       title: "Disabled and pressed",
       code: `<button class="btn btn-primary" [[disabled]]>Publish</button>
 <button class="btn" [[aria-pressed="true"]]>Bold</button>`,
+    },
+    {
+      title: "Loading",
+      note: "The spinner takes the place of the label, and nothing moves. Press the first one.",
+      code: `<button class="btn btn-primary" [[aria-busy="true"]]>Save changes</button>
+<button class="btn" aria-busy="true">{{upload}}<span>Upload</span></button>
+<button class="btn btn-outline" aria-busy="true">
+  <span class="spinner [[spinner-dots btn-spinner]]" aria-hidden="true"></span>Send
+</button>`,
+      live: `<button class="btn btn-primary" data-demo="load">Save changes</button>
+<button class="btn btn-primary" aria-busy="true">Save changes</button>
+<button class="btn" aria-busy="true">{{upload}}<span>Upload</span></button>
+<button class="btn btn-outline" aria-busy="true"><span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span>Send</button>`,
     },
     {
       title: "Working, done, failed",
