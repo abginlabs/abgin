@@ -6,7 +6,7 @@ const spinner = (names: string, name: string) =>
   `<span class="spinner ${names}" role="img" aria-label="${name}"></span>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Spinner",
   lead: "Says that something is busy, when nobody knows how long it takes.",
   tile: {

@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.7.0] - 2026-12-27
+
+Ten new components, from an app dock to a photo gallery, and a select whose open list looks like the rest of your page.
+Coming from 0.6.0, update the versions and rename `list-item` to `list-row`.
 
 ### Added
 

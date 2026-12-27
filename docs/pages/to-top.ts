@@ -41,7 +41,7 @@ const sample = (id: string, names: string, inner = link()) => ({
 });
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Back to top",
   lead: "A small button that brings people back to the top of a long page, and shows how far they have read.",
   tile: {

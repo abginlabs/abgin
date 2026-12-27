@@ -18,7 +18,7 @@ ${list}
 </main>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "App bar",
   lead: "The top of an app screen: a way back, the name of the screen, and one or two actions.",
   tile: {

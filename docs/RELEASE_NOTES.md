@@ -1,5 +1,38 @@
 # Abgin release notes
 
+## 0.7.0
+
+Abgin 0.7.0 brings ten new components and a better select. Each one works in all six styles, light and dark, with a mouse,
+a finger and the keyboard, and from right to left.
+
+### What's new in 0.7.0
+
+- **Photos that open large.** `gallery` lets people swipe, zoom and pull a photo away.
+- **An order of their own.** With `sortable`, people drag a list, a board, a grid or the rows of a table.
+- **More room where they need it.** `split` puts a line between two areas, as in a code editor.
+- **A dock for your apps.** The icons of `dock` grow under the pointer in one wave and say which app is open.
+- **A guide through your page.** `tour` lights up one part after another.
+- **A calm start.** `loader` covers the page with your logo until it is really there, and opens in eight ways.
+- **Two versions, one line.** `compare` lays them on each other, and people drag the line between them.
+- **Your page in a device.** `mockup` draws a phone, a tablet, a laptop, a window or a browser around anything.
+- **Back to the top, and a smooth way down.** `to-top` shows how far one has read, and `@abgin/ui/smooth-scroll` lets the
+  page glide.
+- **A select in your style.** The list it opens looks like the rest of your page, in Chrome, Edge and Safari 27. It stays
+  the browser's own select. Firefox and phones keep their own list.
+- **Nothing jumps.** A busy button keeps its width, and the knob and the calendar keep their place while a page loads.
+
+The full list is in the [changelog](../CHANGELOG.md#070---2026-12-27).
+
+### Upgrading to 0.7.0
+
+Update every `@abgin` package to 0.7.0 together, and rename one class in your HTML:
+
+| Before | Now |
+|---|---|
+| `list-item` | `list-row` |
+
+On a closed select, an arrow key no longer changes the choice where the browser shows the new list. Enter or Space opens it.
+
 ## 0.6.0
 
 Abgin 0.6.0 brings taste: one line dresses your whole app for a day or a season, and one setting takes it off again. It

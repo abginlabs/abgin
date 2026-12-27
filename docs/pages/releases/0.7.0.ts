@@ -1,8 +1,8 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
-  lead: "Your page on a phone, a dock for your apps, and a page that scrolls smoothly.",
+  date: "2026-12-27",
+  lead: "Ten new components, from a dock to a photo gallery, and a select in your style.",
   improved: [
     ["select input-group", "The list a select opens has the look of your style, in Chrome, Edge and Safari 27."],
     ["taste", "Turn the template off in one part, and that part keeps its own colors."],

@@ -3,7 +3,7 @@ import { classesOf, each, type Page, sizeNames, sizes } from "./kit/page.ts";
 const cities = ["Isfahan", "Kashan", "Shiraz", "Tabriz", "Yazd"];
 
 export const page: Page = {
-  since: "next",
+  since: "0.7.0",
   title: "Search field",
   lead: "A round field to find something, with a button that clears it.",
   tile: {
