@@ -1,0 +1,27 @@
+{
+  "name": "orange",
+  "label": "Orange",
+  "kind": "set",
+  "description": "Fresh juice that runs over the cards, a twig with fruit and blossom, and a table full of oranges.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "pour",
+    "wet": true,
+    "colors": ["oklch(80% 0.16 68)", "oklch(70% 0.18 50)"],
+    "ground": ["oklch(97% 0.035 88)", "oklch(91% 0.065 80)"]
+  },
+  "sitter": "juice.svg",
+  "garland": "twig.svg",
+  "hat": "leaf.svg",
+  "hatOn": "letter",
+  "handle": "slice.svg",
+  "lead": "slice.svg",
+  "mark": "slice.svg",
+  "turn": "turn.svg",
+  "empty": "glass.svg",
+  "scene": "table.svg",
+  "air": {
+    "make": "slices",
+    "colors": ["oklch(70% 0.17 52)", "oklch(97% 0.03 88)", "oklch(80% 0.15 68)", "oklch(50% 0.11 142)"]
+  }
+}

@@ -218,4 +218,4 @@ export function toss(effect: Effect, part: Element): () => void {
 /** A number between two others, for the size and the speed of a bit. */
 export const between = (low: number, high: number): number => low + (high - low) * Math.random();
 /** One of a list. */
-export const oneOf = (list: readonly string[]): string => list[Math.floor(Math.random() * list.length)] ?? "white";
+export const oneOf = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)] as T;

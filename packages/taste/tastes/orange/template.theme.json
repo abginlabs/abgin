@@ -1,0 +1,52 @@
+{
+  "name": "orange",
+  "label": "Orange",
+  "description": "Ripe orange and leaf green on a page as light as the inside of the peel.",
+  "version": 1,
+  "extends": "zarin",
+  "light": {
+    "primary": "oklch(76% 0.165 58)",
+    "primary-content": "oklch(25% 0.06 48)",
+    "secondary": "oklch(45% 0.11 145)",
+    "secondary-content": "oklch(99% 0.01 145)",
+    "accent": "oklch(52% 0.18 32)",
+    "accent-content": "oklch(99% 0.01 32)",
+    "neutral": "oklch(34% 0.05 60)",
+    "neutral-content": "oklch(99% 0.01 80)",
+    "base-100": "oklch(99.4% 0.007 88)",
+    "base-200": "oklch(97% 0.03 88)",
+    "base-300": "oklch(92.5% 0.05 84)",
+    "base-content": "oklch(26% 0.05 55)",
+    "muted": "oklch(48% 0.06 58)",
+    "border": "oklch(89.5% 0.05 82)",
+    "border-strong": "oklch(78% 0.09 72)",
+    "ink": { "primary": 0.55 }
+  },
+  "dark": {
+    "primary": "oklch(80% 0.155 64)",
+    "primary-content": "oklch(22% 0.055 50)",
+    "secondary": "oklch(82% 0.13 140)",
+    "secondary-content": "oklch(20% 0.05 142)",
+    "accent": "oklch(76% 0.14 35)",
+    "accent-content": "oklch(20% 0.05 35)",
+    "neutral": "oklch(86% 0.04 95)",
+    "neutral-content": "oklch(20% 0.03 140)",
+    "base-100": "oklch(25% 0.032 150)",
+    "base-200": "oklch(19.5% 0.03 152)",
+    "base-300": "oklch(15% 0.026 153)",
+    "base-content": "oklch(96% 0.02 92)",
+    "muted": "oklch(82% 0.035 100)",
+    "border": "oklch(36% 0.045 148)",
+    "border-strong": "oklch(50% 0.06 140)"
+  },
+  "radius": {
+    "small": "0.625rem",
+    "control": "1.75rem",
+    "box": "1.625rem"
+  },
+  "depth": 1,
+  "field": "solo",
+  "motion": {
+    "speed": 1.05
+  }
+}

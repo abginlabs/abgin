@@ -617,8 +617,8 @@
       "first": "0.4.0"
     },
     "taste": {
-      "since": "0.7.0",
-      "hash": "62a45cbf5dfbb87b",
+      "since": "next",
+      "hash": "975b4f7dc4474db9",
       "first": "0.6.0"
     },
     "testing": {

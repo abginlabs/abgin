@@ -763,6 +763,12 @@
           "default": "./dist/nowruz.js"
         },
         "./nowruz.css": "./dist/nowruz.css",
+        "./orange": {
+          "types": "./dist/orange.d.ts",
+          "node": "./dist/orange.server.js",
+          "default": "./dist/orange.js"
+        },
+        "./orange.css": "./dist/orange.css",
         "./package.json": "./package.json",
         "./petals": {
           "types": "./dist/petals.d.ts",
@@ -812,6 +818,9 @@
           "wear"
         ],
         "./nowruz": [
+          "default"
+        ],
+        "./orange": [
           "default"
         ],
         "./petals": [

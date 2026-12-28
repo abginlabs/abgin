@@ -4,21 +4,26 @@ One line dresses a whole [Abgin](https://github.com/abginlabs/abgin) app for a d
 takes it off again. A taste brings three things:
 
 - **A template:** the colors of your app, the corners of its buttons and cards, and its depth.
-- **Pictures:** grass or snow on the cards, a branch or lights under the navbar, a figure on the card that matters most.
+- **Pictures:** grass, snow or juice along the cards, a branch or lights under the navbar, a figure on the card that matters most.
 - **An effect:** something that falls for five seconds, once in a visit, and flies up in a small handful when something
   succeeds.
 
 Your HTML stays as it is, and nothing on the page moves when a taste goes on. Only an empty state grows, for its picture.
 
-The package is new. It has two sets, Nowruz, the first day of spring, and Winter, and four effects of their own: snow,
-rain, stars and petals. Names may still change.
+| Set | Along the cards | The figure | At the foot of the hero | What falls |
+|---|---|---|---|---|
+| `nowruz`, the first day of spring | Grass | A goldfish | A garden | Petals |
+| `winter` | Snow | A robin | A village in the snow | Snow |
+| `orange`, a flavor | Fresh juice | A glass of juice | A table full of oranges | Slices and drops |
+
+There are four effects of their own too: snow, rain, stars and petals. The package is new, and names may still change.
 
 ```sh
 npm install @abgin/css @abgin/core @abgin/taste
 ```
 
 ```js
-import "@abgin/taste/nowruz"; // or winter
+import "@abgin/taste/nowruz"; // or winter, orange
 ```
 
 A page wears one set at a time.
@@ -60,24 +65,23 @@ and your theme is back the moment the template is off.
 
 ## Where the pictures go
 
-| Component | In Nowruz | In Winter |
+| Component | What it gets | In Nowruz |
 |---|---|---|
-| Card | Grass along its top edge | Snow that hangs over the edge in soft drops |
-| Tile, stat, countdown, tab bar, footer | The same grass, smaller | The same snow, thinner |
-| The first card with a main button | A goldfish on its edge, and an apple on the button | A robin, and a snowflake |
-| Navbar | A branch in blossom below it, and a flower on your app's name | A string of lights, and a knitted hat on the first letter |
-| App bar | The branch, as soon as its large title has scrolled away | The lights |
-| Hero | A garden at its foot | A village in the snow |
-| Empty state | A table for the new year in place of the icon | A snowman |
-| Range and toggle | An apple as the handle | A snowflake |
-| Timeline | A blossom on every step that is done, a larger one on today | Snowflakes |
-| Rating, page control | Blossoms in place of the stars, and for the page you are on | Snowflakes |
-| Spinner, refresh | A blossom that turns | A snowflake that turns |
-| A toast that says something worked, a countdown that ends | A handful of petals, once | A handful of snow |
+| Card, tile, stat, countdown, tab bar, footer | An edge along the top | Grass with small flowers |
+| The first card with a main button | A figure on its edge, and a picture on the button | A goldfish, and an apple |
+| Navbar | A garland below it, and a hat on your app's name | A branch in blossom, and a flower |
+| App bar | The garland, as soon as its large title has scrolled away | The branch |
+| Hero | A scene at its foot | A garden |
+| Empty state | A picture in place of the icon | A table for the new year |
+| Range and toggle | A handle | An apple |
+| Timeline | A mark on every step that is done, a larger one on today | A blossom |
+| Rating, page control | The mark in place of the stars, and for the page you are on | A blossom |
+| Spinner, refresh | A picture that turns | A blossom |
+| A toast that says something worked, a countdown that ends | A handful of what falls, once | Petals |
 
 The edge of a card is drawn for its width and its corners, as high as the space above it allows, and it ends before the
 first words inside. A card with an error or a warning stays plain. The picture of a hero is as large as your words leave
-room for. Each of the six styles has its own grass and its own snow. No picture covers a word, takes a click or is read aloud by a screen reader.
+room for. Each of the six styles has its own grass, snow and juice. No picture covers a word, takes a click or is read aloud by a screen reader.
 People who ask for less motion get the pictures without the movement, and print and high contrast show none.
 
 It all works with a [class prefix](https://github.com/abginlabs/abgin/blob/main/docs/INSTALLATION.md) too, and on a page

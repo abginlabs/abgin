@@ -8,6 +8,7 @@
     "seasonal",
     "nowruz",
     "winter",
+    "orange",
     "decoration",
     "svg"
   ],
@@ -25,6 +26,7 @@
   "sideEffects": [
     "*.css",
     "./dist/nowruz.js",
+    "./dist/orange.js",
     "./dist/petals.js",
     "./dist/rain.js",
     "./dist/snow.js",
@@ -42,6 +44,12 @@
       "default": "./dist/nowruz.js"
     },
     "./nowruz.css": "./dist/nowruz.css",
+    "./orange": {
+      "types": "./dist/orange.d.ts",
+      "node": "./dist/orange.server.js",
+      "default": "./dist/orange.js"
+    },
+    "./orange.css": "./dist/orange.css",
     "./petals": {
       "types": "./dist/petals.d.ts",
       "node": "./dist/petals.server.js",

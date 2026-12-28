@@ -1324,7 +1324,7 @@
     "taste-set": {
       "what": "Taste: what the largest set loads at once, with the engine (@abgin/taste/nowruz)",
       "budget": 16000,
-      "accepted": 15442
+      "accepted": 15860
     },
     "taste-set-pictures": {
       "what": "Taste: the large pictures of that set, which load only where a page has a place for them",

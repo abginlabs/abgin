@@ -9,9 +9,11 @@ import { placesOf, problemsOf, readFolder, type Folder } from "../scripts/build.
 import type { Effect, Stage } from "../src/air.ts";
 import { petals } from "../src/effects/petals.ts";
 import { rain } from "../src/effects/rain.ts";
+import { slices } from "../src/effects/slices.ts";
 import { snow } from "../src/effects/snow.ts";
 import { stars } from "../src/effects/stars.ts";
 import { pour } from "../src/pour.ts";
+import { run } from "../src/run.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, seeded, walk } from "../src/shape.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -58,11 +60,12 @@ describe("the edge of a panel", () => {
   });
 
   it.each(["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])(
-    "lets the snow of %s hang no further than the first words allow",
+    "lets the snow and the juice of %s hang no further than the first words allow",
     (material) => {
       const snow = pour([1, 0, 0], [0.9, 0.035, 245]);
-      const fall = (deep: number): number => {
-        const drawn = snow(edgeLine(300, 28, 2), { material, tall: 0.8, deep, random: seeded(7) });
+      const juice = pour([0.8, 0.16, 68], [0.7, 0.18, 50], run);
+      const fall = (deep: number, what = snow): number => {
+        const drawn = what(edgeLine(300, 28, 2), { material, tall: 0.8, deep, random: seeded(7) });
         const path = [...drawn.matchAll(/ d="([^"]+)Z"/g)].map(([, d]) => d).join(" ");
         const numbers = (path.match(/-?\d*\.?\d+/g) ?? []).map(Number);
         // Between the corners, where the panel begins at 0.
@@ -70,6 +73,8 @@ describe("the edge of a panel", () => {
       };
       expect(fall(20)).toBeGreaterThan(5);
       expect(fall(8)).toBeLessThanOrEqual(8);
+      expect(fall(20, juice)).toBeGreaterThan(8);
+      expect(fall(8, juice)).toBeLessThanOrEqual(8);
     },
   );
 
@@ -131,6 +136,13 @@ describe("a taste is a folder of drawings", () => {
     expect(edge({ colors: ["oklch(100% 0 0)"] })).toMatch(/two colors/);
   });
 
+  it("refuses a ground or a liquid where nothing is poured, and slices without their four colors", () => {
+    const edge = nowruz.file.edge!;
+    expect(wrong({ file: { ...nowruz.file, edge: { ...edge, wet: true } } })).toMatch(/can be wet/);
+    expect(wrong({ file: { ...nowruz.file, edge: { ...edge, ground: edge.colors.slice(0, 2) } } })).toMatch(/ground/);
+    expect(wrong({ file: { ...nowruz.file, air: { make: "slices", colors: ["oklch(60% 0.1 50)"] } } })).toMatch(/four/);
+  });
+
   it("refuses a picture that is missing, and one without a place", () => {
     const { "apple.svg": apple, ...rest } = nowruz.pictures;
     expect(apple).toBeDefined();
@@ -182,6 +194,7 @@ describe("an effect of its own", () => {
 
   describe.each([
     ["petals", petals([...light, ...dark])],
+    ["slices", slices([...light, ...light, ...dark, ...dark])],
     ["snow", snow(light, dark)],
     ["rain", rain(light, dark)],
     ["stars", stars(light, dark)],
@@ -197,7 +210,7 @@ describe("an effect of its own", () => {
       for (let i = 0; i < 40 && effect.thrown; i++) expect(frames(effect.thrown(600, 260, stage))).toBeLessThan(3000);
     });
 
-    it("has a color for a light page and one for a dark page, and petals one for both", () => {
+    it("has a color for a light page and one for a dark page, and petals and slices the same for both", () => {
       for (const night of [false, true]) {
         const { pen, colors } = penOf();
         for (let i = 0; i < 40; i++) {
@@ -206,7 +219,7 @@ describe("an effect of its own", () => {
         }
         const used = [...colors].join(" ");
         expect(used).toContain((night ? dark : light)[0]);
-        if (name === "petals") expect(used).toContain((night ? light : dark)[0]);
+        if (["petals", "slices"].includes(name)) expect(used).toContain((night ? light : dark)[0]);
         else expect(used).not.toContain((night ? light : dark)[0]);
       }
     });

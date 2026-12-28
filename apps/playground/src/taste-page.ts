@@ -17,6 +17,7 @@ const asked = new URLSearchParams(location.search);
 const sets = {
   nowruz: () => import("@abgin/taste/nowruz"),
   winter: () => import("@abgin/taste/winter"),
+  orange: () => import("@abgin/taste/orange"),
 };
 let worn: Worn | null = null;
 const set = byId<HTMLSelectElement>("set");

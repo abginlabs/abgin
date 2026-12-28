@@ -1892,7 +1892,8 @@ Deviations from D-33 and their reasons:
   8. A size limit counts for each taste, and a large picture loads only where the page has a place for it.
 - **People decide:** `configure({ taste: "off" })` for the app, and `data-taste-switch` for everyone who visits.
 - **An edge has two makers.** `plant` grows grass and `pour` lays snow, both from the colors in `taste.json`. A flavor such
-  as chocolate or orange can be poured too, without new code.
+  as chocolate or orange can be poured too, without new code. With `"wet": true` the pour is a liquid: a thin layer that
+  runs down in fingers with round tips and catches the light. Only a wet taste carries that code.
 - **An effect can stand alone.** Snow, rain, stars and petals each have a file of their own, and one of them beside a set
   falls in place of the one the set brings.
 - **Asked for by the maintainer** on 2026-12-26, who chose the name and the first taste, Nowruz, and approved its look.

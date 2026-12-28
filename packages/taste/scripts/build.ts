@@ -37,6 +37,10 @@ export interface TasteFile {
     /** `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below. */
     readonly make: "plant" | "pour";
     readonly colors: readonly string[];
+    /** For `pour`: it runs like juice, and does not lie like snow. */
+    readonly wet?: true;
+    /** For `pour`: the two colors of a hero's ground, if the picture stands on something else. */
+    readonly ground?: readonly string[];
     readonly flowers?: readonly { readonly petals: string; readonly heart: string }[];
   };
   readonly sitter?: string;
@@ -51,7 +55,7 @@ export interface TasteFile {
   readonly empty?: string;
   readonly scene?: string;
   readonly air?: {
-    readonly make: "petals" | "snow" | "rain" | "stars";
+    readonly make: "petals" | "snow" | "rain" | "slices" | "stars";
     readonly colors: readonly string[];
     /** On a dark page, for what would not show there in the first ones. */
     readonly dark?: readonly string[];
@@ -106,6 +110,7 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
   }
   const colors = [
     ...(file.edge?.colors ?? []),
+    ...(file.edge?.ground ?? []),
     ...(file.edge?.flowers ?? []).flatMap(({ petals, heart }) => [petals, heart]),
     ...(file.air?.colors ?? []),
     ...(file.air?.dark ?? []),
@@ -120,6 +125,11 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
   if (file.edge?.make === "pour" && (file.edge.colors.length !== 2 || file.edge.flowers))
     problems.push("edge: what is poured has two colors, the one on top and the one below, and no flowers");
+  if (file.edge?.ground && (file.edge.make !== "pour" || file.edge.ground.length !== 2))
+    problems.push("edge: a ground of its own is for what is poured, and has two colors");
+  if (file.edge?.wet && file.edge.make !== "pour") problems.push("edge: only what is poured can be wet");
+  if (file.air?.make === "slices" && file.air.colors.length !== 4)
+    problems.push("air: slices have four colors, of the peel, the skin, the flesh and the leaves");
   if (file.kind === "effect")
     for (const key of Object.keys(file))
       if (!["name", "label", "kind", "description", "air"].includes(key))
@@ -246,6 +256,8 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
   const flowers = (file.edge?.flowers ?? []).map(
     ({ petals, heart }) => `{ petals: ${triple(petals)}, heart: ${triple(heart)} }`,
   );
+  const { wet, ground } = file.edge ?? {};
+  const more = ground ? [wet ? "run" : "null", `[${ground.map(triple).join(", ")}]`] : wet ? ["run"] : [];
   const parts = [
     `name: ${JSON.stringify(file.name)}`,
     `label: ${JSON.stringify(file.label)}`,
@@ -256,14 +268,14 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     file.edge &&
       (file.edge.make === "plant"
         ? `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`
-        : `edge: pour(${file.edge.colors.map(triple).join(", ")})`),
+        : `edge: pour(${[...file.edge.colors.map(triple), ...more].join(", ")})`),
     file.garland && "garland: true",
     file.sitter && "sitter: true",
     file.lead && "lead: true",
     file.scene && `scene: { picture: ${picture(file.scene)}, ratio: ${String(ratio(file.scene))} }`,
     file.empty && `empty: ${picture(file.empty)}`,
     file.air &&
-      `effect: ${file.air.make}(${[file.air.colors, ...(file.air.make === "petals" ? [] : [file.air.dark ?? file.air.colors])].map((list) => JSON.stringify(list)).join(", ")})`,
+      `effect: ${file.air.make}(${[file.air.colors, ...(["petals", "slices"].includes(file.air.make) ? [] : [file.air.dark ?? file.air.colors])].map((list) => JSON.stringify(list)).join(", ")})`,
   ].filter(Boolean);
   return [
     `// ${file.label}: ${file.description}`,
@@ -271,6 +283,7 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     'import { wear } from "./index.js";',
     file.kind === "set" && 'import { dress } from "./dress.js";',
     file.edge && `import { ${file.edge.make} } from "./${file.edge.make}.js";`,
+    file.edge?.wet && 'import { run } from "./run.js";',
     file.air && `import { ${file.air.make} } from "./effects/${file.air.make}.js";`,
     `export default wear({\n  ${parts.join(",\n  ")},\n});`,
     "",

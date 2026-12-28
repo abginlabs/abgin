@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `import "@abgin/taste/orange"`, the first flavor among the tastes: fresh juice runs along the top of the cards and drips
+  over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
+  most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on
+  cream by day and on a deep green by night.
+
 ## [0.7.0] - 2026-12-27
 
 Ten new components, from an app dock to a photo gallery, and a select whose open list looks like the rest of your page.
