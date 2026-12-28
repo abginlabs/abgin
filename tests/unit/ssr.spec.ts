@@ -108,6 +108,7 @@ describe("SSR-safe imports", () => {
       "@abgin/styles/look",
       "@abgin/tailwind",
       "@abgin/taste",
+      "@abgin/taste/midsummer",
       "@abgin/taste/nowruz",
       "@abgin/taste/orange",
       "@abgin/taste/petals",

@@ -1,0 +1,31 @@
+{
+  "name": "midsummer",
+  "label": "Midsummer",
+  "kind": "set",
+  "description": "Wreaths of leaves and meadow flowers, a hedgehog with a crown, strawberries, and a feast around the pole.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "wreath",
+    "colors": ["oklch(48% 0.12 145)", "oklch(57% 0.14 140)", "oklch(67% 0.15 133)"],
+    "flowers": [
+      { "petals": "oklch(99% 0.01 95)", "heart": "oklch(84% 0.165 88)", "count": 10 },
+      { "petals": "oklch(64% 0.21 28)", "heart": "oklch(26% 0.05 300)", "count": 4 },
+      { "petals": "oklch(62% 0.155 262)", "heart": "oklch(42% 0.17 290)", "count": 7 }
+    ],
+    "ground": ["oklch(76% 0.15 130)", "oklch(60% 0.14 140)"]
+  },
+  "sitter": "hedgehog.svg",
+  "garland": "flags.svg",
+  "hat": "poppy.svg",
+  "handle": "daisy.svg",
+  "lead": "berry.svg",
+  "mark": "daisy.svg",
+  "turn": "wheel.svg",
+  "empty": "berries.svg",
+  "scene": "feast.svg",
+  "air": {
+    "make": "seeds",
+    "colors": ["oklch(62% 0.07 95)", "oklch(72% 0.05 95)"],
+    "dark": ["oklch(92% 0.15 105)", "oklch(88% 0.17 95)"]
+  }
+}

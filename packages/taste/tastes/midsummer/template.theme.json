@@ -1,0 +1,51 @@
+{
+  "name": "midsummer",
+  "label": "Midsummer",
+  "description": "Cornflower blue and sunny yellow on a page as light as a long evening.",
+  "version": 1,
+  "extends": "zaferan",
+  "light": {
+    "primary": "oklch(49% 0.165 264)",
+    "primary-content": "oklch(99% 0.01 262)",
+    "secondary": "oklch(86% 0.165 92)",
+    "secondary-content": "oklch(28% 0.06 85)",
+    "accent": "oklch(55% 0.2 28)",
+    "accent-content": "oklch(99% 0.01 28)",
+    "neutral": "oklch(33% 0.06 150)",
+    "neutral-content": "oklch(99% 0.01 110)",
+    "base-100": "oklch(99.5% 0.006 105)",
+    "base-200": "oklch(97.6% 0.032 104)",
+    "base-300": "oklch(93% 0.052 104)",
+    "base-content": "oklch(27% 0.05 150)",
+    "muted": "oklch(47% 0.055 145)",
+    "border": "oklch(89.5% 0.052 108)",
+    "border-strong": "oklch(76% 0.085 115)",
+    "ink": {
+      "secondary": 0.3
+    }
+  },
+  "dark": {
+    "primary": "oklch(87% 0.155 94)",
+    "primary-content": "oklch(24% 0.05 88)",
+    "secondary": "oklch(80% 0.1 258)",
+    "secondary-content": "oklch(20% 0.05 262)",
+    "accent": "oklch(76% 0.145 30)",
+    "accent-content": "oklch(20% 0.05 28)",
+    "neutral": "oklch(88% 0.03 230)",
+    "neutral-content": "oklch(22% 0.04 245)",
+    "base-100": "oklch(27% 0.045 245)",
+    "base-200": "oklch(21.5% 0.045 248)",
+    "base-300": "oklch(17% 0.04 250)",
+    "base-content": "oklch(96% 0.018 105)",
+    "muted": "oklch(82% 0.03 220)",
+    "border": "oklch(38% 0.055 242)",
+    "border-strong": "oklch(52% 0.07 238)"
+  },
+  "radius": {
+    "small": "0.75rem",
+    "control": "1.25rem",
+    "box": "1.5rem"
+  },
+  "depth": 1,
+  "field": "solo"
+}

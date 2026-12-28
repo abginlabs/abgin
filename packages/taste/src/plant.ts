@@ -7,6 +7,8 @@ import { path, short, walk, type Point } from "./shape.ts";
 export interface Flower {
   readonly petals: Color;
   readonly heart: Color;
+  /** How many petals, 5 when it says nothing. Grass has only flowers with 5. */
+  readonly count?: number;
 }
 
 interface Material {

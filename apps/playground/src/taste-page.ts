@@ -18,6 +18,7 @@ const sets = {
   nowruz: () => import("@abgin/taste/nowruz"),
   winter: () => import("@abgin/taste/winter"),
   valentine: () => import("@abgin/taste/valentine"),
+  midsummer: () => import("@abgin/taste/midsummer"),
   orange: () => import("@abgin/taste/orange"),
 };
 let worn: Worn | null = null;

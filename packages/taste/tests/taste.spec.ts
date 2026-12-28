@@ -10,12 +10,14 @@ import type { Effect, Stage } from "../src/air.ts";
 import { hearts } from "../src/effects/hearts.ts";
 import { petals } from "../src/effects/petals.ts";
 import { rain } from "../src/effects/rain.ts";
+import { seeds } from "../src/effects/seeds.ts";
 import { slices } from "../src/effects/slices.ts";
 import { snow } from "../src/effects/snow.ts";
 import { stars } from "../src/effects/stars.ts";
 import { lace } from "../src/lace.ts";
 import { pour } from "../src/pour.ts";
 import { run } from "../src/run.ts";
+import { wreath } from "../src/wreath.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, seeded, walk } from "../src/shape.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,7 +64,7 @@ describe("the edge of a panel", () => {
   });
 
   it.each(["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])(
-    "lets the snow, the juice and the lace of %s hang no further than the first words allow",
+    "lets the snow, the juice, the lace and the wreath of %s hang no further than the first words allow",
     (material) => {
       const snow = pour([1, 0, 0], [0.9, 0.035, 245]);
       const juice = pour([0.8, 0.16, 68], [0.7, 0.18, 50], run);
@@ -93,6 +95,26 @@ describe("the edge of a panel", () => {
       };
       expect(hang(20)).toBeGreaterThan(8);
       expect(hang(8)).toBeLessThanOrEqual(8);
+      // The tips of its leaves, and the lowest petal of each flower.
+      const bound = wreath(
+        [
+          [0.5, 0.1, 145],
+          [0.6, 0.1, 140],
+          [0.7, 0.1, 133],
+        ],
+        [{ petals: [1, 0, 0], heart: [0.8, 0.1, 90], count: 10 }],
+        [
+          [0.7, 0.1, 130],
+          [0.6, 0.1, 140],
+        ],
+      );
+      const drawn = bound(edgeLine(300, 28, 2), { material, tall: 0.8, deep: 12, random: seeded(7) });
+      const tips = [...drawn.matchAll(/Q\S+ \S+ (\S+) ([-\d.]+)Q/g)].map(([, x, y]) => [Number(x), Number(y)] as const);
+      const petals = [...drawn.matchAll(/translate\(\S+ (\S+)\) rotate\(\d+\) scale\((\S+)\)/g)];
+      expect(tips.length).toBeGreaterThan(20);
+      expect(petals.length).toBeGreaterThan(4);
+      for (const [x, y] of tips) if (x > 40 && x < 260) expect(y).toBeLessThanOrEqual(12);
+      for (const [, y, r] of petals.slice(1, -1)) expect(Number(y) + Number(r)).toBeLessThanOrEqual(12);
     },
   );
 
@@ -214,6 +236,7 @@ describe("an effect of its own", () => {
     ["petals", petals([...light, ...dark])],
     ["hearts", hearts([...light, ...dark])],
     ["slices", slices([...light, ...light, ...dark, ...dark])],
+    ["seeds", seeds(light, dark)],
     ["snow", snow(light, dark)],
     ["rain", rain(light, dark)],
     ["stars", stars(light, dark)],

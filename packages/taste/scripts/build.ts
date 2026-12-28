@@ -36,15 +36,17 @@ export interface TasteFile {
   readonly edge?: {
     /**
      * `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below.
-     * `lace` sews lace on, in the color of its thread and of its ribbon.
+     * `lace` sews lace on, in the color of its thread and of its ribbon. `wreath` binds leaves in three greens with
+     * flowers.
      */
-    readonly make: "plant" | "pour" | "lace";
+    readonly make: "plant" | "pour" | "lace" | "wreath";
     readonly colors: readonly string[];
     /** For `pour`: it runs like juice, and does not lie like snow. */
     readonly wet?: true;
     /** The two colors of a hero's ground. What is poured can do without: its picture stands on the same. */
     readonly ground?: readonly string[];
-    readonly flowers?: readonly { readonly petals: string; readonly heart: string }[];
+    /** For `plant` and `wreath`. In a wreath each flower also has a `count` of petals. */
+    readonly flowers?: readonly { readonly petals: string; readonly heart: string; readonly count?: number }[];
   };
   readonly sitter?: string;
   readonly garland?: string;
@@ -58,7 +60,7 @@ export interface TasteFile {
   readonly empty?: string;
   readonly scene?: string;
   readonly air?: {
-    readonly make: "petals" | "hearts" | "snow" | "rain" | "slices" | "stars";
+    readonly make: "petals" | "hearts" | "snow" | "rain" | "seeds" | "slices" | "stars";
     readonly colors: readonly string[];
     /** On a dark page, for what would not show there in the first ones. */
     readonly dark?: readonly string[];
@@ -126,10 +128,16 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
       problems.push(`${color} is more than a screen can show`);
   }
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
-  if (file.edge && file.edge.make !== "plant" && (file.edge.colors.length !== 2 || file.edge.flowers))
-    problems.push(`edge: "${file.edge.make}" takes two colors and no flowers`);
-  if (file.edge?.ground ? file.edge.make === "plant" || file.edge.ground.length !== 2 : file.edge?.make === "lace")
-    problems.push("edge: the ground has two colors. Lace needs one, and grass is its own");
+  if (file.edge?.make === "wreath" && (file.edge.colors.length !== 3 || !file.edge.flowers?.length))
+    problems.push("edge: a wreath has three greens, and flowers");
+  if (["pour", "lace"].includes(file.edge?.make ?? "") && (file.edge?.colors.length !== 2 || file.edge.flowers))
+    problems.push(`edge: "${file.edge?.make ?? ""}" takes two colors and no flowers`);
+  if (
+    file.edge?.ground
+      ? file.edge.make === "plant" || file.edge.ground.length !== 2
+      : /lace|wreath/.test(file.edge?.make ?? "")
+  )
+    problems.push("edge: the ground has two colors. Lace and a wreath need one, and grass is its own");
   if (file.edge?.wet && file.edge.make !== "pour") problems.push("edge: only what is poured can be wet");
   if (file.air?.make === "slices" && file.air.colors.length !== 4)
     problems.push("air: slices have four colors, of the peel, the skin, the flesh and the leaves");
@@ -257,11 +265,12 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     return Number((Number(width) / Number(height)).toFixed(3));
   };
   const flowers = (file.edge?.flowers ?? []).map(
-    ({ petals, heart }) => `{ petals: ${triple(petals)}, heart: ${triple(heart)} }`,
+    ({ petals, heart, count }) =>
+      `{ petals: ${triple(petals)}, heart: ${triple(heart)}${count ? `, count: ${String(count)}` : ""} }`,
   );
   const { wet, ground } = file.edge ?? {};
   const floor = ground && `[${ground.map(triple).join(", ")}]`;
-  const more = file.edge?.make === "lace" ? [floor] : [wet ? "run" : floor && "null", floor].filter(Boolean);
+  const more = file.edge?.make === "pour" ? [wet ? "run" : floor && "null", floor].filter(Boolean) : [floor];
   const parts = [
     `name: ${JSON.stringify(file.name)}`,
     `label: ${JSON.stringify(file.label)}`,
@@ -270,8 +279,8 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     file.kind === "set" && "dress",
     file.template && "template: true",
     file.edge &&
-      (file.edge.make === "plant"
-        ? `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`
+      (file.edge.flowers
+        ? `edge: ${file.edge.make}([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}]${floor ? `, ${floor}` : ""})`
         : `edge: ${file.edge.make}(${[...file.edge.colors.map(triple), ...more].join(", ")})`),
     file.garland && "garland: true",
     file.sitter && "sitter: true",

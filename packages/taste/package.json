@@ -9,6 +9,7 @@
     "nowruz",
     "winter",
     "valentine",
+    "midsummer",
     "orange",
     "decoration",
     "svg"
@@ -26,6 +27,7 @@
   "type": "module",
   "sideEffects": [
     "*.css",
+    "./dist/midsummer.js",
     "./dist/nowruz.js",
     "./dist/orange.js",
     "./dist/petals.js",
@@ -40,6 +42,12 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./midsummer": {
+      "types": "./dist/midsummer.d.ts",
+      "node": "./dist/midsummer.server.js",
+      "default": "./dist/midsummer.js"
+    },
+    "./midsummer.css": "./dist/midsummer.css",
     "./nowruz": {
       "types": "./dist/nowruz.d.ts",
       "node": "./dist/nowruz.server.js",

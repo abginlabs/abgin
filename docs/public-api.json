@@ -757,6 +757,12 @@
           "types": "./dist/index.d.ts",
           "default": "./dist/index.js"
         },
+        "./midsummer": {
+          "types": "./dist/midsummer.d.ts",
+          "node": "./dist/midsummer.server.js",
+          "default": "./dist/midsummer.js"
+        },
+        "./midsummer.css": "./dist/midsummer.css",
         "./nowruz": {
           "types": "./dist/nowruz.d.ts",
           "node": "./dist/nowruz.server.js",
@@ -822,6 +828,9 @@
           "Worn",
           "restoreTaste",
           "wear"
+        ],
+        "./midsummer": [
+          "default"
         ],
         "./nowruz": [
           "default"
