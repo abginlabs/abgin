@@ -4,7 +4,7 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, settled } from "./helpers.ts";
 
 const SHEETS = [
   CSS.all,
@@ -383,9 +383,7 @@ for (const design of ["standard", "glass"] as const)
       await showModal(page);
       await page.keyboard.type("o");
       // The palette fades in; read its colors once it is all there, not halfway.
-      await page
-        .locator("#p")
-        .evaluate((dialog) => Promise.all(dialog.getAnimations({ subtree: true }).map((a) => a.finished)));
+      await settled(page);
       const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
       expect(results.violations).toEqual([]);
     });
