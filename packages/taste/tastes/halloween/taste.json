@@ -1,0 +1,28 @@
+{
+  "name": "halloween",
+  "label": "Halloween",
+  "kind": "set",
+  "description": "Green slime over the cards, a black cat in a hat, lanterns, bats, and a crooked house under the moon.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "pour",
+    "wet": true,
+    "colors": ["oklch(86% 0.19 128)", "oklch(70% 0.2 138)"],
+    "ground": ["oklch(52% 0.12 302)", "oklch(38% 0.1 300)"]
+  },
+  "sitter": "cat.svg",
+  "garland": "bats.svg",
+  "hat": "hat.svg",
+  "hatOn": "letter",
+  "handle": "pumpkin.svg",
+  "lead": "ghost.svg",
+  "mark": "pumpkin.svg",
+  "turn": "swirl.svg",
+  "empty": "cauldron.svg",
+  "scene": "night.svg",
+  "air": {
+    "make": "bats",
+    "colors": ["oklch(36% 0.11 302)", "oklch(48% 0.14 305)"],
+    "dark": ["oklch(62% 0.15 308)", "oklch(74% 0.11 305)"]
+  }
+}

@@ -12,6 +12,10 @@
   hang under the bar, a hedgehog with a crown of flowers sits on the card that matters most, and a feast around the pole
   stands below the headline. Dandelion seeds sail over a light page, and fireflies glow on a dark one. Its template is
   cornflower blue and sunny yellow.
+- `import "@abgin/taste/halloween"`: green slime runs over the cards, bats, ghosts, pumpkins and sweets hang under the bar,
+  a black cat in a witch's hat sits on the card that matters most, lanterns of pumpkin are the handles and marks, and a
+  crooked house under the moon stands below the headline. Bats fly past. Its template is deep violet on a page of mist,
+  and pumpkin orange by night.
 - `import "@abgin/taste/orange"`, the first flavor among the tastes: fresh juice runs along the top of the cards and drips
   over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on

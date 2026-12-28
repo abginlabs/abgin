@@ -9,6 +9,7 @@
     "nowruz",
     "winter",
     "valentine",
+    "halloween",
     "midsummer",
     "orange",
     "decoration",
@@ -27,6 +28,7 @@
   "type": "module",
   "sideEffects": [
     "*.css",
+    "./dist/halloween.js",
     "./dist/midsummer.js",
     "./dist/nowruz.js",
     "./dist/orange.js",
@@ -42,6 +44,12 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./halloween": {
+      "types": "./dist/halloween.d.ts",
+      "node": "./dist/halloween.server.js",
+      "default": "./dist/halloween.js"
+    },
+    "./halloween.css": "./dist/halloween.css",
     "./midsummer": {
       "types": "./dist/midsummer.d.ts",
       "node": "./dist/midsummer.server.js",

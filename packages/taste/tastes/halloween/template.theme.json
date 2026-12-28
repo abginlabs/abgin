@@ -1,0 +1,55 @@
+{
+  "name": "halloween",
+  "label": "Halloween",
+  "description": "Deep violet and pumpkin on a page of mist, and a night with lanterns.",
+  "version": 1,
+  "extends": "zaferan",
+  "light": {
+    "primary": "oklch(44% 0.17 302)",
+    "primary-content": "oklch(99% 0.01 302)",
+    "secondary": "oklch(76% 0.17 55)",
+    "secondary-content": "oklch(24% 0.05 50)",
+    "accent": "oklch(78% 0.18 134)",
+    "accent-content": "oklch(24% 0.06 138)",
+    "neutral": "oklch(29% 0.07 300)",
+    "neutral-content": "oklch(99% 0.01 300)",
+    "base-100": "oklch(99.2% 0.006 305)",
+    "base-200": "oklch(96% 0.02 305)",
+    "base-300": "oklch(91% 0.036 304)",
+    "base-content": "oklch(25% 0.06 300)",
+    "muted": "oklch(47% 0.065 302)",
+    "border": "oklch(88.5% 0.04 304)",
+    "border-strong": "oklch(75% 0.08 304)",
+    "ink": {
+      "secondary": 0.3,
+      "accent": 0.3
+    }
+  },
+  "dark": {
+    "primary": "oklch(77% 0.165 56)",
+    "primary-content": "oklch(20% 0.05 48)",
+    "secondary": "oklch(80% 0.1 305)",
+    "secondary-content": "oklch(20% 0.06 302)",
+    "accent": "oklch(85% 0.17 130)",
+    "accent-content": "oklch(20% 0.05 138)",
+    "neutral": "oklch(86% 0.04 305)",
+    "neutral-content": "oklch(20% 0.05 302)",
+    "base-100": "oklch(25% 0.055 300)",
+    "base-200": "oklch(19% 0.05 299)",
+    "base-300": "oklch(14.5% 0.042 298)",
+    "base-content": "oklch(96% 0.015 80)",
+    "muted": "oklch(81% 0.045 305)",
+    "border": "oklch(36% 0.08 302)",
+    "border-strong": "oklch(50% 0.11 304)"
+  },
+  "radius": {
+    "small": "0.5rem",
+    "control": "0.875rem",
+    "box": "1.375rem"
+  },
+  "depth": 1,
+  "field": "solo",
+  "motion": {
+    "speed": 1
+  }
+}

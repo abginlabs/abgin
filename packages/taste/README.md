@@ -16,6 +16,7 @@ Your HTML stays as it is, and nothing on the page moves when a taste goes on. On
 | `winter` | Snow | A robin | A village in the snow | Snow |
 | `valentine` | Lace with hearts on a ribbon | Two lovebirds | A tree of hearts with a swing | Hearts |
 | `midsummer` | A wreath of leaves and meadow flowers | A hedgehog with a crown | A feast around the pole | Dandelion seeds, and fireflies on a dark page |
+| `halloween` | Green slime | A black cat in a hat | A crooked house under the moon | Bats that fly past |
 | `orange`, a flavor | Fresh juice | A glass of juice | A table full of oranges | Slices and drops |
 
 There are four effects of their own too: snow, rain, stars and petals. The package is new, and names may still change.
@@ -25,7 +26,7 @@ npm install @abgin/css @abgin/core @abgin/taste
 ```
 
 ```js
-import "@abgin/taste/nowruz"; // or winter, valentine, midsummer, orange
+import "@abgin/taste/nowruz"; // or winter, valentine, midsummer, halloween, orange
 ```
 
 A page wears one set at a time.

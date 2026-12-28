@@ -60,7 +60,7 @@ export interface TasteFile {
   readonly empty?: string;
   readonly scene?: string;
   readonly air?: {
-    readonly make: "petals" | "hearts" | "snow" | "rain" | "seeds" | "slices" | "stars";
+    readonly make: "bats" | "petals" | "hearts" | "snow" | "rain" | "seeds" | "slices" | "stars";
     readonly colors: readonly string[];
     /** On a dark page, for what would not show there in the first ones. */
     readonly dark?: readonly string[];

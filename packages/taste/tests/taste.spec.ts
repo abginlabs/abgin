@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { placesOf, problemsOf, readFolder, type Folder } from "../scripts/build.ts";
 import type { Effect, Stage } from "../src/air.ts";
 import { hearts } from "../src/effects/hearts.ts";
+import { bats } from "../src/effects/bats.ts";
 import { petals } from "../src/effects/petals.ts";
 import { rain } from "../src/effects/rain.ts";
 import { seeds } from "../src/effects/seeds.ts";
@@ -237,6 +238,7 @@ describe("an effect of its own", () => {
     ["hearts", hearts([...light, ...dark])],
     ["slices", slices([...light, ...light, ...dark, ...dark])],
     ["seeds", seeds(light, dark)],
+    ["bats", bats(light, dark)],
     ["snow", snow(light, dark)],
     ["rain", rain(light, dark)],
     ["stars", stars(light, dark)],
