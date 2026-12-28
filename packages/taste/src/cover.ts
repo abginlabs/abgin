@@ -33,3 +33,28 @@ export type Shadow = readonly [sideways: number, down: number, blur: number, str
 
 export const shadowOf = ([sideways, down, blur, strong]: Shadow, hue: number): string =>
   `<filter id="f" x="-5%" y="-60%" width="110%" height="260%"><feDropShadow dx="${String(sideways)}" dy="${String(down)}" stdDeviation="${String(blur)}" flood-color="oklch(30% .06 ${String(hue)} / ${String(strong)})"/></filter>`;
+
+/** Open ground in two colors: bright where the light falls on it, and running out softly on whatever comes after it. */
+export function field(ground: string, [near, far]: readonly [Color, Color], tone: Tone): string {
+  const stops: readonly (readonly [at: number, way: number, solid: number])[] = [
+    [0, 0.1, 1],
+    [0.14, 0.2, 1],
+    [0.4, 1, 1],
+    [0.62, 1, 0.6],
+    [0.82, 1, 0.22],
+    [1, 1, 0],
+  ];
+  const between = (way: number): Color => [
+    near[0] + (far[0] - near[0]) * way,
+    near[1] + (far[1] - near[1]) * way,
+    far[2],
+  ];
+  return (
+    `<linearGradient id="s" x2="0" y2="1">${stops
+      .map(
+        ([at, way, solid]) =>
+          `<stop offset="${String(at)}" stop-color="${color(between(way), tone)}" stop-opacity="${String(solid)}"/>`,
+      )
+      .join("")}</linearGradient>` + `<path d="${ground}" fill="url(#s)"/>`
+  );
+}

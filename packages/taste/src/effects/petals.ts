@@ -18,7 +18,15 @@ interface Petal {
   rest: number;
 }
 
-export function petals(colors: readonly string[]): Effect<Petal> {
+/** What a petal is, `size` from its middle to its tip. */
+type Shape = (pen: CanvasRenderingContext2D, size: number) => void;
+const leaf: Shape = (pen, size) => {
+  pen.moveTo(0, -size);
+  pen.quadraticCurveTo(size, -size * 0.2, 0, size);
+  pen.quadraticCurveTo(-size, -size * 0.2, 0, -size);
+};
+
+export function petals(colors: readonly string[], shape: Shape = leaf): Effect<Petal> {
   const petal = (x: number, y: number): Petal => ({
     x,
     y,
@@ -70,9 +78,7 @@ export function petals(colors: readonly string[]): Effect<Petal> {
       pen.rotate(rest ? 1.3 : turn * 0.7);
       pen.scale(1, rest ? 0.7 : 0.35 + 0.65 * Math.abs(Math.cos(turn)));
       pen.beginPath();
-      pen.moveTo(0, -size);
-      pen.quadraticCurveTo(size, -size * 0.2, 0, size);
-      pen.quadraticCurveTo(-size, -size * 0.2, 0, -size);
+      shape(pen, size);
       pen.fillStyle = petal.color;
       pen.fill();
       pen.lineWidth = 0.7;

@@ -4,6 +4,10 @@
 
 ### Added
 
+- `import "@abgin/taste/valentine"`: lace with a heart in every scallop hangs from a satin ribbon along the cards, paper
+  hearts hang under the bar, two lovebirds sit on the card that matters most, its button gets a letter with a seal, and a
+  tree of hearts with a swing stands below the headline. Hearts fall and rest on the cards. Its template is deep rose on a
+  blushing page, and wine red by night.
 - `import "@abgin/taste/orange"`, the first flavor among the tastes: fresh juice runs along the top of the cards and drips
   over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on

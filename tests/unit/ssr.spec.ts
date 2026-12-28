@@ -114,6 +114,7 @@ describe("SSR-safe imports", () => {
       "@abgin/taste/rain",
       "@abgin/taste/snow",
       "@abgin/taste/stars",
+      "@abgin/taste/valentine",
       "@abgin/taste/winter",
       "@abgin/ui/announce",
       "@abgin/ui/appbar",

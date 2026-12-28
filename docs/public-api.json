@@ -791,6 +791,12 @@
           "default": "./dist/stars.js"
         },
         "./tastes.json": "./dist/tastes.json",
+        "./valentine": {
+          "types": "./dist/valentine.d.ts",
+          "node": "./dist/valentine.server.js",
+          "default": "./dist/valentine.js"
+        },
+        "./valentine.css": "./dist/valentine.css",
         "./winter": {
           "types": "./dist/winter.d.ts",
           "node": "./dist/winter.server.js",
@@ -833,6 +839,9 @@
           "default"
         ],
         "./stars": [
+          "default"
+        ],
+        "./valentine": [
           "default"
         ],
         "./winter": [

@@ -1891,7 +1891,8 @@ Deviations from D-33 and their reasons:
   7. With less motion the pictures stay and nothing moves. Print and high contrast show none.
   8. A size limit counts for each taste, and a large picture loads only where the page has a place for it.
 - **People decide:** `configure({ taste: "off" })` for the app, and `data-taste-switch` for everyone who visits.
-- **An edge has two makers.** `plant` grows grass and `pour` lays snow, both from the colors in `taste.json`. A flavor such
+- **An edge has three makers.** `plant` grows grass, `pour` lays snow and `lace` sews on scallops with a ribbon, all from
+  the colors in `taste.json`. A flavor such
   as chocolate or orange can be poured too, without new code. With `"wet": true` the pour is a liquid: a thin layer that
   runs down in fingers with round tips and catches the light. Only a wet taste carries that code.
 - **An effect can stand alone.** Snow, rain, stars and petals each have a file of their own, and one of them beside a set

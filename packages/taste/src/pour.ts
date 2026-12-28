@@ -2,7 +2,7 @@
 // colors, the style of the page gives the material: thick in Clay, clear and glossy in Jelly, thin ice in Glass, with a
 // grain in Skeuo. What is wet, such as juice, lies thinner, shines and runs down in fingers (run.ts).
 
-import { color, shadowOf, type Color, type Cover, type Look, type Shadow, type Tone } from "./cover.ts";
+import { color, field, shadowOf, type Color, type Cover, type Look, type Shadow, type Tone } from "./cover.ts";
 import { short, walk, type Point } from "./shape.ts";
 
 export interface Material {
@@ -85,12 +85,6 @@ const curve = (points: readonly (readonly [number, number])[]): string => {
   });
   return `Q${bends.join(" ")}L${short(x)} ${short(y)}`;
 };
-/** A color on the way from one to the other. */
-const between = (a: Color, b: Color, way: number): Color => [
-  a[0] + (b[0] - a[0]) * way,
-  a[1] + (b[1] - a[1]) * way,
-  b[2],
-];
 const from = ([x, y]: readonly [number, number]): string => `${short(x)} ${short(y)}`;
 
 /** What makes a liquid of it: see run.ts. */
@@ -168,25 +162,7 @@ export function pour(top: Color, low: Color, wet?: Liquid | null, floor: readonl
     below.reverse();
     const [start, under] = [above[0], below[0]] as [[number, number], [number, number]];
 
-    if (ground) {
-      // A field of snow: bright where the light falls on it, and running out softly on whatever comes after it.
-      const stops: readonly (readonly [at: number, way: number, solid: number])[] = [
-        [0, 0.1, 1],
-        [0.14, 0.2, 1],
-        [0.4, 1, 1],
-        [0.62, 1, 0.6],
-        [0.82, 1, 0.22],
-        [1, 1, 0],
-      ];
-      return (
-        `<linearGradient id="s" x2="0" y2="1">${stops
-          .map(
-            ([at, way, solid]) =>
-              `<stop offset="${String(at)}" stop-color="${color(between(...floor, way), own.top)}" stop-opacity="${String(solid)}"/>`,
-          )
-          .join("")}</linearGradient>` + `<path d="${ground}" fill="url(#s)"/>`
-      );
-    }
+    if (ground) return field(ground, floor, own.top);
 
     let grain = "";
     if (m.grain)

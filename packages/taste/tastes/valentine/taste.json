@@ -1,0 +1,25 @@
+{
+  "name": "valentine",
+  "label": "Valentine’s Day",
+  "kind": "set",
+  "description": "Lace with hearts along the cards, two lovebirds, a letter with a seal, and a tree of hearts.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "lace",
+    "colors": ["oklch(90% 0.06 8)", "oklch(60% 0.215 16)"],
+    "ground": ["oklch(94% 0.035 8)", "oklch(84% 0.085 8)"]
+  },
+  "sitter": "birds.svg",
+  "garland": "hearts.svg",
+  "hat": "bow.svg",
+  "handle": "heart.svg",
+  "lead": "letter.svg",
+  "mark": "heart.svg",
+  "turn": "rose.svg",
+  "empty": "mailbox.svg",
+  "scene": "tree.svg",
+  "air": {
+    "make": "hearts",
+    "colors": ["oklch(60% 0.22 16)", "oklch(74% 0.15 6)", "oklch(86% 0.075 10)"]
+  }
+}

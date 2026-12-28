@@ -8,6 +8,7 @@
     "seasonal",
     "nowruz",
     "winter",
+    "valentine",
     "orange",
     "decoration",
     "svg"
@@ -31,6 +32,7 @@
     "./dist/rain.js",
     "./dist/snow.js",
     "./dist/stars.js",
+    "./dist/valentine.js",
     "./dist/winter.js"
   ],
   "exports": {
@@ -70,6 +72,12 @@
       "node": "./dist/stars.server.js",
       "default": "./dist/stars.js"
     },
+    "./valentine": {
+      "types": "./dist/valentine.d.ts",
+      "node": "./dist/valentine.server.js",
+      "default": "./dist/valentine.js"
+    },
+    "./valentine.css": "./dist/valentine.css",
     "./winter": {
       "types": "./dist/winter.d.ts",
       "node": "./dist/winter.server.js",

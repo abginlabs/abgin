@@ -34,12 +34,15 @@ export interface TasteFile {
   readonly description: string;
   readonly template?: string;
   readonly edge?: {
-    /** `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below. */
-    readonly make: "plant" | "pour";
+    /**
+     * `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below.
+     * `lace` sews lace on, in the color of its thread and of its ribbon.
+     */
+    readonly make: "plant" | "pour" | "lace";
     readonly colors: readonly string[];
     /** For `pour`: it runs like juice, and does not lie like snow. */
     readonly wet?: true;
-    /** For `pour`: the two colors of a hero's ground, if the picture stands on something else. */
+    /** The two colors of a hero's ground. What is poured can do without: its picture stands on the same. */
     readonly ground?: readonly string[];
     readonly flowers?: readonly { readonly petals: string; readonly heart: string }[];
   };
@@ -55,7 +58,7 @@ export interface TasteFile {
   readonly empty?: string;
   readonly scene?: string;
   readonly air?: {
-    readonly make: "petals" | "snow" | "rain" | "slices" | "stars";
+    readonly make: "petals" | "hearts" | "snow" | "rain" | "slices" | "stars";
     readonly colors: readonly string[];
     /** On a dark page, for what would not show there in the first ones. */
     readonly dark?: readonly string[];
@@ -123,10 +126,10 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
       problems.push(`${color} is more than a screen can show`);
   }
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
-  if (file.edge?.make === "pour" && (file.edge.colors.length !== 2 || file.edge.flowers))
-    problems.push("edge: what is poured has two colors, the one on top and the one below, and no flowers");
-  if (file.edge?.ground && (file.edge.make !== "pour" || file.edge.ground.length !== 2))
-    problems.push("edge: a ground of its own is for what is poured, and has two colors");
+  if (file.edge && file.edge.make !== "plant" && (file.edge.colors.length !== 2 || file.edge.flowers))
+    problems.push(`edge: "${file.edge.make}" takes two colors and no flowers`);
+  if (file.edge?.ground ? file.edge.make === "plant" || file.edge.ground.length !== 2 : file.edge?.make === "lace")
+    problems.push("edge: the ground has two colors. Lace needs one, and grass is its own");
   if (file.edge?.wet && file.edge.make !== "pour") problems.push("edge: only what is poured can be wet");
   if (file.air?.make === "slices" && file.air.colors.length !== 4)
     problems.push("air: slices have four colors, of the peel, the skin, the flesh and the leaves");
@@ -257,7 +260,8 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     ({ petals, heart }) => `{ petals: ${triple(petals)}, heart: ${triple(heart)} }`,
   );
   const { wet, ground } = file.edge ?? {};
-  const more = ground ? [wet ? "run" : "null", `[${ground.map(triple).join(", ")}]`] : wet ? ["run"] : [];
+  const floor = ground && `[${ground.map(triple).join(", ")}]`;
+  const more = file.edge?.make === "lace" ? [floor] : [wet ? "run" : floor && "null", floor].filter(Boolean);
   const parts = [
     `name: ${JSON.stringify(file.name)}`,
     `label: ${JSON.stringify(file.label)}`,
@@ -268,14 +272,14 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     file.edge &&
       (file.edge.make === "plant"
         ? `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`
-        : `edge: pour(${[...file.edge.colors.map(triple), ...more].join(", ")})`),
+        : `edge: ${file.edge.make}(${[...file.edge.colors.map(triple), ...more].join(", ")})`),
     file.garland && "garland: true",
     file.sitter && "sitter: true",
     file.lead && "lead: true",
     file.scene && `scene: { picture: ${picture(file.scene)}, ratio: ${String(ratio(file.scene))} }`,
     file.empty && `empty: ${picture(file.empty)}`,
     file.air &&
-      `effect: ${file.air.make}(${[file.air.colors, ...(["petals", "slices"].includes(file.air.make) ? [] : [file.air.dark ?? file.air.colors])].map((list) => JSON.stringify(list)).join(", ")})`,
+      `effect: ${file.air.make}(${[file.air.colors, ...(["petals", "hearts", "slices"].includes(file.air.make) ? [] : [file.air.dark ?? file.air.colors])].map((list) => JSON.stringify(list)).join(", ")})`,
   ].filter(Boolean);
   return [
     `// ${file.label}: ${file.description}`,

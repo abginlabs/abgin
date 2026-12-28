@@ -553,7 +553,8 @@ for (const file of readdirSync(TASTE).filter((f) => f.endsWith(".server.js"))) {
     for (const id of modules) {
       if (/^@abgin\/(?!core\/|taste\/)/.test(id)) behaviorViolations.push(`taste ${name}: contains ${id}`);
       // An effect alone has no pictures, so it needs nothing that places or draws them.
-      if (!set && /\/(?:dress|plant|shape)\.js$/.test(id)) behaviorViolations.push(`taste ${name}: contains ${id}`);
+      if (!set && /\/(?:cover|dress|lace|plant|pour|run|shape)\.js$/.test(id))
+        behaviorViolations.push(`taste ${name}: contains ${id}`);
     }
   const sum = (kind: Chunk["kind"]): number => chunks.filter((c) => c.kind === kind).reduce((a, c) => a + c.brotli, 0);
   tasteSizes.push({

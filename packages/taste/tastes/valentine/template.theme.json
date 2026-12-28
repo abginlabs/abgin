@@ -1,0 +1,51 @@
+{
+  "name": "valentine",
+  "label": "Valentine’s Day",
+  "description": "Deep rose and soft pink on a blushing page.",
+  "version": 1,
+  "extends": "golnar",
+  "light": {
+    "primary": "oklch(54% 0.2 14)",
+    "primary-content": "oklch(99% 0.01 14)",
+    "secondary": "oklch(84% 0.09 6)",
+    "secondary-content": "oklch(28% 0.09 10)",
+    "accent": "oklch(80% 0.12 80)",
+    "accent-content": "oklch(26% 0.05 70)",
+    "neutral": "oklch(32% 0.08 8)",
+    "neutral-content": "oklch(99% 0.01 8)",
+    "base-100": "oklch(99.3% 0.006 10)",
+    "base-200": "oklch(96.4% 0.02 8)",
+    "base-300": "oklch(92% 0.038 6)",
+    "base-content": "oklch(27% 0.07 8)",
+    "muted": "oklch(48% 0.075 8)",
+    "border": "oklch(89.5% 0.042 6)",
+    "border-strong": "oklch(78% 0.085 6)"
+  },
+  "dark": {
+    "primary": "oklch(74% 0.155 8)",
+    "primary-content": "oklch(19% 0.06 10)",
+    "secondary": "oklch(87% 0.07 6)",
+    "secondary-content": "oklch(22% 0.06 8)",
+    "accent": "oklch(85% 0.11 82)",
+    "accent-content": "oklch(22% 0.04 75)",
+    "neutral": "oklch(88% 0.035 8)",
+    "neutral-content": "oklch(22% 0.05 8)",
+    "base-100": "oklch(25% 0.055 6)",
+    "base-200": "oklch(19.5% 0.05 5)",
+    "base-300": "oklch(15% 0.042 4)",
+    "base-content": "oklch(96% 0.018 10)",
+    "muted": "oklch(82% 0.05 8)",
+    "border": "oklch(36% 0.075 6)",
+    "border-strong": "oklch(50% 0.1 8)"
+  },
+  "radius": {
+    "small": "0.75rem",
+    "control": "2rem",
+    "box": "1.75rem"
+  },
+  "depth": 1,
+  "field": "solo",
+  "motion": {
+    "speed": 0.95
+  }
+}

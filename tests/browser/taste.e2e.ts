@@ -97,7 +97,7 @@ interface Options {
   readonly style?: string;
   readonly theme?: string;
   readonly effect?: boolean;
-  readonly taste?: "nowruz" | "orange" | "winter";
+  readonly taste?: "nowruz" | "orange" | "valentine" | "winter";
 }
 /** Opens the page and puts the taste on, as an app does: with one import. */
 async function wear(
@@ -246,7 +246,7 @@ for (const style of STYLES) {
     });
 }
 
-for (const taste of ["winter", "orange"] as const)
+for (const taste of ["winter", "orange", "valentine"] as const)
   test(`${taste} leaves every word readable too, in all six styles, light and dark`, async ({ page }) => {
     test.slow();
     await page.setViewportSize({ width: 1280, height: 2600 });
