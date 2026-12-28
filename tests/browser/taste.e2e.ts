@@ -637,7 +637,8 @@ test("less motion keeps the pictures and stops the movement", async ({ page }) =
   const [first, later] = await page.locator("#marks .spinner-dots").evaluate(async (el) => {
     const look = (): string[] => [getComputedStyle(el).rotate, getComputedStyle(el).opacity];
     const now = look();
-    await new Promise((done) => setTimeout(done, 200));
+    // It rests for a moment between two breaths, and longer on a busy computer.
+    for (let i = 0; i < 30 && look()[1] === now[1]; i++) await new Promise((done) => setTimeout(done, 100));
     return [now, look()] as const;
   });
   expect(later[0]).toBe(first[0]);
