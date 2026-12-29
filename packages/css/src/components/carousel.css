@@ -21,7 +21,7 @@
     --ab-carousel-size: 100%;
     --ab-carousel-gap: var(--ab-gap-group);
     --ab-carousel-inset: 0rem;
-    --ab-carousel-room: calc(var(--ab-space) * 10);
+    --ab-carousel-room: calc(var(--ab-space) * 8);
     --ab-carousel-radius: var(--ab-radius-container);
     --ab-carousel-button-size: 2.25rem;
     --ab-carousel-button-inset: 0.75rem;
@@ -42,8 +42,8 @@
     display: flex;
     box-sizing: content-box;
     gap: var(--ab-carousel-gap);
-    margin: calc(var(--ab-carousel-room) * -0.3) 0 calc(var(--ab-carousel-room) * -1);
-    padding: calc(var(--ab-carousel-room) * 0.3) var(--ab-carousel-inset) var(--ab-carousel-room);
+    margin: calc(var(--ab-carousel-room) * -0.375) 0 calc(var(--ab-carousel-room) * -1);
+    padding: calc(var(--ab-carousel-room) * 0.375) var(--ab-carousel-inset) var(--ab-carousel-room);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;

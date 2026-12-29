@@ -100,7 +100,7 @@ Reduced motion makes the glide jump at once.
 | `--ab-carousel-size` | `100%` | The width of an item, as a share of the track or a length |
 | `--ab-carousel-gap` | `--ab-gap-group` (16px) | The space between items |
 | `--ab-carousel-inset` | `0rem` | The space before the first item and after the last; items stop this far from the edge |
-| `--ab-carousel-room` | `2.5rem` | Room under the items for their shadow, and a third of it over them. It takes no space on the page |
+| `--ab-carousel-room` | `2rem` | Room under the items for their shadow, and a part of it over them. It takes no space on the page. At the very end of a page, leave as much space under the carousel, or make this smaller |
 | `--ab-carousel-radius` | `--ab-radius-container` | The corners of an item, and of a photo in it |
 | `--ab-carousel-button-size` | `2.25rem` | The size of the previous and next buttons |
 | `--ab-carousel-button-inset` | `0.75rem` | How far the floating buttons sit from the sides |

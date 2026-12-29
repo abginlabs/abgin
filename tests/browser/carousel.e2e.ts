@@ -112,7 +112,7 @@ test("the row has room for the shadows of its items, and takes no space for it",
     return { over: item.top - top, under: bottom - item.bottom, taller: around.height - item.height };
   });
   expect(box.over).toBeCloseTo(12, 0);
-  expect(box.under).toBeCloseTo(40, 0);
+  expect(box.under).toBeCloseTo(32, 0);
   expect(box.taller).toBeCloseTo(0, 0);
 });
 
