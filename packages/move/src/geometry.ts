@@ -340,20 +340,123 @@ export function clear(box: Box, start: Box, walls: readonly Box[], bounds: Bound
   return true;
 }
 
-/** A part of the room a window can take: all of it, a half, or a quarter. Start and end follow the direction. */
-export type Zone = "max" | "start" | "end" | "start-top" | "start-bottom" | "end-top" | "end-bottom";
-export const ZONES: readonly Zone[] = ["max", "start", "end", "start-top", "start-bottom", "end-top", "end-bottom"];
+/** A part of the room a window can take, by its name. Start and end follow the direction. */
+export type Zone =
+  | "max"
+  | "start"
+  | "end"
+  | "start-top"
+  | "start-bottom"
+  | "end-top"
+  | "end-bottom"
+  | "start-third"
+  | "middle-third"
+  | "end-third"
+  | "start-two-thirds"
+  | "end-two-thirds"
+  | "start-quarter"
+  | "middle"
+  | "end-quarter";
+/**
+ * A part of the room by its lines: the start, the top, the end and the bottom, from 0 to 1. "0 0 0.4 1" is the first
+ * two fifths, from top to bottom.
+ */
+export type ZoneLines = `${number} ${number} ${number} ${number}`;
+export type Share = readonly [x0: number, y0: number, x1: number, y1: number];
 
-/** The box a zone takes in a room. */
-export function zoneBox(zone: Zone, bounds: Bounds, gap: number): Box {
-  const w = bounds.x1 - bounds.x0;
-  const h = bounds.y1 - bounds.y0;
-  if (zone === "max") return { x: bounds.x0, y: bounds.y0, w, h };
-  const half = (w - gap) / 2;
-  const x = zone.startsWith("start") ? bounds.x0 : bounds.x0 + half + gap;
-  if (zone === "start" || zone === "end") return { x, y: bounds.y0, w: half, h };
-  const quarter = (h - gap) / 2;
-  return { x, y: zone.endsWith("top") ? bounds.y0 : bounds.y0 + quarter + gap, w: half, h: quarter };
+const T = 1 / 3;
+const ZONES: Readonly<Record<Zone, Share>> = {
+  max: [0, 0, 1, 1],
+  start: [0, 0, 0.5, 1],
+  end: [0.5, 0, 1, 1],
+  "start-top": [0, 0, 0.5, 0.5],
+  "start-bottom": [0, 0.5, 0.5, 1],
+  "end-top": [0.5, 0, 1, 0.5],
+  "end-bottom": [0.5, 0.5, 1, 1],
+  "start-third": [0, 0, T, 1],
+  "middle-third": [T, 0, 2 * T, 1],
+  "end-third": [2 * T, 0, 1, 1],
+  "start-two-thirds": [0, 0, 2 * T, 1],
+  "end-two-thirds": [T, 0, 1, 1],
+  "start-quarter": [0, 0, 0.25, 1],
+  middle: [0.25, 0, 0.75, 1],
+  "end-quarter": [0.75, 0, 1, 1],
+};
+
+/** Whether a zone has one of the names. */
+export const isNamed = (zone: string): zone is Zone => Object.hasOwn(ZONES, zone);
+
+/** The lines of a zone, from its name or written out; null when it is neither, as from a damaged layout. */
+export function shareOf(zone: string | null | undefined): Share | null {
+  if (!zone) return null;
+  if (isNamed(zone)) return ZONES[zone];
+  const [x0 = -1, y0 = -1, x1 = 0, y1 = 0, more] = zone.split(" ").map(Number);
+  return x0 >= 0 && y0 >= 0 && x0 < x1 && y0 < y1 && x1 <= 1 && y1 <= 1 && more === undefined ? [x0, y0, x1, y1] : null;
+}
+
+export const linesOf = (share: Share): ZoneLines =>
+  share.map((n) => String(Math.round(n * 1e4) / 1e4)).join(" ") as ZoneLines;
+
+/** The box a share takes in a room. Between two that meet, there is the gap. */
+export function shareBox([x0, y0, x1, y1]: Share, bounds: Bounds, gap: number): Box {
+  const w = bounds.x1 - bounds.x0 + gap;
+  const h = bounds.y1 - bounds.y0 + gap;
+  return { x: bounds.x0 + x0 * w, y: bounds.y0 + y0 * h, w: (x1 - x0) * w - gap, h: (y1 - y0) * h - gap };
+}
+
+/** The share a box takes, so the other way round. */
+export function boxShare(box: Box, bounds: Bounds, gap: number): Share {
+  const w = bounds.x1 - bounds.x0 + gap;
+  const h = bounds.y1 - bounds.y0 + gap;
+  const [x, y] = [box.x - bounds.x0, box.y - bounds.y0];
+  return [x / w, y / h, (x + box.w + gap) / w, (y + box.h + gap) / h];
+}
+
+/** Lines this close are one line. */
+const near = (a: number, b: number): boolean => Math.abs(a - b) < 0.003;
+
+/** Whether a share still touches every side of the room that it touched before. */
+export const keepsSides = (was: Share, now: Share): boolean =>
+  was.every((line, i) => !(near(line, 0) || near(line, 1)) || near(now[i] ?? 0, line));
+
+/**
+ * What the shares of a room become when one of them is pulled to `to`: a line it moves takes along all that meet there,
+ * one after the other, so a tall one between two short ones keeps them all together. None gets smaller than `least`,
+ * across and down. The sides of the room stay where they are.
+ */
+export function pullShares(
+  shares: readonly Share[],
+  one: number,
+  to: Share,
+  least: readonly [number, number],
+): Share[] {
+  const out = shares.map((share) => [...share] as [number, number, number, number]);
+  for (const side of [0, 1, 2, 3] as const) {
+    const axis = (side % 2) as 0 | 1;
+    const cross = (1 - axis) as 0 | 1;
+    const line = shares[one]?.[side] ?? 0;
+    if (near(line, 0) || near(line, 1) || near(line, to[side])) continue;
+    // Which of their lines moves, for each that comes along.
+    const moved = new Map<number, 0 | 1 | 2 | 3>([[one, side]]);
+    for (const [i, own] of moved) {
+      const met = ((own + 2) % 4) as 0 | 1 | 2 | 3;
+      const a = shares[i];
+      shares.forEach((b, j) => {
+        const beside = a && b[cross] < a[(cross + 2) as 2 | 3] - 0.003 && b[(cross + 2) as 2 | 3] > a[cross] + 0.003;
+        if (beside && !moved.has(j) && near(b[met], line)) moved.set(j, met);
+      });
+    }
+    let at = to[side];
+    for (const [i, own] of moved) {
+      const far = shares[i]?.[((own + 2) % 4) as 0 | 1 | 2 | 3] ?? 0;
+      at = own < 2 ? Math.min(at, far - least[axis]) : Math.max(at, far + least[axis]);
+    }
+    for (const [i, own] of moved) {
+      const share = out[i];
+      if (share) share[own] = at;
+    }
+  }
+  return out;
 }
 
 /** Things in the order people read them: rows from the top, a thing joining a row that has a middle below its top. */

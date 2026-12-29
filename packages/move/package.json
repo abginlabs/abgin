@@ -61,8 +61,13 @@
       "types": "./dist/window.d.ts",
       "default": "./dist/window.js"
     },
+    "./snap-layouts": {
+      "types": "./dist/snap-layouts.d.ts",
+      "default": "./dist/snap-layouts.js"
+    },
     "./move.css": "./dist/move.css",
     "./window.css": "./dist/window.css",
+    "./snap-layouts.css": "./dist/snap-layouts.css",
     "./package.json": "./package.json"
   },
   "files": [

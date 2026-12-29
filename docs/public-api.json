@@ -594,6 +594,11 @@
           "types": "./dist/snap.d.ts",
           "default": "./dist/snap.js"
         },
+        "./snap-layouts": {
+          "types": "./dist/snap-layouts.d.ts",
+          "default": "./dist/snap-layouts.js"
+        },
+        "./snap-layouts.css": "./dist/snap-layouts.css",
         "./window": {
           "types": "./dist/window.d.ts",
           "default": "./dist/window.js"
@@ -680,6 +685,10 @@
         "./snap": [
           "moveSnap"
         ],
+        "./snap-layouts": [
+          "SNAP_LAYOUTS",
+          "moveSnapLayouts"
+        ],
         "./window": [
           "CLOSED_EVENT",
           "CLOSE_EVENT",
@@ -687,7 +696,9 @@
           "WINDOW_EVENT",
           "WindowDetail",
           "Zone",
+          "ZoneLines",
           "closeWindow",
+          "minimizeWindow",
           "moveWindows",
           "openWindow",
           "setZone"
@@ -4926,6 +4937,7 @@
     "--ab-toast-padding-end",
     "--ab-toast-padding-start",
     "--ab-toast-radius",
+    "--ab-toast-room",
     "--ab-toast-shadow",
     "--ab-toast-text",
     "--ab-toggle-before-depth",

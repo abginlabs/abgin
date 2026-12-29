@@ -86,10 +86,58 @@ An icon in the title, an `<svg>`, an `<img>` or anything with `aria-hidden="true
 A pale shape shows where it will go while you drag. Esc while you drag goes back. The keys work in a window, not in a
 field. `data-move-zones="off"` on the area turns the edges and corners off.
 
-Two windows in the two halves share the edge between them: pull that edge of one and the other follows, down to 160
-pixels each. A window in a half that you make narrower or shorter is a window of its own size again.
+Windows that meet share the edge between them: pull it on one, and all that touch it follow, down to 160 pixels wide and
+120 high. Each keeps its share of the room, also when the browser's window gets larger or smaller. A window pulled away
+from a side of the area is a window of its own size again.
+
+Maximized from edge to edge, a window has no round corners.
 
 When it leaves a half or the whole, a window gets back the place and the size it had before.
+
+## Snap layouts
+
+`@abgin/move/snap-layouts` offers more ways to share the room. Rest on the maximize button of a window, and a small choice
+opens: two halves, two thirds and one, three thirds, a half with two quarters, four quarters, and a wide middle. Press the
+part this window should take. The next free part then shows the other windows as small pictures, and one press puts one
+there, until the layout is full.
+
+```html
+<div class="move-area" id="studio" aria-label="Studio" style="block-size: 30rem">
+  <section class="card" data-move="plan" data-move-window data-move-resize style="--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 18rem">
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">Plan</h2></header>
+    <div class="move-window-body"><p>Paint the door on Saturday.</p></div>
+  </section>
+  <section class="card" data-move="costs" data-move-window data-move-resize style="--ab-move-x: 21rem; --ab-move-y: 3rem; inline-size: 18rem">
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">Costs</h2></header>
+    <div class="move-window-body"><p>Two pots of blue.</p></div>
+  </section>
+</div>
+```
+
+```js
+import { moveSnapLayouts } from "@abgin/move/snap-layouts";
+
+moveSnapLayouts.mount(document.getElementById("studio"));
+```
+
+Load `@abgin/move/snap-layouts.css` with it, and the [popover](../components/popover.md) of `@abgin/css`, which the choice
+is.
+
+| Way | What it does |
+|---|---|
+| Rest with the mouse or a pen on the maximize button | Opens the choice |
+| Hold the button with a finger | Opens it too, with larger parts |
+| Arrow down on the button | Opens it, and the arrows move between the parts |
+| Esc, or a press beside it | Closes it, and also ends the choice of a window for the next part |
+
+Your own layouts go in `data-move-layouts` on the area: the zones of a layout with spaces between them, and a comma after
+each layout.
+
+```html
+<div class="move-area" data-move-layouts="start end, start-quarter middle end-quarter" aria-label="Desk"></div>
+```
+
+A layout is left out while the area is too small for it, so that no part is under 200 pixels wide and 160 high.
 
 ## The dock
 
@@ -98,7 +146,8 @@ when it is in front already. The dock lies over the lower edge of the area and m
 half, a corner or the whole leaves room for it.
 
 The minimize button sends a window to the dock, and a screen reader hears "Mail minimized." Its dock button says
-"Minimized" as its description, and brings it back.
+"Minimized" as its description, and brings it back. The focus is then where it was in the window. From your code,
+`minimizeWindow(window)` does what the button does, and `openWindow(area, window)` brings the window back.
 
 ## Opening and closing
 
@@ -141,7 +190,19 @@ page, the area sends `abgin:closed`, and a screen reader hears "Notes closed." K
 again.
 
 `setZone(window, zone)` puts a window in a half, a corner or the whole from your code, and `setZone(window, null)` puts
-it back. The zones are `max`, `start`, `end`, `start-top`, `start-bottom`, `end-top` and `end-bottom`.
+it back. A zone has a name, or four numbers:
+
+| Zone | The part |
+|---|---|
+| `max` | All of it |
+| `start`, `end` | A half |
+| `start-top`, `start-bottom`, `end-top`, `end-bottom` | A quarter in a corner |
+| `start-third`, `middle-third`, `end-third` | A third |
+| `start-two-thirds`, `end-two-thirds` | Two thirds |
+| `middle`, `start-quarter`, `end-quarter` | A wide middle, and the narrow parts beside it |
+| `0 0 0.4 1` | Your own: where it starts, its top, its end and its bottom, from 0 to 1 |
+
+After someone pulls an edge, `data-move-zone` holds the four numbers.
 
 After every change of a window's place in this sense, the area sends `abgin:window` with `detail.window` and
 `detail.state`: a zone, `normal` or `minimized`. [History](history-and-saving.md) undoes these changes, and a
@@ -162,7 +223,10 @@ there opens filled.
 | `window-bar-title` | Class | The title, which names the window. An icon in it is shown in the dock too |
 | `move-window-body` | Class | The content, which scrolls |
 | `data-move-zones` | Attribute, area | `off`: no halves or corners from a drag to an edge |
-| `data-move-zone` | Attribute, window, set by Move | Its zone: `max`, `start`, `end`, `start-top`, `start-bottom`, `end-top`, `end-bottom` |
+| `data-move-zone` | Attribute, window, set by Move | Its [zone](#opening-and-closing): a name, or four numbers |
+| `moveSnapLayouts` | Behavior, `@abgin/move/snap-layouts` | The layouts at the maximize button. It mounts `moveWindows` too |
+| `SNAP_LAYOUTS` | Constant, `@abgin/move/snap-layouts` | The layouts it offers, as `data-move-layouts` writes them |
+| `data-move-layouts` | Attribute, area | Your own layouts: zones with spaces, a comma after each layout |
 | `data-move-minimized` | Attribute, window, set by Move | It is in the dock |
 | `data-move-active` | Attribute, window, set by Move | It is the active one |
 | `data-inactive`, `data-maximized` | Attribute, window, set by Move | Another one is active; it fills the area. The bar reads both |
@@ -174,4 +238,5 @@ there opens filled.
 | `CLOSE_EVENT`, `CLOSED_EVENT`, `WINDOW_EVENT` | Constant, `@abgin/move/window` | The names of the three events |
 | `openWindow()` | Function, `@abgin/move/window` | Opens a window in an area |
 | `closeWindow()` | Function, `@abgin/move/window` | Asks a window to close. Returns `false` when the page kept it open |
+| `minimizeWindow()` | Function, `@abgin/move/window` | Sends a window to the dock |
 | `setZone()` | Function, `@abgin/move/window` | Puts a window in a zone, or back with `null` |

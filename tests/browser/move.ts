@@ -11,6 +11,7 @@ export const WINDOW_SHEETS = [
   ...MOVE_SHEETS,
   "/packages/css/dist/components/window-bar.css",
   "/packages/move/dist/window.css",
+  "/packages/move/dist/snap-layouts.css",
 ] as const;
 
 /** The parts a desk can mount besides the engine, as they are exported. */
@@ -20,6 +21,7 @@ const BEHAVIORS = {
   menu: "moveMenu",
   drop: "moveDrop",
   window: "moveWindows",
+  "snap-layouts": "moveSnapLayouts",
 } as const;
 export type Part = keyof typeof BEHAVIORS;
 

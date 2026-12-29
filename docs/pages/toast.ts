@@ -9,7 +9,7 @@ const toaster = `  import { createScope } from "@abgin/core/lifecycle";
 `;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Toast",
   lead: "A short message that floats above the page and goes away by itself.",
   tile: {
@@ -144,6 +144,7 @@ ${toaster}
         ["--ab-toast-padding-end", "The space after it"],
         ["--ab-toast-gap", "The space between two toasts"],
         ["--ab-toast-inset", "How far they are from the edge of the screen"],
+        ["--ab-toast-room", "Room to keep free below them, for a dock or a bar. Set it on the page"],
       ],
     },
     {

@@ -3,8 +3,27 @@
 // area, and the words nearest to an area count. Each part keeps its own English, so an app pays only for the words of
 // the parts it uses.
 
-/** Where an object stands or a window lies, as the words say it. */
-export type WindowPlace = "max" | "left" | "right" | "top-corner" | "bottom-corner" | "normal";
+import { isNamed } from "./geometry.ts";
+
+/** Where a window lies, as the words say it: left and right as seen. "part" is a part of the room of any other size. */
+export type WindowPlace =
+  | "max"
+  | "left"
+  | "right"
+  | "left-top"
+  | "left-bottom"
+  | "right-top"
+  | "right-bottom"
+  | "left-third"
+  | "middle-third"
+  | "right-third"
+  | "left-two-thirds"
+  | "right-two-thirds"
+  | "left-quarter"
+  | "middle"
+  | "right-quarter"
+  | "part"
+  | "normal";
 
 /** What happened to a window, as a step of undo names it. */
 export type WindowChange = WindowPlace | "minimized" | "shown";
@@ -91,6 +110,15 @@ export interface MoveWords {
   /** The name of the dock, and what a screen reader hears on the button of a minimized window. */
   dock: string;
   dockMinimized: string;
+
+  // The layouts at the maximize button (./snap-layouts).
+  /** The name of the small choice, and how the keyboard opens it, which a screen reader hears on the button. */
+  layouts: string;
+  layoutsOpen: string;
+  /** A part of the room: "left half", "right two thirds". */
+  windowPart(place: WindowPlace): string;
+  /** Asks for a window for the next part. */
+  windowFor(part: string): string;
 }
 
 const given = new WeakMap<object, Partial<MoveWords>>();
@@ -106,6 +134,21 @@ export function setMoveWords(root: Document | HTMLElement, words: Partial<MoveWo
 /** English names in a list, as every part says them. */
 export const ENGLISH_LIST = (names: readonly string[]): string =>
   names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1] ?? ""}`;
+
+/** A part of the room in English, as every part says it: "left half", "top left quarter", "right two thirds". */
+export const ENGLISH_PART = (place: WindowPlace): string => {
+  const [side = "", part, more] = place.split("-");
+  if (!part) return `${side} half`;
+  return /top|bottom/.test(part) ? `${part} ${side} quarter` : [side, part, more].filter(Boolean).join(" ");
+};
+
+/** Where a window in a zone lies as seen, and "normal" in none. */
+export const seenAt = (zone: string | null, ltr: boolean): WindowPlace =>
+  !zone
+    ? "normal"
+    : isNamed(zone)
+      ? (zone.replace(/^start|^end/, (side) => ((side === "start") === ltr ? "left" : "right")) as WindowPlace)
+      : "part";
 
 /** The words for an element: the app's nearest, then those of the document, then the part's own English. */
 export function wordsOf<K extends keyof MoveWords>(el: Element, english: Pick<MoveWords, K>): Pick<MoveWords, K> {

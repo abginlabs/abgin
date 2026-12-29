@@ -46,6 +46,7 @@ only the ones you import.
 | `@abgin/move/history` | Undo and redo |
 | `@abgin/move/layout` | Where everything is, as JSON, and back |
 | `@abgin/move/window` | Windows with a title bar, halves and a dock (with `@abgin/move/window.css`) |
+| `@abgin/move/snap-layouts` | A choice of layouts at the maximize button (with `@abgin/move/snap-layouts.css`) |
 
 The package fetches and saves nothing: keep the JSON of `/layout` wherever your app keeps things.
 

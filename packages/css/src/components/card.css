@@ -55,6 +55,11 @@
     text-decoration: none;
   }
 
+  /* As a popover it shows only while it is open. */
+  .card:where([popover]:not(:popover-open)) {
+    display: none;
+  }
+
   /* A card with a color. A style may give it a fill, an edge and a glow of its own. It is tinted, as a soft card is: a
      style may make quiet text stronger on it. Neutral is a color, but not a semantic one. */
   .card-primary,

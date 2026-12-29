@@ -4,6 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  boxShare,
+  keepsSides,
+  linesOf,
+  pullShares,
+  shareBox,
+  shareOf,
   clampGroup,
   clear,
   fits,
@@ -16,7 +22,6 @@ import {
   readingOrder,
   slide,
   sweep,
-  zoneBox,
   type Bounds,
   type Box,
   type Cell,
@@ -170,10 +175,28 @@ describe("resize", () => {
 });
 
 describe("window zones", () => {
-  it("fill the room, a half or a quarter, with the gap between them", () => {
-    expect(zoneBox("max", ROOM, GAP)).toEqual(box(0, 0, 400, 300));
-    expect(zoneBox("start", ROOM, GAP)).toEqual(box(0, 0, 196, 300));
-    expect(zoneBox("end", ROOM, GAP)).toEqual(box(204, 0, 196, 300));
-    expect(zoneBox("end-bottom", ROOM, GAP)).toEqual(box(204, 154, 196, 146));
+  const at = (zone: string): Box => shareBox(shareOf(zone) ?? [0, 0, 0, 0], ROOM, GAP);
+  it("fill a part of the room, with the gap between two that meet", () => {
+    expect(at("max")).toEqual(box(0, 0, 400, 300));
+    expect(at("start")).toEqual(box(0, 0, 196, 300));
+    expect(at("end")).toEqual(box(204, 0, 196, 300));
+    expect(at("end-bottom")).toEqual(box(204, 154, 196, 146));
+    expect(at("0 0 0.25 1")).toEqual(box(0, 0, 94, 300));
+    expect(at("end-third").x - (at("middle-third").x + at("middle-third").w)).toBeCloseTo(GAP);
+    expect(at("start-two-thirds").w + GAP + at("end-third").w).toBeCloseTo(400);
+  });
+  it("are the same read back from a box, and nothing when they are damaged", () => {
+    expect(linesOf(boxShare(at("middle"), ROOM, GAP))).toBe("0.25 0 0.75 1");
+    for (const bad of ["", "toString", "0 0 1", "0.5 0 0.2 1", "0 0 2 1", "a b c d"]) expect(shareOf(bad)).toBeNull();
+  });
+  it("move every window at a pulled edge, and none under the least size", () => {
+    const shares = ["start", "end-top", "end-bottom"].map((zone) => shareOf(zone) ?? ([0, 0, 1, 1] as const));
+    const lines = (one: number, to: readonly [number, number, number, number]): string[] =>
+      pullShares(shares, one, to, [0.2, 0.2]).map(linesOf);
+    expect(lines(1, [0.4, 0, 1, 0.5])).toEqual(["0 0 0.4 1", "0.4 0 1 0.5", "0.4 0.5 1 1"]);
+    expect(lines(1, [0.5, 0, 1, 0.7])).toEqual(["0 0 0.5 1", "0.5 0 1 0.7", "0.5 0.7 1 1"]);
+    expect(lines(0, [0, 0, 0.95, 1])[2]).toBe("0.8 0.5 1 1");
+    expect(keepsSides([0, 0, 0.5, 1], [0, 0, 0.7, 1])).toBe(true);
+    expect(keepsSides([0, 0, 0.5, 1], [0, 0.1, 0.5, 1])).toBe(false);
   });
 });

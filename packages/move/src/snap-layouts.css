@@ -1,0 +1,120 @@
+/* Abgin Move, snap layouts (./snap-layouts.ts): the small choice at the maximize button, a popover of the page's style with
+   a little desk for each layout, and the panel that then asks what goes beside the window. */
+
+.move-layouts {
+  --ab-popover-max-size: 24rem;
+  gap: var(--ab-gap-group);
+}
+.move-layouts:popover-open {
+  display: grid;
+  grid-template-columns: repeat(3, 6rem);
+}
+.move-layout {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+/* A part of a layout. The clear edge around it is the gap between two. */
+.move-layout-part {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: calc(var(--ab-radius-control) * 0.75);
+  background: color-mix(in oklab, currentcolor 22%, transparent) padding-box;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
+}
+.move-layout-part:is(:hover, :focus-visible) {
+  background-color: var(--ab-color-primary);
+}
+:is(.move-layout-part, .move-beside-window):focus-visible {
+  outline: var(--ab-focus-width) solid var(--ab-focus-color);
+  outline-offset: var(--ab-focus-offset);
+}
+/* Room for a finger. */
+@media (pointer: coarse) {
+  .move-layouts:popover-open {
+    grid-template-columns: repeat(2, 9rem);
+  }
+}
+
+/* What goes beside: the part that is still free, with the other windows as small pictures. */
+.move-area > .move-beside {
+  position: absolute;
+  z-index: 300000;
+  inset-block-start: var(--ab-move-y, 0);
+  inset-inline-start: var(--ab-move-x, 0);
+  box-sizing: border-box;
+  max-inline-size: none;
+  overflow: auto;
+  transition:
+    opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale, 1)) var(--ab-ease-standard),
+    scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale, 1)) var(--ab-spring-smooth);
+}
+@starting-style {
+  .move-area > .move-beside {
+    opacity: 0;
+    scale: calc(1 - 0.04 * var(--ab-motion-scale, 1));
+  }
+}
+.move-beside-list {
+  display: grid;
+  gap: var(--ab-gap-group);
+  margin: auto;
+  padding: var(--ab-gap-group);
+}
+.move-beside-window {
+  display: grid;
+  gap: var(--ab-gap-related);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--ab-gap-related);
+  border: 0;
+  border-radius: var(--ab-radius-container);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.move-beside-window:hover {
+  background-color: color-mix(in oklab, currentcolor 10%, transparent);
+}
+.move-beside-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-inline-size: 0;
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+}
+.move-beside-name > :is(svg, img) {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+.move-beside-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A window as it looks now, only smaller. */
+.move-beside-picture {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+.move-beside-picture > * {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  overflow: clip;
+}

@@ -723,7 +723,7 @@ const measured: Record<string, number> = {
   "tailwind-all-glass": tailwindSizes.glass.brotli,
   "tailwind-all-clay": tailwindSizes.clay.brotli,
   // @abgin/move: the engine with what it takes from @abgin/core and @abgin/ui, what each part with all it exports adds
-  // to it, its two stylesheets, and everything together.
+  // to it, its stylesheets, and everything together.
   "js-move": jsBrotli("move-engine"),
   "js-move-resize": jsBrotli("move-resize") - jsBrotli("move-engine"),
   "js-move-snap": jsBrotli("move-snap") - jsBrotli("move-engine"),
@@ -733,8 +733,10 @@ const measured: Record<string, number> = {
   "js-move-layout": jsBrotli("move-layout") - jsBrotli("move-engine"),
   "js-move-history": jsBrotli("move-history") - jsBrotli("move-engine"),
   "js-move-window": jsBrotli("move-window") - jsBrotli("move-engine"),
+  "js-move-snap-layouts": jsBrotli("move-snap-layouts") - jsBrotli("move-window"),
   "css-move": cssBrotli("move-css"),
   "css-move-window": cssBrotli("move-window-css"),
+  "css-move-snap-layouts": cssBrotli("move-snap-layouts-css"),
   "move-all": jsBrotli("move-all") + cssBrotli("move-all"),
   // @abgin/widgets: the parent, what one widget that only shows adds to it, the largest widget, and all scripts.
   "css-widgets-base": cssBrotli("widgets-base"),

@@ -27,6 +27,7 @@ import { loadLayout, saveLayout, type SavedLayout } from "@abgin/move/layout";
 import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu, type MenuDetail, type MenuOpenDetail } from "@abgin/move/menu";
 import { moveResize } from "@abgin/move/resize";
 import { moveSnap } from "@abgin/move/snap";
+import { moveSnapLayouts } from "@abgin/move/snap-layouts";
 import { CLOSED_EVENT, moveWindows, openWindow, WINDOW_EVENT, type CloseDetail } from "@abgin/move/window";
 
 const STYLES = [
@@ -932,6 +933,7 @@ setRule(rule.querySelector<HTMLInputElement>("input:checked")?.value ?? "overlap
 setSnap(snap.querySelector<HTMLInputElement>("input:checked")?.value ?? "none");
 await document.fonts.ready;
 render();
-for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop, moveWindows]) behavior.mount(desk);
+for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop, moveWindows, moveSnapLayouts])
+  behavior.mount(desk);
 restore();
 void autoInit(scope);

@@ -32,7 +32,7 @@ const inside = (id: string, name: string, files: string): string =>
 const all = Object.keys(apps) as App[];
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Icon grid",
   lead: "Apps, folders and widgets that stand in order, as on a phone or a desktop, and move by hand.",
   tile: {
@@ -194,6 +194,7 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
         ["data-grid-group", "Grids with the same name give each other icons. Pages do so by themselves"],
         ["data-icon-limit", "How many it takes at most"],
         ["data-arranging", "The icons rest loosely and show their remove buttons"],
+        ["data-icon-takes", "On an icon: things can be dropped on it, though it is no folder. For a bin or a printer"],
         [
           "data-label-folder",
           "The name of a new folder. Others say what a screen reader hears: `lift`, `drop`, `into`",
@@ -213,6 +214,7 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
         "An app on an app makes a folder. It opens as a panel, and apps can be dragged out again.",
         "A file over a folder opens it. It goes into the grid that the folder’s `aria-controls` names.",
         "An empty folder of apps goes away.",
+        "An icon with `data-icon-takes` takes files as a folder does, such as a bin.",
       ],
     },
     {

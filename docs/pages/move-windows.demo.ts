@@ -1,4 +1,5 @@
 import { moveResize } from "@abgin/move/resize";
+import { moveSnapLayouts } from "@abgin/move/snap-layouts";
 import { moveWindows, openWindow } from "@abgin/move/window";
 import type { Start } from "./kit/page.ts";
 
@@ -17,7 +18,7 @@ export const start: Start = (page, scope) => {
     }
   };
   for (const area of page.querySelectorAll<HTMLElement>(".move-area")) {
-    for (const part of [moveWindows, moveResize]) {
+    for (const part of [moveWindows, moveResize, ...(area.id === "office" ? [moveSnapLayouts] : [])]) {
       part.mount(area);
       scope.onDispose(() => {
         part.unmount(area);

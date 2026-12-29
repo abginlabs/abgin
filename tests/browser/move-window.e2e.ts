@@ -156,8 +156,45 @@ test("two halves share their edge: the other follows a pull to the end", async (
   await drag(page, await middle(win(page, "mail").locator('[data-move-grip="start"]')), 80, 0, { steps: 4 });
   await expect.poll(async () => (await place(page, "mail")).width).toBe(316);
   await expect.poll(async () => (await place(page, "notes")).width).toBe(476);
-  expect(await zoneOf(page)).toBe("start");
-  expect(await zoneOf(page, "mail")).toBe("end");
+  // Each keeps its share in a larger room, and undo gives the halves back.
+  expect((await zoneOf(page))?.split(" ")[2]).toBe((await zoneOf(page, "mail"))?.split(" ")[0]);
+  await page.locator("#desk").evaluate((el) => {
+    el.style.inlineSize = "1608px";
+  });
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(960);
+  await expect.poll(async () => (await place(page, "mail")).width).toBe(640);
+  await win(page).focus();
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(win(page)).toHaveAttribute("data-move-zone", "start");
+  await expect(win(page, "mail")).toHaveAttribute("data-move-zone", "end");
+});
+
+test("the maximize button offers layouts, and the next part asks which window goes there", async ({ page }) => {
+  const three = WINDOW("notes", "Notes", 100, 60) + WINDOW("mail", "Mail", 400, 100) + WINDOW("map", "Map", 200, 200);
+  await desk(page, DESK(three.replace("Mail text", "<input aria-label='Search'>")), {
+    ...OPTIONS,
+    parts: ["window", "resize", "snap-layouts"],
+  });
+  const choice = page.getByRole("toolbar", { name: "Snap layouts" });
+  // With the mouse: rest on the button, and go away again.
+  await win(page).getByRole("button", { name: "Maximize Notes" }).hover();
+  await expect(choice).toBeVisible();
+  await page.mouse.move(790, 700);
+  await expect(choice).toHaveCount(0);
+  // With the keyboard.
+  await win(page, "mail").getByRole("textbox").focus();
+  await win(page).getByRole("button", { name: "Maximize Notes" }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(choice.getByRole("button").first()).toBeFocused();
+  await choice.getByRole("button", { name: "left two thirds" }).click();
+  await expect(win(page)).toHaveAttribute("data-move-zone", "start-two-thirds");
+  const beside = page.getByRole("group", { name: "Choose a window for the right third" });
+  await expect(beside.getByRole("button")).toHaveCount(2);
+  await beside.getByRole("button", { name: "Mail" }).click();
+  await expect(win(page, "mail")).toHaveAttribute("data-move-zone", "end-third");
+  await expect(beside).toHaveCount(0);
+  // The window has the focus where people were in it.
+  await expect(win(page, "mail").getByRole("textbox")).toBeFocused();
 });
 
 test("minimize goes to the dock and back, and undo says what it undid", async ({ page }) => {

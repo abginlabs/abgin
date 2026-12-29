@@ -1398,18 +1398,23 @@
     },
     "js-move-layout": {
       "what": "Move: what the layout part adds to the engine, with all it exports (@abgin/move/layout)",
-      "budget": 1500,
-      "accepted": 1470
+      "budget": 1700,
+      "accepted": 1633
     },
     "js-move-history": {
       "what": "Move: what the history part adds to the engine, with all it exports (@abgin/move/history)",
-      "budget": 2350,
-      "accepted": 2308
+      "budget": 2600,
+      "accepted": 2529
     },
     "js-move-window": {
       "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
-      "budget": 6150,
-      "accepted": 5912
+      "budget": 6700,
+      "accepted": 6582
+    },
+    "js-move-snap-layouts": {
+      "what": "Move: what the snap layouts add to the window part (@abgin/move/snap-layouts)",
+      "budget": 3600,
+      "accepted": 3511
     },
     "css-move": {
       "what": "Move: the CSS of areas and objects (@abgin/move/move.css)",
@@ -1421,10 +1426,15 @@
       "budget": 900,
       "accepted": 537
     },
+    "css-move-snap-layouts": {
+      "what": "Move: the CSS of the snap layouts (@abgin/move/snap-layouts.css)",
+      "budget": 750,
+      "accepted": 695
+    },
     "move-all": {
       "what": "Move: every part and both stylesheets, JavaScript and CSS",
-      "budget": 33100,
-      "accepted": 32564
+      "budget": 37000,
+      "accepted": 36578
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",

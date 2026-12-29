@@ -1,7 +1,7 @@
 // Abgin Move, a saved layout as JSON: its shape, and reading one that came from storage, from another version of an
 // app or from a hand, where anything may be missing or wrong. No DOM, so it runs anywhere.
 
-import { ZONES } from "./geometry.ts";
+import { shareOf } from "./geometry.ts";
 
 export interface SavedObject {
   readonly name: string;
@@ -60,7 +60,7 @@ function readObject(value: unknown): SavedObject | null {
   return {
     ...object,
     window: {
-      zone: zone !== null && (ZONES as readonly string[]).includes(zone) ? zone : null,
+      zone: shareOf(zone) ? zone : null,
       minimized: window["minimized"] === true,
       restore: textOrNull(window["restore"]),
     },

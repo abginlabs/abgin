@@ -2,13 +2,38 @@
 
 ## [Unreleased]
 
+### Added
+
+- `@abgin/move/snap-layouts`: rest on the maximize button of a window, hold it with a finger or press Arrow down on it, and
+  choose from six layouts: halves, two thirds and one, thirds, a half with two quarters, four quarters and a wide middle.
+  The next part then shows the other windows as small pictures. `data-move-layouts` on the area names your own layouts.
+  Load `@abgin/move/snap-layouts.css` with it.
+- Zones for `setZone()`: `start-third`, `middle-third`, `end-third`, `start-two-thirds`, `end-two-thirds`, `middle`,
+  `start-quarter`, `end-quarter`, or any part of the room in four numbers, as in `"0 0 0.4 1"`.
+- `minimizeWindow()` of `@abgin/move/window` sends a window to the dock.
+- `data-icon-takes` on an icon in an icon grid: it takes files as a folder does and keeps its own look, such as a bin.
+- `--ab-toast-room` keeps the lower edge of the screen free of toasts, for a dock or a bar.
+
 ### Changed
+
+- Windows of Move that meet share their edge, all of them, also two short ones beside a tall one. Each keeps its share of
+  the room when the browser changes its size: two halves pulled to a third and two thirds jumped back to halves. After a
+  pull `data-move-zone` holds the share in four numbers.
+- `windowPlaced` and `stepWindow` in `setMoveWords()` get more places: `left-top`, `left-bottom`, `right-top` and
+  `right-bottom` instead of `top-corner` and `bottom-corner`, the thirds and quarters, and `part`.
+- On a desktop of icons (`icon-grid-columns`) a long name goes on in a second line, and small icons stand a little further
+  apart, so "Documents" fits.
 
 - The page about Tailwind and its README show the line that brings the look of a toast:
   `@source inline("createToaster");`. Tailwind doesn't see the name in `createToaster(` or `{createToaster}`.
 
 ### Fixed
 
+- A maximized window that fills the whole area has no round corners, where the page behind it showed.
+- A window that comes back from the dock or to the front from it has the focus where people were in it, not on its frame.
+- The icon Move adds to your own dock is an app icon there when the others are, in the same size.
+- The name of a button with only an icon goes away when the button opens its popover, so the first Escape closes that.
+- A `card` with `popover` is hidden until it opens.
 - With the Tailwind plugin the names under a chart in two parts have their dots back, and an icon grid the line that
   shows where an icon lands.
 - With the Tailwind plugin the tooltip of a `btn-circle`, `btn-square` or `btn-fold` has its look on every page.

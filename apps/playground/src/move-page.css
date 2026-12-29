@@ -3,6 +3,7 @@
 @import "./gallery-styles.css";
 @import "@abgin/move/move.css";
 @import "@abgin/move/window.css";
+@import "@abgin/move/snap-layouts.css";
 
 body {
   margin: 0;

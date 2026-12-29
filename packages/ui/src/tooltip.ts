@@ -172,10 +172,15 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
         if (tip?.matches(selector) && !forced.has(tip)) return { tip, trigger: el };
       }
     }
-    // A button that shows only an icon: its name, on hover and focus, as people who hear it get it.
+    // A button that shows only an icon: its name, on hover and focus, as people who hear it get it. Not over what the
+    // button has opened.
     const button = target.closest<HTMLElement>(named);
-    return button && nameOf(button) ? { tip: nameTip(), trigger: button } : null;
+    return button && !opened(button) && nameOf(button) ? { tip: nameTip(), trigger: button } : null;
   };
+  const opened = (button: Element): boolean =>
+    doc
+      .getElementById(button.getAttribute("popovertarget") ?? button.getAttribute("aria-controls") ?? "")
+      ?.matches(":popover-open") ?? false;
   const nameOf = (button: HTMLElement): string | undefined => {
     const label = button.querySelector<HTMLElement>(`:scope > .${prefix}btn-label`);
     // A label shows only while it is folded away.
@@ -287,6 +292,15 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
   scope.listen(root, "focusout", (event) => {
     if (shown && event.target instanceof Node && shown.trigger.contains(event.target)) hide();
   });
+  // A popover that opens takes its place, so the first Escape closes that one.
+  scope.listen(
+    root,
+    "toggle",
+    () => {
+      if (shown && shown.tip === nameOnly && opened(shown.trigger)) hide();
+    },
+    true,
+  );
   // Escape hides the tooltip, and nothing else with it.
   scope.listen(
     root,

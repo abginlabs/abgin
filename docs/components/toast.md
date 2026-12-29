@@ -102,6 +102,7 @@ closes visible and queued toasts. Disposing the scope removes the toaster and it
 | `--ab-toast-padding-start`, `--ab-toast-padding-end` | `16px`, `8px` | The space at the start and the end. The end is smaller because the close button has room of its own |
 | `--ab-toast-gap` | `--ab-gap-related` (8px) | The space between toasts in a stack |
 | `--ab-toast-inset` | `16px`, or the safe area | The distance from the edges of the screen |
+| `--ab-toast-room` | `0px` | Room to keep free below the toasts, such as the height of a dock. Set it on the page: `:root { --ab-toast-room: 4rem }` |
 
 ## Do and don't
 

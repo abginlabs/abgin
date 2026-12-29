@@ -120,6 +120,8 @@ const says = (grid: Element, word: string): boolean =>
 function kindOf(item: Element): "app" | "group" | "folder" | "file" | "widget" {
   const part = partOf(item);
   if (!part || !has(part, "app-icon")) return "widget";
+  // Something that takes files as a folder does, but has a look of its own: a bin, a printer.
+  if (part.hasAttribute("data-icon-takes")) return "folder";
   return has(part, "app-icon-group")
     ? "group"
     : has(part, "app-icon-folder")

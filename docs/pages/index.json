@@ -242,8 +242,8 @@
       "first": "0.4.0"
     },
     "icon-grid": {
-      "since": "0.8.0",
-      "hash": "0ca79f163681c344",
+      "since": "next",
+      "hash": "5990ab0321e0e736",
       "first": "0.8.0"
     },
     "icons": {
@@ -367,8 +367,8 @@
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "0.8.0",
-      "hash": "2179daed975a6089",
+      "since": "next",
+      "hash": "7fd65f6d2a376bd6",
       "first": "0.5.0"
     },
     "navbar": {
@@ -672,8 +672,8 @@
       "first": "0.7.0"
     },
     "toast": {
-      "since": "0.4.0",
-      "hash": "01ff16afc45a4eb0",
+      "since": "next",
+      "hash": "006784cfe946f1b6",
       "first": "0.4.0"
     },
     "toggle": {

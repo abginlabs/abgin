@@ -43,6 +43,16 @@
   display: none;
 }
 
+/* In a zone it may get as narrow as its share. */
+.move-area > [data-move-window][data-move-zone] {
+  min-inline-size: 10rem;
+  min-block-size: 7.5rem;
+}
+/* Maximized from edge to edge of the area: no corner lets the page behind it through. */
+.move-area > [data-move-window][data-move-flush] {
+  border-radius: 0;
+}
+
 /* Taking a half or the whole area, or leaving it: the size glides with the place. */
 .move-area > [data-move-window][data-move-zoning] {
   transition:

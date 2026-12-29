@@ -7,11 +7,12 @@
     --ab-toast-inset: calc(var(--ab-space) * 4);
 
     position: fixed;
-    inset-block: auto max(var(--ab-toast-inset), env(safe-area-inset-bottom));
+    /* --ab-toast-room keeps the lower edge of the window free, for a dock or a taskbar. */
+    inset-block: auto max(calc(var(--ab-toast-inset) + var(--ab-toast-room, 0%)), env(safe-area-inset-bottom));
     inset-inline: auto max(var(--ab-toast-inset), env(safe-area-inset-left), env(safe-area-inset-right));
     inline-size: min(24rem, 100vi - var(--ab-toast-inset) * 2);
     block-size: auto;
-    max-block-size: calc(100dvb - var(--ab-toast-inset) * 2);
+    max-block-size: calc(100dvb - var(--ab-toast-inset) * 2 - var(--ab-toast-room, 0%));
     margin: 0;
     padding: 0;
     border: 0;

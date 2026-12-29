@@ -149,7 +149,7 @@ can turn into JSON:
 - `x` and `y` are CSS pixels from the start and the top of the room inside the area. `width` and `height` of an area are
   that room.
 - `sized` says the object has a size of its own, from a resize. Without it, its size comes from its content again.
-- A window keeps its half or corner, whether it is minimized, and where it goes back to.
+- A window keeps its half, its corner or its share of the room, whether it is minimized, and where it goes back to.
 
 `loadLayout(root, data)` puts it all back. Objects go back into the area they were saved in, when both are on the
 page. Objects that aren't on the page are left out, and objects the layout doesn't name stay where they are. Pass

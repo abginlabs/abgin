@@ -32,6 +32,12 @@ ${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem;
 </div>
 <button class="btn" id="open">Open Photos</button>`;
 
+const layouts = `<div class="move-area" id="office" aria-label="Office" style="block-size: 30rem">
+${window("plan", "Plan", "Paint the door on Saturday.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
+${window("costs", "Costs", "Two pots of blue, one brush.", "--ab-move-x: 7rem; --ab-move-y: 6rem")}
+${window("guests", "Guests", "Six people, one eats no fish.", "--ab-move-x: 13rem; --ab-move-y: 11rem")}
+</div>`;
+
 const own = `<div class="move-area" id="workshop" aria-label="Workshop" [[data-move-dock="apps"]] style="block-size: 24rem">
 ${window("letters", "Letters", "Three letters to answer today.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
 ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; --ab-move-y: 5rem")}
@@ -42,7 +48,7 @@ ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; 
 </div>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
@@ -55,7 +61,7 @@ export const page: Page = {
       window("trip", "Trip", "Friday at 8:40.", "--ab-move-x: 3.5rem; --ab-move-y: 5rem", "", "  ", small),
     ]),
   },
-  sheets: ["move/move", "move/window", "window-bar", "dock"],
+  sheets: ["move/move", "move/window", "move/snap-layouts", "window-bar", "popover", "dock"],
   samples: [
     {
       title: "Basic",
@@ -69,6 +75,17 @@ import { moveWindows } from "@abgin/move/window";
 const desk = document.getElementById("desk");
 moveWindows.mount(desk);
 moveResize.mount(desk);`,
+      ],
+    },
+    {
+      title: "Snap layouts",
+      note: "Rest on a maximize button, or press Arrow down on it. Choose a part, and then what goes beside it.",
+      wide: true,
+      code: layouts,
+      next: [
+        `import { moveSnapLayouts } from "@abgin/move/snap-layouts";
+
+[[moveSnapLayouts.mount(office)]];`,
       ],
     },
     {
@@ -97,6 +114,7 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
         ["data-move-window", "Makes the object a window. It overlaps the others in every rule."],
         ["data-window-bar", "On the area or the page: dots or signs, for the look of the bars."],
         ["data-move-dock", "On the area: the id of your own dock."],
+        ["data-move-layouts", "On the area: your own layouts, as in start end, start-third end-two-thirds."],
         ["data-move-zones", "off, on the area, and dragging to an edge does nothing."],
       ],
     },
@@ -111,6 +129,16 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
 </header>`,
     },
     {
+      title: "From your code",
+      text: "A zone is a name, such as `end-third`, or four numbers from 0 to 1: its start, top, end and bottom.",
+      code: `import { minimizeWindow, setZone } from "@abgin/move/window";
+
+[[setZone(notes, "start-two-thirds")]];
+[[setZone(trip, "0.6 0 1 0.5")]];
+setZone(notes, null); // its own place and size again
+[[minimizeWindow(notes)]];`,
+    },
+    {
       title: "Ask before it closes",
       code: `import { CLOSE_EVENT } from "@abgin/move/window";
 
@@ -122,6 +150,7 @@ desk.addEventListener(CLOSE_EVENT, (event) => {
       title: "Keyboard",
       points: [
         "Ctrl+Shift with the left or right arrow takes a half.",
+        "Arrow down on the maximize button opens the snap layouts.",
         "With the up arrow it fills the area, with the down arrow it goes back.",
         "A window opens with the focus in it, and gives it back when it closes.",
       ],

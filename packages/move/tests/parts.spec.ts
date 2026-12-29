@@ -21,7 +21,8 @@ const PARTS: Readonly<Record<string, readonly string[]>> = {
   drop: ["drop"],
   history: ["history", "layout", "saved"],
   layout: ["layout", "saved"],
-  window: ["window"],
+  window: ["window", "window-parts"],
+  "snap-layouts": ["snap-layouts", "window", "window-parts"],
 };
 /** What every part brings: the engine, its arithmetic, its words and the names of the events. */
 const ENGINE = ["move/dist/area.js", "move/dist/events.js", "move/dist/geometry.js", "move/dist/words.js"];
@@ -59,12 +60,20 @@ const own = (names: readonly string[]): string[] =>
   [...new Set([...ENGINE, ...names.map((name) => `move/dist/${name}.js`)])].sort();
 
 describe("@abgin/move", () => {
-  it("exports the engine, each part and the two stylesheets, and nothing more", () => {
+  it("exports the engine, each part and the stylesheets, and nothing more", () => {
     expect(Object.keys(exported.exports).sort()).toEqual(
-      [".", "./package.json", "./move.css", "./window.css", ...Object.keys(PARTS).map((name) => `./${name}`)].sort(),
+      [
+        ".",
+        "./package.json",
+        "./move.css",
+        "./window.css",
+        "./snap-layouts.css",
+        ...Object.keys(PARTS).map((name) => `./${name}`),
+      ].sort(),
     );
     for (const name of ["index", ...Object.keys(PARTS)]) expect(existsSync(join(DIST, `${name}.js`)), name).toBe(true);
-    for (const name of ["move", "window"]) expect(existsSync(join(DIST, `${name}.css`)), name).toBe(true);
+    for (const name of ["move", "window", "snap-layouts"])
+      expect(existsSync(join(DIST, `${name}.css`)), name).toBe(true);
   });
 
   it("keeps its stylesheets apart, and refuses one that imports or holds a window's part", () => {

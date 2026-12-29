@@ -104,18 +104,31 @@
     margin-block-start: var(--ab-icon-grid-gap, var(--ab-gap-group));
   }
 
-  /* A desktop. */
+  /* A desktop. A longer name goes on in a second line, and a small icon still has room for a word. */
   .icon-grid-columns {
+    --ab-private-icon-grid-name: calc(var(--ab-gap-related) + 2.25rem);
+    --ab-private-icon-grid-cell: max(calc(var(--ab-private-icon-grid-side) + var(--ab-space) * 6), 5rem);
     grid-template:
       repeat(auto-fill, var(--ab-private-icon-grid-row)) /
       repeat(auto-fill, var(--ab-private-icon-grid-cell));
     grid-auto-columns: var(--ab-private-icon-grid-cell);
     grid-auto-flow: column;
     align-content: space-between;
+    row-gap: var(--ab-icon-grid-gap, var(--ab-gap-related));
     block-size: 100%;
   }
   .icon-grid-columns > * {
     grid-area: var(--ab-icon-grid-y, auto) / var(--ab-icon-grid-x, auto);
+  }
+  .icon-grid-columns > * > [class~="app-icon"] {
+    inline-size: 100%;
+  }
+  .icon-grid-columns > * > * > [class~="app-icon-label"] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   /* Pages. */
@@ -191,7 +204,10 @@
     opacity: 1;
     scale: 1.26;
   }
-  .icon-grid > [data-icon-target] > .app-icon:not(.app-icon-group, .app-icon-folder) > :where(.app-icon-face) {
+  .icon-grid
+    > [data-icon-target]
+    > .app-icon:not(.app-icon-group, .app-icon-folder, [data-icon-takes])
+    > :where(.app-icon-face) {
     scale: 0.8;
   }
 

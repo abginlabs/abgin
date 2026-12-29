@@ -91,11 +91,13 @@ or 11 kB with what it takes from `@abgin/core` and `@abgin/ui`. A page that alre
 | `@abgin/move/menu` | Your context menu on a right click, a long press or Shift+F10. [Menus](menu.md) | 0.7 kB, and 4 kB for the context menu of `@abgin/ui` if the page has none |
 | `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up, also as [a grid of tiles](areas.md#a-grid-of-tiles). [Menus](menu.md) | 2.9 kB |
 | `@abgin/move/drop` | Objects into folders and into other areas. [Dropping](drop.md) | 2.3 kB |
-| `@abgin/move/layout` | Where everything is, as JSON, and back. [History and saving](history-and-saving.md) | 1.4 kB |
-| `@abgin/move/history` | Undo and redo, with `/layout` inside. [History and saving](history-and-saving.md) | 2.3 kB |
-| `@abgin/move/window` | Windows with a title bar, halves and a dock. [Windows](windows.md) | 5.7 kB, with the toolbar of `@abgin/ui` for the dock |
+| `@abgin/move/layout` | Where everything is, as JSON, and back. [History and saving](history-and-saving.md) | 1.6 kB |
+| `@abgin/move/history` | Undo and redo, with `/layout` inside. [History and saving](history-and-saving.md) | 2.5 kB |
+| `@abgin/move/window` | Windows with a title bar, halves and a dock. [Windows](windows.md) | 6.4 kB, with the toolbar of `@abgin/ui` for the dock |
+| `@abgin/move/snap-layouts` | A choice of layouts at the maximize button, with `/window` inside. [Windows](windows.md#snap-layouts) | 3.4 kB more |
 | `@abgin/move/move.css` | The look of the area and its objects | 1.3 kB |
-| `@abgin/move/window.css` | The look of windows and the dock | 0.8 kB |
+| `@abgin/move/window.css` | The look of windows and the dock | 0.6 kB |
+| `@abgin/move/snap-layouts.css` | The look of the snap layouts | 0.7 kB |
 
 Move fetches nothing and saves nothing. Your app keeps the layout wherever it keeps things.
 

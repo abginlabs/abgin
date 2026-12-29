@@ -15,7 +15,7 @@ import { areaLabel, type ChangeDetail, type MoveDetail } from "./area.ts";
 import type { DropDetail } from "./drop.ts";
 import { CHANGE_EVENT, DROPPED_EVENT, HISTORY_EVENT, MOVE_EVENT, RESIZE_EVENT } from "./events.ts";
 import { loadLayout, sameLayout, saveLayout, type SavedLayout } from "./layout.ts";
-import { wordsOf, type MoveWords } from "./words.ts";
+import { ENGLISH_PART, wordsOf, type MoveWords } from "./words.ts";
 
 export { HISTORY_EVENT };
 
@@ -39,16 +39,17 @@ const HISTORY_WORDS: Pick<
   stepLock: "Lock",
   stepLayer: "Layer",
   stepWindow: (change) =>
-    ({
-      max: "Maximize",
-      left: "Move to the left half",
-      right: "Move to the right half",
-      "top-corner": "Move to a top corner",
-      "bottom-corner": "Move to a bottom corner",
-      normal: "Restore",
-      minimized: "Minimize",
-      shown: "Show",
-    })[change],
+    change === "max"
+      ? "Maximize"
+      : change === "normal"
+        ? "Restore"
+        : change === "minimized"
+          ? "Minimize"
+          : change === "shown"
+            ? "Show"
+            : change === "part"
+              ? "Move to a part of the room"
+              : `Move to the ${ENGLISH_PART(change)}`,
   stepInto: (target) => `Move into ${target ?? "another area"}`,
   undone: (step) => `Undone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,
   redone: (step) => `Redone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,

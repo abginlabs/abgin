@@ -49,6 +49,7 @@ On an object with the focus:
 | Ctrl+Z or Cmd+Z | Undoes | [History](history-and-saving.md) |
 | Ctrl+Shift+Z, Cmd+Shift+Z or Ctrl+Y | Redoes | [History](history-and-saving.md) |
 | Ctrl+Shift with the left or right arrow | Puts a window in that half | [Windows](windows.md) |
+| Arrow down on the maximize button | Opens the snap layouts | [Windows](windows.md#snap-layouts) |
 | Ctrl+Shift+Up or Down | Fills the area with a window, or gives it back its own size | [Windows](windows.md) |
 
 The arrows move as you see them, also in right-to-left text. Fields, links and buttons inside an object keep their own
@@ -99,7 +100,7 @@ Every word is a string or a function that gets the names, already joined by your
 | Resizing | `noRoomForSize`, `cantResizeWay`, `sizeNow`, `cantResize`, `pickResizable` |
 | Dropping | `refused`, `wentBack`, `into`, `outOf` |
 | Undo and redo | `stepMove`, `stepArrange`, `stepResize`, `stepLock`, `stepLayer`, `stepWindow`, `stepInto`, `undone`, `redone`, `nothingToUndo`, `nothingToRedo` |
-| Windows | `windowRole`, `window`, `minimize`, `maximize`, `restore`, `close`, `windowPlaced`, `minimized`, `shown`, `closed`, `dock`, `dockMinimized` |
+| Windows | `windowRole`, `window`, `minimize`, `maximize`, `restore`, `close`, `windowPlaced`, `minimized`, `shown`, `closed`, `dock`, `dockMinimized`, `layouts`, `layoutsOpen`, `windowPart`, `windowFor` |
 
 Each part keeps its own English, so a page pays only for the words of the parts it uses.
 

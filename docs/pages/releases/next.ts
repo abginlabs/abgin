@@ -2,8 +2,20 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Small repairs, found while building eight whole apps with Abgin.",
+  lead: "Snap layouts for windows, and repairs found while building nine whole apps with Abgin.",
   improved: [
+    ["move-windows", "Rest on a maximize button and choose from six layouts, then what goes beside."],
+    ["move-windows", "Windows keep the share you pulled when the browser changes its size."],
+    ["move-windows", "All windows at a pulled edge follow, also two short ones beside a tall one."],
+    ["move-windows", "A maximized window has no round corners when it fills the whole area."],
+    ["move-windows", "A window that comes back has the focus where it was."],
+    ["move-windows", "An icon Move adds to your dock is as large as the app icons beside it."],
+    ["move-windows", "`minimizeWindow` sends a window to the dock from your code."],
+    ["toast", "`--ab-toast-room` keeps toasts clear of a dock or a bar at the bottom."],
+    ["icon-grid", "`data-icon-takes` makes an icon take files without being a folder, as a bin does."],
+    ["icon-grid", "On a desktop a long name goes on in a second line."],
+    ["tooltip", "The name of a button goes away once the button has opened its popover."],
+    ["card", "A `card` with `popover` stays hidden until it opens."],
     ["tailwind", "A new example shows the one line that brings the look of a toast."],
     ["tailwind", "The names under a chart in two parts have their dots back."],
     ["tailwind", "The tooltip of a button with only an icon has its look on every page."],
@@ -17,4 +29,5 @@ export const release: Release = {
     ["widgets", "A colored widget has the fonts and corners of your theme file too."],
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
+  quiet: "move",
 };

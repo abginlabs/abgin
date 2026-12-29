@@ -1,3 +1,4 @@
-/* Both stylesheets of @abgin/move. */
+/* The stylesheets of @abgin/move. */
 @import "@abgin/move/move.css";
 @import "@abgin/move/window.css";
+@import "@abgin/move/snap-layouts.css";

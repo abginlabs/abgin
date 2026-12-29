@@ -103,6 +103,7 @@ describe("SSR-safe imports", () => {
       "@abgin/move/menu",
       "@abgin/move/resize",
       "@abgin/move/snap",
+      "@abgin/move/snap-layouts",
       "@abgin/move/window",
       "@abgin/styles/engine",
       "@abgin/styles/light",

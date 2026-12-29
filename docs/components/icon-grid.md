@@ -124,6 +124,7 @@ People drag with a mouse. A finger rests on an icon first, so a swipe still scro
 | Drop an app on a folder of apps | It goes in, and is drawn small on the face |
 | Drag an app out of the open folder | The panel closes, and the app goes where it is dropped. An empty folder goes away |
 | Drag a file or a folder over a folder | The folder opens for it and takes it |
+| Drag something over an icon with `data-icon-takes` | It takes it as a folder does, and keeps its own look: a bin, a printer |
 | Hold something at the side of a page | The next page comes |
 
 A folder takes things into the grid its `popovertarget` or `aria-controls` names. Without one the item leaves the page,
@@ -140,6 +141,7 @@ and your app has it from the event.
 | `data-icon-limit="24"` | It takes no more than this many from another grid |
 | `data-arranging` | On the grid or the pages: the icons rest loosely, and their remove buttons show |
 | `data-label-lift` `data-label-place` `data-label-cell` `data-label-drop` `data-label-back` `data-label-into` `data-label-removed` `data-label-chosen` | What a screen reader says, with `{name}`, `{place}`, `{count}`, `{x}`, `{y}` and `{folder}` in them |
+| `data-icon-takes` | On an `app-icon`: things can be dropped on it, though it is no folder. The grid sends `into`, with its item as `target` |
 | `data-label-folder` | The name of a new folder. "Folder" without it |
 
 On an item, `data-icon-id` is the name your app knows it by.
