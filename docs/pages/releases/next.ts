@@ -23,6 +23,9 @@ export const release: Release = {
   fixed: [
     ["tailwind", "Abgin's font stays on the page, also after Tailwind's reset."],
     ["tailwind", "A gallery, a toast or a tour opened by a script has its full look with Tailwind."],
+    ["tailwind", "A page with a style, such as Jelly, has about a third less CSS."],
+    ["tailwind", "Radios and titles keep their style on a page with few components."],
+    ["navbar", "On a phone the menu of a floating bar is as wide as the bar."],
     ["list", "The rows of `list-plain` have their padding and lines back."],
     ["sidebar", "Its items have round corners in every style."],
   ],

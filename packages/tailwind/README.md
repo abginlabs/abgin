@@ -100,9 +100,7 @@ Tailwind cannot find a name that you put together in code. Write it out with Tai
 
 - Tailwind's preflight styles the root element (its line height, for example), and takes precedence over Abgin's base styles there.
   The font it sets there is Abgin's.
-- With `languages: glass`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
-  minified and 70 B Brotli each).
-- With a style, its rules that can meet a component's are repeated for each component the style restyles and a page uses,
-  as Glass's are.
+- A style (`languages`) writes its shared rules once. The few that can meet a component's own rules are written again
+  for each component of the page that needs them.
 - The output nests component rules in cascade layers (up to 22 deep, 26 with Glass, 33 with every style); Tailwind's
   production build flattens and merges them.

@@ -43,6 +43,9 @@
 
 ### Fixed
 
+- `@abgin/tailwind` writes the shared rules of a style (`languages`) once, not for every component: a page in Jelly has
+  about a third less CSS. A radio without a checkbox and the titles in Skeuo have their full look on such a page too.
+- The menu of a floating navbar on a phone is as wide as the bar.
 - Tailwind's reset no longer takes Abgin's font away: `font-sans` and `font-mono` are the fonts of Abgin and of your theme.
 - `list-plain` keeps the padding and the lines of its rows, and the items of a sidebar have their round corners. Both
   read a length from a plain `0`, which the browser threw away.

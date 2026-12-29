@@ -918,8 +918,8 @@
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 11950,
-      "accepted": 11713
+      "budget": 12050,
+      "accepted": 11973
     },
     "css-standard": {
       "what": "Complete standard CSS",
@@ -928,8 +928,8 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 3700,
-      "accepted": 3525
+      "budget": 3800,
+      "accepted": 3739
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",

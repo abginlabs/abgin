@@ -171,8 +171,7 @@ function entries(
       const last = [...selector].reverse().find((p): p is Part & { kind: "class" } => p.kind === "class") ?? null;
       // A rule for something the script makes is registered under the base class, which the page does have.
       const key = anchor && last && created.has(last.name) ? null : last;
-      out.push({
-        selector: key ? writeSelector(selector, { ...options, key }) : anchored(selector, anchor, text),
+      const rule = {
         parsed: selector,
         last: last?.name ?? null,
         source: text,
@@ -185,10 +184,23 @@ function entries(
         specificity: specificity(selector),
         subject: subject(selector),
         properties: node.declarations.map(([p]) => p),
-      });
+      };
+      if (key) out.push({ ...rule, selector: writeSelector(selector, { ...options, key }) });
+      else
+        for (const at of anchor === ANCHORS ? [anchor] : [anchor, ...others(text, anchor)])
+          out.push({ ...rule, selector: anchored(selector, at, text) });
     }
   }
   return out;
+}
+
+/** The components besides that of `anchor` whose base class a list in the selector names: `:is(.checkbox, .radio)`. */
+function others(text: string, anchor: string | null): string[] {
+  const named = [...text.matchAll(/:is\(([^()]*)\)/g)].flatMap(([, list = ""]) => list.split(/,\s*/));
+  return components
+    .filter((meta) => named.includes(`.${meta.base}`))
+    .map(anchorOf)
+    .filter((other) => other !== anchor);
 }
 
 /**
@@ -310,77 +322,95 @@ for (const meta of components) {
 for (const name of new Set([...read("type.css").matchAll(/\.type-([a-z0-9-]+)/g)].map((m) => m[1] ?? "")))
   if (name !== "muted" && name !== "headings") exclusive.set(`type-${name}`, "type:style");
 
+/** One property of a global rule, or a shorthand with its longhands (propertyGroup). */
+interface Piece {
+  readonly entry: Entry;
+  readonly group: string;
+}
 /**
- * Splits global rules by what a component rule can conflict with, property by property: the declarations of a property
- * that a rule of `against` can set on the same element are registered under the base class of every component the
- * plugin includes (one copy each), as is a property of the same kind that such a declaration can meet; the rest of the
- * rule is a base style, written once. A property's winner is decided for each property alone, so a rule split in two
- * styles what it styled whole.
+ * Which pieces of the global rules a component needs beside its own rules: what one of its rules can set on the same
+ * element, and every piece of the same kind that such a piece can meet. They are registered with the component, so its
+ * rules and they are weighed against each other. Each global rule is a base style too, written once, which is enough
+ * for every other element: so a page with many components doesn't repeat all of them for each. A property's winner is
+ * decided for each property alone, so a rule in pieces styles what it styled whole.
  */
-function splitGlobal(
-  global: readonly Entry[],
-  against: readonly Rule[],
-): Map<Entry, { anchored?: Entry; design?: Entry }> {
-  const groupsOf = (e: Rule): Set<string> => new Set(e.properties.map(propertyGroup));
-  const touches = (group: string, other: Rule): boolean =>
-    group === "all" || other.properties.some((p) => p === "all" || propertyGroup(p) === group);
-  const held = new Map<Entry, Set<string>>(global.map((e) => [e, new Set<string>()]));
-  for (const e of global)
-    for (const group of groupsOf(e))
-      if (against.some((o) => touches(group, o) && canMeet(e.subject, o.subject, exclusive))) held.get(e)?.add(group);
-  // A property that can meet an anchored one of its kind must stay in the same layer as it.
-  for (let grown = true; grown;) {
-    grown = false;
-    for (const e of global)
-      for (const group of groupsOf(e)) {
-        if (held.get(e)?.has(group)) continue;
-        const meets = global.some(
-          (f) =>
-            f !== e &&
-            [...(held.get(f) ?? [])].some((g) => g === group || g === "all" || group === "all") &&
-            canMeet(e.subject, f.subject, exclusive),
-        );
-        if (meets) {
-          held.get(e)?.add(group);
-          grown = true;
-        }
-      }
-  }
-  const part = (e: Entry, keep: (property: string) => boolean): Entry => {
-    const declarations = e.declarations.filter(([p]) => keep(p));
-    return { ...e, declarations, properties: declarations.map(([p]) => p) };
-  };
-  const parts = new Map<Entry, { anchored?: Entry; design?: Entry }>();
-  for (const e of global) {
-    const groups = held.get(e) ?? new Set<string>();
-    const isHeld = (p: string): boolean => groups.has("all") || groups.has(propertyGroup(p));
-    const inAnchor = part(e, isHeld);
-    const inBase = part(e, (p) => !isHeld(p));
-    parts.set(e, {
-      ...(inAnchor.declarations.length ? { anchored: inAnchor } : {}),
-      ...(inBase.declarations.length ? { design: inBase } : {}),
-    });
-  }
-  return parts;
+function neededBy(rules: readonly Rule[], pieces: readonly Piece[]): ReadonlySet<Piece> {
+  const same = (group: string, property: string): boolean =>
+    group === "all" || property === "all" || group === propertyGroup(property);
+  const needed = new Set(
+    pieces.filter(({ entry, group }) =>
+      rules.some(
+        (rule) => rule.properties.some((p) => same(group, p)) && canMeet(entry.subject, rule.subject, exclusive),
+      ),
+    ),
+  );
+  // A set visits what is added while it is read.
+  for (const piece of needed) neighbors(piece, pieces).forEach((other) => needed.add(other));
+  return needed;
+}
+const met = new Map<Piece, readonly Piece[]>();
+function neighbors(piece: Piece, pieces: readonly Piece[]): readonly Piece[] {
+  const { entry, group } = piece;
+  const known =
+    met.get(piece) ??
+    pieces.filter(
+      (other) =>
+        (other.group === group || other.group === "all" || group === "all") &&
+        (other.entry === entry || canMeet(entry.subject, other.entry.subject, exclusive)),
+    );
+  met.set(piece, known);
+  return known;
 }
 
-// The global rules of Glass and of every style, split together, against the component rules and the styles' patches:
-// a page can hold several styles, and a rule of one (`:where([data-style])`) can meet the region of another. What no
-// component rule can conflict with is a base style, in a layer after the tokens.
-const componentRules = [...standard.flatMap((c) => c.rules), ...glass.flatMap((c) => c.rules), ...utilities];
-const split = splitGlobal(
-  [...glassGlobal, ...styleSheets.flatMap((sheet) => sheet.global)],
-  [...componentRules, ...styleSheets.flatMap((sheet) => sheet.patches.flatMap(([, rules]) => rules))],
+// The global rules of Glass and of every style, weighed together: a page can hold several styles, and a rule of one
+// (`:where([data-style])`) can meet the region of another.
+const pieces: Piece[] = [...glassGlobal, ...styleSheets.flatMap((sheet) => sheet.global)].flatMap((entry) =>
+  [...new Set(entry.properties.map(propertyGroup))].map((group) => ({ entry, group })),
 );
-const anchoredOf = (list: readonly Entry[]): Entry[] => list.flatMap((e) => split.get(e)?.anchored ?? []);
-const designOf = (list: readonly Entry[]): Entry[] => list.flatMap((e) => split.get(e)?.design ?? []);
+const ruleSets = [
+  standard.map((c) => [c.meta.name, c.rules] as const),
+  glass.map((c) => [c.meta.name, c.rules] as const),
+  ...styleSheets.map((sheet) => sheet.patches),
+].map((list) => new Map<string, readonly Entry[]>(list));
+/** The component a class belongs to: the one with the longest base class it starts with. */
+const byLength = [...components].sort((a, b) => b.base.length - a.base.length);
+const ownerOf = (name: string): string | undefined =>
+  byLength.find((meta) => name === meta.base || name.startsWith(`${meta.base}-`))?.name;
+// By the class a rule is registered under, not by the file it stands in: a file may style the parts of two components.
+const rulesOf = new Map<string, Entry[]>(components.map((meta) => [meta.name, []]));
+for (const rules of ruleSets)
+  for (const [file, list] of rules)
+    for (const rule of list)
+      for (const name of new Set([file, ownerOf(rule.last ?? "") ?? file])) rulesOf.get(name)?.push(rule);
+const needed = components.map((meta) =>
+  neededBy(
+    [
+      ...(rulesOf.get(meta.name) ?? []),
+      ...ruleSets.flatMap((of) => borrowed(meta, (name) => of.get(name) ?? []).map(([, copy]) => copy)),
+    ],
+    pieces,
+  ),
+);
+/** The components that need an anchored rule. */
+const neededIn = new Map<Entry, ReadonlySet<Meta>>();
+/** Global rules in as many parts as there are different sets of components that need them. */
+const anchoredOf = (list: readonly Entry[]): Entry[] =>
+  list.flatMap((entry) => {
+    const parts = new Map<string, string[]>();
+    for (const piece of pieces.filter((p) => p.entry === entry)) {
+      const who = components.filter((_, index) => needed[index]?.has(piece)).map((meta) => meta.name);
+      if (who.length) parts.set(who.join(" "), [...(parts.get(who.join(" ")) ?? []), piece.group]);
+    }
+    return [...parts].map(([who, groups]) => {
+      const kept = entry.declarations.filter(([p]) => groups.includes(propertyGroup(p)));
+      const part: Entry = { ...entry, declarations: kept, properties: kept.map(([p]) => p) };
+      const names = who.split(" ");
+      neededIn.set(part, new Set(components.filter((meta) => names.includes(meta.name))));
+      return part;
+    });
+  });
 const glassAnchored = anchoredOf(glassGlobal);
-const glassDesign = designOf(glassGlobal);
-const styles = styleSheets.map((sheet) => ({
-  ...sheet,
-  anchored: anchoredOf(sheet.global),
-  design: designOf(sheet.global),
-}));
+const styles = styleSheets.map((sheet) => ({ ...sheet, anchored: anchoredOf(sheet.global) }));
 
 const all: Entry[] = [
   ...standard.flatMap((c) => c.rules),
@@ -396,17 +426,10 @@ const levels = cascadeLevels(
 const levelOf = new Map(all.map((e, i) => [e, levels[i] ?? 0]));
 const depth = Math.max(...levels) + 1;
 
-/**
- * Where a style's global rules are registered for a component it draws: under the base class, and under a function
- * whose elements it draws too.
- */
-const anchorsOf = (meta: Meta, own: number, more: readonly Entry[]): string[] => {
-  const words = Object.keys(meta.created ?? {}).flatMap((key) => key.split(" "));
-  return [
-    ...(own ? [anchorOf(meta)] : []),
-    ...words.map(anchorFor).filter((a) => !(own && a === anchorOf(meta)) && more.some((e) => e.selector.includes(a))),
-  ];
-};
+/** Where the global rules a component needs are registered: under its base class, and under a function that makes it. */
+const anchorsOf = (meta: Meta): string[] => [
+  ...new Set([meta.base, ...Object.keys(meta.created ?? {}).flatMap((key) => key.split(" "))].map(anchorFor)),
+];
 
 // A rule written once more keeps the level of the first.
 const again = (meta: Meta, rulesOf: (component: string) => readonly Entry[]): Entry[] =>
@@ -419,6 +442,10 @@ const rulesIn =
   (name: string): readonly Entry[] =>
     list.find((c) => c.meta.name === name)?.rules ?? [];
 
+/** The anchored rules of `list` that a component needs, by their place in it. */
+const needs = (meta: Meta, list: readonly Entry[]): number[] =>
+  list.flatMap((e, index) => (neededIn.get(e)?.has(meta) ? [index] : []));
+
 type Compact = [selector: string, level: number, conditions: string[], declarations: CssObject];
 const compact = (list: readonly Entry[]): Compact[] =>
   list.map((e) => [e.selector, levelOf.get(e) ?? 0, [...e.conditions], declarations(e.declarations)]);
@@ -427,7 +454,7 @@ interface StyleOut {
   label: string;
   base: CssObject[];
   global: Compact[];
-  components: Record<string, { rules: Compact[]; anchors: string[] }>;
+  components: Record<string, { rules: Compact[]; anchors: string[]; needs: number[] }>;
 }
 /**
  * The style's data with its gate (packages/styles/scripts/nesting.ts), which every rule holds, written once as `gate`
@@ -462,7 +489,7 @@ const data = {
   glassBase: [
     ...globalStyles(glassBaseNodes),
     {
-      "@layer abgin.design": glassDesign.map((e) => {
+      "@layer abgin.design": glassGlobal.map((e) => {
         let body: CssObject = declarations(e.declarations);
         for (const condition of [...e.conditions].reverse()) body = { [condition]: body };
         return { [prefixList(e.source)]: body };
@@ -478,10 +505,9 @@ const data = {
         requires: c.meta.requires ?? [],
         defs: c.defs,
         standard: compact([...c.rules, ...again(c.meta, rulesIn(standard))]),
-        ...((own, more) => ({ glass: compact([...own, ...more]), anchors: anchorsOf(c.meta, own.length, more) }))(
-          glass[index]?.rules ?? [],
-          again(c.meta, rulesIn(glass)),
-        ),
+        glass: compact([...(glass[index]?.rules ?? []), ...again(c.meta, rulesIn(glass))]),
+        anchors: anchorsOf(c.meta),
+        needs: needs(c.meta, glassAnchored),
       },
     ]),
   ),
@@ -515,7 +541,7 @@ const data = {
         base: [
           ...style.defs,
           {
-            "@layer abgin.design": style.design.map((e) => {
+            "@layer abgin.design": style.global.map((e) => {
               let body: CssObject = declarations(e.declarations);
               for (const condition of [...e.conditions].reverse()) body = { [condition]: body };
               return { [prefixList(e.source)]: body };
@@ -528,8 +554,18 @@ const data = {
             const patches = new Map(style.patches);
             const own = patches.get(meta.name) ?? [];
             const more = again(meta, (component) => patches.get(component) ?? []);
-            if (!own.length && !more.length) return [];
-            return [[meta.name, { rules: compact([...own, ...more]), anchors: anchorsOf(meta, own.length, more) }]];
+            const global = needs(meta, style.anchored);
+            if (!own.length && !more.length && !global.length) return [];
+            return [
+              [
+                meta.name,
+                {
+                  rules: compact([...own, ...more]),
+                  anchors: anchorsOf(meta),
+                  needs: global,
+                },
+              ],
+            ];
           }),
         ),
       }),
@@ -568,8 +604,9 @@ export interface ComponentData {
   defs: CssObject[];
   standard: Entry[];
   glass: Entry[];
-  /** Where Glass's global rules are registered for this component. */
+  /** Where Glass's global rules are registered for this component, and which of them, by their place in glassGlobal. */
   anchors: string[];
+  needs: number[];
 }
 export interface Data {
   version: string;
@@ -596,12 +633,12 @@ export interface StyleData {
   label: string;
   /** The gate each rule of the style holds; the rules name it by Data.gate. */
   gate: string;
-  /** Registered properties and the rules no component rule conflicts with, as base styles. */
+  /** Registered properties and the global rules, as base styles. */
   base: CssObject[];
-  /** Global rules registered under every component the style patches that the plugin includes. */
+  /** The global rules a component rule can conflict with, registered under the components that need them. */
   global: Entry[];
-  /** The patches of the style, by component, and where the global rules are registered for it. */
-  components: Record<string, { rules: Entry[]; anchors: string[] }>;
+  /** The patches of the style, by component, where the global rules are registered for it, and which of them. */
+  components: Record<string, { rules: Entry[]; anchors: string[]; needs: number[] }>;
 }
 declare const data: Data;
 export default data;

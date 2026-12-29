@@ -1488,8 +1488,9 @@ Deviations from D-33 and their reasons:
   `:is(:where(.btn:not(*)), [data-surface="bar"] > *)`, which matches and weighs the same. Classes a behavior creates (`.tabs-indicator`) are
   registered under the base class too, from the list `created` of the component's JSON. Those of other components it
   writes (the `btn` that closes a gallery) are registered once more under that class, and those of a script that no
-  element tells of under the function that starts it (`createToaster`). Global glass rules that cannot conflict with component rules are base styles; the 12 that can are
-  repeated for each glass component a page uses (about 1.8 KB minified and 70 B Brotli each; P2, see the Phase 12 report).
+  element tells of under the function that starts it (`createToaster`). The global rules of Glass and of every style are base styles, written once. The properties
+  of them that a component's own rules can set too, on one element, are registered with that component as well, so the two are
+  weighed on the same levels (`neededBy` in `scripts/build.ts`); a component on its own page looks as it does among all.
 - **Dynamic names are not discovered.** Names an application assembles at run time are named with Tailwind's
   `@source inline()`; the plugin does not claim to find them.
 - **Evidence:** the output of all 31 components, in Tailwind's development form and its minified production form, computes the same value for

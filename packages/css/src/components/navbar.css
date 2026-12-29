@@ -148,8 +148,7 @@
   /* Opened it is a panel, also in a bar that became wide meanwhile: it is in the top layer until it is closed. */
   .navbar-items:where(:popover-open) {
     position: fixed;
-    inset-block: calc(var(--ab-space) * 2) auto;
-    inset-inline: calc(var(--ab-space) * 2);
+    inset: calc(var(--ab-space) * 2) calc(var(--ab-space) * 2) auto;
     flex-flow: column nowrap;
     align-items: stretch;
     max-block-size: calc(100dvb - var(--ab-space) * 4);
@@ -181,7 +180,7 @@
       inline-size: auto;
     }
   }
-  /* Below the bar, where the browser knows where that is. */
+  /* Below the bar and as wide as it, where the browser knows where that is. A bar from edge to edge keeps the gap. */
   @supports (inset-block-start: anchor(end)) {
     .navbar {
       anchor-name: --ab-navbar;
@@ -189,7 +188,8 @@
     }
     .navbar-items:where(:popover-open) {
       position-anchor: --ab-navbar;
-      inset-block-start: calc(anchor(end, 0px) + var(--ab-space) * 2);
+      inset: calc(anchor(bottom) + var(--ab-space) * 2) max(anchor(right), var(--ab-space) * 2) auto
+        max(anchor(left), var(--ab-space) * 2);
       max-block-size: calc(100dvb - anchor-size(block, 4rem) - var(--ab-space) * 4);
     }
   }

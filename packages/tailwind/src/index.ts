@@ -85,6 +85,17 @@ function rules(entries: readonly Entry[]): CssObject[] {
   });
 }
 
+/** The global rules of a style that a component needs, once for each place it is registered at. */
+const globals = (list: readonly Entry[], anchors: readonly string[], needs: readonly number[]): Entry[] =>
+  anchors.flatMap((anchor) =>
+    needs.flatMap((index): Entry[] => {
+      const entry = list[index];
+      if (!entry) return [];
+      const [selector, ...rest] = entry;
+      return [[selector.replaceAll(data.anchors, anchor), ...rest]];
+    }),
+  );
+
 /** The base styles and components that `options` select, with the prefix applied. */
 export function styles(options: AbginTailwindOptions = {}): Styles {
   const prefix = options.prefix ?? "";
@@ -108,12 +119,9 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
       );
   if (packs.includes("glass")) {
     base.push(...data.glassBase);
-    // Global glass rules that can conflict with component rules come with every glass component, registered where
-    // its rules are; a page that uses several of them has identical copies (scripts/build.ts).
-    for (const anchor of selected.flatMap((c) => c.anchors)) {
-      for (const [selector, ...rest] of data.glassGlobal)
-        entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
-    }
+    // Global glass rules that can conflict with the rules of a component come with it, registered where its rules are
+    // (scripts/build.ts); for everything else they are base styles, written once.
+    for (const { anchors, needs } of selected) entries.push(...globals(data.glassGlobal, anchors, needs));
     entries.push(...selected.flatMap((c) => c.glass));
   }
   // A style: its global rules as base styles, and its patches for the components included, each with the global rules
@@ -128,10 +136,7 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     for (const component of selectComponents(options.components)) {
       const patch = style.components[component];
       if (!patch) continue;
-      for (const anchor of patch.anchors)
-        for (const [selector, ...rest] of style.global)
-          entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
-      entries.push(...patch.rules);
+      entries.push(...globals(style.global, patch.anchors, patch.needs), ...patch.rules);
     }
   }
   entries.push(...data.utilities);
