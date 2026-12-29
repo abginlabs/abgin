@@ -194,10 +194,12 @@ describe.each([...pages])("the page of %s", (id, page) => {
     const whole = new Set(sheets.filter((name) => Object.values(wholeFiles).includes(name)).flatMap(classesOfFile));
     // A class of the reader's own is one that the same code gives a style, or looks for by script.
     const own = (name: string) => new RegExp(`\\.${name}\\b`).test(code);
-    // On the page of Tailwind a class can have a variant in front, or be one of Tailwind's own.
+    // On the page of Tailwind a class can have a variant in front, be one of Tailwind's own, or carry one of the five
+    // gaps that @abgin/tailwind gives a name.
+    const tailwinds = /^(?:(?:px|rounded|bg|text)-.+|flex(?:-col)?|(?:gap|p)-(?:tight|related|group|section|page))$/;
     const names = [...classesIn(code)]
       .map((name) => (id === "tailwind" ? name.slice(name.indexOf(":") + 1) : name))
-      .filter((name) => id !== "tailwind" || !/^(?:px|rounded|bg|text)-/.test(name));
+      .filter((name) => id !== "tailwind" || !tailwinds.test(name));
     expect(unknown(names).filter((name) => !whole.has(name) && !own(name))).toEqual([]);
     expect(unknown(classesIn(live + around)).filter((name) => !whole.has(name))).toEqual([]);
   });

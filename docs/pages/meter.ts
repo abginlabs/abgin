@@ -13,7 +13,7 @@ export const page: Page = {
     also: "gauge level ring",
     html: `<meter class="meter meter-circle meter-xl" value="0.72"></meter>`,
   },
-  sheets: ["meter", "stack"],
+  sheets: ["meter", "stack", "type"],
   samples: [
     {
       title: "Basic",
