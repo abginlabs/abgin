@@ -1,0 +1,14 @@
+/* Pure glass (D-132): a small solid part of NAME (CLASS), such as a key, a page number, or the button of a file field,
+   is a bright pill of clear glass with a light rim and a soft lip below, like a key cap. On another glass surface it
+   keeps its pill, as the mark of soft tabs does. In any other material every value is the component's own. */
+.CLASS {
+  --ab-private-key-rim:
+    var(--ab-private-if-clear) inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.18)),
+    inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 -1px 0 light-dark(oklch(0% 0 0 / 0.1), oklch(0% 0 0 / 0.3)),
+    0 1px 3px oklch(0% 0 0 / 0.14);
+
+  background-color: var(--ab-private-clear-pill, revert-layer);
+  box-shadow: var(--ab-private-key-rim, revert-layer);
+  backdrop-filter: var(--ab-private-clear-filter, revert-layer);
+  text-shadow: var(--ab-private-clear-halo, revert-layer);
+}

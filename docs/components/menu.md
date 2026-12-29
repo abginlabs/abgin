@@ -161,7 +161,8 @@ An open disclosure points down in both directions. Application submenu indicator
 ## Standard and glass
 
 In glass appearance, a menu that lies on the page itself gets the fill of a region, so its items can be read over
-artwork. In a card, a sidebar, or any other surface it has none.
+artwork. In pure glass (`data-material="clear"`) that region is a pane of clear glass. In a card, a sidebar, or any
+other surface it has none.
 
 The list keeps its own content styles in both appearances. Inside a dropdown, drawer, or bar it uses that component’s
 surface.

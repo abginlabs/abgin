@@ -77,7 +77,9 @@
   badges and progress bars become panes of glass, and a switch's knob and a slider's thumb are lenses. A soft shade
   right behind the letters keeps every word at 4.5:1, on a photo and on a plain white or black page alike.
   Cards are glass by themselves there, alerts and colored cards are tinted glass, the initials of an avatar sit on a
-  disc of glass, and a table or a calendar on the page lies on a clear pane.
+  disc of glass, and a table or a calendar on the page lies on a clear pane. Keys, inline code, page numbers, the
+  button of a file field and the circles of steps are small pills of glass; code blocks, countdowns, stats, tiles, drop
+  zones, menus and trees are clear panes; a meter has a glass groove, and radios and checkboxes blur what is behind them.
 - `data-glass-tint` tints all the glass in a part of the page: a theme color by name, `--ab-glass-tint-color`, or `auto`,
   where `@abgin/ui/glass-tint` takes the part's own color or the main color of its photo.
 - In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the

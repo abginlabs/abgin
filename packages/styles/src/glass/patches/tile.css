@@ -1,0 +1,29 @@
+/* Tile, glass: in pure glass a tile is a pane of clear glass, and a tile with a color is glass tinted with it, as a
+   card is. Hover and choice keep their wash and ring. */
+
+@layer abgin.design {
+  .tile {
+    --ab-private-tile-glass: var(--ab-private-if-clear)
+      var(
+        --ab-private-in-glass,
+        color-mix(
+          in oklab,
+          var(--ab-tile-color, transparent) var(--ab-private-clear-tint),
+          var(--ab-private-clear-pane)
+        )
+      );
+    --ab-private-tile-fill: var(
+      --ab-private-tile-glass,
+      var(--ab-tile-color, var(--ab-surface-container-fill, var(--ab-color-base-100)))
+    );
+    --ab-private-tile-filter: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-filter));
+    --ab-private-tile-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+    --ab-tile-shadow: var(--ab-private-tile-rim, 0 0 transparent);
+
+    backdrop-filter: var(--ab-private-tile-filter, revert-layer);
+    text-shadow: var(--ab-private-clear-halo, revert-layer);
+  }
+  .tile:where([data-material="clear"], [data-material="clear"] *) > * {
+    --ab-private-in-glass: var(--ab-private-parent-glass);
+  }
+}

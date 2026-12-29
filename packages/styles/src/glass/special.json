@@ -20,10 +20,6 @@
     "why": "The blur behind a glass control.",
     "properties": ["backdrop-filter"]
   },
-  "calendar": {
-    "why": "The blur behind a calendar on the page in pure glass (D-132).",
-    "properties": ["backdrop-filter"]
-  },
   "card": {
     "why": "The blur behind a card set as glass with data-surface.",
     "properties": ["backdrop-filter"]
@@ -32,13 +28,33 @@
     "why": "The blur behind a chip in pure glass.",
     "properties": ["backdrop-filter"]
   },
+  "code": {
+    "why": "In pure glass (D-132) the title bar of a code block is a brighter band of its glass.",
+    "properties": ["background-color"]
+  },
+  "code-entry": {
+    "why": "In pure glass (D-132) the shade behind the characters of the field.",
+    "properties": ["text-shadow"]
+  },
   "display-text": {
     "why": "Letters cut from the glass, where the browser can clip a background to text.",
     "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode"]
   },
+  "file-input": {
+    "why": "In pure glass (D-132) the words of the drop zone take the full text color over a photo.",
+    "properties": ["color"]
+  },
   "knob": {
     "why": "The lens that magnifies under the dial's thumb while it is pressed.",
     "properties": ["backdrop-filter"]
+  },
+  "meter": {
+    "why": "The blur behind the groove of a meter in pure glass (D-132).",
+    "properties": ["backdrop-filter"]
+  },
+  "pagination": {
+    "why": "The current page is glass tinted with its color in pure glass (D-132).",
+    "properties": ["background-color"]
   },
   "progress": {
     "why": "The blur behind the track of a progress bar in pure glass.",
@@ -47,6 +63,10 @@
   "range": {
     "why": "The lens that magnifies under the thumb while it is pressed.",
     "properties": ["backdrop-filter"]
+  },
+  "steps": {
+    "why": "In pure glass (D-132) the circles are glass: the tint of the steps done, the ring of the current one, and no disc of the page behind a check.",
+    "properties": ["background", "background-color", "box-shadow"]
   },
   "swap": {
     "why": "A band of light that slides across the swap as it turns on, on its free ::after.",
@@ -75,6 +95,10 @@
     "why": "The blur behind soft tabs and their indicator, a tab's ::before.",
     "properties": ["backdrop-filter"],
     "own": ["tab::before"]
+  },
+  "tile": {
+    "why": "In pure glass (D-132) the blur behind a tile, and the shade behind its words.",
+    "properties": ["backdrop-filter", "text-shadow"]
   },
   "toggle": {
     "why": "The blur behind a switch, and the lens under its knob, its ::before, while it is pressed.",

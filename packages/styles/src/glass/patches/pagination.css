@@ -1,0 +1,13 @@
+/* Pagination, glass: in pure glass every page is a pill of clear glass, and the current page is glass tinted with its
+   color, as an on chip is. */
+
+@layer abgin.design {
+  /* @include clear-key {.pagination > :where(ul, ol) > :where(li) > :where(a, button)} */
+  .pagination > :where(ul, ol) > :where(li) > :where([aria-current="page"]) {
+    --ab-private-pagination-glass: var(--ab-private-if-clear)
+      color-mix(in oklab, var(--ab-pagination-color, var(--ab-color-primary)) var(--ab-private-clear-tint), transparent);
+    --ab-pagination-current-ink-shadow: var(--ab-private-clear-halo);
+
+    background-color: var(--ab-pagination-current-fill, var(--ab-private-pagination-glass, revert-layer));
+  }
+}

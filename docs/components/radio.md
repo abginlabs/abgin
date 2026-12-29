@@ -86,7 +86,8 @@ The check mark is symmetric. The browser handles which arrow key advances the se
 
 ## Standard and glass
 
-Like a [checkbox](checkbox.md), a radio button uses CSS glass material in every quality.
+Like a [checkbox](checkbox.md), a radio button uses CSS glass material in every quality. In pure glass
+(`data-material="clear"`) both blur what is behind them, and an empty one is a bright pill of glass.
 
 ## Unsupported
 

@@ -1,0 +1,17 @@
+/* Pure glass (D-132): a part of NAME (CLASS) that is solid in the other materials, such as the box of a code block or
+   the face of a countdown, is a pane of clear glass with the sheen at its rim, and what lies in it has no glass of its
+   own. Inside another glass surface it has none either. In any other material every value is the component's own. */
+.CLASS {
+  --ab-private-part-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+  --ab-private-part-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+  --ab-private-part-filter: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+  background-color: var(--ab-private-part-pane, revert-layer);
+  box-shadow: var(--ab-private-part-rim, revert-layer);
+  backdrop-filter: var(--ab-private-part-filter, revert-layer);
+  text-shadow: var(--ab-private-clear-halo, revert-layer);
+}
+.CLASS:where([data-material="clear"], [data-material="clear"] *) > * {
+  --ab-private-in-glass: var(--ab-private-parent-glass);
+}

@@ -1,0 +1,14 @@
+/* File field, glass: in pure glass the field is a pane of clear glass like a text field, its button a pill in it, and
+   the drop zone a pane with its dashed edge. */
+
+@layer abgin.design {
+  /* @include field-clear */
+  /* @include clear-key {.file-input::file-selector-button} */
+  /* @include clear-part file-input-zone */
+  /* Over a photo the words of the zone are in the full text color: its shade keeps them well above 4.5:1. */
+  .file-input-zone {
+    --ab-private-file-input-zone-ink: var(--ab-private-if-clear) var(--ab-color-base-content);
+
+    color: var(--ab-private-file-input-zone-ink, revert-layer);
+  }
+}

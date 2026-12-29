@@ -3,17 +3,4 @@
 
 @layer abgin.design {
   /* @include bare-region */
-  .calendar:where(:not([popover])) {
-    --ab-calendar-fill: var(--ab-private-if-clear)
-      var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-pane)));
-    --ab-calendar-depth: var(--ab-private-if-clear)
-      var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim)));
-    --ab-private-calendar-filter: var(--ab-private-if-clear)
-      var(
-        --ab-private-in-glass,
-        var(--ab-private-on-panel, var(--ab-private-clear-filter) var(--ab-private-refraction,))
-      );
-
-    backdrop-filter: var(--ab-private-calendar-filter, revert-layer);
-  }
 }

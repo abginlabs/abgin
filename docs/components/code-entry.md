@@ -123,8 +123,11 @@ page's direction puts them.
 
 ## Standard and glass
 
-Code entry looks the same in both appearances, like the other text fields. Its boxes are solid, so the characters
-stay sharp on glass too.
+Code entry looks the same in Standard and in regular Glass, like the other text fields. Its boxes are solid, so the
+characters stay sharp on glass too.
+
+In pure glass (`data-material="clear"`) the boxes are milky glass with a fine edge. They are drawn as copies of one
+shadow, so they have no blur; the shade behind the characters keeps them easy to read. Import `@abgin/styles/glass/code-entry.css` for it.
 
 ## Disabled
 

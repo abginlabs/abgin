@@ -167,6 +167,40 @@ test.describe("pure glass: the letters keep 4.5:1", () => {
     expect(failures(results)).toEqual([]);
   });
 
+  test("parts that are glass of their own: keys, code, numbers, pages, steps, tiles, trees, and menus", async ({
+    page,
+  }) => {
+    const optional = ["kbd", "code", "countdown", "file-input", "stat", "steps", "tile", "tree"];
+    const items = (stage: string): string =>
+      `<p><kbd class="kbd" data-letters="${stage} kbd">Ctrl</kbd> <code class="code-inline" data-letters="${stage} code">pnpm dev</code></p>
+      <figure class="code-block" style="margin: 0"><figcaption class="code-caption" data-letters="${stage} code caption">Shell</figcaption><pre data-letters="${stage} code block">pnpm add abgin</pre></figure>
+      <span class="countdown"><span class="countdown-value" data-letters="${stage} countdown">05</span></span>
+      <div class="file-input-zone" data-letters="${stage} drop zone">Drop files here</div>
+      <div class="stat"><div class="stat-title" data-letters="${stage} stat title">Revenue</div><div class="stat-value" data-letters="${stage} stat value">$10</div></div>
+      <nav class="pagination" aria-label="Pages"><ul><li><a href="#x" aria-current="page" data-letters="${stage} page current">1</a></li><li><a href="#x" data-letters="${stage} page">2</a></li></ul></nav>
+      <ol class="steps"><li data-letters="${stage} step done">Cart</li><li aria-current="step" data-letters="${stage} step now">Pay</li><li data-letters="${stage} step next">Done</li></ol>
+      <a class="tile" href="#x" data-letters="${stage} tile">Music</a>
+      <ul class="tree" role="tree" aria-label="Files"><li role="treeitem" aria-selected="false"><span class="tree-item" data-letters="${stage} tree">main.ts</span></li></ul>
+      <ul class="menu"><li><a class="menu-item" href="#x" data-letters="${stage} menu">Settings</a></li></ul>`;
+    await open(
+      page,
+      [
+        CSS.all,
+        ...optional.flatMap((name) => [
+          `/packages/css/dist/components/${name}.css`,
+          `/packages/styles/dist/glass/${name}.css`,
+        ]),
+      ],
+      stages(items),
+    );
+    const results = await letters(page);
+    expect(
+      results.filter((r) => r.samples <= 20).map((r) => r.id),
+      "not drawn",
+    ).toEqual([]);
+    expect(failures(results)).toEqual([]);
+  });
+
   test("the theme files: a neutral button in every theme", async ({ page }) => {
     test.setTimeout(120_000);
     const files = (

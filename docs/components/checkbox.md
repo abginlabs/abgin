@@ -89,7 +89,8 @@ The mark does not mirror. The label follows the inline axis.
 
 ## Standard and glass
 
-The glass appearance uses a CSS fill in every quality. A checkbox does not use a backdrop filter or a rendered layer.
+The glass appearance uses a CSS fill in every quality. A checkbox does not use a backdrop filter or a rendered layer,
+except in pure glass (`data-material="clear"`), where it blurs what is behind it and an empty one is a bright pill.
 The built-in material targets 4.5:1 for the mark and 3:1 for the border.
 
 ## Unsupported

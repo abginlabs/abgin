@@ -112,3 +112,6 @@ the label are centred, so a tile itself looks the same both ways.
 
 A tile has no glass material of its own: in glass appearance it keeps the container colors of the appearance, as in
 Standard, so its picture and label stay easy to read. Design languages give it their own look.
+
+In pure glass (`data-material="clear"`) a tile is clear glass, and a tile with a color is glass tinted with it. Hover and
+choice keep their wash and ring. Import `@abgin/styles/glass/tile.css` for it.

@@ -1,0 +1,12 @@
+/* Code, glass: in pure glass inline code is a pill of clear glass and a code block a pane of it, its title bar a band of
+   the same glass, a little brighter. */
+
+@layer abgin.design {
+  /* @include clear-key code-inline */
+  /* @include clear-part code-block */
+  .code-caption {
+    --ab-private-code-band: var(--ab-private-if-clear) oklch(100% 0 0 / 0.08);
+
+    background-color: var(--ab-private-code-band, revert-layer);
+  }
+}

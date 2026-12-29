@@ -67,3 +67,5 @@ provide wrapping points in narrow layouts.
 
 The key face uses the nearest theme in either appearance. Forced colors retain a visible border.
 The native text stays readable without CSS.
+
+In pure glass (`data-material="clear"`) a key is a cap of clear glass with a light edge. Import `@abgin/styles/glass/kbd.css` for it.

@@ -110,6 +110,8 @@ Right to left, the first figure is on the right and the lines sit on the other s
 
 Figures sit on an opaque surface in both appearances, like a [card](card.md). They are content, not glass.
 
+In pure glass (`data-material="clear"`) a group of stats is a pane of clear glass, as a card is there. Import `@abgin/styles/glass/stat.css` for it.
+
 ## Disabled
 
 A statistic has no disabled look. It shows figures and has nothing to press.

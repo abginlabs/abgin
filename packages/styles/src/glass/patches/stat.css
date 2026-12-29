@@ -1,0 +1,5 @@
+/* Stat, glass: in pure glass a group of numbers is a pane of clear glass. */
+
+@layer abgin.design {
+  /* @include clear-part stat */
+}

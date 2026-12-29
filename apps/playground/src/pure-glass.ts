@@ -4,7 +4,7 @@
 //
 // The address holds the choices: ?photo=flowers|lake|city|night|white&theme=light|dark&mark=on. Bars, shells and phone
 // screens lay out a whole page, so each is shown in a frame: this same page with ?frame=<component>. ?set=eight shows
-// the eight components that got pure glass first, ?set=next the eight after them, ?set=third the group after that.
+// the eight components that got pure glass first, ?set=next the eight after them, ?set=third and ?set=fourth the groups after that.
 // ?tint=auto tints all the glass with the main color of the photo (data-glass-tint), ?tint=primary with a theme color.
 // The glass engine runs, so where the browser can, glass bends what is behind it; ?engine=off shows the CSS material
 // alone, to compare.
@@ -67,7 +67,7 @@ const state = {
   engine: query.get("engine") !== "off",
   /** The glass material of the components (the bar keeps regular): clear is the pure glass mode. */
   material: pick(["regular", "clear"], query.get("material"), "regular"),
-  set: pick(["all", "eight", "next", "third"], query.get("set"), "all"),
+  set: pick(["all", "eight", "next", "third", "fourth"], query.get("set"), "all"),
   /** data-glass-tint on the page: a theme color by name, or auto, the main color of the photo. */
   tint: query.get("tint"),
 };
@@ -78,6 +78,23 @@ const SETS = {
   eight: new Set(["toggle", "range", "button", "search", "segmented", "dropdown", "tabbar", "card"]),
   next: new Set(["input", "select", "chip", "badge", "progress", "list", "accordion", "sheet"]),
   third: new Set(["tabs", "alert", "toast", "tooltip", "modal", "table", "calendar", "avatar", "card", "button"]),
+  fourth: new Set([
+    "menu",
+    "tree",
+    "radio",
+    "pagination",
+    "stat",
+    "tile",
+    "kbd",
+    "code",
+    "code-entry",
+    "countdown",
+    "meter",
+    "steps",
+    "file-input",
+    "color-field",
+    "status-motion",
+  ]),
 };
 /** The components, once each: a kind of a component (such as combobox-tags) is left out. */
 const shown = components.filter((c) => !c.of && (state.set === "all" || SETS[state.set].has(c.name)));
@@ -145,7 +162,9 @@ function inspect(box: Element, win: Window): Verdict {
       glass += area;
       continue;
     }
-    const painted = alphaOf(style.backgroundColor) >= 0.85 || /gradient/.test(style.backgroundImage);
+    // A gradient drawn zero pixels high (the unused underline of a code entry) paints nothing.
+    const drawn = !/(^|[\s,])0px\b/.test(style.backgroundSize);
+    const painted = alphaOf(style.backgroundColor) >= 0.85 || (/gradient/.test(style.backgroundImage) && drawn);
     if (painted && area >= 64) {
       element.dataset["pg"] = "solid";
       solid += area;

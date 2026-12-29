@@ -1,0 +1,5 @@
+/* Countdown, glass: in pure glass each number sits on a pane of clear glass. */
+
+@layer abgin.design {
+  /* @include clear-part countdown-value */
+}

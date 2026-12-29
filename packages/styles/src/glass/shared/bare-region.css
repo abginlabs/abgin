@@ -14,10 +14,23 @@
       --ab-private-in-glass,
       var(
         --ab-private-on-panel,
-        color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+        var(
+          --ab-private-clear-pane,
+          color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+        )
       )
     )
   );
+}
+/* In pure glass (D-132) the region is a pane of clear glass, with the sheen at its rim. */
+.CLASS:where(:not([popover])) {
+  --ab-private-region-rim: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim)));
+  --ab-private-region-filter: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-filter) var(--ab-private-refraction,)));
+
+  box-shadow: var(--ab-private-region-rim, revert-layer);
+  backdrop-filter: var(--ab-private-region-filter, revert-layer);
 }
 .CLASS > :where(*) {
   --ab-private-on-panel:;

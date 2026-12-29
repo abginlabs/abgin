@@ -1,5 +1,7 @@
-/* Radio, glass `lite` material: a fill without a filter, so lists and tables of them stay cheap. */
+/* Radio, glass `lite` material: a fill without a filter, so lists and tables of them stay cheap. In
+   pure glass it is clear glass, with the blur. */
 
 @layer abgin.design {
   /* @include check-glass */
+  /* @include check-clear */
 }

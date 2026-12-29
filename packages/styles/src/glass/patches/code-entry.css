@@ -1,0 +1,23 @@
+/* Code entry, glass: in pure glass every box is a pane of milky glass with a fine edge. The boxes are drawn as
+   copies of one shadow, so they take no blur of their own; the shade behind the characters keeps them legible. */
+
+@layer abgin.design {
+  .code-entry {
+    /* The edge lies under the whole box, so in light the box is milkier than a field: the edge is seen at the rim only. */
+    --ab-private-code-entry-clear-fill: var(--ab-private-if-clear)
+      light-dark(oklch(99% 0.003 255 / 0.82), var(--ab-private-clear-pane));
+    --ab-code-entry-bg: var(--ab-private-code-entry-clear-fill, var(--ab-field-cell, var(--ab-color-base-100)));
+    --ab-private-code-entry-clear-edge: var(--ab-private-if-clear)
+      light-dark(oklch(45% 0.01 255 / 0.4), oklch(100% 0 0 / 0.3));
+    --ab-code-entry-border: var(
+      --ab-code-entry-text,
+      var(
+        --ab-private-code-entry-clear-edge,
+        var(--ab-field-cell-edge, var(--ab-surface-well-cell-edge, var(--ab-color-border-strong)))
+      )
+    );
+  }
+  .code-entry > input {
+    text-shadow: var(--ab-private-clear-halo, revert-layer);
+  }
+}

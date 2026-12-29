@@ -137,7 +137,8 @@ and the lines run on the right. Left opens a folder and Right closes it.
 ## Standard and glass
 
 A tree is content, and in Glass it sits on the glass of the sidebar around it. On the page itself it gets the fill of a
-region there, so its rows can be read over artwork: also import `@abgin/styles/glass/tree.css`.
+region there, so its rows can be read over artwork: also import `@abgin/styles/glass/tree.css`. In pure glass
+(`data-material="clear"`) that region is a pane of clear glass.
 
 ## Disabled
 

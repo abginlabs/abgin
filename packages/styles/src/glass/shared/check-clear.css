@@ -1,0 +1,10 @@
+/* Pure glass (D-132) for a checkbox or a radio (NAME): the box is clear glass, a bright pill that blurs what is behind
+   it, and the checked color is seen through the same blur. In any other material every value is the component's own. */
+.NAME {
+  --ab-private-NAME-clear: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-filter));
+
+  backdrop-filter: var(--ab-private-NAME-clear, revert-layer);
+}
+.NAME:where(:not(:checked, :indeterminate:not([type="radio"]))) {
+  --ab-NAME-bg: var(--ab-private-in-glass, var(--ab-private-clear-pill, var(--ab-material-text-fill)));
+}

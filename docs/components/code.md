@@ -98,5 +98,8 @@ use `dir="auto"`.
 
 ## Standard and glass
 
-Code uses opaque theme colors in both appearances and leaves Glass to the surrounding layout. Line markers remain
-visible in forced colors. Printed lines wrap to fit the page.
+Code uses opaque theme colors in Standard and in regular Glass, and leaves Glass to the surrounding layout. Line
+markers remain visible in forced colors. Printed lines wrap to fit the page.
+
+In pure glass (`data-material="clear"`) inline code is a small pill of clear glass, and a code block a pane of it with a
+brighter band for its title. The shade behind the letters keeps them easy to read on a photo. Import `@abgin/styles/glass/code.css` for it.

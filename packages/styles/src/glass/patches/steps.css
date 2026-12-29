@@ -1,0 +1,31 @@
+/* Steps, glass: in pure glass the circle of a step to come is a pill of clear glass, the circles of the steps done are
+   glass tinted with the color, the check cut out of it, and the current step keeps its full color and its ring. */
+
+@layer abgin.design {
+  /* @include clear-key {.steps > li::before} */
+  .steps > li:where(:not([aria-current="step"], :has(~ li[aria-current="step"])))::before {
+    --ab-steps-step-before-edge: var(--ab-private-if-clear)
+      light-dark(var(--ab-color-border-strong), oklch(100% 0 0 / 0.3));
+  }
+  .steps > li:where(:has(~ li[aria-current="step"]))::before {
+    --ab-private-steps-done: var(--ab-private-if-clear)
+      color-mix(in oklab, var(--ab-steps-color) var(--ab-private-clear-tint), transparent);
+
+    background-color: var(--ab-private-steps-done, revert-layer);
+  }
+  .steps > li:where([aria-current="step"])::before {
+    --ab-private-steps-now: var(--ab-private-if-clear) var(--ab-steps-color);
+    --ab-private-steps-ring:
+      var(--ab-private-if-clear) inset 0 1px 0 oklch(100% 0 0 / 0.4),
+      0 0 0 calc(var(--ab-steps-line) * 2) color-mix(in oklab, var(--ab-steps-color) 30%, transparent);
+
+    background-color: var(--ab-private-steps-now, revert-layer);
+    box-shadow: var(--ab-steps-step-before-depth, var(--ab-private-steps-ring, revert-layer));
+  }
+  /* A done step needs no disc of the page behind its check: the glass shows the photo through it. */
+  .steps > li:where(:has(~ li[aria-current="step"])) {
+    --ab-private-steps-under: var(--ab-private-if-clear) none;
+
+    background: var(--ab-private-steps-under, revert-layer);
+  }
+}

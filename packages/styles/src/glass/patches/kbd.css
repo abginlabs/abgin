@@ -1,0 +1,8 @@
+/* Keyboard key, glass: in pure glass a key is a cap of clear glass with a light edge. */
+
+@layer abgin.design {
+  /* @include clear-key kbd */
+  .kbd {
+    --ab-kbd-edge: var(--ab-private-if-clear) light-dark(oklch(100% 0 0 / 0.6), oklch(100% 0 0 / 0.22));
+  }
+}

@@ -93,3 +93,6 @@ Order follows the direction. Icons for previous and next need `mirror-rtl`.
 ## Standard and glass
 
 Pagination uses the same styles and markup in both appearances.
+
+In pure glass (`data-material="clear"`) every page is a pill of clear glass, and the current page is glass tinted with
+its color, as an on chip is.
