@@ -139,7 +139,7 @@
     text-transform: uppercase;
   }
 
-  /* A day: a circle, filled softly in the color when you choose it, and solid when the day you choose is today. */
+  /* A day: a circle, filled with the color when you choose it. */
   .calendar-day {
     --ab-private-calendar-press: 0%;
 

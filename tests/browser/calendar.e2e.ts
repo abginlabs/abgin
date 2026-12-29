@@ -98,13 +98,13 @@ test.describe("with @abgin/ui/calendar", () => {
     await expect(arrows(page).first()).toHaveAttribute("aria-disabled", "true");
     await expect(arrows(page).first()).toHaveAttribute("aria-label", "last month");
     await expect(arrows(page).last()).toHaveAttribute("aria-label", "next month");
-    // The chosen day is a soft circle in the color; today, when chosen, is a solid one.
+    // The chosen day is a solid circle in the color, today as any other.
     const fill = (date: string): Promise<string> =>
       day(page, date).evaluate((button) => getComputedStyle(button).backgroundColor);
-    const soft = await fill("2026-12-18");
-    expect(soft).not.toBe("rgba(0, 0, 0, 0)");
+    const chosen = await fill("2026-12-18");
+    expect(chosen).not.toBe("rgba(0, 0, 0, 0)");
     await day(page, "2026-12-14").click();
-    expect(await fill("2026-12-14")).not.toBe(soft);
+    await expect(day(page, "2026-12-14")).toHaveCSS("background-color", chosen);
     await expect(day(page, "2026-12-18")).toHaveCSS("background-color", await fill("2026-12-10"));
     expect(errors).toEqual([]);
   });
