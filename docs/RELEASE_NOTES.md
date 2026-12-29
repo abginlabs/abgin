@@ -1,5 +1,42 @@
 # Abgin release notes
 
+## 0.8.0
+
+Abgin 0.8.0 turns every component into real glass, and brings app icons, an icon grid, a window bar and five more tastes.
+Like every component, the new ones work in all six styles, light and dark, and from right to left.
+
+### What's new in 0.8.0
+
+- **Real glass.** With `data-material="clear"`, components become glass on a photo: cards, tables, chat bubbles, the
+  dock and many more. A soft shade behind the letters keeps every word easy to read, and `data-glass-tint` gives all the
+  glass in a part one tint.
+- **App icons.** `app-icon` draws apps, folders and files in the shapes of iPhone, Android and Windows. A folder tips
+  open and fans out its papers, and a sign shows a count, an update or a lock.
+- **An icon grid.** `icon-grid` lays them out as a home screen, a desktop or a list of every app, and
+  `@abgin/ui/icon-grid` lets people move them by mouse, finger or keyboard.
+- **A window bar.** `window-bar` gives a window or a dialog its title and the buttons to minimize, maximize and close,
+  as on a Mac or on Windows.
+- **Five more tastes.** Valentine's Day, Midsummer, Halloween, Yalda and Orange.
+- **For a talk with an AI.** `composer` is the field at the foot of a chat, and `chat-answer` an answer without a bubble.
+- **More main colors.** `primaries` in a theme file, and `data-primary` on a card or a section.
+- **Less CSS with Tailwind.** With several styles the CSS is about a quarter smaller.
+
+The full list is in the [changelog](../CHANGELOG.md#080---2026-12-29).
+
+### Upgrading to 0.8.0
+
+Update every `@abgin` package to 0.8.0 together. Windows of Move have the new window bar, so rename these in your HTML
+and load `@abgin/css/components/window-bar.css`:
+
+| Before | Now |
+|---|---|
+| `move-window-bar` | `window-bar` |
+| `move-window-title` | `window-bar-title` |
+| `data-move-window-buttons="start"` | `data-window-bar="dots"` |
+
+The bar draws its own signs, so the `data-move-icon-…` attributes and the code that drew the icons can go. Colored
+buttons in Glass are stronger: `--ab-material-color-opacity` starts at 0.9 instead of 0.75.
+
 ## 0.7.0
 
 Abgin 0.7.0 brings ten new components and a better select. Each one works in all six styles, light and dark, with a mouse,

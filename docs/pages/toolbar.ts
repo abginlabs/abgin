@@ -6,7 +6,7 @@ const icon = (name: string, drawing: string) =>
   `<button class="btn btn-ghost btn-square" aria-label="${name}">{{${drawing}}}</button>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Toolbar",
   lead: "Buttons that work on the same thing, in one bar.",
   tile: {

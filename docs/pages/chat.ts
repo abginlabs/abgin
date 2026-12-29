@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Chat",
   lead: "A talk between people, in bubbles.",
   tile: {

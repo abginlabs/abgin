@@ -19,7 +19,7 @@ const photos = (...names: string[]) =>
   names.map((name) => `  <img src="/${name}.jpg" alt="" style="inline-size: 100%" />`).join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Navbar",
   lead: "The bar at the top of a site: its name, the main links, and one action.",
   tile: {

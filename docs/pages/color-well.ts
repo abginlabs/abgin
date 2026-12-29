@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Color well",
   lead: "A round button that shows a color and opens the color window of the device.",
   tile: {

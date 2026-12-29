@@ -33,7 +33,7 @@ const phone = (names: string) => `<div class="mockup mockup-phone ${names}" styl
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Mockup",
   lead: "A phone, a tablet, a laptop, a window or a browser around anything you want to show.",
   tile: {

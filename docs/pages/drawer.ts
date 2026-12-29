@@ -20,7 +20,7 @@ const choice = (text: string, checked = "") =>
     </label>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Drawer",
   lead: "A panel that slides in from an edge of the screen.",
   tile: {

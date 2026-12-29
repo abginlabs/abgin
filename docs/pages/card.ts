@@ -8,7 +8,7 @@ const small = (names: string, title: string, text: string) => `<article class="c
 </article>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Card",
   lead: "Keeps what belongs together in one box: a picture, a title, a text and what to do next.",
   tile: {

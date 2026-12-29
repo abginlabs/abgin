@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.0] - 2026-12-29
+
+Real glass in every component, app icons, an icon grid, a window bar and five more tastes.
+Coming from 0.7.0, update the versions and give windows of Move the new window bar: `move-window-bar` is `window-bar`.
 
 ### Added
 

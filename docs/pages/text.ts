@@ -15,7 +15,7 @@ const styles = [
 ] as const;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Typography",
   route: "/docs/styling/text/",
   source: "docs/TYPE.md",

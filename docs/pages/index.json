@@ -17,9 +17,9 @@
       "first": "0.4.0"
     },
     "app-icon": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "926284b69cc068e9",
-      "first": "next"
+      "first": "0.8.0"
     },
     "appbar": {
       "since": "0.7.0",
@@ -52,7 +52,7 @@
       "first": "0.4.0"
     },
     "button": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "3bf09c5c24a55084",
       "first": "0.4.0"
     },
@@ -62,7 +62,7 @@
       "first": "0.4.0"
     },
     "card": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "4922c406b36675fd",
       "first": "0.4.0"
     },
@@ -77,7 +77,7 @@
       "first": "0.5.0"
     },
     "chat": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "7d87312774a2bed8",
       "first": "0.4.0"
     },
@@ -107,7 +107,7 @@
       "first": "0.4.0"
     },
     "color-well": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "2f13c5340788f63e",
       "first": "0.4.0"
     },
@@ -132,9 +132,9 @@
       "first": "0.7.0"
     },
     "composer": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "90fff48240a1bad2",
-      "first": "next"
+      "first": "0.8.0"
     },
     "context-menu": {
       "since": "0.7.0",
@@ -177,12 +177,12 @@
       "first": "0.4.0"
     },
     "dock": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "cd387d9b356cc1b0",
       "first": "0.7.0"
     },
     "drawer": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "570fffc56f30fd87",
       "first": "0.4.0"
     },
@@ -242,12 +242,12 @@
       "first": "0.4.0"
     },
     "icon-grid": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "0ca79f163681c344",
-      "first": "next"
+      "first": "0.8.0"
     },
     "icons": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "c5da252a38c14f4e",
       "first": "0.4.0"
     },
@@ -262,7 +262,7 @@
       "first": "0.4.0"
     },
     "input-group": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "6e0462624c92614f",
       "first": "0.4.0"
     },
@@ -287,7 +287,7 @@
       "first": "0.4.0"
     },
     "knob": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "b94b66482039598f",
       "first": "0.4.0"
     },
@@ -297,7 +297,7 @@
       "first": "0.4.0"
     },
     "list": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "2ebb1c6d0a1df454",
       "first": "0.4.0"
     },
@@ -317,17 +317,17 @@
       "first": "0.4.0"
     },
     "meter": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "ec504a5627f6ae6c",
       "first": "0.4.0"
     },
     "mockup": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "4f2adcdc3c8416ac",
       "first": "0.7.0"
     },
     "modal": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "95f779c426b79d75",
       "first": "0.4.0"
     },
@@ -367,12 +367,12 @@
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "2179daed975a6089",
       "first": "0.5.0"
     },
     "navbar": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "abb601ad24d519e2",
       "first": "0.4.0"
     },
@@ -417,7 +417,7 @@
       "first": "0.4.0"
     },
     "range": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "3b96b2c9b96b8852",
       "first": "0.4.0"
     },
@@ -527,7 +527,7 @@
       "first": "0.4.0"
     },
     "sheet": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "f7bcacd32bd2b733",
       "first": "0.4.0"
     },
@@ -537,7 +537,7 @@
       "first": "0.4.0"
     },
     "sidebar": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "dec42d382ba5b90f",
       "first": "0.4.0"
     },
@@ -602,7 +602,7 @@
       "first": "0.4.0"
     },
     "swap": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "ff90385170443eed",
       "first": "0.4.0"
     },
@@ -627,12 +627,12 @@
       "first": "0.4.0"
     },
     "tailwind": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "d45d3c93aba4df3e",
       "first": "0.4.0"
     },
     "taste": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "eddb2dcae9da492e",
       "first": "0.6.0"
     },
@@ -642,7 +642,7 @@
       "first": "0.4.0"
     },
     "text": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "c81f2a6d651f8fbb",
       "first": "0.4.0"
     },
@@ -652,7 +652,7 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "9b220fe565319d6d",
       "first": "0.4.0"
     },
@@ -682,7 +682,7 @@
       "first": "0.4.0"
     },
     "toolbar": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "19ef1017daefc6f5",
       "first": "0.4.0"
     },
@@ -837,9 +837,9 @@
       "first": "0.5.0"
     },
     "widget-stack": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "3d76618dacf4a2ac",
-      "first": "next"
+      "first": "0.8.0"
     },
     "widget-story": {
       "since": "0.5.0",
@@ -857,9 +857,9 @@
       "first": "0.5.0"
     },
     "widget-tiny": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "a11ea1f7acfbdc41",
-      "first": "next"
+      "first": "0.8.0"
     },
     "widget-tracker": {
       "since": "0.5.0",
@@ -882,14 +882,14 @@
       "first": "0.5.0"
     },
     "widgets": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "17ef0c3af2650c72",
       "first": "0.5.0"
     },
     "window-bar": {
-      "since": "next",
+      "since": "0.8.0",
       "hash": "0e2961a9a9ca67c1",
-      "first": "next"
+      "first": "0.8.0"
     },
     "write-a-style": {
       "since": "0.4.0",

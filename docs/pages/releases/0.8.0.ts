@@ -1,8 +1,8 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
-  lead: "New tastes for your whole app.",
+  date: "2026-12-29",
+  lead: "Real glass in every component, app icons, an icon grid, a window bar and five more tastes.",
   improved: [
     ["card", "`card-stretch` on the link in the title makes the whole card a link."],
     ["navbar", "`navbar-fixed` lies over a picture, and a link to a heading stops below the bar."],
@@ -63,7 +63,6 @@ export const release: Release = {
     ["meter", "In pure glass the track is a groove of clear glass."],
     ["menu", "In pure glass a menu on the page lies on clear glass, as a tree does."],
     ["radio", "In pure glass a radio, like a checkbox, blurs what is behind it."],
-    ["app-icon", "In pure glass, and in its clear look, an app icon is clear glass."],
     ["chat", "In pure glass the bubbles are clear glass, your own tinted with the main color."],
     ["data-table", "In pure glass a data table is clear glass, and its bar blurs the rows under it."],
     ["screen", "In pure glass the page of a screen is a pane of clear glass."],
@@ -72,7 +71,6 @@ export const release: Release = {
     ["status", "In pure glass a status dot is a small bead of glass in its color."],
     ["icon", "In pure glass an icon gets the soft shade of the words, so it stays clear on a photo."],
     ["styles", "`data-glass-tint` gives all the glass in a part one tint, also from its photo."],
-    ["button", "A plain Glass button can be seen on a white page."],
   ],
   fixed: [
     ["tailwind", "With several styles the CSS is about a quarter smaller."],

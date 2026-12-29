@@ -55,7 +55,7 @@ const day = (size: "s" | "m") => [
 ];
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Stacks",
   route: "/docs/widgets/stack/",
   source: "docs/widgets/stack.md",

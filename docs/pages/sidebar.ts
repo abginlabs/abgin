@@ -13,7 +13,7 @@ ${item("folder", "Projects")}
 const count = (number: number) => ` <span class="badge badge-sm [[sidebar-badge]]">${number}</span>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Sidebar",
   lead: "The main links of an app, at its side.",
   tile: {

@@ -4,7 +4,7 @@ const sky = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{
 const skyAndScreen = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{moon}}{{computer}}</span>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Swap",
   lead: "One button that turns into another when you press it, like play and pause.",
   tile: {

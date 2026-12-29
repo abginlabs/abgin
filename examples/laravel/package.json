@@ -7,10 +7,10 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@abgin/core": "0.7.0",
-    "@abgin/css": "0.7.0",
-    "@abgin/styles": "0.7.0",
-    "@abgin/ui": "0.7.0"
+    "@abgin/core": "0.8.0",
+    "@abgin/css": "0.8.0",
+    "@abgin/styles": "0.8.0",
+    "@abgin/ui": "0.8.0"
   },
   "devDependencies": {
     "laravel-vite-plugin": "3.2.1",

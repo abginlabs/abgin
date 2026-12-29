@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.0",
   title: "Range",
   lead: "A handle to drag along a track, for a rough amount.",
   tile: {
