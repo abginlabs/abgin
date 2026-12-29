@@ -12,7 +12,7 @@ const colors = [
 ];
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Button",
   lead: "Starts an action, like sending an invoice or saving a change.",
   tile: {
@@ -64,7 +64,9 @@ export const page: Page = {
     {
       title: "Disabled and pressed",
       code: `<button class="btn btn-primary" [[disabled]]>Publish</button>
-<button class="btn" [[aria-pressed="true"]]>Bold</button>`,
+<button class="btn" [[aria-pressed="true"]]>Bold</button>
+<button class="btn btn-circle" [[aria-pressed="false"]] aria-label="Like">{{like}}</button>
+<button class="btn btn-circle" [[aria-pressed="true"]] aria-label="Like">{{like}}</button>`,
     },
     {
       title: "Loading",
