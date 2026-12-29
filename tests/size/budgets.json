@@ -951,6 +951,41 @@
       "budget": 250,
       "accepted": 217
     },
+    "css-glass-accordion": {
+      "what": "Glass rules of one component: accordion (increment)",
+      "budget": 150,
+      "accepted": 63
+    },
+    "css-glass-badge": {
+      "what": "Glass rules of one component: badge (increment)",
+      "budget": 150,
+      "accepted": 77
+    },
+    "css-glass-chip": {
+      "what": "Glass rules of one component: chip (increment)",
+      "budget": 200,
+      "accepted": 118
+    },
+    "css-glass-input": {
+      "what": "Glass rules of one component: input (increment)",
+      "budget": 150,
+      "accepted": 72
+    },
+    "css-glass-list": {
+      "what": "Glass rules of one component: list (increment)",
+      "budget": 150,
+      "accepted": 91
+    },
+    "css-glass-progress": {
+      "what": "Glass rules of one component: progress (increment)",
+      "budget": 150,
+      "accepted": 87
+    },
+    "css-glass-textarea": {
+      "what": "Glass rules of one component: textarea (increment)",
+      "budget": 150,
+      "accepted": 91
+    },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 30450,

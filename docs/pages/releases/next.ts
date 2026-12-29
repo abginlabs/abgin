@@ -31,6 +31,8 @@ export const release: Release = {
     ["stepper", "Its frame in Glass can be seen on a white page."],
     ["list", "In Glass a list takes the warmth of the page."],
     ["widgets", "A link in the title opens the whole widget, also over a chart or a picture."],
+    ["tabbar", "In pure glass the search button melts out of the bar, and the pill under the current item is clear."],
+    ["sheet", "In pure glass a sheet keeps a frost under its words, so running text stays easy to read."],
   ],
   fixed: [
     ["tailwind", "Abgin's font stays on the page, also after Tailwind's reset."],
