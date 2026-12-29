@@ -4,10 +4,26 @@
   "category": "data",
   "native": "<ol> of messages, a <li> for each run of messages from one person, with a <time> in each",
   "optional": true,
-  "parts": ["group", "mine", "avatar", "stack", "meta", "name", "time", "bubble", "typing", "answer", "now", "steps"],
+  "parts": [
+    "group",
+    "mine",
+    "avatar",
+    "stack",
+    "meta",
+    "name",
+    "time",
+    "bubble",
+    "typing",
+    "answer",
+    "now",
+    "steps",
+    "day",
+    "quote",
+    "reactions"
+  ],
   "modifiers": {},
   "exceptions": {
-    "color": "Your own messages take the main color, the others the color of the surface, so it is always clear who said what.",
+    "color": "Your own messages take the main color, the others the color of the surface or of the person (data-person), so it is always clear who said what.",
     "size": "A message is as big as its words, in the text size of the page."
   },
   "surfaces": []

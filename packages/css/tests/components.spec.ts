@@ -61,6 +61,7 @@ const OPTIONAL = [
   "app-icon",
   "appbar",
   "avatar",
+  "beads",
   "button-extra",
   "calendar",
   "carousel",
@@ -132,6 +133,7 @@ const OPTIONAL = [
   "to-top",
   "tour",
   "tree",
+  "voice",
   "window-bar",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
@@ -480,6 +482,7 @@ describe("the component registry (D-88)", () => {
       ["to-top", ["button"]],
       ["toast", ["button"]],
       ["tour", ["button"]],
+      ["voice", ["button", "status"]],
       ["window-bar", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);

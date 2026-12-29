@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 56 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 77 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -96,6 +96,7 @@ is `@abgin/css/components.json`.
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
 | [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons, which are [buttons](button.md) |
 | [Chart](chart.md) | `chart` | `@abgin/css/components/chart.css`, and `@abgin/ui/chart`, which draws the numbers; with `@abgin/ui/tooltip` they show under the mouse |
+| [Beads](beads.md) | `beads` | `@abgin/css/components/beads.css`, and `@abgin/ui/beads`, which lets them swing and be pulled |
 | [Chat](chat.md) | `chat` | `@abgin/css/components/chat.css`, with [avatars](avatar.md) for the pictures |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css`, and `@abgin/ui/chip-filter` for a row of filters |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
@@ -131,6 +132,7 @@ is `@abgin/css/components.json`.
 | [Mega menu](navbar-mega.md) | `navbar-mega` | `@abgin/css/components/navbar-mega.css`, in a [navbar](navbar.md) |
 | [File tabs](file-tabs.md) | `file-tabs`, with `tabs` | `@abgin/css/components/file-tabs.css`, `@abgin/css/components/sortable.css`, and `@abgin/ui/file-tabs` |
 | [Menu bar](menubar.md) | `menubar`, with `button`, `dropdown` and `menu` | `@abgin/css/components/menubar.css`, `@abgin/ui/dropdown` for the menus, and `@abgin/ui/menubar` for the way from one to the next |
+| [Voice message](voice.md) | `voice`, `voice-recorder` | `@abgin/css/components/voice.css` with [buttons](button.md), `@abgin/ui/voice` to play, and `@abgin/ui/voice-recorder` to record |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |
 | [Mockup](mockup.md) | `mockup` | `@abgin/css/components/mockup.css`, `@abgin/styles/glass/mockup.css` for a frame of glass |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |

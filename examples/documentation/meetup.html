@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="@abgin/css/themes/sadaf.css" />
     <link rel="stylesheet" href="@abgin/css/themes/nilufar.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/beads.css" />
     <link rel="stylesheet" href="@abgin/css/components/chat.css" />
+    <link rel="stylesheet" href="@abgin/css/components/voice.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
     <link rel="stylesheet" href="@abgin/css/components/compare.css" />
     <link rel="stylesheet" href="@abgin/css/components/composer.css" />
@@ -19,6 +21,7 @@
     <link rel="stylesheet" href="@abgin/css/components/gallery.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
+    <link rel="stylesheet" href="@abgin/css/components/input-group.css" />
     <link rel="stylesheet" href="@abgin/css/components/look-switch.css" />
     <link rel="stylesheet" href="@abgin/css/components/masonry.css" />
     <link rel="stylesheet" href="@abgin/css/components/navbar-mega.css" />
@@ -191,6 +194,15 @@
 
       <section id="people" aria-labelledby="people-title">
         <h2 id="people-title">Speakers</h2>
+        <ul class="beads beads-garland" id="garland" aria-hidden="true">
+          <li><span class="beads-seed"></span></li>
+          <li><span class="beads-seed meetup-second"></span></li>
+          <li><span class="beads-seed"></span></li>
+          <li><span class="beads-seed meetup-third"></span></li>
+          <li><span class="beads-seed"></span></li>
+          <li><span class="beads-seed meetup-second"></span></li>
+          <li><span class="beads-seed"></span></li>
+        </ul>
         <ul class="meetup-people">
           <li>
             <span class="indicator indicator-circle indicator-bottom">
@@ -229,7 +241,7 @@
       <section id="questions" aria-labelledby="questions-title">
         <h2 id="questions-title">Questions before the talks</h2>
         <ol class="chat" aria-label="Questions to the organizers">
-          <li class="chat-group">
+          <li class="chat-group" data-person="4">
             <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Leila Moradi">LM</span>
             <div class="chat-stack">
               <p class="chat-meta">
@@ -245,13 +257,23 @@
               <p class="chat-bubble">With the code of each talk.</p>
             </div>
           </li>
-          <li class="chat-group">
+          <li class="chat-group" data-person="3">
             <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Omid Tavakoli">OT</span>
             <div class="chat-stack">
               <p class="chat-meta">
                 <span class="chat-name">Omid</span> <time class="chat-time" datetime="17:09">17:09</time>
               </p>
               <p class="chat-bubble">Is there a place to leave a bike?</p>
+              <div class="chat-bubble">
+                <div
+                  class="voice"
+                  id="spoken"
+                  data-bars="18 46 84 62 30 52 96 74 40 22 48 80 58 34 16 28 54 70 38 14"
+                  data-seconds="6"
+                >
+                  <audio controls preload="none"></audio>
+                </div>
+              </div>
             </div>
           </li>
         </ol>
@@ -263,6 +285,14 @@
                 <span data-icon="plus"></span>
                 <input type="file" multiple aria-label="Add a file" />
               </label>
+              <button
+                type="button"
+                class="btn btn-ghost btn-circle"
+                data-voice-record="recorder"
+                aria-label="Speak your question"
+              >
+                <span data-icon="mic"></span>
+              </button>
               <button class="btn btn-primary btn-circle composer-send" aria-label="Send">
                 <span class="swap" aria-hidden="true"
                   ><span data-icon="arrow-up"></span><span data-icon="stop"></span
@@ -271,6 +301,7 @@
             </div>
           </div>
         </form>
+        <div class="voice-recorder" id="recorder" hidden></div>
       </section>
 
       <section id="look-section" aria-labelledby="look-title">

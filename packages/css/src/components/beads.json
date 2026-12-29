@@ -1,0 +1,18 @@
+{
+  "name": "beads",
+  "base": "beads",
+  "category": "data",
+  "native": "<ul> or <ol> with an <li> for each bead",
+  "optional": true,
+  "parts": ["label", "seed", "curtain"],
+  "modifiers": {
+    "own": ["garland"]
+  },
+  "exceptions": {
+    "color": "The beads are buttons, avatars and pictures, with their own colors. --ab-beads-color-seed colors the small ones.",
+    "size": "A bead is as large as what hangs there. --ab-beads-size is the width all of them share."
+  },
+  "javascript": "optional",
+  "module": "beads",
+  "surfaces": []
+}

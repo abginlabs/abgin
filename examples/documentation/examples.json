@@ -498,7 +498,7 @@
     {
       "id": "playground-stage",
       "page": "playground-stage.html",
-      "sources": ["src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
+      "sources": ["src/catalog/hum.ts", "src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
       "components": {}
     },
     {
@@ -548,6 +548,7 @@
       "page": "meetup.html",
       "sources": [
         "src/catalog.css",
+        "src/catalog/hum.ts",
         "src/catalog/icons.ts",
         "src/catalog/meetup.css",
         "src/catalog/meetup.ts",
@@ -556,6 +557,10 @@
         "assets/valley.jpg"
       ],
       "components": {
+        "beads": {
+          "anchor": "garland",
+          "interaction": "enhanced"
+        },
         "chat": {
           "anchor": "questions",
           "interaction": "static"
@@ -603,6 +608,10 @@
         "swap": {
           "anchor": "remind",
           "interaction": "native"
+        },
+        "voice": {
+          "anchor": "questions",
+          "interaction": "enhanced"
         }
       }
     }

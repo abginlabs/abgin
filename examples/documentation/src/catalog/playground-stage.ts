@@ -6,6 +6,7 @@ import { createScope } from "@abgin/core/lifecycle";
 import { startLook, type LookSwitch } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
 import { countdown } from "@abgin/ui/countdown";
+import { hum } from "./hum.ts";
 
 export interface Stage {
   /** Resolves when the behaviors of what is in the stage are mounted. */
@@ -38,6 +39,8 @@ function startOthers(): void {
     if (!clock.dataset["countdownTo"]) clock.dataset["countdownTo"] = soon;
     countdown.mount(clock);
   }
+  for (const message of content.querySelectorAll<HTMLElement>(".voice"))
+    if (!message.querySelector("audio")?.src) hum(message);
 }
 
 const stage: Stage = {

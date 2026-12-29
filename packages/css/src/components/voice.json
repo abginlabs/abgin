@@ -1,0 +1,29 @@
+{
+  "name": "voice",
+  "base": "voice",
+  "category": "data",
+  "native": "<div> around an <audio>; the bars are an <input type=\"range\">",
+  "optional": true,
+  "parts": ["play", "sign", "bars", "time", "recorder", "says", "cancel", "done"],
+  "modifiers": {},
+  "exceptions": {
+    "color": "Its button and its bars take the main color, or in a chat the color of the bubble; --ab-voice-color is another one.",
+    "size": "It is one line, as high as its button. --ab-voice-height changes the bars."
+  },
+  "javascript": "required",
+  "module": "voice",
+  "created": {
+    "voice": ["voice-play", "voice-sign", "voice-bars", "voice-time", "btn", "btn-primary", "btn-circle"],
+    "voice-recorder": [
+      "voice-cancel",
+      "voice-done",
+      "voice-says",
+      "status",
+      "status-error",
+      "status-pulse",
+      "btn-ghost"
+    ]
+  },
+  "requires": ["button", "status"],
+  "surfaces": []
+}

@@ -30,7 +30,7 @@ const choice = (title: string, checked = "") => `    <li>
     </li>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Grouped list",
   lead: "Rows in one rounded box, as in the settings of a phone.",
   tile: {
@@ -118,6 +118,16 @@ ${colored("garden", "Garden", "leaf", "success")}
       </span>
     </a>
   </li>
+</ul>`,
+    },
+    {
+      title: "The open one",
+      note: "In a list beside the thing it opens, such as the chats of a messenger.",
+      columns: true,
+      code: `<ul class="list">
+${place("house", "The lake house", "2")}
+${place("mina", "Mina Rahimi").replace('href="/mina"', 'href="/mina" [[aria-current="page"]]')}
+${place("omid", "Omid Sadeghi")}
 </ul>`,
     },
     {

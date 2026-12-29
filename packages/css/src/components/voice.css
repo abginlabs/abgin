@@ -1,0 +1,164 @@
+/* Voice: a voice message, and the row that records one.
+     <div class="voice" data-bars="20 55 90 40 70" data-seconds="12"><audio controls src="/hello.m4a"></audio></div>
+   @abgin/ui/voice makes a play button, the bars and the time of it. The bars are a slider: a press on them goes there,
+   and the arrow keys move along. Without the script it is the browser's own player.
+     <div class="voice-recorder" id="recorder" hidden></div>
+     <button type="button" class="btn btn-ghost btn-circle" data-voice-record="recorder" aria-label="Record">…</button>
+   @abgin/ui/voice-recorder fills the row with a button to throw it away, the time, the bars of what the microphone
+   hears, and a button when you are done. A form right before it, such as a composer, makes room for it. */
+
+@layer abgin.components {
+  .voice,
+  .voice-recorder {
+    --ab-voice-color: color-mix(in oklab, currentcolor 22%, var(--ab-color-primary));
+    /* The part still to come. */
+    --ab-voice-rest: color-mix(in oklab, currentcolor 32%, transparent);
+    --ab-voice-height: 1.75rem;
+    --ab-voice-bar: 2.5px;
+    --ab-voice-step: 5px;
+    --ab-private-voice-sign: 1.25em;
+  }
+
+  .voice {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    max-inline-size: 100%;
+  }
+  .voice > audio {
+    max-inline-size: 100%;
+  }
+  .voice[data-abgin-voice] > audio {
+    display: none;
+  }
+
+  .voice-play {
+    flex: none;
+  }
+  .voice-sign {
+    inline-size: var(--ab-private-voice-sign);
+    block-size: var(--ab-private-voice-sign);
+  }
+  /* @include player-signs voice-sign */
+
+  /* The bars: one line for each, drawn twice. The upper one has the color and is cut where the voice is. */
+  .voice-bars {
+    position: relative;
+    flex: 0 1 auto;
+    inline-size: calc(var(--ab-private-voice-count, 40) * var(--ab-voice-step));
+    min-inline-size: calc(var(--ab-space) * 12);
+    block-size: var(--ab-voice-height);
+    border-radius: var(--ab-radius-indicator);
+    cursor: pointer;
+    /* A finger along the bars is ours, up and down scrolls the page. */
+    touch-action: pan-y;
+  }
+  .voice-bars > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ab-voice-rest);
+    stroke-linecap: round;
+    stroke-width: var(--ab-voice-bar);
+  }
+  .voice-bars > svg + svg {
+    stroke: var(--ab-voice-color);
+    /* A little higher than the bars, whose round ends stand out. */
+    clip-path: inset(
+      calc(var(--ab-space) * -1) calc(100% - var(--ab-private-voice-at, 0) * 100%) calc(var(--ab-space) * -1)
+        calc(var(--ab-space) * -1)
+    );
+  }
+  .voice-bars:dir(rtl) > svg {
+    scale: -1 1;
+  }
+  /* The slider under them, for the keyboard and for who doesn't see. */
+  .voice-bars > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .voice-bars:has(> :focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  .voice-time {
+    flex: none;
+    min-inline-size: 4ch;
+    font-size: var(--ab-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The row that records: as wide and as round as a composer, whose place it takes. */
+  .voice-recorder {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: calc(var(--ab-space) * 192);
+    margin-inline: auto;
+    padding: calc(var(--ab-space) * 1.5);
+    border: var(--ab-border-width) solid
+      var(--ab-surface-well-edge, color-mix(in oklab, var(--ab-color-base-content) 10%, transparent));
+    border-radius: calc(var(--ab-control-height-md) / 2 + var(--ab-space) * 1.5);
+    background-color: var(--ab-surface-well-fill, color-mix(in oklab, oklch(100% 0 0) 4%, var(--ab-color-base-100)));
+    box-shadow: var(
+      --ab-surface-well-shadow,
+      0 calc(var(--ab-space) * 3) calc(var(--ab-space) * 9) color-mix(in oklab, var(--ab-color-scrim) 18%, transparent)
+    );
+    color: var(--ab-color-base-content);
+  }
+  .voice-recorder[hidden],
+  form:has(+ .voice-recorder:not([hidden])) {
+    display: none;
+  }
+  .voice-recorder > .voice-bars {
+    flex: 1;
+    inline-size: auto;
+    overflow: clip;
+    cursor: default;
+  }
+  /* What it hears comes in at the end and goes away at the start. */
+  .voice-recorder > .voice-bars > svg {
+    inset-inline: auto 0;
+    inline-size: calc(var(--ab-private-voice-count, 0) * var(--ab-voice-step));
+    stroke: var(--ab-voice-color);
+  }
+  .voice-says {
+    flex: 1;
+    margin: 0;
+    font-size: var(--ab-text-sm);
+  }
+  .voice-cancel::after,
+  .voice-done::after {
+    inline-size: var(--ab-private-voice-sign);
+    block-size: var(--ab-private-voice-sign);
+    content: "";
+  }
+  /* @include cross {.voice-cancel::after} */
+  /* @include check {.voice-done::after} */
+
+  @media (forced-colors: active) {
+    .voice-bars > svg {
+      stroke: GrayText;
+    }
+    .voice-bars > svg + svg,
+    .voice-recorder > .voice-bars > svg {
+      stroke: Highlight;
+    }
+    .voice-sign,
+    .voice-cancel::after,
+    .voice-done::after {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}

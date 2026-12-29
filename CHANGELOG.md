@@ -8,6 +8,17 @@
   page. Browsers with `display: grid-lanes` lay it out themselves, and `@abgin/ui/masonry` does it by the same rules in the
   others. Items that come, go or are hidden by a filter glide in every browser. `masonry-two` and `masonry-full` make an item
   wider, `masonry-ordered` fills the columns in turn, and `--ab-masonry-size`, `-columns` and `-gap` say how many there are.
+- `voice`: a voice message with a play button, bars to jump along and its time, around a plain `<audio>`. `data-bars` and
+  `data-seconds` come with the message, `barsOf()` finds the bars of a recording, and one message plays at a time. The
+  `voice-recorder` records one with the microphone and sends `abgin:voice` with the sound, its length and its bars. Load
+  `@abgin/css/components/voice.css` with `@abgin/ui/voice` and `@abgin/ui/voice-recorder`.
+- `beads`: things that hang on a string, swing when the pointer passes and can be pulled, or pulled off with
+  `data-beads-loose`. `beads-garland` hangs from side to side and `beads-curtain` holds several strings. `hangBead()` lets a
+  new one fly to its place. With reduced motion they hang still. Load `@abgin/css/components/beads.css` with
+  `@abgin/ui/beads`.
+- In a `chat`: a color for each person with `data-person="1"` to `"8"`, `data-primary` or `--ab-chat-color`; `chat-quote`, the
+  message an answer is about; `chat-reactions` on the edge of a bubble; and `chat-day`, a line for the day.
+- `aria-current` on a `list-row`: the open row of a list has the look of a chosen item in every style.
 - `file-tabs`: tabs of open files that people close, sort and drag to another pane, or to the edge of one, where a new pane
   slides in. A dot marks unsaved work (`data-unsaved`). `closeTab()` and `splitTab()` do the same from your code, and the
   events `abgin:file-close`, `abgin:sort` and `abgin:file-split` can be canceled by an app that draws the page itself.
@@ -68,6 +79,9 @@
 
 - `@abgin/taste`: the pumpkin beside the cat of Halloween, a tree beside the snowman of Winter and a leaf at the mailbox of
   Valentine's Day were cut at the side. Each figure that sits on a card stands on its edge now, without a gap under its feet.
+- `context-menu`: on a phone the menu of a long press closed as soon as the finger lifted. It stays open now.
+- `chat`: a main button, a progress bar and a link in your own bubble had the color of the bubble. They take the color of its
+  words. `chat-typing` is as high as a bubble with one line, so nothing jumps when the message comes.
 - Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
 - A pane added to a `split` after someone moved a line had only its smallest size. Now it has a fair share.
 - A pane that holds another `split` stops at the smallest sizes of the panes in it. Its outer line used to push them to

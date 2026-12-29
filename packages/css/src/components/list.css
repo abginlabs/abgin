@@ -159,6 +159,30 @@
       background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
     }
   }
+  /* The page you are on: a line and the weight besides the color, as in a menu. */
+  .list-row:where([aria-current]:not([aria-current="false"])) {
+    /* The look of a chosen item (docs/LOOK_CONTRACT.md). */
+    background-color: var(
+      --ab-item-chosen-fill,
+      color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), transparent)
+    );
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    color: var(--ab-item-chosen-ink, inherit);
+    text-shadow: var(--ab-item-chosen-ink-shadow, inherit);
+  }
+  .list-row:where([aria-current]:not([aria-current="false"])) .list-title {
+    font-weight: var(--ab-weight-semibold);
+  }
+  .list-row:where([aria-current]:not([aria-current="false"]))::before {
+    position: absolute;
+    inset-block: 20%;
+    inset-inline-start: 0;
+    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-color-primary);
+    border-radius: var(--ab-radius-pill);
+    content: "";
+    pointer-events: none;
+  }
   .list-row:where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: calc(-1 * var(--ab-focus-width));

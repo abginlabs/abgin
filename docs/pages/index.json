@@ -41,6 +41,11 @@
       "hash": "10ec13bac1080050",
       "first": "0.4.0"
     },
+    "beads": {
+      "since": "next",
+      "hash": "8e1c3ff29566239c",
+      "first": "next"
+    },
     "benchmarks": {
       "since": "0.4.0",
       "hash": "00b2497078febe4f",
@@ -77,8 +82,8 @@
       "first": "0.5.0"
     },
     "chat": {
-      "since": "0.8.0",
-      "hash": "7d87312774a2bed8",
+      "since": "next",
+      "hash": "6ba10613878dc755",
       "first": "0.4.0"
     },
     "checkbox": {
@@ -302,8 +307,8 @@
       "first": "0.4.0"
     },
     "list": {
-      "since": "0.8.0",
-      "hash": "2ebb1c6d0a1df454",
+      "since": "next",
+      "hash": "6f6d5f46f145e207",
       "first": "0.4.0"
     },
     "loader": {
@@ -720,6 +725,11 @@
       "since": "0.4.0",
       "hash": "979880076acf0e50",
       "first": "0.4.0"
+    },
+    "voice": {
+      "since": "next",
+      "hash": "d2453187461aa217",
+      "first": "next"
     },
     "widget-activity": {
       "since": "0.5.0",

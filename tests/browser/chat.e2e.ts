@@ -32,6 +32,16 @@ const CHAT = `<ol class="chat" id="chat" aria-label="Messages with Sara">
   </li>
 </ol>`;
 
+/** One bubble for each of the eight colors of a person, and your own with a quote and a main button. */
+const GROUP = `<ol class="chat" aria-label="The lake house">${[1, 2, 3, 4, 5, 6, 7, 8]
+  .map(
+    (n) =>
+      `<li class="chat-group" data-person="${String(n)}"><div class="chat-stack"><p class="chat-meta"><span class="chat-name" data-name="name ${String(n)}">Omid</span></p><p class="chat-bubble" data-name="person ${String(n)}">The key is under the pot.</p></div></li>`,
+  )
+  .join("")}<li class="chat-group chat-mine"><div class="chat-stack"><div class="chat-bubble">
+  <a class="chat-quote" href="#x" data-person="3" data-name="quote"><span class="chat-name" data-name="quoted">Omid</span></a>
+  <button type="button" class="btn btn-primary" id="open">Open</button></div></div></li></ol>`;
+
 const box = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => {
     const r = el.getBoundingClientRect();
@@ -125,6 +135,30 @@ test.describe("chat", () => {
         const contrast = await wordContrast(page, ".chat-bubble, .chat-name, .chat-time");
         for (const [name, ratio] of Object.entries(contrast)) expect(ratio, name).toBeGreaterThanOrEqual(4.5);
       });
+
+  for (const style of STYLES)
+    test(`people in a group have readable colors of their own, ${style}`, async ({ page }) => {
+      for (const theme of THEMES) {
+        await inStyle(page, style, theme, SHEETS, GROUP);
+        const contrast = await wordContrast(page, ".chat-bubble[data-name], .chat-name");
+        for (const [name, ratio] of Object.entries(contrast))
+          expect(ratio, `${name}, ${theme}`).toBeGreaterThanOrEqual(4.5);
+      }
+      const fills = await page
+        .locator("[data-person] .chat-bubble")
+        .evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
+      expect(new Set(fills).size).toBe(8);
+    });
+
+  test("a main button can be seen in your own bubble, and is typing is as high as a message", async ({ page }) => {
+    await open(page, [CSS.all, ...SHEETS], CHAT + GROUP);
+    const fills = await page
+      .locator("#open")
+      .evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el.parentElement!).backgroundColor]);
+    expect(fills[0]).not.toBe(fills[1]);
+    const [typing, message] = [await box(page, "#typing"), await box(page, "#first")];
+    expect(Math.abs(typing.bottom - typing.top - (message.bottom - message.top))).toBeLessThanOrEqual(1);
+  });
 
   test("in forced colors every bubble has an outline", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });

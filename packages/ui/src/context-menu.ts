@@ -199,7 +199,9 @@ export const contextMenu: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>(
         // The menu is placed by the item at its full size, then the item springs back from where it sank to.
         const spring = springBack(item, sink);
         held = item;
-        openContextMenu(item);
+        // The browser closes a popover when a press that began outside it ends outside it, and this press began before
+        // the menu was there. The menu takes the rest of the press, so it ends inside.
+        if (openContextMenu(item) && pointer.isTrusted) menuOf(item)?.setPointerCapture(pointer.pointerId);
         spring();
       }, hold);
       press = { id: pointer.pointerId, item, x: pointer.clientX, y: pointer.clientY, timer, sink, opened: false };

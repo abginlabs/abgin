@@ -686,6 +686,43 @@ const CHAT = `<ol class="chat" aria-label="Messages with Sara">
   </li>
 </ol>`;
 
+/** A group: a color for each person, the message an answer is about, and what people think of it. */
+const GROUP_CHAT = `<ol class="chat" aria-label="Messages in The lake house">
+  <li class="chat-day"><time datetime="2026-12-28">Yesterday</time></li>
+  <li class="chat-group" data-person="3">
+    <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Omid">OS</span>
+    <div class="chat-stack">
+      <p class="chat-meta"><span class="chat-name">Omid</span></p>
+      <p class="chat-bubble">I found the key under the blue pot.</p>
+      <div class="chat-reactions"><button type="button" class="btn btn-xs btn-pill" aria-pressed="true">❤️ 2</button></div>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack">
+      <div class="chat-bubble">
+        <span class="chat-quote"><span class="chat-name">Omid</span> <span>I found the key under the blue pot.</span></span>
+        Then we are in!
+      </div>
+    </div>
+  </li>
+</ol>`;
+
+/** Beads on one string, each with its name. */
+const BEADS = `<ul class="beads" aria-label="For the weekend">
+  ${(
+    [
+      ["home", "The house", "Ours until Sunday", "btn-primary"],
+      ["calendar", "Friday 07:40", "Platform 4", ""],
+      ["people", "Nana Ruth", "Brings the soup", "btn-accent"],
+    ] as const
+  )
+    .map(
+      ([sign, name, note, color]) =>
+        `<li><button type="button" class="btn btn-circle ${color}" aria-label="${name}">${icon(sign)}</button><span class="beads-label"><strong>${name}</strong><small>${note}</small></span></li>`,
+    )
+    .join("")}
+</ul>`;
+
 /** A countdown as the page writes it before its script runs: each number on its wheels, and in words. Each number
     sits close to its word; the units stand apart. */
 const wheels = (value: number): string =>
@@ -1130,6 +1167,8 @@ export const BLOCKS: readonly Block[] = [
       ["Groups in a sidebar", SIDEBAR],
       ["Choices, and the way out", ACTIONS],
       ["A conversation", CHAT],
+      ["A group: a color for each person", GROUP_CHAT],
+      ["Things on one string", BEADS],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
       ["Cards of different heights in columns", MASONRY],

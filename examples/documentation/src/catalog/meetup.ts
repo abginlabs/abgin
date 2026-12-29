@@ -3,11 +3,15 @@
 // and draws the icons.
 
 import { startLook } from "@abgin/styles/look";
+import { beads } from "@abgin/ui/beads";
 import { compare } from "@abgin/ui/compare";
 import { composer } from "@abgin/ui/composer";
 import { countdown } from "@abgin/ui/countdown";
 import { gallery } from "@abgin/ui/gallery";
 import { masonry } from "@abgin/ui/masonry";
+import { voice } from "@abgin/ui/voice";
+import { voiceRecorder, type VoiceDetail } from "@abgin/ui/voice-recorder";
+import { hum } from "./hum.ts";
 import { drawIcons } from "./icons.ts";
 
 // The doors open twelve days from today at six in the evening, so the example always has time left. A real page
@@ -35,12 +39,36 @@ const ask = document.getElementById("ask") as HTMLFormElement;
 composer.mount(ask);
 ask.addEventListener("submit", (event) => {
   event.preventDefault();
-  const question = document.createElement("li");
-  question.className = "chat-group";
-  question.innerHTML = `<div class="chat-stack"><p class="chat-bubble"></p></div>`;
-  (question.querySelector(".chat-bubble") as HTMLElement).textContent = ask.querySelector("textarea")?.value ?? "";
-  document.querySelector("#questions .chat")?.append(question);
+  addQuestion().textContent = ask.querySelector("textarea")?.value ?? "";
   ask.reset();
 });
+function addQuestion(): HTMLElement {
+  const question = document.createElement("li");
+  question.className = "chat-group";
+  question.innerHTML = `<div class="chat-stack"><div class="chat-bubble"></div></div>`;
+  document.querySelector("#questions .chat")?.append(question);
+  return question.querySelector(".chat-bubble") as HTMLElement;
+}
+
+// A question can be spoken too. The one that is there has a sound made by the page.
+const spoken = document.getElementById("spoken") as HTMLElement;
+hum(spoken);
+voice.mount(spoken);
+voiceRecorder.mount(document.getElementById("recorder") as HTMLElement);
+document.addEventListener("abgin:voice", (event) => {
+  const { blob, seconds, bars } = (event as CustomEvent<VoiceDetail>).detail;
+  const message = document.createElement("div");
+  message.className = "voice";
+  message.dataset["bars"] = bars.join(" ");
+  message.dataset["seconds"] = String(seconds);
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.src = URL.createObjectURL(blob);
+  message.append(audio);
+  addQuestion().append(message);
+  voice.mount(message);
+});
+
+beads.mount(document.getElementById("garland") as HTMLElement);
 
 drawIcons();

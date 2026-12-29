@@ -914,6 +914,10 @@
           "types": "./dist/auto.d.ts",
           "default": "./dist/auto.js"
         },
+        "./beads": {
+          "types": "./dist/beads.d.ts",
+          "default": "./dist/beads.js"
+        },
         "./behavior": {
           "types": "./dist/behavior.d.ts",
           "default": "./dist/behavior.js"
@@ -1199,6 +1203,14 @@
           "types": "./dist/tree.d.ts",
           "default": "./dist/tree.js"
         },
+        "./voice": {
+          "types": "./dist/voice.d.ts",
+          "default": "./dist/voice.js"
+        },
+        "./voice-recorder": {
+          "types": "./dist/voice-recorder.d.ts",
+          "default": "./dist/voice-recorder.js"
+        },
         "./window-bar": {
           "types": "./dist/window-bar.d.ts",
           "default": "./dist/window-bar.js"
@@ -1217,6 +1229,14 @@
           "Auto",
           "AutoOptions",
           "autoInit"
+        ],
+        "./beads": [
+          "BEADS_ATTRIBUTE",
+          "BEAD_EVENT",
+          "BeadDetail",
+          "beads",
+          "hangBead",
+          "swingBeads"
         ],
         "./behavior": [
           "Behavior",
@@ -1666,6 +1686,20 @@
           "tree",
           "typeAhead"
         ],
+        "./voice": [
+          "VOICE_ATTRIBUTE",
+          "barsOf",
+          "clock",
+          "createBars",
+          "drawBars",
+          "shorten",
+          "voice"
+        ],
+        "./voice-recorder": [
+          "VOICE_EVENT",
+          "VoiceDetail",
+          "voiceRecorder"
+        ],
         "./window-bar": [
           "WindowBarLayout",
           "windowBar",
@@ -1862,6 +1896,13 @@
       "badge-xl",
       "badge-xs"
     ],
+    "beads": [
+      "beads",
+      "beads-curtain",
+      "beads-garland",
+      "beads-label",
+      "beads-seed"
+    ],
     "breadcrumbs": [
       "breadcrumbs",
       "breadcrumbs-dot",
@@ -2000,11 +2041,14 @@
       "chat-answer",
       "chat-avatar",
       "chat-bubble",
+      "chat-day",
       "chat-group",
       "chat-meta",
       "chat-mine",
       "chat-name",
       "chat-now",
+      "chat-quote",
+      "chat-reactions",
       "chat-stack",
       "chat-steps",
       "chat-time",
@@ -3314,6 +3358,17 @@
       "tree-xl",
       "tree-xs"
     ],
+    "voice": [
+      "voice",
+      "voice-bars",
+      "voice-cancel",
+      "voice-done",
+      "voice-play",
+      "voice-recorder",
+      "voice-says",
+      "voice-sign",
+      "voice-time"
+    ],
     "window-bar": [
       "window-bar",
       "window-bar-buttons",
@@ -3382,6 +3437,10 @@
     {
       "name": "data-primary",
       "values": "a name from `primaries` in a [theme file](../THEMES.md#another-main-color-for-one-part)"
+    },
+    {
+      "name": "data-person",
+      "values": "`1` to `8`"
     },
     {
       "name": "data-style",
@@ -3561,6 +3620,14 @@
     "--ab-bar-item-chosen-ink-shadow",
     "--ab-bar-item-mark",
     "--ab-bar-item-mark-inset",
+    "--ab-beads-color",
+    "--ab-beads-color-seed",
+    "--ab-beads-drop",
+    "--ab-beads-gap",
+    "--ab-beads-reach",
+    "--ab-beads-size",
+    "--ab-beads-slack",
+    "--ab-beads-string",
     "--ab-border-width",
     "--ab-border-width-strong",
     "--ab-breadcrumbs-font-size",
@@ -3669,6 +3736,7 @@
     "--ab-chat-bubble-depth",
     "--ab-chat-bubble-edge",
     "--ab-chat-bubble-fill",
+    "--ab-chat-color",
     "--ab-chat-join",
     "--ab-chat-mine-fill",
     "--ab-chat-mine-ink",
@@ -5148,6 +5216,11 @@
     "--ab-type-title-3-size",
     "--ab-type-title-3-tracking",
     "--ab-type-title-3-weight",
+    "--ab-voice-bar",
+    "--ab-voice-color",
+    "--ab-voice-height",
+    "--ab-voice-rest",
+    "--ab-voice-step",
     "--ab-weight-bold",
     "--ab-weight-medium",
     "--ab-weight-regular",

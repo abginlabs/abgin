@@ -223,6 +223,7 @@ grouping check page of the playground (`gestalt.html#similarity`) shows all of t
 |---|---|---|
 | `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
 | `data-primary` | a name from `primaries` in a [theme file](../THEMES.md#another-main-color-for-one-part) | Element and descendants: another main color |
+| `data-person` | `1` to `8` | On a `chat-group` or a `chat-quote`: the color of a person in a [chat](../components/chat.md#in-a-group) |
 | `data-style` | `standard`, `glass`, `neumorphism`, `clay`, `jelly`, `skeuo`, or the name of a loaded style | Element and descendants |
 | `data-shape` | `square`, `soft`, `regular`, `round` | Element and descendants: scales the radii |
 | `data-density` | `compact`, `regular`, `roomy` | Element and descendants: control heights, padding, and spacing |
@@ -272,7 +273,9 @@ fail when a component has neither the classes nor a reason.
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
 | button-extra | They are parts of a button and take its colors, such as btn-primary. | They are parts of a button and grow with its size, such as btn-lg. |
 | calendar | Yes | A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day. |
-| chat | Your own messages take the main color, the others the color of the surface, so it is always clear who said what. | A message is as big as its words, in the text size of the page. |
+| beads | The beads are buttons, avatars and pictures, with their own colors. --ab-beads-color-seed colors the small ones. | A bead is as large as what hangs there. --ab-beads-size is the width all of them share. |
+| voice | Its button and its bars take the main color, or in a chat the color of the bubble; --ab-voice-color is another one. | It is one line, as high as its button. --ab-voice-height changes the bars. |
+| chat | Your own messages take the main color, the others the color of the surface or of the person (data-person), so it is always clear who said what. | A message is as big as its words, in the text size of the page. |
 | composer | Its round button takes the color, such as btn-primary; the frame of the field stays quiet. | It is as high as its words. composer-large is for the start of a chat. |
 | carousel | The items are yours and keep their own colors; the buttons take the page's colors. | An item is as wide as --ab-carousel-size says, and as tall as what is in it. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
@@ -1051,7 +1054,9 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
 | Chart | `chart`, `chart-bars`, `chart-line`, `chart-split`, `chart-heat`, `chart-days`, `chart-values`, `chart-plain`, `chart-scale`, `chart-average`, `chart-legend`, `chart-name`, `chart-name-row` | `<div>` read as a list, with an `<i>` for each number: its name and the number in words | Optional (draws the numbers of `data-values`, with a scale, names, a tooltip and the arrow keys) | none | color, size | Implemented optional |
-| Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-typing`, `chat-answer`, `chat-now`, `chat-steps` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
+| Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-day`, `chat-quote`, `chat-reactions`, `chat-typing`, `chat-answer`, `chat-now`, `chat-steps` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
+| Beads | `beads`, `beads-garland`, `beads-curtain`, `beads-label`, `beads-seed` | `<ul>` or `<ol>` with an `<li>` for each bead, whose first element is the bead | Optional (swinging, pulling, taking off); without it they hang still | none | none | Implemented optional |
+| Voice message | `voice`, `voice-recorder`, `voice-play`, `voice-sign`, `voice-bars`, `voice-time`, `voice-says`, `voice-cancel`, `voice-done` | `<div>` around an `<audio>`; the bars are an `<input type="range">` | Required (the bars, the row that records); without it the browser's own player | none | none | Implemented optional |
 | Composer | `composer`, `composer-large`, `composer-add`, `composer-files`, `composer-send` | `<form>` around an input group with a `<textarea>`, an `<input type="file">` and one `<button>` | Optional (Enter sends, the files as chips, stop); without it a plain form | none | none | Implemented optional |
 | Sortable | `sortable`, `sortable-handle`, `sortable-empty`, `sortable-tilt`, `sortable-stretch`, `sortable-line`, `sortable-plain`, `sortable-layer`, `sortable-lane`, `sortable-slot`, `sortable-lift` | `<ul>`, `<ol>`, `<div>`, `<tbody>` with a `<button>` as the handle | Optional (drag, keyboard and touch; Livewire and Alpine bring their own) | overlay (the item in the hand) | none | Implemented optional |
 | Masonry | `masonry`, `masonry-ordered`, `masonry-two`, `masonry-full` | `<div>`, `<ul>` or `<ol>` around any elements | Optional (the places in browsers without grid lanes, and the motion); without it a grid with rows | none | none | Implemented optional |

@@ -14,6 +14,7 @@ type Loader<E extends object> = () => Promise<Behavior<E>>;
 /** Behaviors of single elements, and behaviors that serve a whole root. */
 const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
+  beads: ["beads", async () => (await import("./beads.ts")).beads],
   calendar: ["calendar", async () => (await import("./calendar.ts")).calendar],
   carousel: ["carousel", async () => (await import("./carousel.ts")).carousel],
   chart: ["chart", async () => (await import("./chart.ts")).chart],
@@ -65,6 +66,8 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
   tour: ["tour", async () => (await import("./tour.ts")).tour],
   tree: ["tree", async () => (await import("./tree.ts")).tree],
+  voice: ["voice", async () => (await import("./voice.ts")).voice],
+  "voice-recorder": ["voice-recorder", async () => (await import("./voice-recorder.ts")).voiceRecorder],
   "window-bar": ['[data-window-bar="auto"]', async () => (await import("./window-bar.ts")).windowBar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {

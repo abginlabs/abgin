@@ -256,6 +256,18 @@
       "types": "./dist/gallery.d.ts",
       "default": "./dist/gallery.js"
     },
+    "./voice": {
+      "types": "./dist/voice.d.ts",
+      "default": "./dist/voice.js"
+    },
+    "./voice-recorder": {
+      "types": "./dist/voice-recorder.d.ts",
+      "default": "./dist/voice-recorder.js"
+    },
+    "./beads": {
+      "types": "./dist/beads.d.ts",
+      "default": "./dist/beads.js"
+    },
     "./file-tabs": {
       "types": "./dist/file-tabs.d.ts",
       "default": "./dist/file-tabs.js"

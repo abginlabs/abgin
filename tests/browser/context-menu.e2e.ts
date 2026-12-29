@@ -189,6 +189,29 @@ test("a long press opens it under the item; the tap that ends it follows no link
   expect(await page.evaluate(() => location.hash)).toBe("");
 });
 
+test("on a real touch screen the menu stays open when the finger lifts", async ({ browser, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium lets a test hold a real finger down.");
+  const context = await browser.newContext({ hasTouch: true, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await open(page, SHEETS, markup());
+  await page.evaluate(async () => {
+    const { contextMenu } = await import("@abgin/ui/context-menu");
+    contextMenu.mount(document);
+  });
+  const { left, top } = await box(page, "#t1");
+  const finger = await context.newCDPSession(page);
+  const send = (type: "touchStart" | "touchEnd", points: { x: number; y: number }[]): Promise<unknown> =>
+    finger.send("Input.dispatchTouchEvent", { type, touchPoints: points });
+  await send("touchStart", [{ x: left + 30, y: top + 20 }]);
+  await expect(page.locator("#m")).toBeVisible();
+  await send("touchEnd", []);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await expect(page.locator("#m")).toBeVisible();
+  await page.touchscreen.tap(left + 30, top + 400);
+  await expect(page.locator("#m")).toBeHidden();
+  await context.close();
+});
+
 test("an item without a menu keeps the browser's own; reduced motion opens it at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, SHEETS, markup());

@@ -115,6 +115,15 @@ without being cut off.
 When a row has a tile, its separator starts after the tile, so the tiles read as one column. A row without one in the
 same list keeps the room, so every title starts on one edge.
 
+## The chosen row
+
+In a list beside the thing it opens, such as the chats of a messenger, mark the open one with `aria-current="page"` (or
+`"true"`). It takes the look of a chosen item in every style: a soft fill, a line at its start, and a stronger title.
+
+```html
+<a class="list-row" href="/chats/lake-house" aria-current="page">…</a>
+```
+
 ## Plain lists
 
 `list-plain` drops the card: the rows run edge to edge on the page, like a list of messages.

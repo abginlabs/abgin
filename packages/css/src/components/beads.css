@@ -1,0 +1,186 @@
+/* Beads: things that hang on a string. A <ul class="beads"> with an <li> for each; the first thing in an item is the
+   bead, such as a round button, an avatar or a picture, and a <span class="beads-label"> after it stands beside it.
+     <ul class="beads" aria-label="On the string">
+       <li><a class="btn btn-primary btn-circle" href="/house" aria-label="The house">…</a>
+         <span class="beads-label"><strong>The house</strong><small>Ours until Sunday</small></span></li>
+       <li aria-hidden="true"><span class="beads-seed"></span></li>
+     </ul>
+   - beads-garland hangs between two ends, from side to side. Several strings in a <div class="beads-curtain"> hang beside
+     each other.
+   - beads-seed is a small bead that is only there to be pretty.
+   - --ab-beads-drop is the string over the first bead, --ab-beads-gap the string between two.
+   @abgin/ui/beads lets them swing and be pulled. Without it, and with reduced motion, they hang still. */
+
+@layer abgin.components {
+  .beads {
+    --ab-beads-drop: calc(var(--ab-space) * 16);
+    --ab-beads-gap: var(--ab-gap-section);
+    --ab-beads-string: 2px;
+    --ab-beads-color: color-mix(in oklab, var(--ab-color-base-content) 45%, var(--ab-color-base-100));
+    --ab-beads-color-seed: var(--ab-color-primary);
+    /* How far a loose bead is pulled until it comes off. */
+    --ab-beads-reach: 150px;
+    /* How much longer than its way a garland is. */
+    --ab-beads-slack: 1.08;
+    /* The width of the widest bead, so all of them hang on one line whatever stands beside them. */
+    --ab-beads-size: max(var(--ab-control-height-md), var(--ab-target-min));
+
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-beads-gap);
+    inline-size: fit-content;
+    margin: 0;
+    padding: var(--ab-beads-drop) 0 0;
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    list-style: none;
+    /* A finger pulls a bead to the side; up and down scrolls the page. */
+    touch-action: pan-y;
+  }
+  .beads > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--ab-beads-size) auto;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    margin: 0;
+    padding: 0;
+    transform-origin: calc(var(--ab-beads-size) / 2) 50%;
+  }
+  .beads > li > :first-child {
+    justify-self: center;
+    /* A pull chooses no text and opens no menu of the browser. */
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .beads > li:not(:has(> .beads-label)) {
+    grid-template-columns: var(--ab-beads-size);
+  }
+
+  /* The string: from the top to the first bead, and from the middle of each to the next one, under both. The script says
+     how long each part is and where it points; until then it hangs straight down. */
+  .beads::before,
+  .beads > li::before {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: calc((var(--ab-beads-size) - var(--ab-beads-string)) / 2);
+    inline-size: var(--ab-beads-string);
+    block-size: var(--ab-private-beads-long, calc(100% + var(--ab-beads-gap)));
+    background-color: var(--ab-beads-color);
+    content: "";
+    transform: rotate(var(--ab-private-beads-turn, 0rad));
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+  .beads::before {
+    inset-block-start: 0;
+    block-size: var(--ab-private-beads-long, calc(var(--ab-beads-drop) + var(--ab-space)));
+  }
+  /* The values of the list are its own: an item without the script hangs on its plain string. */
+  .beads:not([data-abgin-beads]) > li:last-child::before {
+    display: none;
+  }
+
+  .beads-label {
+    display: grid;
+    line-height: var(--ab-leading-tight);
+  }
+  .beads-label > :where(small) {
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-size: var(--ab-text-sm);
+  }
+
+  /* A small round bead with a light on it. */
+  .beads-seed {
+    display: block;
+    inline-size: calc(var(--ab-space) * 4);
+    block-size: calc(var(--ab-space) * 4);
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 28%, oklch(100% 0 0 / 0.75), transparent 34%), var(--ab-beads-color-seed);
+    box-shadow: inset 0 calc(var(--ab-space) * -0.75) calc(var(--ab-space) * 1.25)
+      color-mix(in oklab, oklch(0% 0 0) 22%, transparent);
+  }
+
+  /* From side to side: a garland. */
+  .beads-garland {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    gap: 0;
+    inline-size: 100%;
+    /* Room for the middle, which sags: a string that is this much longer hangs this deep. */
+    padding-block: 0 calc(100% * sqrt(0.375 * (var(--ab-beads-slack) - 1)));
+  }
+  .beads-garland > li,
+  .beads-garland > li:not(:has(> .beads-label)) {
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: var(--ab-gap-tight);
+    transform-origin: 50% 0;
+  }
+  .beads-garland::before {
+    inset-inline-start: calc(var(--ab-beads-string) / -2);
+  }
+  .beads-garland > li::before {
+    inset-block-start: var(--ab-private-beads-middle, 50%);
+    inset-inline-start: calc(50% - var(--ab-beads-string) / 2);
+  }
+  /* Without the script it is a straight line behind them. */
+  .beads-garland:not([data-abgin-beads]) {
+    padding-block-start: calc(var(--ab-space) * 8);
+  }
+  .beads-garland:not([data-abgin-beads])::before {
+    inset-block-start: calc(var(--ab-space) * 8 + var(--ab-beads-size) / 2);
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--ab-beads-string);
+  }
+  .beads-garland:not([data-abgin-beads]) > li::before {
+    display: none;
+  }
+  .beads-garland:not([data-abgin-beads]) > li > .beads-seed {
+    /* stylelint-disable-next-line abgin/named-gap -- not a gap: its middle lies on the line */
+    margin-block-start: calc((var(--ab-beads-size) - var(--ab-space) * 4) / 2);
+  }
+  .beads-garland .beads-label {
+    text-align: center;
+  }
+
+  .beads-curtain {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ab-gap-section);
+  }
+
+  /* Pulling: the bead in the hand is ready to come off. */
+  .beads[data-abgin-beads] > li > :first-child {
+    transition:
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .beads[data-abgin-beads="pulling"] {
+    cursor: grabbing;
+    user-select: none;
+  }
+  .beads > li[data-beads-off] > :first-child {
+    opacity: 0.6;
+    scale: 0.88;
+  }
+  @starting-style {
+    .beads[data-abgin-beads] > li > :first-child {
+      scale: 0.4;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .beads::before,
+    .beads > li::before {
+      background-color: CanvasText;
+    }
+    .beads-seed {
+      border: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/* The signs of a player, painted in the color of the text: play, and pause while CLASS has data-on. */
+.CLASS {
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.900 12.850C18.540 14.190 16.870 15.140 13.530 17.040C10.300 18.870 8.680 19.790 7.380 19.420C6.840 19.270 6.350 18.980 5.960 18.580C5 17.610 5 15.740 5 12C5 8.260 5 6.390 5.960 5.420C6.350 5.020 6.840 4.730 7.380 4.580C8.680 4.210 10.300 5.130 13.530 6.960C16.870 8.860 18.540 9.810 18.900 11.150C19.040 11.710 19.040 12.290 18.900 12.850Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.CLASS[data-on] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='4.500' width='5' height='15' rx='1.750'/%3E%3Crect x='14' y='4.500' width='5' height='15' rx='1.750'/%3E%3C/svg%3E");
+}

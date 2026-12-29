@@ -19,6 +19,8 @@ import type { LoaderDetail } from "./loader.ts";
 import type { GalleryDetail } from "./gallery.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
+import type { BeadDetail } from "./beads.ts";
+import type { VoiceDetail } from "./voice-recorder.ts";
 import type { FileCloseDetail, FileSplitDetail } from "./file-tabs.ts";
 import type { SheetDetail } from "./sheet.ts";
 import type { SidebarToggleDetail } from "./sidebar.ts";
@@ -106,6 +108,10 @@ export interface AbginEventMap {
   "abgin:theme": CustomEvent<ThemeDetail>;
   /** A tour shows a step, or is over. Sent on the tour. */
   "abgin:tour": CustomEvent<TourDetail>;
+  /** A bead was pulled off its string; cancel it when your app draws the string. Sent on the bead. */
+  "abgin:bead": CustomEvent<BeadDetail>;
+  /** Somebody recorded a voice message: the sound, its length and its bars. Sent on the recorder. */
+  "abgin:voice": CustomEvent<VoiceDetail>;
   /** A formatted field has a new value. Sent on the field. */
   "abgin:value": CustomEvent<ValueDetail>;
 }

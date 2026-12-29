@@ -1573,13 +1573,16 @@ ${SCROLL}`,
   masonry: {
     layout: "fill",
     hint: "Make the preview narrower or wider: there are always as many columns as fit.",
-    html: `<ul class="masonry" aria-label="Notes" style="--ab-masonry-size: 9rem">
+    html: `<ul class="masonry" aria-label="Notes">
   <li class="card"><div class="card-body"><h3 class="card-title">Bread</h3><p>Fold it four times, then leave it alone until morning.</p></div></li>
   <li class="card"><div class="card-body"><h3 class="card-title">Tea</h3><p>Three minutes.</p></div></li>
   <li class="card"><div class="card-body"><h3 class="card-title">The garden</h3><p>Water the tomatoes in the evening. The mint takes care of itself, and of everything beside it.</p></div></li>
   <li class="card"><div class="card-body"><h3 class="card-title">Keys</h3><p>The small one opens the shed.</p></div></li>
   <li class="card"><div class="card-body"><h3 class="card-title">Post</h3><p>Comes at ten, except on Mondays.</p></div></li>
 </ul>`,
+    css: `.masonry {
+  --ab-masonry-size: 9rem;
+}`,
   },
   hero: {
     layout: "page",
@@ -3070,6 +3073,67 @@ ul[aria-label="Team"] li > span {
   --ab-toggle-icon-on: "☾";
 }`,
         states: { checked: set("input", "checked"), disabled: disabled("input") },
+      },
+    },
+  },
+  voice: {
+    hint: "Press anywhere on the bars to go there. Record one with the round button; your browser asks before it listens.",
+    height: 320,
+    layout: "fill",
+    html: `<ol class="chat" aria-label="Messages with Nana Ruth">
+  <li class="chat-group" data-person="4">
+    <div class="chat-stack">
+      <p class="chat-meta"><span class="chat-name">Nana Ruth</span></p>
+      <div class="chat-bubble">
+        <div class="voice" data-bars="18 46 84 62 30 52 96 74 40 22 48 80 58 34 16 28 54 70 38 14" data-seconds="6"><audio controls></audio></div>
+      </div>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack">
+      <div class="chat-bubble">
+        <div class="voice" data-bars="14 38 70 54 28 16 34 58 80 48 22 40 74 96 52" data-seconds="4"><audio controls></audio></div>
+      </div>
+    </div>
+  </li>
+</ol>
+<form>
+  <button type="button" class="btn btn-circle" data-voice-record="recorder" aria-label="Record a voice message"><span data-icon="mic"></span></button>
+</form>
+<div class="voice-recorder" id="recorder" hidden></div>`,
+    css: `.chat {
+  margin-block-end: var(--ab-gap-group);
+}`,
+  },
+  beads: {
+    hint: "Pass over the string, pull a bead, and let it go. One that is pulled far to the side comes off.",
+    height: 380,
+    layout: "fill",
+    html: `<ul class="beads" data-beads-loose aria-label="For the weekend">
+  <li>
+    <button type="button" class="btn btn-primary btn-circle" aria-label="The house"><span data-icon="home"></span></button>
+    <span class="beads-label"><strong>The house</strong><small>Ours until Sunday</small></span>
+  </li>
+  <li>
+    <button type="button" class="btn btn-circle" aria-label="Friday 07:40"><span data-icon="calendar"></span></button>
+    <span class="beads-label"><strong>Friday 07:40</strong><small>Platform 4</small></span>
+  </li>
+  <li>
+    <button type="button" class="btn btn-accent btn-circle" aria-label="The lake"><span data-icon="drop"></span></button>
+    <span class="beads-label"><strong>The lake</strong><small>Bring a towel</small></span>
+  </li>
+</ul>`,
+    kinds: {
+      garland: {
+        title: "Garland",
+        about: "From side to side, with small beads between.",
+        html: `<ul class="beads beads-garland" aria-label="Who comes">
+  <li aria-hidden="true"><span class="beads-seed"></span></li>
+  <li><span class="avatar" role="img" aria-label="Omid">OS</span><span class="beads-label">Omid</span></li>
+  <li aria-hidden="true"><span class="beads-seed"></span></li>
+  <li><span class="avatar" role="img" aria-label="Leila">LM</span><span class="beads-label">Leila</span></li>
+  <li aria-hidden="true"><span class="beads-seed"></span></li>
+</ul>`,
       },
     },
   },

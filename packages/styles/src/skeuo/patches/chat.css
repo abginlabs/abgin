@@ -1,0 +1,12 @@
+/* Chat, Skeuo: a button stands on a plate of its own, so in your own bubble it keeps its light in the main color. The dark
+   page is a gray metal and not black, so the name of a person has less of their color there. */
+
+@layer abgin.design {
+  [data-style="skeuo"] :is(.chat-group, .chat-quote) {
+    --ab-private-chat-word: 72%;
+  }
+  [data-style="skeuo"] .chat-mine .chat-bubble [class~="btn"] {
+    --ab-color-primary: var(--ab-private-chat-fill);
+    --ab-color-primary-content: var(--ab-private-chat-ink);
+  }
+}

@@ -17,7 +17,11 @@
    - An answer of an AI, or any long text, is no bubble: chat-answer stands on the page, with prose for its headings,
      lists and tables. chat-now says over it what is being done, in one quiet line. chat-steps is a <details> with the
      steps that were taken: aria-busy="true" while they go on, and folded away when they are done.
-   - chat-typing is a bubble of three dots for "is typing", with role="status" and a name such as "Sara is typing". */
+   - chat-typing is a bubble of three dots for "is typing", with role="status" and a name such as "Sara is typing".
+   - In a group, data-person="1" to "8" on a run gives a person a color of their own, in their name, their bubbles and
+     what is in them. --ab-chat-color is any other color, and data-primary one of the theme file.
+   - <li class="chat-day"> is the line for the day. <a class="chat-quote" href="#m12"> in a bubble shows the message it
+     answers, and goes there. <div class="chat-reactions"> after a bubble holds small buttons with a count. */
 
 @layer abgin.components {
   .chat {
@@ -32,6 +36,7 @@
     --ab-chat-width: min(32rem, 80%);
     /* An answer is no bubble: it takes the line, up to a width that reads well. */
     --ab-chat-answer-width: 48rem;
+    --ab-chat-color: initial;
 
     display: flex;
     flex-direction: column;
@@ -56,6 +61,58 @@
     flex: none;
   }
 
+  /* A color for each person in a group: eight that are easy to tell apart, and all as strong as each other. */
+  :is(.chat-group, .chat-quote):where([data-person="1"]) {
+    --ab-chat-color: oklch(56% 0.17 258);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="2"]) {
+    --ab-chat-color: oklch(56% 0.15 40);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="3"]) {
+    --ab-chat-color: oklch(54% 0.13 152);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="4"]) {
+    --ab-chat-color: oklch(56% 0.19 350);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="5"]) {
+    --ab-chat-color: oklch(74% 0.14 78);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="6"]) {
+    --ab-chat-color: oklch(56% 0.19 298);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="7"]) {
+    --ab-chat-color: oklch(56% 0.09 205);
+  }
+  :is(.chat-group, .chat-quote):where([data-person="8"]) {
+    --ab-chat-color: oklch(56% 0.19 20);
+  }
+  /* Or a color of the theme file, by its name. */
+  :is(.chat-group, .chat-quote):where([data-primary]) {
+    --ab-chat-color: var(--ab-color-primary);
+  }
+  .chat-group:where([data-person], [data-primary], [style*="--ab-chat-color"]):not(.chat-mine) {
+    --ab-private-chat-fill: var(--ab-chat-color);
+    /* The words on a full color: as light as can be, or nearly black where the color is light. */
+    --ab-private-chat-ink: oklch(from var(--ab-chat-color) clamp(0.2, (0.66 - l) * 1000, 1) min(c, 0.02) h);
+    --ab-chat-bubble-fill: color-mix(
+      in oklab,
+      var(--ab-chat-color) 15%,
+      var(--ab-surface-container-fill, var(--ab-color-base-100))
+    );
+  }
+  :is(.chat-group, .chat-quote):where([data-person], [data-primary], [style*="--ab-chat-color"]) {
+    --ab-private-chat-name: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-chat-word, 48%),
+      var(--ab-chat-color)
+    );
+  }
+  .chat-group:where([data-person], [data-primary], [style*="--ab-chat-color"]) .chat-avatar {
+    --ab-avatar-color: var(--ab-chat-color);
+    --ab-avatar-content: var(--ab-private-chat-ink);
+    --ab-part-shading: 0;
+  }
+
   .chat-stack {
     display: flex;
     flex-direction: column;
@@ -73,13 +130,16 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--ab-gap-tight);
+    /* Over the shadow of the bubble under it. */
+    position: relative;
+    z-index: 5;
     margin: 0;
     padding-inline: var(--ab-gap-related);
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-text-sm);
   }
   .chat-name {
-    color: var(--ab-color-base-content);
+    color: var(--ab-private-chat-name, var(--ab-text-bare, var(--ab-color-base-content)));
     font-weight: var(--ab-weight-medium);
   }
   .chat-time {
@@ -87,6 +147,7 @@
   }
 
   .chat-bubble {
+    position: relative;
     margin: 0;
     padding: var(--ab-gap-related) var(--ab-gap-group);
     border: var(--ab-border-width) solid
@@ -101,10 +162,27 @@
     overflow-wrap: anywhere;
   }
   .chat-mine .chat-bubble {
-    position: relative;
     border-color: transparent;
     background-color: var(--ab-chat-mine-fill, var(--ab-color-primary));
     color: var(--ab-chat-mine-ink, var(--ab-color-primary-content));
+
+    --ab-private-chat-fill: var(--ab-chat-mine-fill, var(--ab-color-primary));
+    --ab-private-chat-ink: var(--ab-chat-mine-ink, var(--ab-color-primary-content));
+  }
+  /* What stands in a colored bubble. In your own the main color is the ground, so a button, a bar or a link takes the
+     color of the words, or it could not be seen. In the bubble of a person it takes their color. */
+  .chat-mine .chat-bubble > :where(:not([data-primary])) {
+    --ab-color-primary: var(--ab-private-chat-ink);
+    --ab-color-primary-content: var(--ab-private-chat-fill);
+    --ab-focus-color: var(--ab-private-chat-ink);
+    --ab-focus-halo: var(--ab-private-chat-fill);
+    --ab-private-ink-primary: 0%;
+  }
+  .chat-group:where([data-person], [style*="--ab-chat-color"]):not(.chat-mine)
+    .chat-bubble
+    > :where(:not([data-primary])) {
+    --ab-color-primary: var(--ab-private-chat-fill);
+    --ab-color-primary-content: var(--ab-private-chat-ink);
   }
 
   /* One run reads as one shape: where two bubbles meet, and where the run points at its speaker, the corner is small. */
@@ -124,18 +202,18 @@
     border-end-start-radius: var(--ab-chat-join);
   }
 
-  /* In your own run each bubble lies over the shadow of the one after it. A style's soft light around a bubble would
-     otherwise fall over the words of the one before it, white on the main color. */
-  .chat-mine .chat-bubble:nth-last-child(2 of .chat-bubble) {
+  /* In a run each bubble lies over the shadow of the one after it. A style's soft light around a bubble would otherwise
+     fall over the words of the one before it. */
+  .chat-bubble:nth-last-child(2 of .chat-bubble) {
     z-index: 1;
   }
-  .chat-mine .chat-bubble:nth-last-child(3 of .chat-bubble) {
+  .chat-bubble:nth-last-child(3 of .chat-bubble) {
     z-index: 2;
   }
-  .chat-mine .chat-bubble:nth-last-child(4 of .chat-bubble) {
+  .chat-bubble:nth-last-child(4 of .chat-bubble) {
     z-index: 3;
   }
-  .chat-mine .chat-bubble:nth-last-child(n + 5 of .chat-bubble) {
+  .chat-bubble:nth-last-child(n + 5 of .chat-bubble) {
     z-index: 4;
   }
 
@@ -143,6 +221,9 @@
   .chat-typing {
     display: inline-flex;
     align-items: center;
+    /* As high as a bubble with one line, so nothing jumps when the message comes. */
+    box-sizing: border-box;
+    min-block-size: calc(1lh + 2 * (var(--ab-gap-related) + var(--ab-border-width)));
     gap: var(--ab-gap-tight);
     padding: var(--ab-gap-related) var(--ab-gap-group);
     border-radius: var(--ab-chat-radius);
@@ -176,6 +257,97 @@
     30% {
       translate: 0 -40%;
       opacity: 1;
+    }
+  }
+
+  /* The line for the day, and other news of the group: small words in the middle, no bubble. */
+  .chat-day {
+    margin-block: var(--ab-gap-tight);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-size: var(--ab-text-sm);
+    text-align: center;
+  }
+
+  /* The message that this one answers: the name and one line of it, behind a bar in the color of who wrote it. */
+  .chat-quote {
+    display: grid;
+    min-inline-size: 0;
+    /* It lies a little nearer to the edge of the bubble than the words do. */
+    margin-block-end: var(--ab-gap-tight);
+    padding-block: var(--ab-gap-tight);
+    padding-inline: var(--ab-gap-related);
+    border: 0;
+    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-private-chat-bar, currentcolor);
+    border-radius: var(--ab-radius-indicator);
+    background-color: color-mix(in oklab, var(--ab-private-chat-ground, currentcolor) 9%, transparent);
+    color: inherit;
+    font: inherit;
+    font-size: var(--ab-text-sm);
+    text-align: start;
+    text-decoration: none;
+  }
+  .chat-quote > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chat-quote:where([data-person], [data-primary], [style*="--ab-chat-color"]) {
+    --ab-private-chat-bar: var(--ab-chat-color);
+    --ab-private-chat-ground: var(--ab-chat-color);
+  }
+  /* On the full color of your own bubble another color could not be read. */
+  .chat-mine .chat-quote {
+    --ab-private-chat-bar: currentcolor;
+    /* The opposite of the words, so they gain by it: darker under light words, lighter under dark ones. */
+    --ab-private-chat-ground: oklch(from currentcolor clamp(0, (0.6 - l) * 1000, 1) 0 0);
+    --ab-private-chat-name: currentcolor;
+  }
+  :is(a, button).chat-quote {
+    cursor: pointer;
+    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @media (hover: hover) {
+    :is(a, button).chat-quote:where(:hover) {
+      background-color: color-mix(in oklab, var(--ab-private-chat-ground, currentcolor) 15%, transparent);
+    }
+  }
+  :is(a, button).chat-quote:where(:active) {
+    background-color: color-mix(in oklab, var(--ab-private-chat-ground, currentcolor) 21%, transparent);
+  }
+  /* The message a quote leads to shows itself: it comes forward once. */
+  .chat-bubble:target {
+    scroll-margin-block: 30vh;
+    animation: ab-chat-found calc(var(--ab-duration-slow) * 2 * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  @keyframes ab-chat-found {
+    30% {
+      scale: 1.04;
+    }
+  }
+
+  /* Reactions: small buttons that lie over the lower edge of the bubble before them, which leaves them room. */
+  .chat-bubble:has(+ .chat-reactions) {
+    padding-block-end: calc(var(--ab-gap-related) + var(--ab-space));
+  }
+  .chat-reactions {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ab-gap-tight);
+    /* stylelint-disable-next-line abgin/named-gap -- not a gap: how far they lie over the bubble */
+    margin-block-start: calc(-1 * var(--ab-gap-tight) - var(--ab-space) * 2.5);
+    margin-inline: var(--ab-gap-related);
+  }
+  .chat-mine .chat-reactions {
+    justify-content: flex-end;
+  }
+  .chat-reactions > * {
+    transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+  @starting-style {
+    .chat-reactions > * {
+      scale: 0;
     }
   }
 

@@ -5,6 +5,12 @@ export const release: Release = {
   lead: "Snap layouts, a menu bar, file tabs, and what twelve whole apps taught us.",
   improved: [
     ["taste", "The cat of Halloween is whole, and each figure sits right on the edge of its card."],
+    ["chat", "Each person in a group has a color of their own, with `data-person`."],
+    ["chat", "Reactions, a quote of the message it answers, and a line for the day."],
+    ["chat", "A main button, a bar and a link in your own bubble can be seen."],
+    ["chat", "“Is typing” is as high as the message that takes its place."],
+    ["context-menu", "On a phone the menu of a long press stays open when the finger lifts."],
+    ["list", "The open row of a list has a look, with `aria-current`."],
     ["split", "A new pane takes half of its neighbor and slides in, and gives the room back."],
     ["split", "One pane can have all the room for a while, with `data-split-large` on a button."],
     ["split", "A pane that holds other panes is never smaller than they need."],
