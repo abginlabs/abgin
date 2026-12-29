@@ -152,6 +152,7 @@ export default defineConfig({
         "sortable.e2e.ts",
         "split.e2e.ts",
         "to-top.e2e.ts",
+        "toolbar-fixed.e2e.ts",
         "stat.e2e.ts",
         "status.e2e.ts",
         "stepper.e2e.ts",

@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Input group",
   lead: "Puts icons, units, buttons and a counter inside a field.",
   tile: {
@@ -142,7 +142,7 @@ export const page: Page = {
         ["money", "1,234.50 with the decimals of the currency"],
         ["date", "12/21/2026, in the order and the calendar of the language"],
         ["time", "09:30"],
-        ["expiry", "12/28, the end of a card"],
+        ["expiry", "12/28, the end of a card. A month that has passed is wrong"],
         ["phone", "+98 912 345 6789"],
         ["card", "4242 4242 4242 4242"],
         ["postcode", "K1A 0B1, for the country in data-country"],

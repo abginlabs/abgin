@@ -28,8 +28,8 @@
     },
     "css-breadcrumbs": {
       "what": "One component's CSS: breadcrumbs (increment)",
-      "budget": 800,
-      "accepted": 732
+      "budget": 850,
+      "accepted": 809
     },
     "css-card": {
       "what": "One component's CSS: card (increment)",
@@ -265,6 +265,11 @@
       "what": "One behavior with its runtime: sidebar-parts",
       "budget": 1900,
       "accepted": 1823
+    },
+    "js-show-after": {
+      "what": "One behavior with its runtime: show-after",
+      "budget": 1300,
+      "accepted": 1239
     },
     "css-tour": {
       "what": "Optional component CSS: tour (increment)",
@@ -733,8 +738,8 @@
     },
     "css-range": {
       "what": "One component's CSS: range (increment)",
-      "budget": 2100,
-      "accepted": 2037
+      "budget": 2450,
+      "accepted": 2386
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
@@ -778,8 +783,8 @@
     },
     "css-toolbar": {
       "what": "One component's CSS: toolbar (increment)",
-      "budget": 650,
-      "accepted": 548
+      "budget": 800,
+      "accepted": 763
     },
     "css-tooltip": {
       "what": "One component's CSS: tooltip (increment)",
@@ -928,8 +933,8 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 14300,
-      "accepted": 14262
+      "budget": 14650,
+      "accepted": 14600
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
@@ -943,8 +948,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 26100,
-      "accepted": 26036
+      "budget": 26650,
+      "accepted": 26588
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -1003,8 +1008,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 30600,
-      "accepted": 30527
+      "budget": 31150,
+      "accepted": 31065
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -1033,8 +1038,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 27300,
-      "accepted": 27207
+      "budget": 27850,
+      "accepted": 27759
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1098,8 +1103,8 @@
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3350,
-      "accepted": 3315
+      "budget": 3400,
+      "accepted": 3366
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1148,8 +1153,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4550,
-      "accepted": 4519
+      "budget": 4600,
+      "accepted": 4576
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1158,13 +1163,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 26200,
-      "accepted": 26115
+      "budget": 26750,
+      "accepted": 26677
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 30550,
-      "accepted": 30513
+      "budget": 31150,
+      "accepted": 31091
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1173,8 +1178,8 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8700,
-      "accepted": 8656
+      "budget": 8750,
+      "accepted": 8714
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
@@ -1188,13 +1193,13 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13900,
-      "accepted": 13865
+      "budget": 13950,
+      "accepted": 13926
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
-      "budget": 5500,
-      "accepted": 5472
+      "budget": 5550,
+      "accepted": 5532
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
@@ -1283,18 +1288,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 29400,
-      "accepted": 29340
+      "budget": 30050,
+      "accepted": 29995
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 35300,
-      "accepted": 35123
+      "budget": 35900,
+      "accepted": 35805
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 37250,
-      "accepted": 37174
+      "budget": 37800,
+      "accepted": 37744
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

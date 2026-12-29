@@ -157,4 +157,21 @@
   [data-style="skeuo"] :is(.range-pair, .range-center) {
     --ab-private-range-room: calc(var(--ab-range-size) * 0.36);
   }
+
+  /* The lens: a round glass in a metal ring, over a strip without ticks. */
+  [data-style="skeuo"] .range-lens {
+    --ab-range-face: none;
+    --ab-range-lens-depth:
+      inset 0 0 0 1px var(--sk-edge), inset 0 1px 0 1.5px var(--sk-metal-lit), inset 0 0 0 4px var(--sk-metal-mid),
+      inset 0 0 0 5px var(--sk-metal-cut), inset 0 3px 7px 4px oklch(0% 0 0 / 0.3), 0 0 0 1px var(--sk-edge);
+    block-size: max(var(--ab-range-lens-size), var(--ab-range-target));
+  }
+  [data-style="skeuo"] .range-lens::-webkit-slider-thumb {
+    --ab-range-thumb-filter: drop-shadow(calc(1px * var(--sk-sx)) 2px 3px var(--sk-drop));
+    block-size: var(--ab-range-lens-size);
+    margin-block-start: calc((var(--ab-private-range-strip) - var(--ab-range-lens-size)) / 2);
+  }
+  [data-style="skeuo"] .range-lens::-moz-range-thumb {
+    block-size: var(--ab-range-lens-size);
+  }
 }

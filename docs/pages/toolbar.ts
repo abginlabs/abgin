@@ -6,7 +6,7 @@ const icon = (name: string, drawing: string) =>
   `<button class="btn btn-ghost btn-square" aria-label="${name}">{{${drawing}}}</button>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Toolbar",
   lead: "Buttons that work on the same thing, in one bar.",
   tile: {
@@ -68,8 +68,22 @@ export const page: Page = {
 </div>`,
     },
   ],
-  classes: [["Size", classesOf("toolbar", sizes)]],
+  classes: [
+    ["Size", classesOf("toolbar", sizes)],
+    ["Place", "toolbar-fixed"],
+  ],
   rows: [
+    {
+      title: "A floating bar",
+      text: "toolbar-fixed floats at the bottom of the screen. It rises when the part with the id in data-show-after is gone, and sinks away when it is back. Leave the id out, and it comes after one screen.",
+      code: `<section id="product">…</section>
+
+<div class="toolbar [[toolbar-fixed]]" role="toolbar" aria-label="Your choice" [[data-show-after="product"]]>
+  <button class="btn btn-ghost">Rouge, Fig</button>
+  <button class="btn btn-ghost">Compare</button>
+  <button class="btn btn-primary">Add to bag</button>
+</div>`,
+    },
     {
       title: "One under the other",
       text: 'aria-orientation="vertical" makes a column, and the up and down keys move in it.',
@@ -83,6 +97,7 @@ export const page: Page = {
         ["--ab-toolbar-border", "The line around it"],
         ["--ab-toolbar-shadow", "The shadow"],
         ["--ab-toolbar-radius", "The corners"],
+        ["--ab-toolbar-bottom", "How far a floating bar stands from the bottom"],
       ],
     },
     {

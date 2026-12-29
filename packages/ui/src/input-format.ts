@@ -110,12 +110,13 @@ function start(context: Context, shape: Shape, lookup: readonly string[]): void 
   let settled = "";
   let told = "";
   let pasted = "";
+  const field = input.closest<HTMLElement>(`.${prefix}field`);
+  /** The one message a field writes under its control, for whatever is wrong. It wins over the browser's words. */
+  const own = field?.querySelector(`.${prefix}field-validate > .${prefix}field-error`)?.textContent.trim();
 
   const check = (): void => {
     const problem = now ? shape.problem(now) : undefined;
-    const words = problem
-      ? (input.closest<HTMLElement>(`.${prefix}field`)?.dataset[WORDS[problem[0]] ?? ""] ?? problem[1])
-      : "";
+    const words = problem ? (field?.dataset[WORDS[problem[0]] ?? ""] ?? (own || problem[1])) : "";
     // Words the application set stay, until someone changes the text.
     if (words || input.validationMessage === told) input.setCustomValidity(words);
     told = words;

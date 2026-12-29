@@ -216,9 +216,17 @@
       "types": "./dist/screen.d.ts",
       "default": "./dist/screen.js"
     },
+    "./range-lens": {
+      "types": "./dist/range-lens.d.ts",
+      "default": "./dist/range-lens.js"
+    },
     "./range-pair": {
       "types": "./dist/range-pair.d.ts",
       "default": "./dist/range-pair.js"
+    },
+    "./show-after": {
+      "types": "./dist/show-after.d.ts",
+      "default": "./dist/show-after.js"
     },
     "./smooth-scroll": {
       "types": "./dist/smooth-scroll.d.ts",

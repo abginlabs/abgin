@@ -105,7 +105,18 @@ test("the words of the field replace the browser's", async ({ page }) => {
   await mount(page);
   const input = page.locator("#x");
   await enter(input, "600");
-  expect(await input.evaluate((el: HTMLInputElement) => el.validationMessage)).toBe("Up to 500 seats.");
+  const words = () => input.evaluate((el: HTMLInputElement) => el.validationMessage);
+  expect(await words()).toBe("Up to 500 seats.");
+
+  // The one message under a field that shows its errors by itself counts too.
+  await open(
+    page,
+    SHEETS,
+    `<div class="field field-validate"><label for="x">Card</label><input class="input input-format" id="x" data-format="card"><p class="field-error" hidden>Type the 16 digits.</p></div>`,
+  );
+  await mount(page);
+  await enter(input, "4242");
+  expect(await words()).toBe("Type the 16 digits.");
 });
 
 test("Persian and Arabic digits are read everywhere, and data-digits=native shows them", async ({ page }) => {
@@ -261,9 +272,14 @@ test("a time and the end of a card", async ({ page }) => {
   expect(await time.evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false);
   const end = page.locator("#e");
   await expect(end).toHaveAttribute("autocomplete", "cc-exp");
-  await enter(end, "1228");
-  await expect(end).toHaveValue("12/28");
-  expect(await plain(end)).toBe("12/28");
+  const valid = () => end.evaluate((el: HTMLInputElement) => el.validity.valid);
+  const year = String(new Date().getFullYear() + 2).slice(2);
+  await enter(end, `12${year}`);
+  await expect(end).toHaveValue(`12/${year}`);
+  expect(await plain(end)).toBe(`12/${year}`);
+  expect(await valid()).toBe(true);
+  await enter(end, "0120");
+  expect(await valid(), "a month that has passed").toBe(false);
 });
 
 test("each change fires abgin:value, a reset goes back, and without the script the field is the browser's", async ({

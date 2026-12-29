@@ -153,7 +153,13 @@ export function dateShape(context: Context): Shape {
     problem(text) {
       const value = plain(text);
       if (!value) return ["patternMismatch", wrong.validationMessage];
-      if (kind === "expiry") return undefined;
+      if (kind === "expiry") {
+        // A card is good until its month is over. The browser has no words for that: the field's are used (data-min).
+        const [month = 0, year = 0] = value.split("/").map(Number);
+        const today = new Date();
+        const past = (year - (today.getFullYear() % 100)) * 12 + month - today.getMonth() <= 0;
+        return past ? ["rangeUnderflow", wrong.validationMessage] : undefined;
+      }
       if (!own) {
         // Days and times written this way compare as text. The words are the field's (data-min, data-max).
         const [min, max] = [context.input.getAttribute("min"), context.input.getAttribute("max")];

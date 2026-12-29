@@ -8,7 +8,8 @@
      <input class="color-well color-well-primary" type="radio" name="tag" value="primary" aria-label="Blue" checked>
      <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: oklch(62.557% 0.19334 23.03)">
    </fieldset>
-   The chosen swatch gets a ring in its own color. Both draw the ring and the color inside the same circle, so a row of
+   --ab-color-well-image lays a picture or a texture over the color, and checkboxes work like radio buttons, for a choice
+   of several. The chosen swatch gets a ring in its own color. Both draw the ring and the color inside the same circle, so a row of
    swatches and a well end to end line up. */
 
 @layer abgin.components {
@@ -108,7 +109,7 @@
   }
 
   /* A swatch. Its ring shows when it is the one chosen, in its own color, a little deeper so a white swatch has one too. */
-  .color-well:where([type="radio"])::before {
+  .color-well:where(:not([type="color"]))::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -121,15 +122,19 @@
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
-  .color-well:where([type="radio"])::after {
+  .color-well:where(:not([type="color"]))::after {
     content: "";
     position: absolute;
     inset: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
     border-radius: inherit;
     background-color: var(--ab-private-color-well-fill);
+    background-image: var(--ab-color-well-image, none);
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: var(--ab-color-well-blend, normal);
     box-shadow: var(--ab-color-well-after-depth, var(--ab-private-color-well-edge));
   }
-  .color-well:where([type="radio"]:checked)::before {
+  .color-well:where(:not([type="color"]):checked)::before {
     opacity: 1;
     scale: 1;
     transition:
@@ -138,7 +143,7 @@
   }
   /* Hover shows a faint ring first, where a pointer can hover. */
   @media (hover: hover) {
-    .color-well:where([type="radio"]:not(:checked, :disabled, [aria-disabled="true"]):hover)::before {
+    .color-well:where(:not([type="color"], :checked, :disabled, [aria-disabled="true"]):hover)::before {
       opacity: 0.35;
       scale: 1;
     }
@@ -186,7 +191,7 @@
     .color-well {
       forced-color-adjust: none;
     }
-    .color-well:where([type="radio"])::before {
+    .color-well:where(:not([type="color"]))::before {
       border-color: Highlight;
     }
     .color-well:where(:focus-visible) {

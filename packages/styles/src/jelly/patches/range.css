@@ -46,4 +46,11 @@
   [data-style="jelly"] .range-pair {
     --ab-range-band-size: calc(var(--ab-range-size) * 0.45);
   }
+
+  /* The lens: a clear bead with its shine at the top and its pool of light below. */
+  [data-style="jelly"] .range-lens {
+    --ab-range-lens-depth:
+      inset 0 0 0 1.5px oklch(100% 0 0 / 0.8), inset 0 9px 12px -7px oklch(100% 0 0 / 0.95),
+      inset 0 -10px 14px -9px oklch(100% 0 0 / 0.7), 0 4px 10px -3px var(--jl-drop), 0 0 0 1px oklch(0% 0 0 / 0.08);
+  }
 }

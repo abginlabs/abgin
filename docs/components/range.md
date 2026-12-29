@@ -16,7 +16,7 @@ Try the [range in the form example](../../examples/documentation/data-entry.html
 
 ## Classes
 
-Element: `<input type="range">`. JavaScript: none.
+Element: `<input type="range">`. JavaScript: optional (`@abgin/ui/range-pair` for a pair, `@abgin/ui/range-lens` for a lens in Firefox).
 
 | Class | Meaning |
 |---|---|
@@ -26,6 +26,7 @@ Element: `<input type="range">`. JavaScript: none.
 | `range-vertical` | Stands up, its start at the bottom, as a fader; 10rem long, or as long as `--ab-range-length` or its height says |
 | `range-center` | Fills from the middle to the handle, to either side, for balance, tone or tempo. See [from the middle](#from-the-middle) |
 | `range-plain` | No filled part, for a value that is only a place, such as a crossfader |
+| `range-lens` | The track is a picture, and the handle magnifies what lies under it. See [a lens](#a-lens) |
 | `range-pair` | On a `<div>` around two ranges: a lowest and a highest value on one track. See [from and to](#from-and-to) |
 | `range-bubble` | The value over a handle of a pair. The script writes it; you don't add it |
 
@@ -44,6 +45,45 @@ there to the handle, whichever side it is on, and the empty track at the zero sa
 fifth of the way: `style="--ab-range-zero: 0.2"`.
 
 A crossfader goes from one thing to another and has no amount. `range-plain` leaves the filled part out.
+
+## A lens
+
+Colors, days and photos are easier to choose when you see them. A `range-lens` has a picture for a track, and its handle
+is a magnifier that glides over it:
+
+```html
+<input
+  class="range range-lens"
+  type="range"
+  min="1"
+  max="5"
+  value="2"
+  aria-label="Shade"
+  aria-valuetext="Coral"
+  style="
+    --ab-range-count: 5;
+    --ab-range-picture: linear-gradient(
+      90deg,
+      oklch(82% 0.08 20) 20%,
+      oklch(70% 0.16 30) 0 40%,
+      oklch(60% 0.2 25) 0 60%,
+      oklch(48% 0.17 20) 0 80%,
+      oklch(36% 0.11 15) 0
+    );
+  "
+/>
+```
+
+- `--ab-range-picture` is any image: a gradient, a photo, or an SVG with the days of a month. It is drawn as wide as the
+  track, so draw it wide.
+- `--ab-range-count` says how many equal fields it has, one for each value. The chosen one then stands in the middle of
+  the lens, the first and the last too. Leave it out for a picture without fields, such as all hues from red to red.
+- `--ab-range-track` shows past the ends of the picture. Give it the color of the picture there.
+- Say what is chosen in words: write `aria-valuetext` and a visible name with one line of your own script.
+
+Chrome, Edge and Safari move the picture in the lens by themselves. Firefox needs `@abgin/ui/range-lens` (or
+`@abgin/ui/auto`), which writes the place as `--ab-range-at`, from 0 to 1. An app that draws the range itself, such as in
+React, can write it too.
 
 ## Upright
 
@@ -99,6 +139,11 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-track-size` | 30% of the thumb | How thick the track is |
 | `--ab-range-length` | `10rem` | How long a vertical range is |
 | `--ab-range-zero` | `0.5` | Where a `range-center` fills from, `0` at the start and `1` at the end |
+| `--ab-range-picture` | all hues | The track of a `range-lens`, and what its handle magnifies |
+| `--ab-range-count` | Unset | How many equal fields that picture has |
+| `--ab-range-zoom` | `1.8` | How much the lens magnifies |
+| `--ab-range-lens-size` | 2.75 times the thumb | The lens; the track is 62% of it |
+| `--ab-range-at` | `0.5` | Where the lens is, from 0 to 1. Only for Firefox; the script writes it |
 | `--ab-range-fill-size` | as thick as the track | How thick the filled part is |
 | `--ab-range-thumb` | base 100 | The fill of the thumb |
 | `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
@@ -119,6 +164,7 @@ such as Clay or Skeuo sets them to draw its own.
 | `--ab-range-progress-depth`, `--ab-range-progress-face` | Unset | The progress: its shadow and painted face |
 | `--ab-range-thumb-depth`, `--ab-range-thumb-face`, `--ab-range-thumb-fill`, `--ab-range-thumb-filter`, `--ab-range-thumb-inline-size`, `--ab-range-thumb-radius`, `--ab-range-thumb-scale` | Unset | The thumb: its shadow, painted face, fill color, filter, width, corners and scale |
 | `--ab-range-track-depth` | Unset | The track: its shadow |
+| `--ab-range-lens-depth` | A bright rim and a shadow | The lens: its rim, the light on it and its shadow |
 | `--ab-range-center-face` | A bar in the filled color | The part that `range-center` fills: its picture |
 
 ## Do and don't

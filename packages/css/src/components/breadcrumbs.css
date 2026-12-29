@@ -136,8 +136,14 @@
     .breadcrumbs :where(a:not(.btn)) {
       display: inline-flex;
       align-items: center;
+      position: relative;
       min-block-size: var(--ab-target-coarse);
-      min-inline-size: var(--ab-target-coarse);
+    }
+    /* A short word keeps its place in the trail; what a finger can press is as wide as a target, around the word. */
+    .breadcrumbs :where(a:not(.btn))::after {
+      content: "";
+      position: absolute;
+      inset: 0 min(0%, (100% - var(--ab-target-coarse)) / 2);
     }
   }
 }

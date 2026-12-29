@@ -65,6 +65,14 @@ export const page: Page = {
       code: `<input class="range [[range-plain]]" type="range" value="40" aria-label="From the first record to the second" />`,
     },
     {
+      title: "A lens",
+      note: "The track is a picture, and the handle magnifies what lies under it. `--ab-range-count` says how many fields the picture has.",
+      columns: true,
+      code: `<input class="range [[range-lens]]" type="range" min="0" max="360" value="150" aria-label="Hue" />
+<input class="range [[range-lens]]" type="range" min="1" max="8" value="3" aria-label="Lipstick" style="[[--ab-range-count: 8]]; [[--ab-range-picture]]: linear-gradient(90deg, oklch(86% 0.06 30) 12.5%, oklch(78% 0.1 25) 0 25%, oklch(70% 0.15 28) 0 37.5%, oklch(64% 0.19 25) 0 50%, oklch(56% 0.2 22) 0 62.5%, oklch(48% 0.17 18) 0 75%, oklch(40% 0.13 14) 0 87.5%, oklch(32% 0.09 10) 0); --ab-range-track: oklch(86% 0.06 30)" />
+<input class="range [[range-lens]]" type="range" value="60" aria-label="Part of the photo" style="[[--ab-range-picture]]: url(/tulips.jpg)" />`,
+    },
+    {
       title: "Vertical",
       note: "`--ab-range-length` says how long it is.",
       code: `<input class="range [[range-vertical]]" type="range" value="70" aria-label="Bass" />
@@ -78,6 +86,7 @@ export const page: Page = {
     ["Size", classesOf("range", sizes)],
     ["Direction", "range-vertical"],
     ["Filled part", "range-center range-plain"],
+    ["Lens", "range-lens"],
     ["From and to", "range-pair range-bubble"],
   ],
   rows: [
@@ -92,6 +101,10 @@ export const page: Page = {
         ["--ab-range-band", "The part between two handles"],
         ["--ab-range-length", "How long a vertical range is"],
         ["--ab-range-zero", "Where range-center fills from, 0 at the start and 1 at the end"],
+        ["--ab-range-picture", "The picture that range-lens has for a track"],
+        ["--ab-range-count", "How many fields that picture has"],
+        ["--ab-range-zoom", "How much the lens magnifies"],
+        ["--ab-range-lens-size", "The size of the lens"],
         ["--ab-range-target", "The height that reacts to a finger"],
       ],
     },
@@ -106,7 +119,7 @@ export const page: Page = {
     },
     {
       title: "Right-to-left",
-      text: "The value grows from right to left. A vertical one always grows upward.",
+      text: "The value grows from right to left. A vertical one always grows upward. Draw the picture of a lens from right to left too.",
     },
   ],
 };

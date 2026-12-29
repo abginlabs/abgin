@@ -172,7 +172,7 @@ and sends the same value. A plain input works on its own too: `<input class="inp
 | `money` | `1,234.50`, with the decimals of the currency | `1234.50` |
 | `date` | `12/21/2026`, `21.12.2026`, `1405/09/30`, in the order and calendar of the language | `2026-12-21` |
 | `time` | `09:30` | `09:30` |
-| `expiry` | `12/28`, the end of a card | `12/28` |
+| `expiry` | `12/28`, the end of a card. A month that has passed is wrong (`data-min` has the words) | `12/28` |
 | `phone` | `+98 912 345 6789` | `+989123456789` |
 | `card` | `4242 4242 4242 4242`, or 4-6-5 for American Express | `4242424242424242` |
 | `postcode` | `K1A 0B1`, with the country from `data-country` or the `lang` | `K1A 0B1` |

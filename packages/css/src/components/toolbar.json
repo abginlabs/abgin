@@ -4,7 +4,8 @@
   "category": "navigation",
   "native": "<div role=\"toolbar\">",
   "modifiers": {
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["fixed"]
   },
   "exceptions": {
     "color": "Bars take their colors from the theme and the material, so every screen matches."

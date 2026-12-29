@@ -28,15 +28,40 @@ Element: `<div role="toolbar">`. JavaScript: required (`@abgin/ui/toolbar`).
 |---|---|
 | `toolbar` | Base class |
 | `toolbar-xs`, `toolbar-sm`, `toolbar-md`, `toolbar-lg`, `toolbar-xl` | Size; `md` is the default |
+| `toolbar-fixed` | It floats at the bottom of the screen, and slides out of it while it is `inert` |
 
 Use [buttons](button.md) and [button groups](join.md) inside the toolbar. They inherit its size unless they have their
-own size modifier. Set `aria-orientation="vertical"` for a column and vertical keyboard navigation.
+own size modifier. `toolbar-fixed` lets it [float at the bottom of the screen](#a-floating-bar). Set `aria-orientation="vertical"` for a column and vertical keyboard navigation.
+
+## A floating bar
+
+A bar that follows people down a long page: the chosen shade and "Add to bag" in a shop, or the tools for the rows that
+are selected. `data-show-after` lets it come when it is needed:
+
+```html
+<section id="product">…</section>
+
+<div class="toolbar toolbar-fixed" role="toolbar" aria-label="Your choice" data-show-after="product">
+  <button type="button" class="btn btn-ghost">Rouge, Fig</button>
+  <button type="button" class="btn btn-ghost">Compare</button>
+  <button type="button" class="btn btn-primary">Add to bag</button>
+</div>
+```
+
+It rises when the part with that id has gone out at the top, and sinks away again when it is back. With an empty
+`data-show-after` it comes after one screen. `@abgin/ui/show-after` (or `@abgin/ui/auto`) watches the page. While the bar
+is away it is `inert`, so neither the Tab key nor a screen reader finds it, and it never leaves while the keyboard is in
+it. Without the script it is there after a moment, and stays.
+
+To move it yourself, leave `data-show-after` out and set `inert` on the bar. Keep a little room at the end of the page, so
+the bar never lies on the last line. On one or two buttons leave `role="toolbar"` out.
 
 ## How it moves
 
 | Moment | What you see |
 |---|---|
-| Anything | The bar doesn't move. Its buttons press the way [buttons](button.md#how-it-moves) do |
+| A `toolbar-fixed` comes or goes | It rises from below the screen on the smooth spring as it fades in, and sinks back |
+| Anything else | The bar doesn't move. Its buttons press the way [buttons](button.md#how-it-moves) do |
 | Keyboard focus | A focus ring fades in |
 
 ## JavaScript
@@ -66,6 +91,7 @@ Text fields keep their own arrow keys. Navigation skips `disabled` controls and 
 
 | Token | Default | What it changes |
 |---|---|---|
+| `--ab-toolbar-bottom` | `1.25rem`, more above a home indicator | How far a `toolbar-fixed` stands from the bottom |
 | `--ab-toolbar-gap` | `--ab-gap-tight` (6px) | The space between items |
 | `--ab-toolbar-padding` | `--ab-gap-tight` (6px) | The space inside |
 | `--ab-toolbar-bg` | the page color | The fill. Glass makes it see-through |

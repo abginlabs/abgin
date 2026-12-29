@@ -427,6 +427,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   compare: ["compare", "behavior", "fraction"],
   composer: ["composer", "behavior"],
   "sidebar-parts": ["sidebar-parts", "behavior"],
+  "show-after": ["showAfter", "behavior"],
   "smooth-scroll": ["smooth-scroll", "behavior"],
   dock: ["dock", "behavior"],
   split: ["split", "behavior", "direction"],

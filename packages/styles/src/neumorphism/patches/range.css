@@ -34,4 +34,12 @@
       --ab-range-thumb-depth: inset 0 0 0 2px CanvasText;
     }
   }
+
+  /* The lens: set in a raised ring of the page. */
+  [data-style="neumorphism"] .range-lens {
+    --ab-range-lens-depth:
+      inset 0 0 0 3px var(--nm-bg), inset 0 2px 5px 3px oklch(0% 0 0 / 0.25),
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
+      calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 3px var(--nm-hi);
+  }
 }

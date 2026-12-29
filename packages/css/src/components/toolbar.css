@@ -1,5 +1,7 @@
 /* Toolbar: <div class="toolbar" role="toolbar" aria-label="Formatting"> of buttons, with role="group" for groups and
-   role="separator" between them. @abgin/ui/toolbar makes it one Tab stop. */
+   role="separator" between them. @abgin/ui/toolbar makes it one Tab stop.
+   toolbar-fixed: it floats at the bottom of the screen, and slides away while it is inert. With data-show-after,
+   @abgin/ui/show-after brings it when the first screen, or the part with that id, is gone. */
 
 @layer abgin.components {
   .toolbar {
@@ -64,6 +66,41 @@
     box-shadow: 0 var(--ab-border-width) 0 var(--ab-separator-light, transparent);
     border-inline-start: 0;
     border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+
+  .toolbar-fixed {
+    /* Where it waits: below the edge of the screen, with its shadow. */
+    --ab-private-toolbar-off: 0 calc((100% + var(--ab-toolbar-bottom) * 2) * var(--ab-motion-scale));
+    --ab-toolbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
+
+    position: fixed;
+    z-index: 30;
+    inset-block-end: var(--ab-toolbar-bottom);
+    inset-inline: 0;
+    max-inline-size: calc(100% - var(--ab-gap-group) * 2);
+    margin-inline: auto;
+    transition:
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility calc(var(--ab-duration-slow) * var(--ab-motion-scale));
+  }
+  /* Away. Before the script has come it waits here too, so it doesn't show and go again on every new page. */
+  .toolbar-fixed:where([inert], [data-show-after]:not([data-abgin-show-after])) {
+    translate: var(--ab-private-toolbar-off);
+    opacity: 0;
+    visibility: hidden;
+  }
+  /* Where no script comes, it is there after a moment, and stays. */
+  @keyframes ab-toolbar-there {
+    to {
+      translate: none;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  .toolbar-fixed:where([data-show-after]:not([data-abgin-show-after], [inert])) {
+    animation: ab-toolbar-there calc(var(--ab-duration-slow) * var(--ab-motion-scale)) calc(var(--ab-duration-loop) * 2)
+      forwards;
   }
 
   .toolbar-xs {

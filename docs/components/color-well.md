@@ -34,7 +34,7 @@ uses a well beside each color, and opens its picker under it.
 
 ## Classes
 
-Element: `<input type="color">` for a well, `<input type="radio">` for a swatch. JavaScript: none.
+Element: `<input type="color">` for a well, `<input type="radio">` or `<input type="checkbox">` for a swatch. JavaScript: none.
 
 | Class | Meaning |
 |---|---|
@@ -43,12 +43,31 @@ Element: `<input type="color">` for a well, `<input type="radio">` for a swatch.
 | `color-well-primary`, `color-well-secondary`, `color-well-accent`, `color-well-neutral`, `color-well-info`, `color-well-success`, `color-well-warning`, `color-well-error` | The color of a swatch. A well always shows the color picked in it. Gray is the default |
 | `color-well-xs`, `color-well-sm`, `color-well-md`, `color-well-lg`, `color-well-xl` | Size: 20, 24, 32, 40, and 48 px. `md` is the default |
 
+## A picture or a texture
+
+A swatch can carry a picture: a fabric, a wood, a lipstick on skin. `--ab-color-well-image` takes any image, over the
+color. A gray photo of a texture works for every shade: `--ab-color-well-blend: hard-light` lets the color through.
+
+```html
+<fieldset class="color-well-group">
+  <legend>Shade: <output>Fig</output></legend>
+  <input class="color-well color-well-xl" type="radio" name="shade" value="Fig" aria-label="Fig" checked
+    style="--ab-color-well-color: oklch(42% 0.12 15); --ab-color-well-image: url('/cream.webp'); --ab-color-well-blend: hard-light" />
+  <input class="color-well color-well-xl" type="radio" name="shade" value="Coral" aria-label="Coral"
+    style="--ab-color-well-color: oklch(68% 0.17 30); --ab-color-well-image: url('/cream.webp'); --ab-color-well-blend: hard-light" />
+</fieldset>
+```
+
+Put the name of the chosen one beside the title, as here, with one line of your own script. The ring keeps the plain
+color, so give each swatch one that fits its picture.
+
 ## Well or swatches
 
 - **A well** lets people pick any color. Read it from `input.value`, as `#rrggbb`, like any color input, and listen
   for `input` to follow the picker as it moves, or `change` for the final choice.
 - **Swatches** offer a few colors that you chose, such as the colors your app has for tags. They are radio buttons, so
   arrow keys move between them, the form sends the `value` of the chosen one, and one is always chosen once picked.
+- **Several at once:** use checkboxes in place of radio buttons, such as the colors of a filter in a shop.
 - **Both:** put a well at the end of the row, for any color the swatches don't have. When people pick from it, clear
   the swatches in your script, so no swatch looks chosen.
 
@@ -65,6 +84,8 @@ Element: `<input type="color">` for a well, `<input type="radio">` for a swatch.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-color-well-color` | gray | The color of a swatch |
+| `--ab-color-well-image` | none | A picture or a texture on a swatch, over its color |
+| `--ab-color-well-blend` | `normal` | How the picture mixes with the color, such as `hard-light` or `multiply` |
 | `--ab-color-well-size` | `2rem` | The size, ring included |
 | `--ab-color-well-ring` | a tenth of the size | The width of the ring |
 | `--ab-color-well-gap` | a sixteenth of the size | The clear gap between the ring and the color |

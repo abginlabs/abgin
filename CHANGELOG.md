@@ -39,6 +39,13 @@
 - `range-center` and `knob-center`, for values with their zero in the middle, such as balance, tone and tempo: the filled
   part runs from there to either side. `--ab-range-zero` and `--ab-knob-zero` put the zero elsewhere. `range-plain` has no
   filled part, for a crossfader.
+- `range-lens`: the track of a range is a row of colors, days or photos in one picture, and its handle a magnifier that
+  glides over it, in the look of each style. `--ab-range-count` keeps the chosen field in the middle of the lens. Chrome,
+  Edge and Safari need no script; `@abgin/ui/range-lens` does it in Firefox.
+- `--ab-color-well-image` and `--ab-color-well-blend`: a swatch carries a picture or a texture, such as a fabric or a
+  lipstick. Swatches work on checkboxes too, for a choice of several.
+- `toolbar-fixed`: a bar that floats at the bottom of the screen. With `data-show-after`, `@abgin/ui/show-after` lets it
+  rise when a part of the page is gone, and sink away when it is back.
 - `knob-inside` puts the value of a large knob in the middle of its cap, with a `knob-unit` under it, and `knob-min` and
   `knob-max` stand at the two ends of the arc.
 - `knob-menu`: a knob with a link at each stop, for an app with two to five places. Press a name, or turn the knob and
@@ -83,6 +90,9 @@
 ### Fixed
 
 - With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.
+- An `input-format` in a `field-validate` keeps the words of your own `field-error`; it used to write its own over them.
+- A card's expiry in a month that has passed is refused, also when it is this year.
+- On a touch screen, short names in `breadcrumbs` no longer have wide holes around them. The area to press stays as wide.
 - With Tailwind, lists in `prose` keep their bullets and numbers.
 - In a folded sidebar, a `sidebar-brand` without a picture no longer pushes the button down.
 - A sidebar closes softly. In a shell on a phone it slides out the way it came, over a scrim that fades; it used to

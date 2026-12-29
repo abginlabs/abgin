@@ -47,4 +47,11 @@
   [data-style="clay"] .range-pair {
     --ab-range-band-size: calc(var(--ab-range-size) * 0.45);
   }
+
+  /* The lens: glass in a puffy white ring. */
+  [data-style="clay"] .range-lens {
+    --ab-range-lens-depth:
+      inset 0 0 0 3px var(--cl-white), inset 0 2px 6px 3px oklch(0% 0 0 / 0.22),
+      calc(1.5px * var(--cl-sx)) calc(2px + 2px * var(--cl-sy)) 7px var(--cl-drop);
+  }
 }

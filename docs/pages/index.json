@@ -102,8 +102,8 @@
       "first": "0.4.0"
     },
     "color-well": {
-      "since": "0.4.0",
-      "hash": "84a1e4c09f7a20b6",
+      "since": "next",
+      "hash": "2f13c5340788f63e",
       "first": "0.4.0"
     },
     "colors": {
@@ -252,8 +252,8 @@
       "first": "0.4.0"
     },
     "input-group": {
-      "since": "0.7.0",
-      "hash": "c2214bb565e6b053",
+      "since": "next",
+      "hash": "6e0462624c92614f",
       "first": "0.4.0"
     },
     "input-kinds": {
@@ -408,7 +408,7 @@
     },
     "range": {
       "since": "next",
-      "hash": "da9b2277e2e53dff",
+      "hash": "6aa2d9d6aa6f97c5",
       "first": "0.4.0"
     },
     "rating": {
@@ -672,8 +672,8 @@
       "first": "0.4.0"
     },
     "toolbar": {
-      "since": "0.4.0",
-      "hash": "16f46cb6599c7e18",
+      "since": "next",
+      "hash": "19ef1017daefc6f5",
       "first": "0.4.0"
     },
     "tooltip": {

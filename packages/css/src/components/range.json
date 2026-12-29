@@ -6,7 +6,7 @@
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["vertical", "center", "plain"]
+    "own": ["vertical", "center", "plain", "lens"]
   },
   "parts": ["pair", "bubble"],
   "defaults": { "color": "primary" },

@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Color well",
   lead: "A round button that shows a color and opens the color window of the device.",
   tile: {
@@ -53,6 +53,30 @@ ${each(
   };
 </script>`,
     },
+    {
+      title: "Pictures and textures",
+      note: "A picture lies over the color: a fabric, a wood, or a photo. The name of the chosen one stands in the title.",
+      code: `<fieldset class="color-well-group" id="fabric">
+  <legend>Fabric: <output>Linen</output></legend>
+  <input class="color-well color-well-xl" type="radio" name="fabric" value="Linen" aria-label="Linen" checked style="--ab-color-well-color: oklch(84% 0.04 85); [[--ab-color-well-image]]: repeating-linear-gradient(0deg, oklch(100% 0 0 / 0.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, oklch(40% 0.03 80 / 0.25) 0 1px, transparent 1px 3px)" />
+  <input class="color-well color-well-xl" type="radio" name="fabric" value="Denim" aria-label="Denim" style="--ab-color-well-color: oklch(45% 0.08 255); [[--ab-color-well-image]]: repeating-linear-gradient(45deg, oklch(100% 0 0 / 0.25) 0 1px, transparent 1px 3px)" />
+  <input class="color-well color-well-xl" type="radio" name="fabric" value="Stripes" aria-label="Stripes" style="--ab-color-well-color: oklch(96% 0.01 90); [[--ab-color-well-image]]: repeating-linear-gradient(90deg, oklch(55% 0.16 25) 0 4px, transparent 4px 9px)" />
+  <input class="color-well color-well-xl" type="radio" name="fabric" value="Tulips" aria-label="Tulips" style="--ab-color-well-color: oklch(65% 0.18 20); [[--ab-color-well-image]]: url(/tulips.jpg)" />
+</fieldset>
+
+<script type="module">
+  fabric.onchange = ({ target }) => (fabric.querySelector("output").value = target.value);
+</script>`,
+    },
+    {
+      title: "Several at once",
+      note: "Checkboxes work too, for the colors of a filter.",
+      code: `<fieldset class="color-well-group" aria-label="Colors to show">
+  <input class="color-well" [[type="checkbox"]] value="rose" aria-label="Rose" checked style="--ab-color-well-color: oklch(65% 0.21 12)" />
+  <input class="color-well" [[type="checkbox"]] value="saffron" aria-label="Saffron" checked style="--ab-color-well-color: oklch(80% 0.16 75)" />
+  <input class="color-well" [[type="checkbox"]] value="mint" aria-label="Mint" style="--ab-color-well-color: oklch(80% 0.13 165)" />
+</fieldset>`,
+    },
   ],
   classes: [
     ["Together", "color-well-group"],
@@ -64,6 +88,8 @@ ${each(
       title: "Customize",
       settings: [
         ["--ab-color-well-color", "The color of a swatch"],
+        ["--ab-color-well-image", "A picture or a texture over the color"],
+        ["--ab-color-well-blend", "How the picture mixes with the color"],
         ["--ab-color-well-size", "The size, with its ring"],
         ["--ab-color-well-ring", "How wide the ring is"],
         ["--ab-color-well-gap", "The space between the ring and the color"],

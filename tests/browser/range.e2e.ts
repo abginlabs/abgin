@@ -14,7 +14,10 @@ const value = (page: Page): Promise<string> => page.locator("#r").inputValue();
 
 /** The color of the middle column of `selector` at `share` of its height from the top, as [r, g, b]. */
 async function colorAt(page: Page, share: number, selector = "#r"): Promise<number[]> {
-  const shot = await page.locator(selector).screenshot();
+  return pixelOf(page, await page.locator(selector).screenshot(), share);
+}
+/** The same in a picture that is taken already. */
+function pixelOf(page: Page, shot: Buffer, share: number): Promise<number[]> {
   return page.evaluate(
     async ([url, at]) => {
       const image = new Image();
@@ -30,6 +33,14 @@ async function colorAt(page: Page, share: number, selector = "#r"): Promise<numb
     },
     [`data:image/png;base64,${shot.toString("base64")}`, share] as const,
   );
+}
+/** The color in the middle of a lens that is at the left end, at the right end, or at a share of the way between. */
+async function colorOfLens(page: Page, share: number): Promise<number[]> {
+  const box = await page.locator("#r").boundingBox();
+  if (!box) throw new Error("no range");
+  const x = box.x + box.height / 2 + share * (box.width - box.height);
+  const clip = { x: x - 1, y: box.y + box.height / 2 - 1, width: 2, height: 2 };
+  return pixelOf(page, await page.screenshot({ clip }), 0.5);
 }
 const distance = (a: number[], b: number[]): number => Math.hypot(...a.map((v, i) => v - (b[i] ?? 0)));
 
@@ -123,4 +134,34 @@ for (const dir of ["ltr", "rtl"])
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(
       0,
     );
+  });
+
+for (const dir of ["ltr", "rtl"])
+  test(`a lens has the chosen field of its picture in the middle, the first and the last too, ${dir}`, async ({
+    page,
+  }) => {
+    // Red, green and blue, in the order people read them.
+    const picture = `linear-gradient(${dir === "ltr" ? 90 : 270}deg, rgb(255 0 0) 33.3%, rgb(0 255 0) 0 66.6%, rgb(0 0 255) 0)`;
+    await open(
+      page,
+      SHEETS,
+      `<div dir="${dir}" style="padding: 24px; inline-size: 400px"><input class="range range-lens" type="range" min="1"
+         max="3" value="1" aria-label="Color" id="r" style="--ab-range-count: 3; --ab-range-picture: ${picture}"></div>`,
+    );
+    const range = page.locator("#r");
+    await range.evaluate(async (el: HTMLElement) => {
+      const { rangeLens } = await import("@abgin/ui/range-lens");
+      rangeLens.mount(el);
+    });
+    await range.focus();
+    for (const [i, color] of [
+      [255, 0, 0],
+      [0, 255, 0],
+      [0, 0, 255],
+    ].entries()) {
+      if (i) await page.keyboard.press(dir === "ltr" ? "ArrowRight" : "ArrowLeft");
+      expect(await value(page)).toBe(String(i + 1));
+      const share = dir === "ltr" ? i / 2 : 1 - i / 2;
+      await expect.poll(async () => distance(await colorOfLens(page, share), color)).toBeLessThan(40);
+    }
   });

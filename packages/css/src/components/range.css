@@ -1,7 +1,8 @@
 /* Range: <input class="range" type="range">. Keyboard, values, and direction are the browser's. Firefox has a part of its
    own for the filled part. Elsewhere the track draws it, up to where a view timeline says the thumb is, and in a browser
    without those the thumb draws it. `range-vertical` stands it up, its start at the bottom, `--ab-range-length` long.
-   `range-center` fills from the middle, or from where `--ab-range-zero` says. `range-plain` has no filled part. */
+   `range-center` fills from the middle, or from where `--ab-range-zero` says. `range-plain` has no filled part.
+   `range-lens` has a picture for a track, --ab-range-picture, and its thumb magnifies what lies under it. */
 
 @layer abgin.components {
   .range {
@@ -128,7 +129,8 @@
 
   /* The thumb knows only where it is itself, so with this old way these two have no filled part. */
   .range-center::-webkit-slider-thumb,
-  .range-plain::-webkit-slider-thumb {
+  .range-plain::-webkit-slider-thumb,
+  .range-lens::-webkit-slider-thumb {
     border-image-source: none;
   }
 
@@ -245,7 +247,8 @@
     .range-center.range-vertical::-webkit-slider-runnable-track {
       border-image-width: var(--ab-private-range-rest) var(--ab-private-range-side) var(--ab-private-range-low);
     }
-    .range-plain::-webkit-slider-runnable-track {
+    .range-plain::-webkit-slider-runnable-track,
+    .range-lens::-webkit-slider-runnable-track {
       border-image-source: none;
     }
     /* A mouse presses the range in its own box, not in the room round it. A finger slides on the inner box. */
@@ -334,9 +337,110 @@
     }
   }
   /* A value that is only a place, such as a crossfader: no filled part. */
-  .range-plain::-moz-range-progress {
+  .range-plain::-moz-range-progress,
+  .range-lens::-moz-range-progress {
     background: none;
     box-shadow: none;
+  }
+
+  /* A lens: the track is a row of colors, days or photos in one picture, and the thumb a magnifier that glides over it.
+     It shows the same picture larger, moved along with it. --ab-range-count says how many equal fields the picture has,
+     one for each value: then the chosen one stands in the middle of the lens, the first and the last too.
+     Past the ends it shows --ab-range-track.
+     Where the thumb is comes from the view timeline. In a browser without those, @abgin/ui/range-lens writes it as
+     --ab-range-at, from 0 to 1. */
+  .range-lens {
+    --ab-range-picture: linear-gradient(90deg in oklch longer hue, oklch(72% 0.17 30), oklch(72% 0.17 29));
+    --ab-range-lens-size: calc(var(--ab-range-size) * 2.75);
+    --ab-range-zoom: 1.8;
+    --ab-range-count: initial;
+    --ab-range-at: 0.5;
+    --ab-private-range-strip: calc(var(--ab-range-lens-size) * 0.62);
+    --ab-private-range-field: calc(100cqi / var(--ab-range-count));
+    --ab-private-range-place: var(--ab-range-at);
+    --ab-private-range-rim: var(
+      --ab-range-lens-depth,
+      inset 0 0 0 2px oklch(100% 0 0 / 0.9),
+      inset 0 0 0 3px oklch(0% 0 0 / 0.15),
+      0 0 0 1px oklch(0% 0 0 / 0.15),
+      var(--ab-elevation-3)
+    );
+
+    container-type: inline-size;
+    block-size: max(var(--ab-range-lens-size), var(--ab-range-target));
+  }
+  .range-lens::-webkit-slider-runnable-track {
+    block-size: var(--ab-private-range-strip);
+    background: var(--ab-range-picture) center / 100% 100% no-repeat var(--ab-range-track);
+  }
+  .range-lens::-moz-range-track {
+    block-size: var(--ab-private-range-strip);
+    background: var(--ab-range-picture) center / 100% 100% no-repeat var(--ab-range-track);
+  }
+  .range-lens::-webkit-slider-thumb {
+    inline-size: var(--ab-range-lens-size);
+    block-size: var(--ab-range-lens-size);
+    margin-block-start: calc((var(--ab-private-range-strip) - var(--ab-range-lens-size)) / 2);
+    border-radius: var(--ab-radius-pill);
+    /* As wide as the track, times the zoom, with the point under the lens in its middle: half a field from the end at
+       each end, or half the lens where the picture has no fields. */
+    background: var(--ab-range-picture)
+      calc(
+        var(--ab-range-lens-size) / 2 - var(--ab-range-zoom) *
+          (
+            50cqi + var(--ab-direction-sign) * (var(--ab-private-range-place) - 0.5) *
+              (100cqi - var(--ab-private-range-field, var(--ab-range-lens-size)))
+          )
+      )
+      50% / calc(100cqi * var(--ab-range-zoom))
+      max(var(--ab-range-lens-size), var(--ab-private-range-strip) * var(--ab-range-zoom)) no-repeat
+      var(--ab-range-track);
+    box-shadow: var(--ab-private-range-rim);
+  }
+  .range-lens::-moz-range-thumb {
+    inline-size: var(--ab-range-lens-size);
+    block-size: var(--ab-range-lens-size);
+    border-radius: var(--ab-radius-pill);
+    background: var(--ab-range-picture)
+      calc(
+        var(--ab-range-lens-size) / 2 - var(--ab-range-zoom) *
+          (
+            50cqi + var(--ab-direction-sign) * (var(--ab-private-range-place) - 0.5) *
+              (100cqi - var(--ab-private-range-field, var(--ab-range-lens-size)))
+          )
+      )
+      50% / calc(100cqi * var(--ab-range-zoom))
+      max(var(--ab-range-lens-size), var(--ab-private-range-strip) * var(--ab-range-zoom)) no-repeat
+      var(--ab-range-track);
+    box-shadow: var(--ab-private-range-rim);
+  }
+  @supports (timeline-scope: --a) {
+    /* From one end of its way to the other, measured from the end that the track found, with the room round it left out.
+       That room is a little uneven, so the middle of the two is right to a pixel in both directions. */
+    .range-lens {
+      --ab-private-range-odd: 2px;
+    }
+    .range-lens::-webkit-slider-thumb {
+      --ab-private-range-turned: inherit;
+      --ab-private-range-place: calc(
+        var(--ab-private-range-turned) + (1 - 2 * var(--ab-private-range-turned)) * var(--ab-private-range-left)
+      );
+
+      animation: ab-range-left var(--ab-duration-normal) linear both;
+      animation-timeline: --ab-private-range-thumb;
+      animation-range: contain calc(0% + var(--ab-private-range-air) + var(--ab-private-range-odd) / 2) contain
+        calc(100% - var(--ab-private-range-air) - var(--ab-private-range-odd) / 2);
+    }
+  }
+  @property --ab-private-range-left {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @keyframes ab-range-left {
+    from {
+      --ab-private-range-left: 1;
+    }
   }
 
   /* A pair: two ranges on one track for a lowest and a highest value, such as a price from and to. Each is an ordinary

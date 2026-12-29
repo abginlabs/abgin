@@ -1066,6 +1066,10 @@
           "types": "./dist/position.d.ts",
           "default": "./dist/position.js"
         },
+        "./range-lens": {
+          "types": "./dist/range-lens.d.ts",
+          "default": "./dist/range-lens.js"
+        },
         "./range-pair": {
           "types": "./dist/range-pair.d.ts",
           "default": "./dist/range-pair.js"
@@ -1081,6 +1085,10 @@
         "./sheet": {
           "types": "./dist/sheet.d.ts",
           "default": "./dist/sheet.js"
+        },
+        "./show-after": {
+          "types": "./dist/show-after.d.ts",
+          "default": "./dist/show-after.js"
         },
         "./sidebar": {
           "types": "./dist/sidebar.d.ts",
@@ -1439,6 +1447,9 @@
           "parsePlacement",
           "supportsAnchors"
         ],
+        "./range-lens": [
+          "rangeLens"
+        ],
         "./range-pair": [
           "RANGE_PAIR_ATTRIBUTE",
           "rangePair"
@@ -1461,6 +1472,9 @@
           "SheetDetail",
           "setExpanded",
           "sheet"
+        ],
+        "./show-after": [
+          "showAfter"
         ],
         "./sidebar": [
           "SidebarToggleDetail",
@@ -2634,6 +2648,7 @@
       "range-center",
       "range-error",
       "range-info",
+      "range-lens",
       "range-lg",
       "range-md",
       "range-neutral",
@@ -3080,6 +3095,7 @@
     ],
     "toolbar": [
       "toolbar",
+      "toolbar-fixed",
       "toolbar-lg",
       "toolbar-md",
       "toolbar-sm",
@@ -3576,9 +3592,11 @@
     "--ab-color-warning",
     "--ab-color-warning-content",
     "--ab-color-well-after-depth",
+    "--ab-color-well-blend",
     "--ab-color-well-color",
     "--ab-color-well-depth",
     "--ab-color-well-gap",
+    "--ab-color-well-image",
     "--ab-color-well-ring",
     "--ab-color-well-size",
     "--ab-color-well-spectrum",
@@ -4325,18 +4343,23 @@
     "--ab-radius-indicator",
     "--ab-radius-outer",
     "--ab-radius-pill",
+    "--ab-range-at",
     "--ab-range-band",
     "--ab-range-band-size",
     "--ab-range-center-face",
     "--ab-range-color",
+    "--ab-range-count",
     "--ab-range-face",
     "--ab-range-fill",
     "--ab-range-fill-face",
     "--ab-range-fill-size",
     "--ab-range-high",
     "--ab-range-length",
+    "--ab-range-lens-depth",
     "--ab-range-lens-scale",
+    "--ab-range-lens-size",
     "--ab-range-low",
+    "--ab-range-picture",
     "--ab-range-progress-depth",
     "--ab-range-progress-face",
     "--ab-range-size",
@@ -4354,6 +4377,7 @@
     "--ab-range-track-depth",
     "--ab-range-track-size",
     "--ab-range-zero",
+    "--ab-range-zoom",
     "--ab-rating-color",
     "--ab-rating-count",
     "--ab-rating-empty",
@@ -4815,6 +4839,7 @@
     "--ab-toggle-text",
     "--ab-toolbar-bg",
     "--ab-toolbar-border",
+    "--ab-toolbar-bottom",
     "--ab-toolbar-depth",
     "--ab-toolbar-gap",
     "--ab-toolbar-padding",
