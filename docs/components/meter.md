@@ -34,6 +34,7 @@ Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaSc
 | `meter-circle` | A ring that fills clockwise from the top, with round ends |
 | `meter-ring`, `meter-inside` | A frame around a ring, and what stands in its middle: a number, a picture or a button |
 | `meter-vertical` | A bar that stands up and fills from the bottom, such as the level of a sound. `--ab-meter-length` says how tall |
+| `meter-span` | A bar from one value to another on a scale, on a `<span>` |
 
 ## Good, fair, and poor
 
@@ -45,6 +46,31 @@ below `low`: 7.8 GB of 10 with `low="6"` and `high="9"` is fair, and 9.5 GB is p
 A ring keeps one color, because browsers tell CSS the region of a bar only. To turn a ring amber or red, change its
 color class as the value changes, `meter-warning` and then `meter-error`, as the feedback example does, and say it in
 words beside the ring too, such as "Almost full": a color alone is not enough.
+
+## From one value to another
+
+A `<meter>` holds one value. For two, such as the coldest and the warmest of a day, the opening hours or the lowest and
+the highest price of a year, use a `<span class="meter meter-span">`. Give it `--ab-meter-low` and `--ab-meter-high`, as
+plain numbers in any unit, and say once around the bars where their scale begins and ends, so they compare:
+
+```html
+<ul style="--ab-meter-min: 10; --ab-meter-max: 30">
+  <li>
+    Today, 11 to 18 degrees
+    <span class="meter meter-span" style="--ab-meter-low: 11; --ab-meter-high: 18; --ab-meter-mark: 15"></span>
+  </li>
+  <li>
+    Friday, 14 to 24 degrees
+    <span class="meter meter-span" style="--ab-meter-low: 14; --ab-meter-high: 24"></span>
+  </li>
+</ul>
+```
+
+`--ab-meter-mark` puts a dot on one more value, such as how warm it is now. `--ab-meter-picture` takes a gradient that lies
+over the whole scale, so each bar shows its own part of it, from cold to warm. Right to left, turn it round with
+`linear-gradient(calc(90deg * var(--ab-direction-sign)), …)`. It needs no script.
+
+The bar says nothing to a screen reader. Write both values beside it, or give it `role="img"` and an `aria-label`.
 
 ## The ring
 
@@ -95,6 +121,10 @@ With reduced motion the value jumps, and the loading ring holds still.
 | `--ab-meter-ring` | `2.5rem` | How big the ring is |
 | `--ab-meter-thickness` | 14% of the ring | How thick the band of the ring is |
 | `--ab-meter-value` | read from the attributes | How full the ring is, from 0 to 1 |
+| `--ab-meter-low`, `--ab-meter-high` | none | Where a `meter-span` begins and ends |
+| `--ab-meter-min`, `--ab-meter-max` | `0`, `100` | Where its scale begins and ends. Set them around several bars |
+| `--ab-meter-mark` | none | One more value on it, as a dot |
+| `--ab-meter-picture` | none | A gradient or a picture over the whole scale |
 
 ## Style slots
 

@@ -109,16 +109,19 @@ function turn(wheel: HTMLElement, item: HTMLElement, smooth: boolean): boolean {
   return true;
 }
 
+/** Whether the click is this script's own, on the row that came to the band. */
+let picking = false;
 /** Checks the radio as a click would, so listeners of the form hear it. */
 function choose(radio: HTMLInputElement): void {
   if (radio.checked) return;
   const wheel = wheelOf(radio);
   const focused = wheel?.contains(radio.ownerDocument.activeElement) === true;
-  radio.checked = true;
   // The arrow keys go on from the row on the band, not from one the wheel turned away from.
   if (focused) radio.focus({ preventScroll: true });
-  radio.dispatchEvent(new Event("input", { bubbles: true }));
-  radio.dispatchEvent(new Event("change", { bubbles: true }));
+  // A real click: it fires `input` and `change`, and React listens to nothing else on a radio button.
+  picking = true;
+  radio.click();
+  picking = false;
 }
 
 /** Checks `input` and turns its wheel until the row sits on the band, without events, as setting `checked` would. */
@@ -258,7 +261,7 @@ export const picker: Behavior = /* @__PURE__ */ defineBehavior({
       element,
       "click",
       (event) => {
-        if (!swallow) return;
+        if (!swallow || picking) return;
         swallow = false;
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -266,6 +269,7 @@ export const picker: Behavior = /* @__PURE__ */ defineBehavior({
       true,
     );
     scope.listen(element, "click", (event) => {
+      if (picking) return;
       const target = event.target as Element;
       const wheel = wheelOf(target);
       const item = wheel ? itemsOf(wheel).find((each) => each.contains(target)) : undefined;

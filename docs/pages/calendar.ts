@@ -1,7 +1,7 @@
 import { classesOf, colors, type Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Calendar",
   lead: "A month of days to pick a date from.",
   tile: {
@@ -44,6 +44,17 @@ export const page: Page = {
 </div>`,
     },
     {
+      title: "Dots on days",
+      note: "Up to three on a day, in the color of the calendar or one of the theme. A screen reader hears how many there are.",
+      code: `<div
+  class="calendar"
+  [[data-marks="2027-03-09 2027-03-16:info 2027-03-16:success 2027-03-24:accent 2027-03-24:warning 2027-03-24:error"]]
+  [[data-marks-label="appointments: {count}"]]
+>
+  <input type="date" value="2027-03-16" aria-label="Day" />
+</div>`,
+    },
+    {
       title: "Persian calendar",
       formerly: ["languages-and-calendars"],
       note: "The calendar follows the language around it. The form still gets an ordinary date, such as 2027-03-21.",
@@ -56,7 +67,7 @@ export const page: Page = {
     ["Color", classesOf("calendar", colors)],
     [
       "Drawn by the script",
-      "calendar-header calendar-title calendar-button calendar-grid calendar-week calendar-weekday calendar-weeks calendar-day",
+      "calendar-header calendar-title calendar-button calendar-grid calendar-week calendar-weekday calendar-weeks calendar-day calendar-marks",
     ],
   ],
   rows: [
@@ -67,6 +78,15 @@ export const page: Page = {
 
 input.value = "2027-03-05";
 input.dispatchEvent(new Event("change", { bubbles: true }));`,
+    },
+    {
+      title: "Dots with colors of your own",
+      text: "The word after the date is a color of the theme. Any name works that your styles give a color. The dots follow when the attribute changes, and a date field takes them too.",
+      code: `:root {
+  --ab-color-family: oklch(62% 0.17 320);
+}
+
+calendar.dataset.marks = "2027-03-09:family 2027-03-16:family";`,
     },
     {
       title: "Customize",

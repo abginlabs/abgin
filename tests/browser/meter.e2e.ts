@@ -225,3 +225,29 @@ test("meters meet automated accessibility checks", async ({ page }) => {
   const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("meter-span goes from one value to another on the scale around it, also from right to left", async ({ page }) => {
+  const bar = (id: string, low: number, high: number, more = ""): string =>
+    `<span class="meter meter-span" id="${id}" role="img" aria-label="${id}" style="--ab-meter-low: ${low}; --ab-meter-high: ${high}${more}"></span>`;
+  await open(
+    page,
+    SHEETS,
+    `<div style="inline-size: 200px; display: grid; gap: 12px; --ab-meter-min: 10; --ab-meter-max: 30">
+      ${bar("day", 15, 20)}${bar("one", 20, 20)}${bar("now", 15, 25, "; --ab-meter-mark: 18")}
+      <div dir="rtl">${bar("rtl", 15, 20)}</div></div>`,
+  );
+  /** Where the filled part and the dot lie in the bar, in px from its left. */
+  const parts = (id: string) =>
+    page.locator(`#${id}`).evaluate((bar) =>
+      ["::before", "::after"].map((part) => {
+        const style = getComputedStyle(bar, part);
+        return [style.left, style.width].map((value) => Math.round(Number.parseFloat(value)));
+      }),
+    );
+  expect((await parts("day"))[0]).toEqual([50, 50]);
+  expect((await parts("rtl"))[0]).toEqual([100, 50]);
+  // One value shows as a dot, and a mark only where there is one.
+  expect((await parts("one"))[0]).toEqual([100, 8]);
+  expect((await parts("day"))[1]?.[1]).toBe(0);
+  expect((await parts("now"))[1]).toEqual([74, 12]);
+});

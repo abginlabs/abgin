@@ -434,3 +434,61 @@ test("a bare #id link stays in the page, also under a <base> that points elsewhe
   expect(await visible(page)).toEqual(["mail"]);
   expect(page.url()).toMatch(/blank\.html\?[^#]*#mail$/);
 });
+
+test("a stack moves its screens inside its box and leaves the address, the history and the page alone", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await open(
+    page,
+    SHEETS,
+    `<div style="block-size: 400px; inline-size: 300px"><div class="screen-stack">
+      <section class="screen" aria-label="Places"><div style="block-size: 900px"></div>
+        <a href="#harbor" id="row">Harbor</a></section>
+      <section class="screen" id="harbor" aria-label="Harbor"><p style="block-size: 200px"></p>
+        <button type="button" class="screen-back">Places</button></section>
+    </div></div>`,
+  );
+  await page.evaluate(async () => {
+    document.documentElement.style.setProperty("--ab-spring-smooth-response", "0.12s");
+    const { screen } = await import("@abgin/ui/screen");
+    screen.mount(document);
+  });
+  const state = () =>
+    page.evaluate(() => ({
+      places: document.querySelector(".screen")!.scrollTop,
+      hidden: [...document.querySelectorAll<HTMLElement>(".screen")].map((each) => each.hidden),
+      hash: location.hash,
+      own: "abginScreen" in ((history.state ?? {}) as object),
+      restoration: history.scrollRestoration,
+      focus: document.activeElement?.id ?? "",
+    }));
+  const alone = { hash: "", own: false, restoration: "auto" };
+
+  await page.locator("#row").click();
+  await settled(page);
+  expect(await state()).toMatchObject({ ...alone, hidden: [true, false], focus: "harbor" });
+  await page.locator(".screen-back").click();
+  await settled(page);
+  const back = await state();
+  expect(back).toMatchObject({ ...alone, hidden: [false, true], focus: "row" });
+  expect(back.places).toBeGreaterThan(400);
+
+  // A mouse pulls it back from the edge, and a short pull is called off.
+  await page.locator("#row").click();
+  await settled(page);
+  const box = (await page.locator("#harbor").boundingBox())!;
+  for (const [far, hidden] of [
+    [60, [true, false]],
+    [240, [false, true]],
+  ] as const) {
+    await page.mouse.move(box.x + 6, box.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 6 + far, box.y + 100, { steps: 6 });
+    await page.waitForTimeout(120);
+    await page.mouse.up();
+    await settled(page);
+    expect(await state()).toMatchObject({ ...alone, hidden });
+  }
+  expect(errors).toEqual([]);
+});

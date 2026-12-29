@@ -188,3 +188,39 @@ test("on a desktop a widget has a cell and keeps icons out of all its cells, and
     there.y >= still.y + still.height - 1;
   expect(apart, "the icon and the widget don't cover each other").toBe(true);
 });
+
+test("a mouse pulls the pages of a home screen, and one that holds still first lifts the icon", async ({ page }) => {
+  const errors = pageErrors(page);
+  const sheet = (id: string, icons: string[]): string =>
+    `<ul class="icon-grid" id="${id}" data-icon-grid aria-label="${id}" style="--ab-icon-grid-columns: 4">${icons.map((each) => icon(each)).join("")}</ul>`;
+  await show(
+    page,
+    `<div class="icon-grid-pages" id="pages">${sheet("one", ["a", "b", "c"])}${sheet("two", ["d", "e"])}</div>`,
+  );
+  await page.evaluate(() => {
+    const clicks: string[] = [];
+    Object.assign(window, { clicks });
+    document.addEventListener("click", (event) => clicks.push((event.target as HTMLElement).className));
+  });
+  const box = (await page.locator("#pages").boundingBox())!;
+  const pull = async (from: number, to: number, hold = 0): Promise<void> => {
+    await page.mouse.move(box.x + from, box.y + 30);
+    await page.mouse.down();
+    await page.waitForTimeout(hold);
+    await page.mouse.move(box.x + to, box.y + 30, { steps: 6 });
+    await page.waitForTimeout(350);
+    await page.mouse.up();
+  };
+  const at = () => page.locator("#pages").evaluate((pages) => Math.round(pages.scrollLeft / pages.clientWidth));
+  await pull(250, 40);
+  await expect.poll(at).toBe(1);
+  await pull(60, 300);
+  await expect.poll(at).toBe(0);
+  expect(await page.evaluate(() => (window as unknown as { clicks: string[] }).clicks)).toEqual([]);
+  expect(await order(page, "one")).toBe("a b c");
+  await pull(40, 175, 700);
+  await expect(page.locator(".icon-grid-hand, [data-icon-lifted]")).toHaveCount(0);
+  expect(await order(page, "one")).not.toBe("a b c");
+  expect(await at()).toBe(0);
+  expect(errors).toEqual([]);
+});

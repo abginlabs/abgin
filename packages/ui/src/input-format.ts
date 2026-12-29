@@ -12,6 +12,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { enter } from "./enter.ts";
 
 /** Fires on the input when its plain value changes. */
 export const VALUE_EVENT = "abgin:value";
@@ -80,7 +81,7 @@ export const readValue = (input: HTMLInputElement): string => mounted.get(input)
 export const writeValue = (input: HTMLInputElement, value: string): void => {
   const found = mounted.get(input);
   if (found) found.write(value);
-  else input.value = value;
+  else enter(input, value);
 };
 
 const load = async (context: Context): Promise<Shape> => {
@@ -125,7 +126,7 @@ function start(context: Context, shape: Shape, lookup: readonly string[]): void 
   const put = (text: string, caret?: number): void => {
     now = text;
     const shown = local(text);
-    if (input.value !== shown) input.value = shown;
+    if (input.value !== shown) enter(input, shown);
     // Safari would move the focus here with the caret.
     if (caret !== undefined && doc.activeElement === input) input.setSelectionRange(caret, caret);
     shape.changed?.(text);
@@ -198,7 +199,7 @@ function start(context: Context, shape: Shape, lookup: readonly string[]): void 
     if (input.readOnly) return;
     const text = shape.show(shape.step(plain, up));
     if (text === now) return;
-    input.value = text;
+    enter(input, text);
     input.setSelectionRange(text.length, text.length);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });

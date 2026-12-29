@@ -73,6 +73,21 @@
     mask: var(--sk-segments);
   }
 
+  /* From one value to another: it starts on a segment, so the lit ones lie on the faint ones. */
+  [data-style="skeuo"] .meter-span::before {
+    inset-block: 3px;
+    inset-inline: calc(3px + round(var(--ab-private-meter-from) * (100% - 6px), var(--sk-seg)))
+      calc(3px + (1 - var(--ab-private-meter-to)) * (100% - 6px));
+    min-inline-size: var(--sk-seg);
+    border: 0;
+    border-radius: 1px;
+    background:
+      var(--sk-lit-sheen),
+      var(--ab-meter-picture, none) var(--ab-private-meter-place),
+      var(--ab-meter-color);
+    mask: var(--sk-segments);
+  }
+
   /* The ring: a dark glass disc, the lit arc in the color. */
   [data-style="skeuo"] .meter-circle {
     --ab-meter-track: light-dark(oklch(30% 0.02 255), oklch(26% 0.02 255));

@@ -14,6 +14,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import type { Parts } from "./date-field-panel.ts";
+import { enter } from "./enter.ts";
 import { anchorTo } from "./position.ts";
 
 let ids = 0;
@@ -60,7 +61,7 @@ export const dateField: Behavior = /* @__PURE__ */ defineBehavior({
     // Typing in the order of the language; the value helpers come with it.
     let read = (field: HTMLInputElement): string => field.value;
     let write = (field: HTMLInputElement, value: string): void => {
-      field.value = value;
+      enter(field, value);
     };
     const kind = timed ? "time" : "date";
     const formatted: HTMLInputElement[] = [];

@@ -6,7 +6,7 @@ finger. Tap a photo card and the card grows into its screen.
 
 **Any screen.** On a phone a screen fills the display. On a wide screen, put the screens in the main column of a
 [shell](shell.md), next to a sidebar, and they slide inside that column. The swipe back needs a touch screen; with a
-mouse, people use the back link or the browser's back button.
+mouse, people use the back link or the browser's back button. In a [screen stack](#without-the-address) a mouse pulls too.
 
 Import `@abgin/css/components/screen.css` or `abgin/components/screen.css` alongside the tokens and base stylesheet. It
 works without a script. For the motion, mount `@abgin/ui/screen` on the document, or use `@abgin/ui/auto`, which loads
@@ -83,6 +83,57 @@ A shared link can open a deep screen, such as `#lunch`, with nothing before it. 
 `screen-back`: it then goes back to the inbox with the back motion instead of opening it as a new screen, and the swipe
 from the edge goes there too. When there is a screen before it, `screen-back` changes nothing.
 
+## Without the address
+
+Put the screens in a `screen-stack` when they are only a part of a page: a phone in a [mockup](mockup.md), a window, a
+panel, a settings [sheet](sheet.md). They move the same way inside that box, and the address, the browser's history and
+the scroll of the page stay as they are.
+
+```html
+<div class="screen-stack">
+  <section class="screen" id="places" aria-labelledby="places-title">
+    <h2 id="places-title">Places</h2>
+    <a href="#harbor">Harbor</a>
+  </section>
+  <section class="screen" id="harbor" aria-labelledby="harbor-title">
+    <button type="button" class="btn btn-ghost screen-back">Places</button>
+    <h2 id="harbor-title">Harbor</h2>
+  </section>
+</div>
+```
+
+The stack fills the height of the place it is in, and each screen scrolls by itself and keeps its place. Links to a
+screen's id open it, as elsewhere. A `<button class="screen-back">` goes one screen back. The browser's back button leaves
+the page, so give every screen after the first one a way back. A pull from the start edge goes back too, with a finger or a
+mouse. `screen.mount(document)` looks after every stack in the page, also one that comes later.
+
+### Beside a router
+
+A router such as React Router or Vue Router keeps the address and the history for itself, and two owners get in each
+other's way. In a `screen-stack` the screens leave both to the router. Keep all screens in the page, since the one below
+shows while the other one slides, and open them from your code:
+
+```jsx
+import { openScreen } from "@abgin/ui/screen";
+
+function Places() {
+  const list = useRef(null);
+  const detail = useRef(null);
+  return (
+    <div className="screen-stack">
+      <section className="screen" ref={list} aria-label="Places">
+        <button onClick={(event) => openScreen(detail.current, event.currentTarget)}>Harbor</button>
+      </section>
+      <section className="screen" ref={detail} aria-label="Harbor">
+        <button className="btn btn-ghost screen-back">Places</button>
+      </section>
+    </div>
+  );
+}
+```
+
+`openScreen` with a screen people came through goes back to it. In a stack a screen needs no `id` for this.
+
 ## Fill a screen as it opens
 
 When a screen opens, it gets an `abgin:screen` event before it moves in. `event.detail.opener` is the link that
@@ -96,7 +147,8 @@ document.getElementById("message").addEventListener("abgin:screen", (event) => {
 ```
 
 `event.detail.direction` is `"forward"`, `"back"`, or `"switch"`. To open a screen from your own code, call
-`openScreen(element)`, or `openScreen(element, card)` to grow it from a card. To go back, call `history.back()`.
+`openScreen(element)`, or `openScreen(element, card)` to grow it from a card. To go back, call `history.back()`,
+or in a screen stack `openScreen` with an earlier screen.
 
 ## How it moves
 
@@ -116,7 +168,8 @@ With reduced motion every change fades instead of sliding or growing. A swipe st
 | Class | Use |
 |---|---|
 | `screen` | One screen of the app: a `<section>` with an `id`. |
-| `screen-back` | The link back to the screen before. It also tells the script where back is when a shared link opened the screen. |
+| `screen-stack` | Around screens that stay out of the address. It fills the place it is in, and each screen scrolls by itself. |
+| `screen-back` | The link back to the screen before, or a button that goes there. It also tells the script where back is when a shared link opened the screen. |
 | `screen-zoom` | A card that grows into the screen it opens. It gives a little under the finger first. |
 | `screen-grouped` | A screen of grouped lists and cards, as a phone's settings are: a ground a step darker than the lists and cards on it, in light and in dark. A list or card inside a card or in something that opens over the screen keeps its own fill, and so does a style that fills its regions. |
 

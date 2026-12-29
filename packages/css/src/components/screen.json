@@ -4,7 +4,7 @@
   "category": "navigation",
   "native": "a <section> with an id for each screen of the app, opened by links to #its-id",
   "optional": true,
-  "parts": ["back", "zoom"],
+  "parts": ["back", "zoom", "stack"],
   "modifiers": {
     "own": ["grouped"]
   },

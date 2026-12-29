@@ -94,7 +94,8 @@ this order.
 | 11 | `@abgin/abgin` | Bundled standalone runtime and CSS |
 | 12 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
 
-The workflow publishes to `next` and waits up to five minutes per newly published version for npm to serve it.
+The workflow publishes to `next` and waits for npm to serve each new version, up to 45 minutes for all of them. The
+test install and the move to `latest` are tried again in that time too, since npm can be a moment behind itself.
 It checks registry integrity against the packed files, installs the exact versions from npm, and promotes stable
 releases to `latest` after verification. Prereleases use `next`.
 Review the workflow results and registry tags before announcing the release. Retain the checked tarballs and

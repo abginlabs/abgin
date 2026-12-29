@@ -17,7 +17,7 @@ const size = `<style>
 `;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Screen",
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
   tile: {
@@ -31,7 +31,7 @@ export const page: Page = {
   <h3 class="appbar-title">Lunch</h3>
 </header>`,
   },
-  sheets: ["screen", "appbar", "list"],
+  sheets: ["screen", "appbar", "list", "mockup"],
   samples: [
     {
       title: "Basic",
@@ -90,10 +90,38 @@ ${back("trips", "Trips")}
   </ul>
 </section>`,
     },
+    {
+      title: "Without the address",
+      note: "For a part of a page, such as a phone, a window or a panel, and beside a router. A pull from the edge goes back, with a mouse too.",
+      code: `<div class="mockup mockup-phone" style="inline-size: 16rem">
+  <div class="mockup-screen">
+    <div class="[[screen-stack]]">
+      <section class="screen" id="places" aria-labelledby="places-title">
+        <header class="appbar">
+          <h3 class="appbar-title" id="places-title">Places</h3>
+        </header>
+        <ul class="list">
+          <li><a class="list-row" href="#harbor">Harbor</a></li>
+        </ul>
+      </section>
+      <section class="screen" id="harbor" aria-labelledby="harbor-title">
+        <header class="appbar">
+          <div class="appbar-leading">
+            [[<button type="button" class="btn btn-soft btn-circle screen-back" aria-label="Places">{{arrow-left.icon icon-flip}}</button>]]
+          </div>
+          <h3 class="appbar-title" id="harbor-title">Harbor</h3>
+        </header>
+        <img src="/lake.jpg" alt="Water under the stars" style="inline-size: 100%" />
+      </section>
+    </div>
+  </div>
+</div>`,
+    },
   ],
   classes: [
     ["Parts", "screen-back screen-zoom"],
     ["Ground", "screen-grouped"],
+    ["Around screens without the address", "screen-stack"],
   ],
   rows: [
     {
@@ -112,6 +140,15 @@ ${back("trips", "Trips")}
 
 openScreen(document.getElementById("lunch"));
 history.back();`,
+    },
+    {
+      title: "Beside a router",
+      text: "A router such as React Router keeps the address for itself. Put the screens in a screen-stack: it fills the place it is in, each screen scrolls by itself, and the address stays with the router. Keep all screens in the page and open them with a link to their id or with openScreen. To go back, open an earlier one.",
+      code: `const row = useRef(null);
+const detail = useRef(null);
+
+<button ref={row} onClick={() => openScreen(detail.current, row.current)}>Harbor</button>
+<section className="screen" ref={detail}>…</section>`,
     },
     {
       title: "Accessibility",

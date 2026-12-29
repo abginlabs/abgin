@@ -11,6 +11,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { createAnnouncer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { enter } from "./enter.ts";
 
 /** Set on each mounted group: "empty" while there is no text in it. */
 export const INPUT_GROUP_ATTRIBUTE = "data-abgin-input-group";
@@ -76,7 +77,7 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
       if (doc.activeElement === control) control.setSelectionRange(selectionStart, selectionEnd);
     };
     const clear = (): void => {
-      control.value = "";
+      enter(control, "");
       control.dispatchEvent(new Event("input", { bubbles: true }));
       control.dispatchEvent(new Event("change", { bubbles: true }));
       control.focus();

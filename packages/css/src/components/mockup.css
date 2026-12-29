@@ -158,7 +158,8 @@
     block-size: calc(var(--ab-private-mockup-cam-h) * var(--ab-private-mockup-px));
     margin-inline: auto;
     border-radius: var(--ab-radius-pill);
-    background: var(--ab-private-mockup-lens) right / auto 100% no-repeat var(--ab-mockup-glass);
+    background: var(--ab-private-mockup-lens) right / calc(var(--ab-private-mockup-cam-h) * var(--ab-private-mockup-px))
+      100% no-repeat var(--ab-mockup-glass);
     pointer-events: none;
   }
 
@@ -225,7 +226,7 @@
     block-size: calc(var(--ab-private-mockup-cam-w) * var(--ab-private-mockup-px));
     margin: auto 0;
     background-position: top;
-    background-size: 100% auto;
+    background-size: 100% calc(var(--ab-private-mockup-cam-h) * var(--ab-private-mockup-px));
   }
   .mockup-phone.mockup-landscape:not(.mockup-full) > .mockup-screen {
     padding-block-start: 0;

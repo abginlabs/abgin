@@ -2,7 +2,8 @@
    link to #that-id opens it. Without a script, the screen the address names shows (the first one otherwise), and the
    browser's back button goes back. @abgin/ui/screen moves between them the iOS way: a new screen slides in from the end
    side over the one before it, which drifts a little and darkens; back slides it away again; a swipe from the start
-   edge follows the finger; a link in a .screen-zoom card grows the card into its screen; and reduced motion fades. */
+   edge follows the finger; a link in a .screen-zoom card grows the card into its screen; and reduced motion fades.
+   Screens in a <div class="screen-stack"> do the same inside it, without the address or the browser's history. */
 
 @layer abgin.components {
   /* How far the deeper screen covers the other one, set by the script in every frame. It does not inherit, so nothing
@@ -38,6 +39,20 @@
   .screen-grouped .card:not(:where(.modal-box, .sheet, .drawer, .popover, .dropdown-menu) .card) {
     --ab-private-card-fill: var(--ab-surface-container-fill, var(--ab-private-screen-raised));
   }
+  /* Screens that stay out of the address: in a phone mockup, a window or a panel, and beside a router. They lie on one
+     another in the box, which fills the place it is in, and each one scrolls by itself. */
+  .screen-stack {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    block-size: 100%;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .screen-stack > .screen {
+    grid-area: 1 / 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   /* The screen takes the focus when it opens, so a screen reader starts there; it is not a control. */
   .screen:focus {
     outline: none;
@@ -56,6 +71,13 @@
   }
   .screen-zoom:where(:active:not([aria-disabled="true"])) {
     scale: calc(1 - 0.03 * var(--ab-motion-scale));
+  }
+  /* The room that answers doesn't shrink with it, so a press near the edge counts (button.css). */
+  .screen-zoom:where(:active:not([aria-disabled="true"]))::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2%;
   }
 
   /* Without the script: the screen the address names, or the first one. */

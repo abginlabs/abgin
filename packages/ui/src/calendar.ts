@@ -10,16 +10,24 @@
 // - `data-months="2"` shows two months side by side.
 // - `data-disabled-dates="2026-12-25 2026-12-31"` and `data-disabled-days="weekend"` (or weekday numbers, 0 for Sunday)
 //   are days that show but cannot be chosen. The weekend is that of the region.
+// - `data-marks="2026-12-24 2026-12-26:success 2026-12-26:warning"` puts up to three dots under a day, in the calendar's
+//   color or in one of the theme. `data-marks-label="events: {count}"` says them to a screen reader.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf } from "./direction.ts";
+import { enter } from "./enter.ts";
 
 /** Set on each mounted calendar, and on its weeks with `next` or `previous` while a new month slides in. */
 export const CALENDAR_ATTRIBUTE = "data-abgin-calendar";
 /** Where a month starts sliding in from, its opacity and its shift, when it takes over from one still on its way. */
 const FROM = ["--ab-private-calendar-from-opacity", "--ab-private-calendar-from-shift"] as const;
+
+/** The color of a dot under a day, a little toward the text, as far as a light color needs to stand out (status.css). */
+const MARK = "--ab-private-calendar-mark";
+const markColor = (name: string): string =>
+  `color-mix(in oklab, var(--ab-color-base-content) calc(var(--ab-private-ink-${name}, 0%) * 0.75), var(--ab-color-${name}))`;
 
 const DAY = 86_400_000;
 /** Regions whose week starts on Sunday or on Saturday, after CLDR, for browsers that cannot tell. Others start on Monday,
@@ -241,6 +249,16 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       return (ms) => dates.has(iso(ms)) || days.has(new Date(ms).getUTCDay());
     };
 
+    /** The dots under the days, at most three each: the names of their colors, by date. */
+    const marked = (): Map<string, string[]> => {
+      const all = new Map<string, string[]>();
+      for (const each of (element.dataset["marks"] ?? "").split(/[\s,]+/).filter(Boolean)) {
+        const [date = "", color = ""] = each.split(":");
+        all.set(date, [...(all.get(date) ?? []), color]);
+      }
+      return all;
+    };
+
     /** Whether aria-disabled on the calendar comes from its disabled input, and not from the page. */
     let disabledByInput = false;
     /** Marks the chosen days, the band of a range, today, the days you cannot choose, and the one Tab reaches. */
@@ -339,6 +357,7 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       const long = text({ weekday: "long" });
       const number = text({ day: "numeric" });
       const full = text({ dateStyle: "full" });
+      const marks = marked();
       const focused =
         element.contains(doc.activeElement) && !!(doc.activeElement as HTMLElement | null)?.dataset["date"];
       let month = view;
@@ -366,7 +385,22 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
             button.type = "button";
             button.dataset["date"] = iso(ms);
             button.textContent = number.formatToParts(ms).find((part) => part.type === "day")?.value ?? "";
-            button.setAttribute("aria-label", full.format(ms));
+            const dots = marks.get(iso(ms)) ?? [];
+            const said = (element.dataset["marksLabel"] ?? "events: {count}").replace(
+              "{count}",
+              dots.length.toLocaleString(locale),
+            );
+            button.setAttribute("aria-label", full.format(ms) + (dots.length ? `, ${said}` : ""));
+            if (dots.length) {
+              const row = make("span", "marks");
+              row.setAttribute("aria-hidden", "true");
+              for (const color of dots.slice(0, 3)) {
+                const dot = doc.createElement("i");
+                if (color) dot.style.setProperty(MARK, markColor(color));
+                row.append(dot);
+              }
+              button.append(row);
+            }
             cell.append(button);
           }
           rows.at(-1)?.append(cell);
@@ -461,7 +495,7 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
 
     const set = (field: HTMLInputElement, date: string): void => {
       if (field.value === date) return;
-      field.value = date;
+      enter(field, date);
       field.dispatchEvent(new Event("input", { bubbles: true }));
       field.dispatchEvent(new Event("change", { bubbles: true }));
     };
@@ -544,7 +578,9 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
           build();
         }),
       )
-      .observe(element, { attributeFilter: ["data-disabled-dates", "data-disabled-days", "data-months"] });
+      .observe(element, {
+        attributeFilter: ["data-disabled-dates", "data-disabled-days", "data-marks", "data-marks-label", "data-months"],
+      });
     if (input.form)
       scope.listen(input.form, "reset", () => {
         setTimeout(sync);

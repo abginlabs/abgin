@@ -4,7 +4,7 @@
   "category": "forms",
   "native": "<input type=\"date\">, or two for a range, which the script turns into a month of days",
   "optional": true,
-  "parts": ["header", "title", "button", "grid", "week", "weekday", "weeks", "day"],
+  "parts": ["header", "title", "button", "grid", "week", "weekday", "weeks", "day", "marks"],
   "modifiers": {
     "color": true
   },
@@ -27,6 +27,7 @@
       "calendar-weekday",
       "calendar-weeks",
       "calendar-day",
+      "calendar-marks",
       "btn",
       "btn-ghost",
       "btn-circle"

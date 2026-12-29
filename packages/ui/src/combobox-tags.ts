@@ -9,6 +9,7 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { motionScale } from "@abgin/core/motion";
 import { fold, newId, quiet, suggest, wordsOf } from "./combobox-parts.ts";
 import { chipFor, dropChip, fieldFor } from "./combobox-chip.ts";
+import { enter } from "./enter.ts";
 
 /** Where one tag ends and the next begins in a pasted list. */
 const SPLIT = /[,;\n\r\t]+/;
@@ -66,7 +67,7 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
   const has = (tag: string): boolean => tags.some((one) => fold(one) === fold(tag));
 
   const tell = (): void => {
-    input.value = tags.join(", ");
+    enter(input, tags.join(", "));
     input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
   };

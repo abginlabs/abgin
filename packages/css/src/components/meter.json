@@ -9,7 +9,7 @@
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "shape": ["circle"],
-    "own": ["vertical"]
+    "own": ["vertical", "span"]
   },
   "defaults": { "color": "primary" },
   "color": ["ink"],

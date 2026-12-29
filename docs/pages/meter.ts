@@ -1,12 +1,18 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
+const days = [
+  ["Today", 11, 18, 15],
+  ["Friday", 14, 24],
+  ["Saturday", 17, 29],
+] as const;
+
 const storage = (id: string, value: string, text: string) => `<div class="stack stack-sm">
   <label for="${id}">${text}</label>
   <meter class="meter" id="${id}" value="${value}" max="10" [[low="6" high="9" optimum="2"]]></meter>
 </div>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Meter",
   lead: "Shows how much of something there is, such as the space left on a phone.",
   tile: {
@@ -57,6 +63,32 @@ export const page: Page = {
 <meter class="meter [[meter-vertical]]" value="0.95" low="0.7" high="0.9" optimum="0.2" aria-label="Drums"></meter>`,
     },
     {
+      title: "From one value to another",
+      note: "Such as the coldest and the warmest of a day. The box around them says where the scale begins and ends, so the bars compare.",
+      code: `<div class="stack stack-sm" [[style="--ab-meter-min: 10; --ab-meter-max: 30"]]>
+${days
+  .map(
+    ([day, low, high, now]) => `  <div>
+    ${day}, ${String(low)} to ${String(high)} degrees
+    <span class="meter [[meter-span]]" [[style="--ab-meter-low: ${String(low)}; --ab-meter-high: ${String(high)}${now ? `; --ab-meter-mark: ${String(now)}` : ""}"]]></span>
+  </div>`,
+  )
+  .join("\n")}
+</div>`,
+    },
+    {
+      title: "With the colors of the scale",
+      note: "A picture lies over the whole scale, and each bar shows its own part of it.",
+      code: `<div
+  class="stack stack-sm"
+  style="--ab-meter-max: 40; [[--ab-meter-picture: linear-gradient(90deg, oklch(75% 0.13 235), oklch(87% 0.17 95), oklch(68% 0.19 35))]]"
+>
+  <span class="meter meter-span" style="--ab-meter-low: 4; --ab-meter-high: 17" role="img" aria-label="March, 4 to 17 degrees"></span>
+  <span class="meter meter-span" style="--ab-meter-low: 13; --ab-meter-high: 28" role="img" aria-label="May, 13 to 28 degrees"></span>
+  <span class="meter meter-span" style="--ab-meter-low: 21; --ab-meter-high: 38" role="img" aria-label="July, 21 to 38 degrees"></span>
+</div>`,
+    },
+    {
       title: "As a ring",
       note: "With a progress element that has no value, a part of the ring goes round.",
       code: `<meter class="meter [[meter-circle]]" value="0.72" aria-label="Steps, 72%"></meter>
@@ -79,7 +111,7 @@ export const page: Page = {
   ],
   classes: [
     ["Color", classesOf("meter", colors)],
-    ["Shape", "meter-circle meter-vertical"],
+    ["Shape", "meter-circle meter-vertical meter-span"],
     ["Size", classesOf("meter", sizes)],
     ["Around a ring", "meter-ring meter-inside"],
   ],
@@ -108,12 +140,19 @@ for (const ring of document.querySelectorAll(".meter-circle")) meter.mount(ring)
         ["--ab-meter-ring", "How big the ring is"],
         ["--ab-meter-thickness", "How thick the band of the ring is"],
         ["--ab-meter-value", "How full the ring is, from 0 to 1"],
+        ["--ab-meter-low", "Where a meter-span begins"],
+        ["--ab-meter-high", "Where it ends"],
+        ["--ab-meter-min", "Where its scale begins, 0 if you don’t say"],
+        ["--ab-meter-max", "Where its scale ends, 100 if you don’t say"],
+        ["--ab-meter-mark", "One more value on it, as a dot"],
+        ["--ab-meter-picture", "A gradient or a picture over the whole scale"],
       ],
     },
     {
       title: "Accessibility",
       points: [
         "Give it a label, and write the value with its unit next to it.",
+        'A meter-span says nothing by itself. Write both values beside it, or give it role="img" and a name.',
         "A ring keeps its color. When it runs full, change its color class and say it in words too.",
       ],
     },

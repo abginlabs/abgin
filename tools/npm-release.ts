@@ -3,7 +3,6 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import {
   canonicalNpmTarball,
@@ -12,6 +11,7 @@ import {
   publicationReceiptFile,
   stableReleaseIdentity,
 } from "./npm-release-receipt.ts";
+import { createPatience, NotYet } from "./patience.ts";
 import { readPackageTarball } from "./package-tarball.ts";
 import { releasePackages } from "./release-packages.ts";
 import {
@@ -26,8 +26,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const verification = join(root, "artifacts", "verification");
 const packDirectory = join(verification, "pack");
 const planPath = join(packDirectory, "npm-release.json");
-const registryVisibilityTimeout = 5 * 60_000;
-const registryPollInterval = 10_000;
+/** npm often serves a new version minutes after it took it. All waits share this time, which the hour of the job can hold. */
+const patienceMinutes = 45;
+const patiently = createPatience(patienceMinutes);
 
 interface Manifest {
   name: string;
@@ -106,7 +107,7 @@ async function registryJson<T>(path: string): Promise<T | undefined> {
     signal: AbortSignal.timeout(15_000),
   });
   if (response.status === 404) return undefined;
-  assert(response.ok, `npm registry returned HTTP ${response.status} for ${path}.`);
+  if (!response.ok) throw new Error(`npm registry returned HTTP ${response.status} for ${path}.`);
   return (await response.json()) as T;
 }
 
@@ -123,20 +124,17 @@ function npm(args: string[], cwd = root) {
 }
 
 async function waitForRegistry<T>(read: () => Promise<T | undefined>, label: string) {
-  const deadline = performance.now() + registryVisibilityTimeout;
-  for (;;) {
+  return patiently(label, async () => {
     const result = await read();
-    if (result !== undefined) return result;
-    const remaining = deadline - performance.now();
-    assert(remaining > 0, `${label} did not become visible on npm within five minutes.`);
-    await setTimeout(Math.min(registryPollInterval, remaining));
-  }
+    if (result === undefined) throw new NotYet("npm does not serve it yet.");
+    return result;
+  });
 }
 
 async function checkPublished(archive: Archive, version: string) {
   // npm can accept a publish before the new version is available to consumers.
   const specifier = `${archive.name}@${version}`;
-  console.log(`Waiting for npm to serve ${specifier} (up to five minutes).`);
+  console.log(`Waiting for npm to serve ${specifier}.`);
   const metadata = await waitForRegistry(() => registryVersion(archive.name, version), specifier);
   assert.equal(metadata.dist?.integrity, archive.integrity, `Registry integrity differs for ${specifier}.`);
 }
@@ -239,10 +237,17 @@ async function publish() {
     npm(["publish", join(packDirectory, archive.tarball), "--access", "public", "--tag", "next"]);
     await checkPublished(archive, version);
   }
-  checkRegistryInstall(archives, version);
+  // npm can serve a version to one reader and not yet to the next, so an install or a tag may need another try.
+  await patiently("Test install", () => {
+    checkRegistryInstall(archives, version);
+  });
   if (stable) {
     await ensureLatestCanAdvance(archives, version);
-    for (const { name } of archives) npm(["dist-tag", "add", `${name}@${version}`, "latest"]);
+    for (const { name } of archives) {
+      await patiently(`${name} as latest`, () => {
+        npm(["dist-tag", "add", `${name}@${version}`, "latest"]);
+      });
+    }
     await writeStablePublicationReceipt(archives, stable);
   }
 }

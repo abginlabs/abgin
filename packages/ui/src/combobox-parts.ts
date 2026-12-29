@@ -4,6 +4,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
+import { enter } from "./enter.ts";
 import { anchorTo } from "./position.ts";
 import { revealIn } from "./reveal.ts";
 
@@ -242,7 +243,7 @@ export function suggest(
     if (value === undefined) return;
     if (own.pick) own.pick(value);
     else {
-      input.value = value;
+      enter(input, value);
       picking = true;
       try {
         input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
@@ -259,7 +260,7 @@ export function suggest(
     const check = (): void => {
       const text = input.value.trim();
       const found = [...data.options].find((option) => !option.disabled && fold(option.value) === fold(text));
-      if (found && found.value !== input.value) input.value = found.value;
+      if (found && found.value !== input.value) enter(input, found.value);
       const words =
         input.closest<HTMLElement>(`.${prefix}field`)?.dataset["strict"] ?? say("strict", "Pick one from the list.");
       input.setCustomValidity(text && !found ? words : "");

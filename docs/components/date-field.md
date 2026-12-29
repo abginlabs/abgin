@@ -92,7 +92,8 @@ Today, tomorrow and yesterday come in the language of the page. The others are E
 
 `min` and `max` work as on the input. `data-disabled-days="weekend"` takes away the weekend where the language is spoken:
 Saturday and Sunday in most places, Friday in Iran. Weekday numbers work too, from `0` for Sunday to `6` for Saturday.
-`data-disabled-dates` lists single days, such as holidays.
+`data-disabled-dates` lists single days, such as holidays. `data-marks` puts dots on days, as in a
+[calendar](calendar.md#dots-on-days).
 
 ```html
 <div class="date-field" data-disabled-days="weekend" data-disabled-dates="2026-12-25 2026-12-26 2027-01-01">

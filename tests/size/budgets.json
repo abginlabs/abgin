@@ -193,8 +193,8 @@
     },
     "js-calendar": {
       "what": "One behavior with its runtime: calendar",
-      "budget": 4750,
-      "accepted": 4632
+      "budget": 5000,
+      "accepted": 4922
     },
     "js-date-field": {
       "what": "One behavior with its runtime: date field (its entry; the panel loads when it first opens)",
@@ -223,8 +223,8 @@
     },
     "js-color-field": {
       "what": "One behavior with its runtime: color field",
-      "budget": 2650,
-      "accepted": 2632
+      "budget": 2700,
+      "accepted": 2668
     },
     "js-carousel": {
       "what": "One behavior with its runtime: carousel",
@@ -308,8 +308,8 @@
     },
     "js-icon-grid": {
       "what": "One behavior with its runtime: icon-grid",
-      "budget": 10400,
-      "accepted": 10301
+      "budget": 10850,
+      "accepted": 10780
     },
     "css-sortable": {
       "what": "Optional component CSS: sortable (increment)",
@@ -383,8 +383,8 @@
     },
     "js-screen": {
       "what": "One behavior with its runtime: screen",
-      "budget": 5600,
-      "accepted": 5205
+      "budget": 5750,
+      "accepted": 5679
     },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox (its entry; the parts that load later are measured on their own)",
@@ -483,8 +483,8 @@
     },
     "css-meter": {
       "what": "Optional component CSS: meter (increment)",
-      "budget": 1400,
-      "accepted": 1260
+      "budget": 1650,
+      "accepted": 1599
     },
     "css-color-well": {
       "what": "Optional component CSS: color well (increment)",
@@ -653,8 +653,8 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 2050,
-      "accepted": 2004
+      "budget": 2150,
+      "accepted": 2091
     },
     "css-date-field": {
       "what": "Optional component CSS: date field (increment)",
@@ -963,8 +963,8 @@
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 12050,
-      "accepted": 12000
+      "budget": 12100,
+      "accepted": 12071
     },
     "css-standard": {
       "what": "Complete standard CSS",
@@ -1163,13 +1163,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 79300,
-      "accepted": 79181
+      "budget": 80400,
+      "accepted": 80295
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3500,
-      "accepted": 3458
+      "budget": 3550,
+      "accepted": 3504
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",

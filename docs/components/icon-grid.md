@@ -64,6 +64,9 @@ with `data-span`, and small icons fill the holes.
 </nav>
 ```
 
+A finger swipes the pages. Where people may move the icons (`data-icon-grid`), a mouse pulls them too: a quick pull to the side
+turns the page, and a mouse that holds still first lifts the icon under it.
+
 | Attribute | Columns and rows |
 |---|---|
 | `data-span="2 2"` | A small widget |

@@ -148,7 +148,7 @@ export async function buildPanel(field: Field): Promise<Parts> {
     }
     const month = doc.createElement("div");
     month.className = `${prefix}calendar`;
-    for (const name of ["disabledDates", "disabledDays"] as const) {
+    for (const name of ["disabledDates", "disabledDays", "marks", "marksLabel"] as const) {
       const value = element.dataset[name];
       if (value !== undefined) month.dataset[name] = value;
     }

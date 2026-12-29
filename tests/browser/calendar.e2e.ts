@@ -131,6 +131,47 @@ test.describe("with @abgin/ui/calendar", () => {
     expect(box.day).toBe(44);
   });
 
+  test("dots say what a day holds, and a framework that watches the input hears a choice", async ({ page }) => {
+    const errors = await start(
+      page,
+      markup(
+        'value="2026-12-18"',
+        'lang="en-US" data-marks="2026-12-08 2026-12-10:info 2026-12-10:error 2026-12-10:info 2026-12-10"',
+      ),
+    );
+    await expect(day(page, "2026-12-08").locator(".calendar-marks > *")).toHaveCount(1);
+    await expect(day(page, "2026-12-10").locator(".calendar-marks > *")).toHaveCount(3);
+    await expect(day(page, "2026-12-10")).toHaveAccessibleName("Thursday, December 10, 2026, events: 4");
+    await expect(day(page, "2026-12-11").locator(".calendar-marks")).toHaveCount(0);
+    await page.locator("#cal").evaluate((cal) => {
+      cal.setAttribute("data-marks", "2026-12-11");
+    });
+    await expect(page.locator(".calendar-marks")).toHaveCount(1);
+
+    // React puts a property of its own on the field and stays silent when the value changed through it.
+    await page.evaluate(() => {
+      const input = document.querySelector<HTMLInputElement>("#cal input")!;
+      const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!;
+      let known = input.value;
+      const heard: string[] = [];
+      (window as unknown as { heard: string[] }).heard = heard;
+      Object.defineProperty(input, "value", {
+        configurable: true,
+        get: () => native.get!.call(input) as string,
+        set: (value: string) => {
+          known = value;
+          native.set!.call(input, value);
+        },
+      });
+      input.addEventListener("input", () => {
+        if (input.value !== known) heard.push(input.value);
+      });
+    });
+    await day(page, "2026-12-11").click();
+    expect(await heard(page)).toEqual(["2026-12-11"]);
+    expect(errors).toEqual([]);
+  });
+
   test("starts the week where the region does", async ({ page }) => {
     await start(page, markup(undefined, 'lang="en-GB"'));
     await expect(page.locator("#cal [role=columnheader]").first()).toHaveAttribute("aria-label", "Monday");

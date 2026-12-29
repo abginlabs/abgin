@@ -10,6 +10,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { enter } from "./enter.ts";
 
 type Rgb = [number, number, number];
 const round = (value: number, digits: number): number => Number(value.toFixed(digits));
@@ -124,7 +125,7 @@ export const colorField: Behavior = /* @__PURE__ */ defineBehavior({
     };
     const set = (hex: string): void => {
       if (swatch.value === hex) return;
-      swatch.value = hex;
+      enter(swatch, hex);
       swatch.dispatchEvent(new Event("input", { bubbles: true }));
       swatch.dispatchEvent(new Event("change", { bubbles: true }));
     };

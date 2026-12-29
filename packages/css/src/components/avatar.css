@@ -28,6 +28,8 @@
     --ab-private-avatar-tint-bottom: var(--ab-avatar-color);
 
     display: inline-grid;
+    /* One place as large as the circle, so a picture that isn't square fills it and no more. */
+    grid: 100% / 100%;
     flex: none;
     place-items: center;
     box-sizing: border-box;

@@ -2,9 +2,17 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Snap layouts, a menu bar, words that suit any photo, and what ten whole apps taught us.",
+  lead: "Snap layouts, a menu bar, words that suit any photo, and what eleven whole apps taught us.",
   improved: [
-    ["button", "A press at the very edge of a wide button counts, as on tiles, chips and window buttons."],
+    ["button", "A press at the very edge of a wide button counts, as on tabs, tiles, chips and days."],
+    ["screen", "`screen-stack` keeps screens out of the address, in a panel or beside a router."],
+    ["calendar", "Up to three colored dots on a day show what it holds, with `data-marks`."],
+    ["meter", "`meter-span` shows a range on a scale, such as the low and high of a day."],
+    ["icon-grid", "A mouse pulls the pages of a home screen, as a finger does."],
+    ["picker", "React hears what people choose in a picker, a calendar and the number fields."],
+    ["avatar", "A picture that isn’t square stays round, cut and not squeezed."],
+    ["mockup", "The lens of a phone’s camera sits at the end of the island, where it belongs."],
+    ["app-icon", "An open folder keeps clear of the edge of a phone."],
     ["themes", "`data-theme-behind` gives words on a photo dark or white letters by themselves."],
     ["icon-grid", "Widgets have a place of their own on a desktop, and icons stay clear of them."],
     ["icon-grid", "Space can show what is in a file, with `look` in `data-icon-grid`."],
@@ -41,5 +49,5 @@ export const release: Release = {
     ["widgets", "A colored widget has the fonts and corners of your theme file too."],
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
-  quiet: "chip dropdown menu move tile window-bar",
+  quiet: "chip color-field dropdown input-group menu move range tabbar tabs tile window-bar",
 };

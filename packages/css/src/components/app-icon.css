@@ -517,6 +517,7 @@
     align-items: start;
     gap: var(--ab-gap-section) var(--ab-gap-related);
     inline-size: 100%;
+    margin-inline: var(--ab-gap-related);
   }
   .popover.app-icon-panel:popover-open {
     display: grid;

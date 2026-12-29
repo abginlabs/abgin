@@ -174,6 +174,13 @@
   .tabbar-item:where(:active:not([aria-disabled="true"])) {
     scale: var(--ab-tabbar-item-scale, 0.92);
   }
+  /* The room that answers doesn't shrink with it, so a press near the edge counts (button.css). */
+  .tabbar-item:where(:active)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5%;
+  }
   /* An unavailable tab fades, and can't be followed (base.css). */
   .tabbar-item:where([aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);

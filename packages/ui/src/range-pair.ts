@@ -7,6 +7,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { enter } from "./enter.ts";
 
 /** On the pair while the script runs: `first` when the first handle is on top, `near` when the two share one label. */
 export const RANGE_PAIR_ATTRIBUTE = "data-abgin-range-pair";
@@ -62,8 +63,8 @@ export const rangePair: Behavior = /* @__PURE__ */ defineBehavior({
     };
     // A handle stops at the other one.
     scope.listen(element, "input", (event) => {
-      if (event.target === low && Number(low.value) > Number(high.value)) low.value = high.value;
-      if (event.target === high && Number(high.value) < Number(low.value)) high.value = low.value;
+      if (event.target === low && Number(low.value) > Number(high.value)) enter(low, high.value);
+      if (event.target === high && Number(high.value) < Number(low.value)) enter(high, low.value);
       update();
     });
     scope.listen(element, "change", update);
@@ -80,7 +81,7 @@ export const rangePair: Behavior = /* @__PURE__ */ defineBehavior({
       at = Math.min(1, Math.max(0, at));
       const input = Math.abs(at - share(low)) <= Math.abs(at - share(high)) ? low : high;
       const min = Number(input.min || 0);
-      input.value = String(min + at * (Number(input.max || 100) - min));
+      enter(input, String(min + at * (Number(input.max || 100) - min)));
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
       input.focus();

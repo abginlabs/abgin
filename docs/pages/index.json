@@ -57,8 +57,8 @@
       "first": "0.4.0"
     },
     "calendar": {
-      "since": "0.4.0",
-      "hash": "e9a22a7c79a00a56",
+      "since": "next",
+      "hash": "dd05368a61aa8196",
       "first": "0.4.0"
     },
     "card": {
@@ -322,8 +322,8 @@
       "first": "next"
     },
     "meter": {
-      "since": "0.8.0",
-      "hash": "ec504a5627f6ae6c",
+      "since": "next",
+      "hash": "c48cae8aaa8c8c18",
       "first": "0.4.0"
     },
     "mockup": {
@@ -447,8 +447,8 @@
       "first": "0.4.0"
     },
     "screen": {
-      "since": "0.7.0",
-      "hash": "ffca3e583883caa4",
+      "since": "next",
+      "hash": "7e64389990fdb46b",
       "first": "0.4.0"
     },
     "search": {

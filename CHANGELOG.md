@@ -4,6 +4,14 @@
 
 ### Added
 
+- `screen-stack`: screens in a part of a page, such as a phone, a window or a panel, that leave the address and the
+  history alone, so they work beside a router. Each one scrolls by itself, a pull from the edge goes back, also with a
+  mouse, and `<button class="screen-back">` goes back without a link.
+- `data-marks` on a `calendar` or a `date-field`: up to three dots on a day, in the calendar's color or one of the theme.
+  `data-marks-label` says them to a screen reader.
+- `meter-span`: a bar from one value to another on a scale that a whole list can share, such as the coldest and the warmest
+  of each day, with one more value on it (`--ab-meter-mark`) and the colors of the scale (`--ab-meter-picture`).
+- The pages of a home screen (`icon-grid-pages`) turn with a pull of the mouse. A mouse that holds still first lifts the icon.
 - `menubar`: the menus of an app in a row, such as File, Edit and View, with `@abgin/ui/menubar`. One Tab stop, arrow keys
   and letters, and while a menu is open the pointer goes on to the next one. Checked items, submenus and names of keys are
   those of every menu. Load `@abgin/css/components/menubar.css` with it.
@@ -47,8 +55,16 @@
 ### Fixed
 
 - Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
+- React hears the values that a `picker`, a `calendar`, a `date-field`, a `combobox`, a number field and the two handles of a
+  range set. Its `onChange` stayed silent, since the script had set the value before the event.
+- An `avatar` with a picture that isn't square is round. It was an oval.
+- The camera of a phone `mockup` has its lens at the end of the island, not in the middle.
+- An open folder of apps keeps a small distance from the edge of a phone.
+- The npm release waits up to 45 minutes for npm to serve the packages, and tries the test install and the move of `latest`
+  again. It gave up after five minutes for each package.
 - A press at the very edge of a button counts. The button shrinks under the press, so on a wide one the finger or the
-  pointer let go beside it and nothing happened. Tiles and chips too, and in Firefox the beads of a window bar.
+  pointer let go beside it and nothing happened. Tiles, chips, tabs, the items of a tab bar, days and cards that open a
+  screen too, and in Firefox the beads of a window bar.
 - A widget with `data-span` stands in its own cell on a desktop (`icon-grid-columns`), and icons keep clear of all its cells.
 - Escape closes a dialog or a menu at the first press while the name of an icon button shows. A `tooltip` that describes
   something still goes first.

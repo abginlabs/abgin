@@ -159,7 +159,20 @@
     },
     "meter": {
       "why": "A bar of LED segments, on the parts of the browser's own meter.",
-      "properties": ["background", "background-image", "block-size", "border-radius", "box-shadow", "mask", "padding"]
+      "properties": [
+        "background",
+        "background-image",
+        "block-size",
+        "border",
+        "border-radius",
+        "box-shadow",
+        "inset-block",
+        "inset-inline",
+        "mask",
+        "min-inline-size",
+        "padding"
+      ],
+      "own": ["meter-span::before"]
     },
     "range": {
       "why": "The fader: its groove, its long cap and the scale beside it, on the parts of the browser's own range.",

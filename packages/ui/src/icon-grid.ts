@@ -925,6 +925,47 @@ function pageBeside(grid: HTMLElement, dx: number): HTMLElement | null {
   return next instanceof HTMLElement && has(next, "icon-grid") ? next : null;
 }
 
+/** How far or how fast a pull goes to turn the page: a share of its width, or pixels per millisecond. */
+const PULL = { far: 0.3, fast: 0.3 } as const;
+
+/** A mouse pulls the pages as a finger does; a finger scrolls them by itself. Returns what ends the pull. */
+function pullPages(pages: HTMLElement, x: number): { move(x: number, now: number): void; end(now: number): void } {
+  const from = pages.scrollLeft;
+  const view = boxOf(pages);
+  const sheets = [...pages.children].filter((page) => has(page, "icon-grid"));
+  const middle = (page: Element): number => {
+    const box = page.getBoundingClientRect();
+    return box.left + box.width / 2 - view.left - view.width / 2;
+  };
+  const here = sheets.reduce((a, b) => (Math.abs(middle(b)) < Math.abs(middle(a)) ? b : a));
+  let [last, at, speed] = [x, 0, 0];
+  pages.style.scrollSnapType = "none";
+  return {
+    move(to, now) {
+      if (at && now > at) speed = (to - last) / (now - at);
+      [last, at] = [to, now];
+      pages.scrollLeft = from + x - to;
+    },
+    end(now) {
+      const pulled = last - x;
+      // A hand that rests before it lets go gives no push.
+      const push = now - at < 80 ? Math.abs(speed) : 0;
+      const turns = Math.abs(pulled) > view.width * PULL.far || push > PULL.fast;
+      const ahead = pulled < 0 !== (directionOf(pages) === "rtl");
+      const next = turns ? sheets[sheets.indexOf(here) + (ahead ? 1 : -1)] : undefined;
+      const still = pages.ownerDocument.defaultView?.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const rested = (): void => {
+        clearTimeout(timer);
+        pages.style.removeProperty("scroll-snap-type");
+        if (pages.getAttribute("style") === "") pages.removeAttribute("style");
+      };
+      const timer = setTimeout(rested, 700);
+      pages.addEventListener("scrollend", rested, { once: true });
+      pages.scrollBy({ left: middle(next ?? here), behavior: still ? "instant" : "smooth" });
+    },
+  };
+}
+
 /** Mount it on each `icon-grid` whose icons people may move, or let `@abgin/ui/auto` find `data-icon-grid`. */
 export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
   name: "icon-grid",
@@ -962,6 +1003,14 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
       clearTimeout(press?.timer);
       press = null;
     };
+    /** A mouse on a page of several: a quick pull to the side turns the page, and one that holds still first lifts. */
+    let pull: { id: number; x: number; y: number; on: ReturnType<typeof pullPages> | null } | null = null;
+    const mayPull = (e: PointerEvent): void => {
+      const pages = grid.parentElement;
+      const paged = pages && has(pages, "icon-grid-pages") && pages.scrollWidth > pages.clientWidth + 1;
+      if (e.pointerType === "mouse" && paged && !isArranging(grid))
+        pull = { id: e.pointerId, x: e.clientX, y: e.clientY, on: null };
+    };
 
     scope.listen(grid, "pointerdown", (event) => {
       const e = event as PointerEvent;
@@ -972,6 +1021,7 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
       const touch = e.pointerType === "touch";
       if (!item) {
         if (gridOf(e.target) === grid && !touch && says(grid, "choose") && !e.target.closest(OWN)) drawBox(e);
+        else if (!e.target.closest(OWN)) mayPull(e);
         return;
       }
       const inner = e.target.closest(OWN);
@@ -983,11 +1033,13 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
         if (touch) begin(held.x, held.y);
       }, touch ? HOLD.touch : HOLD.mouse) }; // prettier-ignore
       press = held;
+      mayPull(e);
     });
     const begin = (x: number, y: number): void => {
       if (!press) return;
       const { item, id, x: fromX, y: fromY } = press;
       release();
+      pull = null;
       const t = pick(item, { id, x: fromX, y: fromY });
       if (!t) return;
       [t.x, t.y] = [x, y];
@@ -995,6 +1047,17 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
     };
     scope.listen(doc, "pointermove", (event) => {
       const e = event as PointerEvent;
+      if (pull?.id === e.pointerId) {
+        const [dx, dy] = [Math.abs(e.clientX - pull.x), Math.abs(e.clientY - pull.y)];
+        if (!pull.on && !press?.held && dx > SLOP.mouse && dx > dy && grid.parentElement) {
+          release();
+          pull.on = pullPages(grid.parentElement, pull.x);
+        }
+        if (pull.on) {
+          pull.on.move(e.clientX, e.timeStamp);
+          return;
+        }
+      }
       if (
         press?.id === e.pointerId &&
         Math.hypot(e.clientX - press.x, e.clientY - press.y) > SLOP[press.touch ? "touch" : "mouse"]
@@ -1011,6 +1074,15 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
     });
     const end = (event: Event): void => {
       const e = event as PointerEvent;
+      if (pull?.id === e.pointerId) {
+        const { on } = pull;
+        pull = null;
+        if (on) {
+          on.end(e.timeStamp);
+          swallow = true;
+          return;
+        }
+      }
       if (press?.id === e.pointerId) {
         swallow = press.held;
         release();
@@ -1031,9 +1103,10 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
     scope.listen(grid, "contextmenu", (event) => {
       if (press?.touch || trip) event.preventDefault();
     });
-    scope.listen(grid, "dragstart", (event) => {
-      if (itemAt(event.target)) event.preventDefault();
-    });
+    for (const type of ["dragstart", "selectstart"])
+      scope.listen(grid, type, (event) => {
+        if (pull ?? (type === "dragstart" && itemAt(event.target))) event.preventDefault();
+      });
 
     /** A box people draw on an empty place chooses what it touches. */
     const drawBox = (down: PointerEvent): void => {

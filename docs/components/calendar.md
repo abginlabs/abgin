@@ -84,6 +84,26 @@ days, such as holidays. They show in gray and say they are unavailable: the keys
 
 Changing these attributes, or `data-months`, redraws the calendar.
 
+## Dots on days
+
+`data-marks` puts dots under the days that hold something, up to three on each. List a date once for each dot, with a color
+of the theme after a colon, or without one for the calendar's own color. On the chosen day they take the color of its number.
+
+```html
+<div
+  class="calendar"
+  data-marks="2026-12-08 2026-12-18:info 2026-12-18:success 2026-12-24:warning"
+  data-marks-label="appointments: {count}"
+>
+  <input type="date" name="day" value="2026-12-18" aria-label="Day" />
+</div>
+```
+
+`data-marks-label` is what a screen reader says after the date, with the number of dots, "events: {count}" when you leave
+it out. Any name works that your styles give a color: `2026-12-24:family` takes `--ab-color-family`. A light color goes a
+little toward the text, so the dot stands out. The dots say that there is something; what it is belongs in words, such as a
+list of the day beside the calendar.
+
 ## How you choose
 
 - **Finger or mouse:** tap a day. The arrows go a month back or on.
@@ -142,6 +162,7 @@ The script draws everything but the `calendar` itself. The classes are here so y
 | `calendar-week` | One row: the days of the week, or a week of the month. |
 | `calendar-weekday` | The short name of a day of the week. |
 | `calendar-weeks` | The weeks of the month, which slide when the month turns. |
+| `calendar-marks` | The dots under a day, from `data-marks`. |
 | `calendar-day` | A day, as a button. |
 
 ## How it moves
