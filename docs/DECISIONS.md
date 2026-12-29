@@ -2223,6 +2223,18 @@ Deviations from D-33 and their reasons:
 - **Enter starts a new line on a touch screen,** whose keyboard has no Shift with Enter, unless the page says
   `enterkeyhint="send"`.
 
+### D-139 Masonry is the browser's own layout, and a script only until then (Accepted, 2026-12-29)
+
+- **`display: grid-lanes` where it exists,** which is Safari since 26.4 today. The script follows the placement of
+  [CSS Grid Level 3](https://drafts.csswg.org/css-grid-3/) to the pixel in the others, so a page looks the same in both and
+  the script's part ends by itself. Checked against Chromium's own version behind its flag.
+- **Not CSS columns.** They need no script, but the second item is under the first, so the order is not what people see.
+- **Items stay in the grid.** Each one stands in the first row, in its column, with a margin above it. Nothing is
+  positioned by hand, so the width of the columns, the direction of the text and the height of the whole stay CSS.
+- **The tolerance is the gap.** A column that is better by less than a gap is no better, and the order decides. The property
+  has two names, `flow-tolerance` until Safari 27.2 and `fit-tolerance` since, so both are written.
+- **A filter is the `hidden` attribute,** not a function of ours. The motion follows from what the page does.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

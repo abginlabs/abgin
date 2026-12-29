@@ -291,6 +291,16 @@
       "budget": 2250,
       "accepted": 2169
     },
+    "js-masonry": {
+      "what": "One behavior with its runtime: masonry",
+      "budget": 3300,
+      "accepted": 3208
+    },
+    "css-masonry": {
+      "what": "Optional component CSS: masonry (increment)",
+      "budget": 320,
+      "accepted": 285
+    },
     "js-split": {
       "what": "One behavior with its runtime: split",
       "budget": 9550,
@@ -1163,8 +1173,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 84500,
-      "accepted": 84405
+      "budget": 85700,
+      "accepted": 85572
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",

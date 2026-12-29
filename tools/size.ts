@@ -436,6 +436,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "theme-behind": ["theme-behind", "behavior", "picture", "theme-pair"],
   "window-bar": ["window-bar", "behavior"],
   dock: ["dock", "behavior"],
+  masonry: ["masonry", "behavior"],
   split: ["split", "behavior", "direction", "focus"],
   "file-tabs": [
     "file-tabs",

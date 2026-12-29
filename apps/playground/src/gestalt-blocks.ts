@@ -542,6 +542,21 @@ const HINTS = `<div class="stack">
   ${field("note", "Note", "Ring twice", "For the driver.")}
 </div>`;
 
+/** Cards of different heights: the room between them is the same to each side, and wider than the room in them. */
+const MASONRY = `<ul class="masonry" aria-label="Notes" style="--ab-masonry-size: 9rem">
+  ${[
+    ["Bread", "Fold it four times, then leave it alone until morning."],
+    ["Tea", "Three minutes."],
+    ["The garden", "Water the tomatoes in the evening. The mint takes care of itself."],
+    ["Keys", "The small one opens the shed."],
+    ["Post", "Comes at ten."],
+  ]
+    .map(
+      ([title = "", text = ""]) =>
+        `<li class="card"><div class="card-body"><h4 class="card-title">${title}</h4><p>${text}</p></div></li>`,
+    )
+    .join("")}
+</ul>`;
 const FILE_TABS = `<div class="tabs file-tabs"><div class="tabs-list" role="tablist" aria-label="Open files">
   <button type="button" class="tab" role="tab" aria-selected="true">menu.md<span class="file-tabs-close" aria-hidden="true"></span></button>
   <button type="button" class="tab" role="tab" aria-selected="false" data-unsaved>prices.csv<span class="file-tabs-close" aria-hidden="true"></span></button>
@@ -1117,6 +1132,7 @@ export const BLOCKS: readonly Block[] = [
       ["A conversation", CHAT],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
+      ["Cards of different heights in columns", MASONRY],
       ["A home screen: apps in rows, and a widget in line with them", HOME_SCREEN],
       ["Two windows: the title at one end, the buttons at the other, and the one in front", WINDOW_BARS],
       ["A countdown: each number with its word", COUNTDOWN],

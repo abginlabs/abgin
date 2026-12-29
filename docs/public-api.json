@@ -1058,6 +1058,10 @@
           "types": "./dist/loader.d.ts",
           "default": "./dist/loader.js"
         },
+        "./masonry": {
+          "types": "./dist/masonry.d.ts",
+          "default": "./dist/masonry.js"
+        },
         "./menu": {
           "types": "./dist/menu.d.ts",
           "default": "./dist/menu.js"
@@ -1457,6 +1461,9 @@
           "loaderClose",
           "loaderOpen",
           "loaderWait"
+        ],
+        "./masonry": [
+          "masonry"
         ],
         "./menu": [
           "MENU_ITEMS",
@@ -2602,6 +2609,12 @@
       "look-switch",
       "look-switch-mode",
       "look-switch-swatch"
+    ],
+    "masonry": [
+      "masonry",
+      "masonry-full",
+      "masonry-ordered",
+      "masonry-two"
     ],
     "menu": [
       "menu",
@@ -4267,6 +4280,9 @@
     "--ab-loader-value",
     "--ab-look-switch-main",
     "--ab-look-switch-page",
+    "--ab-masonry-columns",
+    "--ab-masonry-gap",
+    "--ab-masonry-size",
     "--ab-material-adaptivity",
     "--ab-material-bar-fill",
     "--ab-material-bar-thickness",

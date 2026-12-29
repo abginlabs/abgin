@@ -7,6 +7,7 @@ import { compare } from "@abgin/ui/compare";
 import { composer } from "@abgin/ui/composer";
 import { countdown } from "@abgin/ui/countdown";
 import { gallery } from "@abgin/ui/gallery";
+import { masonry } from "@abgin/ui/masonry";
 import { drawIcons } from "./icons.ts";
 
 // The doors open twelve days from today at six in the evening, so the example always has time left. A real page
@@ -26,6 +27,8 @@ startLook(document.getElementById("look") as HTMLFormElement);
 const walk = document.querySelector("#pictures .gallery") as HTMLElement;
 for (const link of walk.querySelectorAll("a")) link.href = link.querySelector("img")?.src ?? link.href;
 gallery.mount(walk);
+
+masonry.mount(document.querySelector("#notes .masonry") as HTMLElement);
 
 // A question shows under the others at once. Your page would send it, with its files, and wait for the answer.
 const ask = document.getElementById("ask") as HTMLFormElement;

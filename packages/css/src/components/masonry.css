@@ -1,0 +1,77 @@
+/* Masonry: cards or pictures of different heights in columns, each one close under the one above it, without holes.
+     <div class="masonry"><article class="card">…</article> … </div>
+   The first ones stand side by side at the top, and each next one goes to the column with the most room, so people still
+   read from left to right. Browsers with grid lanes lay it out themselves. In the others @abgin/ui/masonry does; until
+   it runs there, it is a grid with rows.
+   - As many columns as fit: --ab-masonry-size is the smallest width of one, --ab-masonry-columns the most there may be.
+   - masonry-ordered fills the columns strictly in turn, whatever their heights.
+   - masonry-two on an item takes two columns where there are two, masonry-full takes all of them. */
+
+@layer abgin.components {
+  .masonry {
+    --ab-masonry-size: 16rem;
+    --ab-masonry-gap: var(--ab-gap-group);
+    /* A column with nearly as much room as the best one counts as equal, and then the order decides. */
+    --ab-private-masonry-tolerance: var(--ab-masonry-gap);
+    /* The script sets it to the columns there are, two at most. */
+    --ab-private-masonry-two: 2;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          max(
+            var(--ab-masonry-size),
+            (100% - (var(--ab-masonry-columns, 99) - 1) * var(--ab-masonry-gap)) / var(--ab-masonry-columns, 99)
+          ),
+          100%
+        ),
+        1fr
+      )
+    );
+    /* A column that the grid itself doesn't have takes no room, for the moment until the script counts them anew. */
+    grid-auto-columns: 0;
+    align-items: start;
+    gap: var(--ab-masonry-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @supports (display: grid-lanes) {
+    .masonry {
+      display: grid-lanes;
+      /* stylelint-disable-next-line property-no-unknown -- its name before Safari 27.2 */
+      flow-tolerance: var(--ab-private-masonry-tolerance);
+      fit-tolerance: var(--ab-private-masonry-tolerance);
+    }
+  }
+  @media (max-width: 40rem) {
+    .masonry {
+      --ab-private-masonry-two: 1;
+    }
+  }
+  .masonry-ordered {
+    --ab-private-masonry-tolerance: infinite;
+  }
+  .masonry > * {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .masonry > :where(img, picture, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .masonry > [hidden] {
+    display: none;
+  }
+  .masonry > .masonry-two {
+    grid-column: span var(--ab-private-masonry-two);
+  }
+  .masonry > .masonry-full {
+    grid-column: 1 / -1;
+  }
+}

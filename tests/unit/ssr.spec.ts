@@ -160,6 +160,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/knob",
       "@abgin/ui/knob-menu",
       "@abgin/ui/loader",
+      "@abgin/ui/masonry",
       "@abgin/ui/menu",
       "@abgin/ui/menubar",
       "@abgin/ui/meter",

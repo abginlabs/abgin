@@ -4,6 +4,10 @@
 
 ### Added
 
+- `masonry`: cards and photos of different heights in columns, each one close under the one above it, in the order of the
+  page. Browsers with `display: grid-lanes` lay it out themselves, and `@abgin/ui/masonry` does it by the same rules in the
+  others. Items that come, go or are hidden by a filter glide in every browser. `masonry-two` and `masonry-full` make an item
+  wider, `masonry-ordered` fills the columns in turn, and `--ab-masonry-size`, `-columns` and `-gap` say how many there are.
 - `file-tabs`: tabs of open files that people close, sort and drag to another pane, or to the edge of one, where a new pane
   slides in. A dot marks unsaved work (`data-unsaved`). `closeTab()` and `splitTab()` do the same from your code, and the
   events `abgin:file-close`, `abgin:sort` and `abgin:file-split` can be canceled by an app that draws the page itself.

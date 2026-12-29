@@ -316,6 +316,11 @@
       "hash": "c66a653057654762",
       "first": "0.4.0"
     },
+    "masonry": {
+      "since": "next",
+      "hash": "962b9fd0123f9cb9",
+      "first": "next"
+    },
     "menu": {
       "since": "0.4.0",
       "hash": "eaea433ab1f4e5ee",

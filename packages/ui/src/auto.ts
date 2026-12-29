@@ -49,6 +49,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   knob: ["knob", async () => (await import("./knob.ts")).knob],
   "knob-menu": ["knob-menu", async () => (await import("./knob-menu.ts")).knobMenu],
   loader: ["loader", async () => (await import("./loader.ts")).loader],
+  masonry: ["masonry", async () => (await import("./masonry.ts")).masonry],
   meter: ["meter-circle", async () => (await import("./meter.ts")).meter],
   menubar: ["menubar", async () => (await import("./menubar.ts")).menubar],
   "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],

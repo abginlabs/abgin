@@ -92,7 +92,19 @@
     {
       "title": "Layout",
       "part": "components",
-      "places": ["accordion", "shell", "card", "carousel", "divider", "footer", "hero", "screen", "split", "stack"]
+      "places": [
+        "accordion",
+        "shell",
+        "card",
+        "carousel",
+        "divider",
+        "footer",
+        "hero",
+        "masonry",
+        "screen",
+        "split",
+        "stack"
+      ]
     },
     {
       "title": "Data display",

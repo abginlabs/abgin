@@ -381,6 +381,7 @@ const CONTENT: Record<string, string> = {
   popover: "a container",
   gallery: "photos that are links; one that must not open has data-gallery-ignore",
   composer: "a form around an input group, a button and a file field, which are off by themselves",
+  masonry: "a layout; what is in it has its own state",
   split: "a layout; a line that must not move is a split-handle with aria-disabled",
   "icon-grid": "a layout; the icons in it are app icons",
   sortable: "a list; an item people can't move is data-sort-locked",

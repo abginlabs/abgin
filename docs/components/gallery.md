@@ -34,7 +34,7 @@ Element: any element around links with an `<img>` inside, such as `<div>`, `<ul>
 | `gallery` | Base class, on the element around the links |
 | `gallery-grid` | The small photos stand in squares |
 | `gallery-rows` | In rows of one height, and each keeps its shape |
-| `gallery-columns` | In columns of one width, and each keeps its shape |
+| `gallery-columns` | In columns of one width, and each keeps its shape. The order goes down each column; with [`masonry`](masonry.md) it goes from side to side |
 | `gallery-iris` | The view opens as a circle around the press, in place of a photo that grows out of its place |
 | `gallery-curtain` | It opens from the middle to both sides |
 | `gallery-sharp` | The photo comes out of a blur |

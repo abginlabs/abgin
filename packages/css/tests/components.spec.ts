@@ -99,6 +99,7 @@ const OPTIONAL = [
   "list",
   "loader",
   "look-switch",
+  "masonry",
   "menubar",
   "meter",
   "mockup",

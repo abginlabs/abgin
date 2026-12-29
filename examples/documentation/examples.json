@@ -584,6 +584,10 @@
           "anchor": "look",
           "interaction": "enhanced"
         },
+        "masonry": {
+          "anchor": "notes",
+          "interaction": "enhanced"
+        },
         "navbar-mega": {
           "anchor": "program",
           "interaction": "native"

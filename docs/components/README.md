@@ -127,6 +127,7 @@ is `@abgin/css/components.json`.
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
 | [Page loader](loader.md) | `loader` | `@abgin/css/components/loader.css`, and `@abgin/ui/loader`, which opens it when the page is there |
 | [Look switcher](look-switch.md) | `look-switch` | `@abgin/css/components/look-switch.css`, with [chips](chip.md) and a [swap](swap.md), and `@abgin/styles/look` to switch |
+| [Masonry](masonry.md) | `masonry` | `@abgin/css/components/masonry.css`, and `@abgin/ui/masonry`, which lays it out where the browser can't, and moves the items |
 | [Mega menu](navbar-mega.md) | `navbar-mega` | `@abgin/css/components/navbar-mega.css`, in a [navbar](navbar.md) |
 | [File tabs](file-tabs.md) | `file-tabs`, with `tabs` | `@abgin/css/components/file-tabs.css`, `@abgin/css/components/sortable.css`, and `@abgin/ui/file-tabs` |
 | [Menu bar](menubar.md) | `menubar`, with `button`, `dropdown` and `menu` | `@abgin/css/components/menubar.css`, `@abgin/ui/dropdown` for the menus, and `@abgin/ui/menubar` for the way from one to the next |

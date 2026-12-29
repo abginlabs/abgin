@@ -1570,6 +1570,17 @@ ${SCROLL}`,
   background: url("${CUTOUT_PICTURE}") center / cover;
 }`,
   },
+  masonry: {
+    layout: "fill",
+    hint: "Make the preview narrower or wider: there are always as many columns as fit.",
+    html: `<ul class="masonry" aria-label="Notes" style="--ab-masonry-size: 9rem">
+  <li class="card"><div class="card-body"><h3 class="card-title">Bread</h3><p>Fold it four times, then leave it alone until morning.</p></div></li>
+  <li class="card"><div class="card-body"><h3 class="card-title">Tea</h3><p>Three minutes.</p></div></li>
+  <li class="card"><div class="card-body"><h3 class="card-title">The garden</h3><p>Water the tomatoes in the evening. The mint takes care of itself, and of everything beside it.</p></div></li>
+  <li class="card"><div class="card-body"><h3 class="card-title">Keys</h3><p>The small one opens the shed.</p></div></li>
+  <li class="card"><div class="card-body"><h3 class="card-title">Post</h3><p>Comes at ten, except on Mondays.</p></div></li>
+</ul>`,
+  },
   hero: {
     layout: "page",
     height: 560,
