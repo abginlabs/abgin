@@ -10,12 +10,20 @@
       var(--ab-private-on-panel, var(--ab-private-bare-muted, var(--ab-color-muted)))
     );
   }
+  /* Outside pure glass the tabs keep the colors they had: the muted color they find around them (none where a surface
+     or a preview with a theme of its own ends the page's halo, so they take the muted color of their own theme there),
+     and the share of text color that their own color class gives the chosen tab. */
+  .tabs-soft {
+    --ab-private-tabs-muted: var(--ab-text-bare-muted);
+    --ab-private-tabs-own-ink: var(--ab-private-tabs-ink);
+  }
   .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
     /* In pure glass (D-132) every tab, the chosen one too, is written in the full text color: the pill tells which one
        is chosen, and the shade behind the words keeps them well above 4.5:1 in every font. */
     --ab-private-tabs-clear-ink: var(--ab-private-if-clear) var(--ab-color-base-content);
-    --ab-text-bare-muted: var(--ab-private-tabs-clear-ink, var(--ab-private-bare-muted));
-    --ab-private-tabs-ink: var(--ab-private-if-clear) 100%;
+    --ab-text-bare-muted: var(--ab-private-tabs-clear-ink, var(--ab-private-tabs-muted));
+    --ab-private-tabs-clear-share: var(--ab-private-if-clear) 100%;
+    --ab-private-tabs-ink: var(--ab-private-tabs-clear-share, var(--ab-private-tabs-own-ink));
     --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-tabs-bg: var(
       --ab-private-in-glass,

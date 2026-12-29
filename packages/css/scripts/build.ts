@@ -772,7 +772,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
     --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.08)), 0 1px 3px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.08));
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px oklch(0% 0 0 / calc(0.16 - 0.08 * var(--ab-private-dark))), 0 1px 3px oklch(0% 0 0 / calc(0.12 - 0.04 * var(--ab-private-dark)));
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
   ${roots}${large} {
