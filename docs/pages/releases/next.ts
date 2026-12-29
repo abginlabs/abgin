@@ -37,6 +37,8 @@ export const release: Release = {
     ["mockup", "`--ab-mockup-camera` says how much room the camera takes."],
     ["dock", "A dock at the bottom slides away while it is `inert`."],
     ["dock", "It takes app icons too, and folders."],
+    ["move move-windows", "Windows have the new window bar, also as on a Mac or on Windows."],
+    ["modal drawer sheet", "A title and a close button stand in the new window bar."],
     ["button", "Glass buttons can be seen on a white page, and the colored ones are stronger."],
     ["segmented", "Its track in Glass can be seen on a white page."],
     ["stepper", "Its frame in Glass can be seen on a white page."],
@@ -100,6 +102,11 @@ export const release: Release = {
     ["themes", "Bright page colors no longer leave a cyan line at round corners in Jelly."],
     ["widgets", "A colored widget has the shadow of its style. In Neumorphism it had a cyan glow."],
     ["widget-levels", "The batteries show their title in every size."],
+  ],
+  renamed: [
+    ["move-window-bar", "window-bar"],
+    ["move-window-title", "window-bar-title"],
+    ['data-move-window-buttons="start"', 'data-window-bar="dots"'],
   ],
   quiet:
     "calendar chip code-entry color-field countdown empty-state field indicator menu pagination picker select sortable tabs tile toggle widget-analog-clock widget-countdown",

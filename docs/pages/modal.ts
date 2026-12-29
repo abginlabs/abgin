@@ -1,7 +1,7 @@
 import { classesOf, each, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Modal",
   lead: "A box above the page. People answer it before they go on.",
   tile: {
@@ -13,6 +13,7 @@ export const page: Page = {
   <div class="modal-actions"><button class="btn btn-primary">Got it</button></div>
 </div>`,
   },
+  sheets: ["window-bar"],
   samples: [
     {
       title: "Basic",
@@ -27,10 +28,15 @@ export const page: Page = {
 
 <dialog class="[[modal]]" id="rules" aria-labelledby="rules-title" closedby="any">
   <form class="[[modal-box]]" method="dialog">
-    <h2 class="[[modal-title]]" id="rules-title">House rules</h2>
+    <div class="[[window-bar]]">
+      <h2 class="window-bar-title" id="rules-title">House rules</h2>
+      <div class="window-bar-buttons">
+        <button class="btn btn-circle window-bar-close" aria-label="Close"></button>
+      </div>
+    </div>
     <p>Breakfast is from seven to ten. The garden closes at sunset.</p>
     <div class="[[modal-actions]]">
-      <button class="btn btn-primary">Got it</button>
+      <button class="btn btn-primary" autofocus>Got it</button>
     </div>
   </form>
 </dialog>`,

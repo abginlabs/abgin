@@ -329,6 +329,7 @@ fail when a component has neither the classes nor a reason.
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
 | tour | An overlay has no semantic color of its own. Its light takes --ab-tour-color. | The card has one size, like a small popover; --ab-tour-max-size gives it another. |
 | toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| window-bar | It is made of the window it belongs to. Only the close button turns red, and the three beads have the colors people know. | Yes |
 
 Every other component takes both. A component that takes colors names its default in section 2.1.
 
@@ -1119,6 +1120,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Tour | `tour`, `tour-liquid`, `tour-iris`, `tour-comet`, `tour-fade`, `tour-blur`, `tour-gray`, `tour-clear`, `tour-dots`, `tour-line`, `tour-light`, `tour-shade`, `tour-ring`, `tour-foot`, `tour-count`, `tour-close` | `<div popover="manual">` with a `<div>` for each step | Required (the light, the buttons, the keyboard) | overlay | none | Implemented optional |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
+| Window bar | `window-bar`, `window-bar-title`, `window-bar-tools`, `window-bar-buttons`, `window-bar-minimize`, `window-bar-maximize`, `window-bar-close`, `window-bar-dots`, `window-bar-signs`, `window-bar-plain` | a `<header>` or `<div>` with a heading and buttons | Optional (`data-window-bar="auto"`, the layout of the visitor's computer) | None (it is made of the window it belongs to) | size | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
 | Command palette | `command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty` | `<dialog>` with a search field and lists of links and buttons | Required (searches the rows, the arrow keys, ⌘K or Ctrl+K from anywhere) | overlay | none | Implemented optional |
 

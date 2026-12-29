@@ -1,0 +1,29 @@
+{
+  "name": "window-bar",
+  "base": "window-bar",
+  "category": "overlays",
+  "native": "a <header> or <div> with a heading and <button>s",
+  "optional": true,
+  "parts": ["title", "tools", "buttons", "minimize", "maximize", "close"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["dots", "signs", "plain"]
+  },
+  "exceptions": {
+    "color": "It is made of the window it belongs to. Only the close button turns red, and the three beads have the colors people know."
+  },
+  "javascript": "optional",
+  "module": "window-bar",
+  "created": {
+    "moveWindows": [
+      "btn",
+      "btn-circle",
+      "window-bar-buttons",
+      "window-bar-minimize",
+      "window-bar-maximize",
+      "window-bar-close"
+    ]
+  },
+  "requires": ["button"],
+  "surfaces": []
+}

@@ -405,7 +405,7 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(102);
+    expect(Object.keys(m.components)).toHaveLength(103);
     // The parts of an input group start with `input-`: input-addon, input-clear. The extras of a button start with `btn-`.
     const base: Readonly<Record<string, string>> = {
       button: "btn",
@@ -447,6 +447,7 @@ describe("the real stylesheets", () => {
         screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
         tabbar: ["indicator-item"],
         toolbar: ["join"],
+        "window-bar": ["drawer", "modal-body", "modal-box", "sheet"],
       };
       expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
       const patch = out.glass.patches?.[name];

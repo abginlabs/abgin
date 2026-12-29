@@ -144,6 +144,11 @@
       "path": "packages/widgets/src/number-counter.css",
       "match": "\\.widget-value::(before|after)",
       "why": "The flaps of a station board behind the digits, and the fold across them: they are what the counter is."
+    },
+    {
+      "path": "packages/css/src/components/window-bar.css",
+      "match": "\\.window-bar-(minimize|maximize)",
+      "why": "The signs of a window: put away, fill the screen, and back to its size. No other part shows them; the cross beside them is shared."
     }
   ],
   "kept": [

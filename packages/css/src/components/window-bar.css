@@ -1,0 +1,313 @@
+/* Window bar: the bar at the top of a window, a dialog or a panel, with its title and only the buttons it needs.
+     <header class="window-bar">
+       <h2 class="window-bar-title"><svg …></svg><span>Notes</span></h2>
+       <div class="window-bar-tools">…</div>
+       <div class="window-bar-buttons">
+         <button type="button" class="btn btn-circle window-bar-minimize" aria-label="Minimize Notes"></button>
+         <button type="button" class="btn btn-circle window-bar-maximize" aria-label="Maximize Notes"></button>
+         <button type="button" class="btn btn-circle window-bar-close" aria-label="Close Notes"></button>
+       </div>
+     </header>
+   The buttons are empty: the bar draws their signs. One markup, three layouts:
+   - by itself, the title at the start and round keys at the end;
+   - window-bar-dots: three small beads at the start, close first, and the title in the middle;
+   - window-bar-signs: flat keys at the end, as high as the bar and up to its corner.
+   A class on the bar chooses one, or data-window-bar="dots" or "signs" on the page or a part of it does for every bar in
+   it, and window-bar-plain keeps one bar out of that. With data-window-bar="auto", @abgin/ui/window-bar chooses the one
+   of the visitor's computer, in data-window-bar-auto.
+   What a window says: data-inactive (another window is in front) and data-maximized on the window, data-unsaved on the
+   bar. In a modal box, a sheet and a drawer the bar has no line, and goes from edge to edge. */
+
+@layer abgin.components {
+  .window-bar {
+    --ab-window-bar-size: calc(var(--ab-space) * 11);
+    --ab-window-bar-button: calc(var(--ab-space) * 7);
+    --ab-window-bar-font-size: var(--ab-text-sm);
+    --ab-window-bar-line: var(--ab-color-separator);
+    --ab-private-window-bar-target: var(--ab-target-min);
+    --ab-private-window-bar-picture: 1.35em;
+    --ab-private-window-bar-descent: 0.15em;
+    --ab-private-window-bar-unsaved: 0.5em;
+    /* How high the bar is, and how large its buttons are: never less than a finger needs, on a touch screen. */
+    --ab-private-window-bar-size: max(var(--ab-window-bar-size), var(--ab-private-window-bar-least, 0px));
+    --ab-private-window-bar-key: max(var(--ab-window-bar-button), var(--ab-private-window-bar-least-key, 0px));
+    /* Around the last button as much room at the end as above and below it. */
+    --ab-private-window-bar-end: calc((var(--ab-private-window-bar-size) - var(--ab-private-window-bar-key)) / 2);
+    --ab-private-window-bar-start: var(--ab-gap-group);
+
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    box-sizing: border-box;
+    min-block-size: var(--ab-private-window-bar-size);
+    padding-inline: var(--ab-private-window-bar-start) var(--ab-private-window-bar-end);
+    border-block-end: var(--ab-border-width) solid var(--ab-window-bar-line);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    corner-shape: inherit;
+    color: var(--ab-color-base-content);
+    user-select: none;
+  }
+  .window-bar:where([data-move-handle]) {
+    cursor: grab;
+    touch-action: none;
+  }
+  .window-bar:where([data-move-handle]:active) {
+    cursor: grabbing;
+  }
+
+  /* Its title, in the style's type (shared/small-title.css). */
+  /* @include small-title window-bar-title */
+  .window-bar-title {
+    --ab-private-title-leading: var(--ab-leading-tight);
+
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--ab-window-bar-font-size);
+  }
+  .window-bar-title > :where(svg, img) {
+    flex: none;
+    inline-size: var(--ab-private-window-bar-picture);
+    block-size: var(--ab-private-window-bar-picture);
+  }
+  /* A long title ends in three dots, as words of the title itself or in a <span> beside an icon. */
+  .window-bar-title:where(:not(:has(> *))) {
+    display: block;
+  }
+  .window-bar-title:where(:not(:has(> *))),
+  .window-bar-title > :where(span:not([aria-hidden="true"])) {
+    padding-block: var(--ab-private-window-bar-descent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .window-bar-tools,
+  .window-bar-buttons {
+    display: flex;
+    grid-row: 1;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+  }
+  .window-bar-tools {
+    grid-column: 2;
+  }
+  .window-bar-buttons {
+    grid-column: 3;
+    reading-flow: flex-visual;
+  }
+
+  /* The buttons lie flat in the bar until people point at them, as ghost buttons do. A style may paint the piece a
+     layout makes of a button: --ab-window-bar-key-* for the round close button, --ab-window-bar-bead-* for the beads. */
+  .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+    --ab-private-window-bar-side: var(--ab-private-window-bar-key);
+    --ab-private-window-bar-sign: calc(var(--ab-private-window-bar-side) * 0.5);
+    --ab-private-window-bar-reach: min(
+      0px,
+      calc((var(--ab-private-window-bar-side) - var(--ab-private-window-bar-target)) / 2)
+    );
+    --ab-window-bar-key-fill: initial;
+    --ab-window-bar-key-depth: initial;
+    --ab-window-bar-bead-fill: initial;
+    --ab-window-bar-bead-face: initial;
+    --ab-window-bar-bead-depth: initial;
+    --ab-btn-height: var(--ab-private-window-bar-side);
+    --ab-btn-target: 0px;
+    --ab-btn-bg: transparent;
+    --ab-btn-fg: var(--ab-color-base-content);
+    --ab-btn-fill: var(--ab-private-window-bar-fill);
+    --ab-btn-face: var(--ab-private-window-bar-face);
+    --ab-btn-depth: var(--ab-private-window-bar-depth);
+    --ab-private-btn-add: 0 0 transparent;
+    --ab-private-btn-face: none;
+    --ab-private-btn-paint: initial;
+    --ab-private-btn-motion: initial;
+    --ab-private-btn-motion-press: initial;
+    --ab-private-btn-squeeze: initial;
+    --ab-private-btn-origin: initial;
+    --ab-private-btn-shift: initial;
+
+    position: relative;
+    flex: none;
+    border: 0;
+  }
+  /* The room it answers in: as much as a pointer or a finger needs, whatever is drawn. */
+  .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::before {
+    content: "";
+    position: absolute;
+    inset: var(--ab-private-window-bar-reach);
+  }
+  .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+    content: "";
+    display: block;
+    inline-size: var(--ab-private-window-bar-sign);
+    block-size: var(--ab-private-window-bar-sign);
+    background-color: currentcolor;
+    mask: center / contain no-repeat;
+  }
+  .window-bar-buttons > .window-bar-minimize::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+  .window-bar-buttons > .window-bar-maximize::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Crect x='5' y='5' width='14' height='14' rx='2.5'/%3E%3C/svg%3E");
+  }
+  :where([data-maximized]) .window-bar-buttons > .window-bar-maximize::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='4' y='8.5' width='11.5' height='11.5' rx='2'/%3E%3Cpath d='M9 4.5h8.5a2 2 0 0 1 2 2V15'/%3E%3C/svg%3E");
+  }
+  /* @include cross {.window-bar-buttons > .window-bar-close::after} */
+  .window-bar-buttons > .window-bar-close {
+    --ab-private-window-bar-sign: calc(var(--ab-private-window-bar-side) * 0.375);
+  }
+
+  /* Close is what people look for, so it is a soft button of the style. */
+  .window-bar-buttons > .window-bar-close {
+    --ab-btn-bg: var(
+      --ab-control-fill-soft,
+      color-mix(in oklab, var(--ab-color-base-content) calc(var(--ab-state-soft-mix) * 100%), var(--ab-color-base-100))
+    );
+    --ab-btn-fg: var(--ab-control-ink-soft, var(--ab-color-base-content));
+    --ab-private-btn-add: initial;
+    --ab-private-btn-face: var(--ab-control-face-soft, var(--ab-control-face));
+    --ab-private-window-bar-fill: var(--ab-window-bar-key-fill);
+    --ab-private-window-bar-depth: var(--ab-window-bar-key-depth);
+  }
+
+  /* Work that isn't saved: a dot after the title. */
+  .window-bar:where([data-unsaved]) .window-bar-title::after {
+    flex: none;
+    inline-size: var(--ab-private-window-bar-unsaved);
+    block-size: var(--ab-private-window-bar-unsaved);
+    border-radius: 50%;
+    background-color: currentcolor;
+    content: "";
+  }
+  .window-bar:where([data-unsaved]) .window-bar-title:where(:not(:has(> *)))::after {
+    display: inline-block;
+    margin-inline-start: var(--ab-gap-related);
+    vertical-align: middle;
+  }
+
+  /* In an overlay: its box is the frame, so the bar has no line and goes up to its edges. */
+  :where(.modal-box, .sheet, .drawer) > .window-bar {
+    --ab-window-bar-size: calc(var(--ab-space) * 13);
+    --ab-window-bar-button: calc(var(--ab-space) * 8);
+    --ab-window-bar-font-size: var(--ab-text-lg);
+    --ab-window-bar-line: transparent;
+  }
+  :where(.sheet) > .window-bar {
+    --ab-window-bar-font-size: var(--ab-text-md);
+    --ab-private-window-bar-start: var(--ab-sheet-padding, var(--ab-gap-group));
+    --ab-private-window-bar-end: var(--ab-sheet-padding, var(--ab-gap-group));
+    touch-action: none;
+  }
+  :where(.modal-box, .drawer) > .window-bar {
+    /* The room at the edges of the box, which the bar takes back but for the notch. */
+    --ab-private-window-bar-notch: var(--ab-private-modal-full, 0);
+    --ab-private-window-bar-room: var(--ab-modal-padding, var(--ab-gap-section));
+    --ab-private-window-bar-side-room: calc(
+      max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) * var(--ab-private-window-bar-notch)
+    );
+    --ab-private-window-bar-top-room: calc(env(safe-area-inset-top, 0px) * var(--ab-private-window-bar-notch));
+    --ab-private-window-bar-start: var(--ab-private-window-bar-room);
+
+    margin-block-start: calc(
+      var(--ab-private-window-bar-top-room) -
+        max(var(--ab-private-window-bar-room), var(--ab-private-window-bar-top-room))
+    );
+    margin-inline: calc(
+      var(--ab-private-window-bar-side-room) -
+        max(var(--ab-private-window-bar-room), var(--ab-private-window-bar-side-room))
+    );
+  }
+  :where(.drawer) > .window-bar {
+    --ab-private-window-bar-notch: 1;
+    --ab-private-window-bar-room: var(--ab-drawer-padding, var(--ab-gap-section));
+  }
+  /* The title and what is under it are one group. */
+  :where(.modal-box) > .window-bar {
+    margin-block-end: calc(var(--ab-gap-group) * -1);
+  }
+  .window-bar + :where(.modal-body) {
+    --ab-private-window-bar-ring: calc(var(--ab-focus-offset) + var(--ab-focus-width));
+
+    margin-block-start: 0;
+    padding-block-start: var(--ab-private-window-bar-ring);
+    mask-image: linear-gradient(
+      transparent,
+      oklch(0% 0 0) var(--ab-private-window-bar-ring),
+      oklch(0% 0 0) calc(100% - var(--ab-gap-group)),
+      transparent
+    );
+  }
+
+  .window-bar-xs {
+    --ab-window-bar-size: calc(var(--ab-space) * 8);
+    --ab-window-bar-button: calc(var(--ab-space) * 6);
+    --ab-window-bar-font-size: var(--ab-text-xs);
+  }
+  .window-bar-sm {
+    --ab-window-bar-size: calc(var(--ab-space) * 9);
+    --ab-window-bar-button: calc(var(--ab-space) * 6);
+    --ab-window-bar-font-size: var(--ab-text-sm);
+  }
+  .window-bar-md {
+    --ab-window-bar-size: calc(var(--ab-space) * 11);
+    --ab-window-bar-button: calc(var(--ab-space) * 7);
+    --ab-window-bar-font-size: var(--ab-text-sm);
+  }
+  .window-bar-lg {
+    --ab-window-bar-size: calc(var(--ab-space) * 14);
+    --ab-window-bar-button: calc(var(--ab-space) * 8);
+    --ab-window-bar-font-size: var(--ab-text-md);
+  }
+  .window-bar-xl {
+    --ab-window-bar-size: calc(var(--ab-space) * 16);
+    --ab-window-bar-button: calc(var(--ab-space) * 9);
+    --ab-window-bar-font-size: var(--ab-text-lg);
+  }
+
+  /* Flat keys as high as the bar, up to its corner. */
+  /* @include window-bar-signs {.window-bar:where(.window-bar-signs, :is([data-window-bar="signs"], [data-window-bar-auto="signs"]) :not(.window-bar-dots, .window-bar-plain))} */
+
+  /* A window that isn't in front: a lighter title, and buttons that step back until people come to them. */
+  :where([data-inactive]) .window-bar > .window-bar-title {
+    --ab-private-title-weight: var(--ab-weight-regular);
+    color: var(--ab-color-muted);
+  }
+  :where([data-inactive])
+    .window-bar
+    > .window-bar-buttons:where(:not(:hover, :focus-within))
+    > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+    --ab-btn-bg: transparent;
+    --ab-btn-fg: var(--ab-color-muted);
+    --ab-private-btn-add: 0 0 transparent;
+    --ab-private-btn-face: none;
+    --ab-private-window-bar-fill: transparent;
+    --ab-private-window-bar-face: none;
+    --ab-private-window-bar-depth: 0 0 transparent;
+  }
+
+  /* Three beads at the start, small and in the colors people know, each with the room of a whole target. */
+  /* @include window-bar-dots {.window-bar:where(.window-bar-dots, :is([data-window-bar="dots"], [data-window-bar-auto="dots"]) :not(.window-bar-signs, .window-bar-plain))} */
+
+  /* A finger needs more than a pointer. */
+  @media (pointer: coarse) {
+    .window-bar {
+      --ab-private-window-bar-least: calc(var(--ab-space) * 13);
+      --ab-private-window-bar-least-key: calc(var(--ab-space) * 9);
+      --ab-private-window-bar-target: var(--ab-target-coarse);
+    }
+  }
+  @media (forced-colors: active) {
+    .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+      background-color: ButtonText;
+      opacity: 1;
+    }
+  }
+}

@@ -1171,6 +1171,10 @@
         "./tree": {
           "types": "./dist/tree.d.ts",
           "default": "./dist/tree.js"
+        },
+        "./window-bar": {
+          "types": "./dist/window-bar.d.ts",
+          "default": "./dist/window-bar.js"
         }
       },
       "declarations": {
@@ -1604,6 +1608,11 @@
           "TREE_ATTRIBUTE",
           "tree",
           "typeAhead"
+        ],
+        "./window-bar": [
+          "WindowBarLayout",
+          "windowBar",
+          "windowBarLayout"
         ]
       }
     },
@@ -3226,6 +3235,23 @@
       "tree-warning",
       "tree-xl",
       "tree-xs"
+    ],
+    "window-bar": [
+      "window-bar",
+      "window-bar-buttons",
+      "window-bar-close",
+      "window-bar-dots",
+      "window-bar-lg",
+      "window-bar-maximize",
+      "window-bar-md",
+      "window-bar-minimize",
+      "window-bar-plain",
+      "window-bar-signs",
+      "window-bar-sm",
+      "window-bar-title",
+      "window-bar-tools",
+      "window-bar-xl",
+      "window-bar-xs"
     ]
   },
   "optionalStylesheets": {
@@ -5042,7 +5068,16 @@
     "--ab-well-inset",
     "--ab-well-line",
     "--ab-well-radius",
-    "--ab-well-rim"
+    "--ab-well-rim",
+    "--ab-window-bar-bead-depth",
+    "--ab-window-bar-bead-face",
+    "--ab-window-bar-bead-fill",
+    "--ab-window-bar-button",
+    "--ab-window-bar-font-size",
+    "--ab-window-bar-key-depth",
+    "--ab-window-bar-key-fill",
+    "--ab-window-bar-line",
+    "--ab-window-bar-size"
   ],
   "events": [
     "abgin:select"

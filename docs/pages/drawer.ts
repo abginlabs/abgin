@@ -20,7 +20,7 @@ const choice = (text: string, checked = "") =>
     </label>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Drawer",
   lead: "A panel that slides in from an edge of the screen.",
   tile: {
@@ -28,7 +28,7 @@ export const page: Page = {
     size: "tiny",
     html: `<div class="drawer docs-tile-open">Two tickets to Shiraz.</div>`,
   },
-  sheets: ["stack"],
+  sheets: ["window-bar", "stack"],
   samples: [
     {
       title: "Basic",
@@ -41,11 +41,14 @@ export const page: Page = {
       },
       code: `<button class="btn" [[command="show-modal" commandfor="basket"]]>Your basket</button>
 
-<dialog class="[[drawer]]" id="basket" aria-label="Your basket" closedby="any">
-  <form class="stack" method="dialog">
-    <div>Two tickets to Shiraz.</div>
-    <button class="btn">Close</button>
-  </form>
+<dialog class="[[drawer]]" id="basket" aria-labelledby="basket-title" closedby="any">
+  <div class="[[window-bar]]">
+    <h2 class="window-bar-title" id="basket-title">Your basket</h2>
+    <div class="window-bar-buttons">
+      <button class="btn btn-circle window-bar-close" command="close" commandfor="basket" aria-label="Close"></button>
+    </div>
+  </div>
+  <div>Two tickets to Shiraz.</div>
 </dialog>`,
     },
     {

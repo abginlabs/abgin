@@ -7,7 +7,11 @@ import type { MoveHistory } from "@abgin/move/history";
 import { CSS, open } from "./helpers.ts";
 
 export const MOVE_SHEETS = [CSS.all, "/packages/move/dist/move.css"] as const;
-export const WINDOW_SHEETS = [...MOVE_SHEETS, "/packages/move/dist/window.css"] as const;
+export const WINDOW_SHEETS = [
+  ...MOVE_SHEETS,
+  "/packages/css/dist/components/window-bar.css",
+  "/packages/move/dist/window.css",
+] as const;
 
 /** The parts a desk can mount besides the engine, as they are exported. */
 const BEHAVIORS = {

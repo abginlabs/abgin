@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="@abgin/css/components/fab-openings.css" />
     <link rel="stylesheet" href="@abgin/css/components/tour.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/tour.css" />
+    <link rel="stylesheet" href="@abgin/css/components/window-bar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/window-bar.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -205,6 +207,24 @@
             <p>This button looks through all pages and actions.</p>
           </div>
         </div>
+      </section>
+
+      <section id="window-bar" aria-labelledby="window-bar-title">
+        <h2 id="window-bar-title">Share the album</h2>
+        <p>This dialog has the bar of a window, with its title and a button to close it.</p>
+        <button type="button" class="btn" command="show-modal" commandfor="share-album">Share the album</button>
+        <dialog class="modal modal-sm" id="share-album" aria-labelledby="share-album-title" closedby="any">
+          <form class="modal-box" method="dialog">
+            <div class="window-bar">
+              <h3 class="window-bar-title" id="share-album-title">Lake house</h3>
+              <div class="window-bar-buttons">
+                <button class="btn btn-circle window-bar-close" value="close" aria-label="Close"></button>
+              </div>
+            </div>
+            <p>Everyone with the link can see the 48 photos.</p>
+            <div class="modal-actions"><button class="btn btn-primary" value="done" autofocus>Got it</button></div>
+          </form>
+        </dialog>
       </section>
 
       <section id="fab-openings" aria-labelledby="jump-title">

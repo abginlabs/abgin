@@ -61,6 +61,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
   tour: ["tour", async () => (await import("./tour.ts")).tour],
   tree: ["tree", async () => (await import("./tree.ts")).tree],
+  "window-bar": ['[data-window-bar="auto"]', async () => (await import("./window-bar.ts")).windowBar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
   "context-menu": ["context-menu", async () => (await import("./context-menu.ts")).contextMenu],
@@ -194,7 +195,7 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     attributes: true,
     attributeFilter: [
       "class",
-      ...["busy-on-submit", "glass-tint", "hold", "press-twice", "smooth-scroll", "theme-switch"].map(
+      ...["busy-on-submit", "glass-tint", "hold", "press-twice", "smooth-scroll", "theme-switch", "window-bar"].map(
         (name) => `data-${prefix}${name}`,
       ),
     ],

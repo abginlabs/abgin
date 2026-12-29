@@ -66,7 +66,8 @@
     "tree": "patches/tree.css",
     "tile": "patches/tile.css",
     "knob": "patches/knob.css",
-    "swap": "patches/swap.css"
+    "swap": "patches/swap.css",
+    "window-bar": "patches/window-bar.css"
   },
   "special": {
     "base": {
@@ -86,6 +87,10 @@
       "why": "The glassy ring of the dial, on the knob's ::before.",
       "properties": ["background"],
       "own": ["knob::before"]
+    },
+    "window-bar": {
+      "why": "The keys of a window bar lie flat in it, so the blur of a control comes off them.",
+      "properties": ["backdrop-filter"]
     }
   }
 }

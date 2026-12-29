@@ -430,6 +430,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "show-after": ["showAfter", "behavior"],
   "smooth-scroll": ["smooth-scroll", "behavior"],
   "glass-tint": ["glass-tint", "behavior"],
+  "window-bar": ["window-bar", "behavior"],
   dock: ["dock", "behavior"],
   split: ["split", "behavior", "direction"],
   sortable: ["sortable", "behavior", "direction", "announce", "live-region", "drag"],

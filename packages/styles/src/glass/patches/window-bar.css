@@ -1,0 +1,37 @@
+/* Window bar, glass: the keys lie flat in the bar, without a material of their own, the close button is a clear disc
+   with light at its rim, and a bead is a drop of colored glass. */
+
+@layer abgin.design {
+  .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+    --ab-private-btn-lift: 0;
+    --ab-window-bar-key-fill: var(--ab-private-if-glass)
+      color-mix(in oklab, var(--ab-color-base-content) calc(9% + var(--ab-private-state-mix, 0%)), transparent);
+    --ab-window-bar-key-depth:
+      var(--ab-private-if-glass) inset 0 1px 0 oklch(100% 0 0 / 0.55), inset 0 0 0 0.5px oklch(100% 0 0 / 0.5);
+    --ab-window-bar-bead-fill: var(--ab-private-if-glass) color-mix(in oklab, var(--ab-btn-color) 94%, transparent);
+    --ab-window-bar-bead-face:
+      var(--ab-private-if-glass) radial-gradient(75% 48% at 50% 20%, oklch(100% 0 0 / 0.55), transparent),
+      radial-gradient(70% 45% at 50% 100%, oklch(100% 0 0 / 0.28), transparent);
+    --ab-window-bar-bead-depth:
+      var(--ab-private-if-glass) inset 0 0 0 0.5px oklch(100% 0 0 / 0.55),
+      0 0 0 0.5px oklch(from var(--ab-btn-color) calc(l * 0.6) c h / 0.5),
+      0 1px 3px oklch(from var(--ab-btn-color) calc(l * 0.6) c h / 0.45);
+    --ab-btn-fill: var(
+      --ab-private-window-bar-fill,
+      color-mix(in oklab, var(--ab-btn-fg) var(--ab-private-state-mix, 0%), var(--ab-btn-bg))
+    );
+    --ab-btn-face: var(--ab-private-window-bar-face, var(--ab-private-btn-face));
+    --ab-btn-depth:
+      var(--ab-private-window-bar-depth, var(--ab-private-btn-depth, 0 0 transparent)),
+      var(--ab-btn-shadow, 0 0 transparent);
+
+    backdrop-filter: none;
+  }
+
+  @media (forced-colors: active) {
+    .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+      --ab-btn-depth: none;
+      --ab-btn-face: none;
+    }
+  }
+}

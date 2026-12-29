@@ -2143,6 +2143,23 @@ Deviations from D-33 and their reasons:
 - **The tint is redeclared on the element with the attribute** like a theme, so the fills of the surfaces inside follow,
   and in pure glass the clear pane does too.
 
+### D-137 One bar for windows and dialogs (Accepted, 2026-12-29)
+
+- **One markup, three layouts.** The bar of a window is the same thing on a Mac, on Windows and in Abgin: a title, and
+  buttons to put the window away. The names say what people see, `window-bar-dots` and `window-bar-signs`, as in the
+  mockup. `data-window-bar` chooses for a page or a part of it, and `auto` follows the visitor's computer.
+- **The buttons are empty `btn btn-circle`.** The bar draws the signs, so a window needs no icon set and looks the same
+  everywhere. It lays the buttons flat itself: a kind such as `btn-ghost` in the markup would hold back the beads.
+- **Close is the one with a body.** People look for it, so it is a soft button of the style, and the other two are flat.
+- **The beads are the known red, amber and green,** made from the theme's own colors and never darker than the signs on
+  them need. A bead is 14 px, too small for the recipe of a whole button, so Glass, Jelly and Skeuo give it a drawing of
+  its own in slots, `--ab-window-bar-bead-fill`, `-face` and `-depth`.
+- **The bar has no fill.** An opaque one hid the edge that Clay and Jelly give a window. One line parts it from the
+  content, and in a dialog, whose box is small, not even that.
+- **A dialog has a title and close, a question has neither.** Its answers are the ways out (`modal-alert`).
+- **Move uses the same bar.** Its own bar, title, button and icon classes are gone, and with them the icons a page had to
+  draw. Move says what it knows in `data-inactive` and `data-maximized`, which any other window script can write too.
+
 ### D-135 One app icon for apps, folders and files (Accepted, 2026-12-29)
 
 - **One component, three kinds.** An app, a folder and a file are the same thing to a person: a picture with a name that

@@ -264,6 +264,10 @@
         "tour": {
           "anchor": "tour",
           "interaction": "enhanced"
+        },
+        "window-bar": {
+          "anchor": "window-bar",
+          "interaction": "native"
         }
       }
     },

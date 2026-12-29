@@ -2,20 +2,19 @@
 // maximize and close it, and content below that scrolls by itself. Mount moveWindows on the area beside the others:
 //
 //   <section class="card move-window" data-move="notes" data-move-window data-move-resize>
-//     <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header>
+//     <header class="window-bar" data-move-handle><h2 class="window-bar-title">Notes</h2></header>
 //     <div class="move-window-body">…</div>
 //   </section>
 //
-// The buttons come in at the end of the bar, or at its start with data-move-window-buttons="start" on the window or the
-// area. They are ordinary Abgin ghost buttons named in aria-label, and their icons are the page's: a span with a Hugeicons
-// name in data-icon, which the page draws as it draws its own, and data-move-icon-minimize, -maximize, -restore or -close
-// on the window or the area names another. Without an icon drawn, a button keeps its name. An icon in
-// the bar with the class move-window-icon stands for the window in the dock too. A window always overlaps, also
-// on a desk whose icons settle, and a press or focus in it makes it the active one, in front. Maximize fills the area,
-// halves and quarters come from a drag to an edge or a corner (data-move-zones="off" on the area turns that off), and
-// the old place and size come back on restore or when it is pulled away. A dock at the bottom of the area lists the
-// windows; it lies over the area's lower edge and moves nothing there, and only a window in a zone leaves room for it. A
-// window that closes and opens again comes back to its last place and size. Ctrl+Shift with the arrows takes halves, maximizes and restores the window the focus is in.
+// The bar is the window bar of @abgin/css (components/window-bar.css), in the layout its class or the page's data-window-bar
+// gives it, and the buttons come into it, named in aria-label. Buttons the page writes itself stay as they are: a
+// .window-bar-buttons with one, two or all three. An icon in the title stands for the window in the dock too. A window
+// always overlaps, also on a desk whose icons settle, and a press or focus in it makes it the active one, in front: the
+// others have data-inactive. Maximize fills the area (data-maximized), halves and quarters come from a drag to an edge or
+// a corner (data-move-zones="off" on the area turns that off), and the old place and size come back on restore or when it
+// is pulled away. A dock at the bottom of the area lists the windows; it lies over the area's lower edge and moves nothing
+// there, and only a window in a zone leaves room for it. A window that closes and opens again comes back to its last place
+// and size. Ctrl+Shift with the arrows takes halves, maximizes and restores the window the focus is in.
 //
 // openWindow() opens one, closeWindow() asks the page with abgin:close, which it may cancel, and the area sends
 // abgin:closed once it is gone. The state is in attributes, so ./layout.ts keeps it and ./history.ts undoes it:
@@ -94,20 +93,17 @@ const WINDOW_WORDS: Pick<
 };
 const say = (el: Element): typeof WINDOW_WORDS => wordsOf(el, WINDOW_WORDS);
 
-/** The Hugeicons the buttons of a window name, for the page to draw; data-move-icon-<name> on a window or its area changes one. */
-const ICONS = {
-  minimize: "minus-sign",
-  maximize: "arrow-expand-01",
-  restore: "arrow-shrink-01",
-  close: "cancel-01",
-} as const;
-/** The class of each icon, so the stylesheet shows maximize or restore. */
-const GLYPHS = { minimize: "min", maximize: "max", restore: "restore", close: "close" } as const;
+/** What the buttons of a window bar do, by the end of their class. */
+const ACTIONS = ["minimize", "maximize", "close"] as const;
 
 const titleOf = (win: HTMLElement): string =>
-  win.querySelector(`.${classOf(win, "move-window-title")}`)?.textContent.trim() ??
+  win.querySelector(`.${classOf(win, "window-bar-title")}`)?.textContent.trim() ??
   win.getAttribute("aria-label") ??
   say(win).window;
+
+/** The icon in a window's title, which stands for it in the dock too. */
+const iconOf = (win: HTMLElement): Element | null =>
+  win.querySelector(`.${classOf(win, "window-bar-title")} > :is(svg, img, [aria-hidden="true"])`);
 
 let ids = 0;
 
@@ -195,59 +191,39 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     // ---- Dressing: the buttons, the name and the rule of a window.
 
-    // An ordinary Abgin button with the window's name in aria-label, so it keeps its name when no icon is drawn. Its
-    // icons are the page's: a span with data-icon for each, which the page draws as it draws its own.
-    function button(
-      win: HTMLElement,
-      action: keyof typeof ICONS,
-      label: string,
-      glyphs: readonly (keyof typeof ICONS)[],
-    ): HTMLButtonElement {
-      const b = doc.createElement("button");
-      b.type = "button";
-      b.className = classOf(area, `btn btn-ghost btn-sm btn-square move-window-${action}`);
-      b.dataset["moveWindowAction"] = action;
-      b.setAttribute("aria-label", label);
-      for (const glyph of glyphs) {
-        const span = doc.createElement("span");
-        const own = `data-move-icon-${glyph}`;
-        span.dataset["icon"] = win.getAttribute(own) ?? area.getAttribute(own) ?? ICONS[glyph];
-        span.className = classOf(area, `move-window-glyph move-window-glyph-${GLYPHS[glyph]}`);
-        span.setAttribute("aria-hidden", "true");
-        b.append(span);
-      }
-      return b;
-    }
-
     function dress(win: HTMLElement): void {
       if (!win.hasAttribute("data-move-overlap")) win.dataset["moveOverlap"] = "overlap";
       win.setAttribute("role", "dialog");
       win.setAttribute("aria-roledescription", say(area).windowRole);
-      const title = win.querySelector<HTMLElement>(`.${classOf(area, "move-window-title")}`);
+      const title = win.querySelector<HTMLElement>(`.${classOf(area, "window-bar-title")}`);
       if (title) {
         if (!title.id) title.id = `move-window-title-${String(++ids)}`;
         win.setAttribute("aria-labelledby", title.id);
       }
-      const bar = win.querySelector<HTMLElement>("[data-move-handle]");
-      if (!bar || bar.querySelector(`.${classOf(area, "move-window-buttons")}`)) return;
-      const name = titleOf(win);
-      const group = doc.createElement("div");
-      group.className = classOf(area, "move-window-buttons");
-      const words = say(area);
-      group.append(
-        button(win, "minimize", words.minimize(name), ["minimize"]),
-        button(win, "maximize", words.maximize(name), ["maximize", "restore"]),
-        button(win, "close", words.close(name), ["close"]),
-      );
-      const start = (win.dataset["moveWindowButtons"] ?? area.dataset["moveWindowButtons"]) === "start";
-      if (start) bar.prepend(group);
-      else bar.append(group);
+      win.toggleAttribute("data-inactive", win !== active);
+      const bar = win.querySelector<HTMLElement>(`.${classOf(area, "window-bar")}`);
+      if (bar && !bar.querySelector(`.${classOf(area, "window-bar-buttons")}`)) {
+        const name = titleOf(win);
+        const words = say(area);
+        const group = doc.createElement("div");
+        group.className = classOf(area, "window-bar-buttons");
+        // The bar draws the signs.
+        for (const action of ACTIONS) {
+          const b = doc.createElement("button");
+          b.type = "button";
+          b.className = classOf(area, `btn btn-circle window-bar-${action}`);
+          b.setAttribute("aria-label", words[action](name));
+          group.append(b);
+        }
+        bar.append(group);
+      }
       showMaximized(win);
     }
 
     function showMaximized(win: HTMLElement): void {
-      const max = win.querySelector<HTMLElement>(`.${classOf(area, "move-window-maximize")}`);
+      const max = win.querySelector<HTMLElement>(`.${classOf(area, "window-bar-maximize")}`);
       const on = win.getAttribute("data-move-zone") === "max";
+      win.toggleAttribute("data-maximized", on);
       max?.setAttribute("aria-label", on ? say(area).restore(titleOf(win)) : say(area).maximize(titleOf(win)));
     }
 
@@ -269,9 +245,11 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         return;
       }
       active?.removeAttribute("data-move-active");
+      active?.setAttribute("data-inactive", "");
       active = win;
       if (win) {
         win.setAttribute("data-move-active", "");
+        win.removeAttribute("data-inactive");
         if (raise) bringForward(win);
       }
       updateDock();
@@ -663,7 +641,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         b.type = "button";
         b.value = name;
         b.className = classOf(area, "btn dock-item");
-        const icon = win.querySelector(`.${classOf(area, "move-window-icon")}`);
+        const icon = iconOf(win);
         b.append(icon ? icon.cloneNode(true) : (titleOf(win)[0] ?? ""));
         const label = doc.createElement("span");
         label.className = classOf(area, "dock-label");
@@ -721,7 +699,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
           b.type = "button";
           b.className = classOf(area, "btn btn-ghost btn-sm move-dock-button");
           b.dataset["moveFor"] = name;
-          const icon = win.querySelector(`.${classOf(area, "move-window-icon")}`);
+          const icon = iconOf(win);
           if (icon) b.append(icon.cloneNode(true));
           const label = doc.createElement("span");
           label.className = classOf(area, "move-dock-label");
@@ -774,13 +752,14 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     });
 
     scope.listen(area, "click", (event) => {
-      const b = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-move-window-action]") : null;
+      const b =
+        event.target instanceof Element ? event.target.closest(`.${classOf(area, "window-bar-buttons")} > *`) : null;
       const win = windowOf(b);
-      if (!b || !win) return;
-      const action = b.dataset["moveWindowAction"];
+      const action = ACTIONS.find((a) => b?.classList.contains(classOf(area, `window-bar-${a}`)));
+      if (!action || !win) return;
       if (action === "minimize") minimize(win);
       else if (action === "maximize") zone(win, win.getAttribute("data-move-zone") === "max" ? null : "max");
-      else if (action === "close") close(win);
+      else close(win);
     });
 
     scope.listen(area, "dblclick", (event) => {

@@ -62,7 +62,7 @@ export const sheet: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
     const doc = documentOf(root);
     const prefix = readPrefix(doc.documentElement);
     const selector = `.${prefix}sheet`;
-    const handles = `.${prefix}sheet-grabber, .${prefix}sheet-header`;
+    const handles = `.${prefix}sheet-grabber, .${prefix}sheet-header, ${selector} > .${prefix}window-bar`;
     dialogs(root, scope, selector);
 
     let drag: Drag | null = null;

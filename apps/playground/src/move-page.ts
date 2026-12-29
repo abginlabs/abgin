@@ -449,8 +449,8 @@ function windowFor(name: string, label: string, icon: string, body: string): HTM
   const holder = document.createElement("div");
   holder.innerHTML = `<section class="card move-window mv-window" data-move="${name}-window" data-move-window data-move-resize
       data-move-menu="menu-window" aria-label="${label}">
-    <header class="move-window-bar" data-move-handle>
-      <span class="move-window-icon" data-icon="${icon}" aria-hidden="true"></span><h2 class="move-window-title">${label}</h2>
+    <header class="window-bar" data-move-handle>
+      <h2 class="window-bar-title"><span data-icon="${icon}" aria-hidden="true"></span><span>${label}</span></h2>
     </header>
     <div class="move-window-body">${body}</div>
   </section>`;
@@ -540,7 +540,7 @@ desk.addEventListener(WINDOW_EVENT, () => {
 
 desk.addEventListener("dblclick", (event) => {
   const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest("[data-move-window] > .move-window-bar")) return;
+  if (target?.closest("[data-move-window] > .window-bar")) return;
   const el = target?.closest<HTMLElement>("[data-move]");
   const name = el?.dataset["move"];
   if (name && !el.hasAttribute("data-move-window") && canOpen(name)) openThing(name);

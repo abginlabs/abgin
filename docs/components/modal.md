@@ -47,6 +47,32 @@ Opening a native `<dialog>` modally puts it in the top layer and makes the backg
 and Escape. Use `closedby="any"` to allow an outside press to close it, or `closedby="none"` to require an explicit
 close action.
 
+## A title and a close button
+
+A dialog people may just leave has its title in a [window bar](window-bar.md), with a close button at its end. The bar
+takes the place of `modal-title`, goes up to the edges of the box, and needs its stylesheet,
+`@abgin/css/components/window-bar.css`.
+
+```html
+<dialog class="modal" id="album" aria-labelledby="album-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <div class="window-bar">
+      <h2 class="window-bar-title" id="album-title">Share the album</h2>
+      <div class="window-bar-buttons">
+        <button class="btn btn-circle window-bar-close" value="close" aria-label="Close"></button>
+      </div>
+    </div>
+    <p>Everyone with the link can see the 48 photos.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" value="copy" autofocus>Copy the link</button>
+    </div>
+  </form>
+</dialog>
+```
+
+With `window-bar-dots` or `window-bar-signs` the same bar looks as on a Mac or on Windows. A question that needs an
+answer, as at the top of this page, has no close button: its answers are the ways out.
+
 ## A long body
 
 Put what may grow long in a `modal-body` between the title and the actions. Only the body scrolls: the title and the

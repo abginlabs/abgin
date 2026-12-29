@@ -8,7 +8,7 @@ const row = (icon: string, title: string) => `      <li>
       </li>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Sheet",
   lead: "A card that slides up from the bottom of a phone. On a wide screen it stands in the middle.",
   tile: {
@@ -25,7 +25,7 @@ export const page: Page = {
   </div>
 </div>`,
   },
-  sheets: ["sheet", "list", "icon", "stack"],
+  sheets: ["sheet", "window-bar", "list", "icon", "stack"],
   samples: [
     {
       title: "Basic",
@@ -71,6 +71,23 @@ ${row("music", "The concert hall")}
 ${row("book", "The library")}
     </ul>
   </div>
+</dialog>`,
+    },
+    {
+      title: "A title and a close button",
+      note: "The bar of a window, for a sheet people only close.",
+      screen: { title: "A sheet with a window bar", height: 20, room: true, opens: "#ticket" },
+      code: `<button class="btn" command="show-modal" commandfor="ticket">Your ticket</button>
+
+<dialog class="sheet" id="ticket" aria-labelledby="ticket-title" closedby="any">
+  <span class="sheet-grabber" aria-hidden="true"></span>
+  <div class="[[window-bar]]">
+    <h2 class="window-bar-title" id="ticket-title">Your ticket</h2>
+    <div class="window-bar-buttons">
+      <button class="btn btn-circle window-bar-close" command="close" commandfor="ticket" aria-label="Close"></button>
+    </div>
+  </div>
+  <div class="sheet-body">Friday, 8:40, from platform two.</div>
 </dialog>`,
     },
     {

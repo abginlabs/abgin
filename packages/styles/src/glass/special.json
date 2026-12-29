@@ -125,5 +125,9 @@
     "why": "The blur behind a tooltip's bubble and its arrow, the ::before.",
     "properties": ["backdrop-filter"],
     "own": ["tooltip::before"]
+  },
+  "window-bar": {
+    "why": "The keys of a window bar lie flat in it, so the blur behind a glass control comes off them.",
+    "properties": ["backdrop-filter"]
   }
 }

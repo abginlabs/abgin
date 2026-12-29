@@ -70,9 +70,9 @@ The windows have a dock of their own. To use yours, put an [app dock](../../docs
 it there: `data-move-dock="apps"`. An icon stands for the window whose `data-move` is its `value`. Its marks follow the
 window, a press shows, raises or minimizes it, and a window without an icon gets one while it is open.
 
-A window's buttons are Abgin ghost buttons. Their icons are yours: each holds a `<span data-icon="…">` with a
-[Hugeicons](https://hugeicons.com) name, which you draw as you draw your own icons, and `data-move-icon-close` (or
-`-minimize`, `-maximize`, `-restore`) on a window names another. Without an icon a button keeps its name.
+The top of a window is the [window bar](../../docs/components/window-bar.md) of `@abgin/css`, so load
+`@abgin/css/components/window-bar.css` too. It has a layout as on a Mac and one as on Windows, and Move adds the buttons,
+or uses the ones you write in it.
 
 With a class prefix (`ab-`), the scripts write and find prefixed classes, as `@abgin/ui` does; prefix the two
 stylesheets with the same build step as Abgin's.

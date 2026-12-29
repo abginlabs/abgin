@@ -1,0 +1,17 @@
+/* Window bar, Jelly: a bead is a drop of jelly with one glint. The recipe of a whole button is too much for a piece this
+   small. */
+
+@layer abgin.design {
+  [data-style="jelly"] .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+    --ab-window-bar-bead-fill: var(--ab-btn-color);
+    --ab-window-bar-bead-face:
+      radial-gradient(38% 24% at 38% 24%, oklch(100% 0 0 / 0.95), transparent),
+      radial-gradient(80% 60% at 50% 105%, oklch(from var(--ab-btn-color) calc(l + 0.16) c h), transparent);
+    --ab-window-bar-bead-depth:
+      inset 0 -1px 2px oklch(from var(--ab-btn-color) calc(l * 0.72) c h / 0.5),
+      0 2px 5px oklch(from var(--ab-btn-color) l c h / 0.55);
+
+    /* Flat keys lie in the bar: nothing behind them to blur. */
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,19 @@
+/* Window bar, Skeuo: a bead is a small lamp in a metal ring. The recipe of a whole key is too much for a piece this
+   small. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+    --ab-window-bar-bead-fill: var(--ab-btn-color);
+    --ab-window-bar-bead-face:
+      radial-gradient(45% 32% at 50% 20%, oklch(100% 0 0 / 0.85), transparent),
+      radial-gradient(
+        circle at 50% 80%,
+        oklch(from var(--ab-btn-color) calc(l + 0.1) c h),
+        oklch(from var(--ab-btn-color) calc(l * 0.72) c h)
+      );
+    --ab-window-bar-bead-depth:
+      0 0 0 1px oklch(30% 0.01 260 / 0.55), 0 0 0 2.5px light-dark(oklch(86% 0.004 260), oklch(46% 0.008 260)),
+      0 1px 0 3px light-dark(oklch(100% 0 0), oklch(20% 0.008 260)),
+      0 0 7px 1px oklch(from var(--ab-btn-color) l c h / 0.35);
+  }
+}

@@ -590,6 +590,18 @@ const COMPOSER = `<form class="composer">
   </div>
 </form>`;
 
+/** The bar of a window: the title with its icon at one end, the buttons as one group at the other. The one in front has a
+    stronger title and a button with a body, not only a stronger color. */
+const windowBar = (title: string, more = ""): string => `<section class="card"${more}>
+  <header class="window-bar"><h4 class="window-bar-title">${icon("message-01")}<span>${title}</span></h4>
+    <div class="window-bar-buttons">
+      <button type="button" class="btn btn-circle window-bar-minimize" aria-label="Minimize ${title}"></button>
+      <button type="button" class="btn btn-circle window-bar-maximize" aria-label="Maximize ${title}"></button>
+      <button type="button" class="btn btn-circle window-bar-close" aria-label="Close ${title}"></button>
+    </div></header>
+  <div class="card-body">Three new messages.</div></section>`;
+const WINDOW_BARS = `<div class="stack">${windowBar("Mail")}${windowBar("Drafts", " data-inactive")}</div>`;
+
 /** Apps, folders and files: each picture with its name close under it, and the things apart. What an icon says has a
     shape of its own: a count, a lock, a plate behind the chosen one. */
 const APP_ICONS = `<div class="stack stack-horizontal" role="group" aria-label="Desktop">
@@ -1085,6 +1097,7 @@ export const BLOCKS: readonly Block[] = [
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
       ["A home screen: apps in rows, and a widget in line with them", HOME_SCREEN],
+      ["Two windows: the title at one end, the buttons at the other, and the one in front", WINDOW_BARS],
       ["A countdown: each number with its word", COUNTDOWN],
       ["A chart: each bar with its name, and the scale beside them", BARS],
       ["Three choices of a look", LOOK_SWITCH],

@@ -304,6 +304,10 @@
       "types": "./dist/tree.d.ts",
       "default": "./dist/tree.js"
     },
+    "./window-bar": {
+      "types": "./dist/window-bar.d.ts",
+      "default": "./dist/window-bar.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

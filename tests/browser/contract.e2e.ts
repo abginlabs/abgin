@@ -148,6 +148,8 @@ function markup(c: Published, cls: string): string {
       return `<button type="button" class="${cls} probe"><span class="app-icon-face probe">M</span><span class="app-icon-label probe">Mail</span></button>`;
     case "icon-grid":
       return `<ul class="${cls}"><li class="probe"><button type="button" class="app-icon"><span class="app-icon-face">M</span></button></li></ul>`;
+    case "window-bar":
+      return `<header class="${cls}"><h2 class="window-bar-title probe">x</h2><div class="window-bar-buttons"><button type="button" class="btn btn-circle window-bar-close probe" aria-label="x"></button></div></header>`;
     case "composer":
       return `<form class="${cls}"><div class="input input-group input-group-grow"><textarea rows="1" aria-label="x"></textarea><div class="input-bar"><button type="button" class="btn btn-circle composer-send probe" aria-label="x">x</button></div></div></form>`;
     case "split":

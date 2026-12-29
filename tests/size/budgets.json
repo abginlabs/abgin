@@ -144,7 +144,7 @@
     "js-sheet": {
       "what": "One behavior with its runtime: sheet",
       "budget": 4550,
-      "accepted": 4435
+      "accepted": 4444
     },
     "js-tabbar": {
       "what": "One behavior with its runtime: tabbar",
@@ -1159,12 +1159,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 77550,
-      "accepted": 77178
+      "accepted": 77320
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3450,
-      "accepted": 3426
+      "budget": 3500,
+      "accepted": 3458
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1213,8 +1213,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4650,
-      "accepted": 4636
+      "budget": 4700,
+      "accepted": 4672
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1248,13 +1248,13 @@
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 11750,
-      "accepted": 11685
+      "budget": 11900,
+      "accepted": 11825
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 14250,
-      "accepted": 14215
+      "budget": 14450,
+      "accepted": 14382
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1354,12 +1354,12 @@
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 36700,
-      "accepted": 36440
+      "accepted": 36508
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
       "budget": 37900,
-      "accepted": 37856
+      "accepted": 37806
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
@@ -1404,7 +1404,7 @@
     "js-move-window": {
       "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
       "budget": 6150,
-      "accepted": 6022
+      "accepted": 5912
     },
     "css-move": {
       "what": "Move: the CSS of areas and objects (@abgin/move/move.css)",
@@ -1414,12 +1414,12 @@
     "css-move-window": {
       "what": "Move: the CSS of windows and the dock (@abgin/move/window.css)",
       "budget": 900,
-      "accepted": 843
+      "accepted": 537
     },
     "move-all": {
       "what": "Move: every part and both stylesheets, JavaScript and CSS",
       "budget": 33100,
-      "accepted": 33002
+      "accepted": 32564
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",
@@ -1510,6 +1510,21 @@
       "what": "Glass rules of one component: tile (increment)",
       "budget": 150,
       "accepted": 81
+    },
+    "css-window-bar": {
+      "what": "Optional component CSS: window-bar (increment)",
+      "budget": 2300,
+      "accepted": 2232
+    },
+    "css-glass-window-bar": {
+      "what": "Glass rules of one component: window-bar (increment)",
+      "budget": 250,
+      "accepted": 213
+    },
+    "js-window-bar": {
+      "what": "One behavior with its runtime: window-bar",
+      "budget": 1450,
+      "accepted": 1407
     }
   }
 }

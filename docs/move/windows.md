@@ -7,41 +7,34 @@ first.
 ```html
 <div class="move-area" id="workspace" aria-label="Workspace" style="block-size: 26rem">
   <section class="card" data-move="mail" data-move-window data-move-resize style="--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 18rem">
-    <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Mail</h2></header>
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">Mail</h2></header>
     <div class="move-window-body"><p>Three new messages.</p></div>
   </section>
   <section class="card" data-move="calendar" data-move-window data-move-resize style="--ab-move-x: 21rem; --ab-move-y: 3rem; inline-size: 18rem">
-    <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Calendar</h2></header>
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">Calendar</h2></header>
     <div class="move-window-body"><p>Lunch with Sara at one.</p></div>
   </section>
 </div>
 ```
 
 ```js
-import { createIconSet, hugeicons } from "@abgin/icons";
-import { ArrowExpand01Icon, ArrowShrink01Icon, Cancel01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
 import { moveResize } from "@abgin/move/resize";
 import { moveWindows } from "@abgin/move/window";
 
 const workspace = document.getElementById("workspace");
 moveWindows.mount(workspace);
 moveResize.mount(workspace);
-
-// The buttons name their icons; the page draws them, as it draws its own.
-const icon = createIconSet({ icons: { ArrowExpand01Icon, ArrowShrink01Icon, Cancel01Icon, MinusSignIcon }, ...hugeicons });
-for (const glyph of workspace.querySelectorAll(".move-window-glyph[data-icon]")) {
-  glyph.innerHTML = icon.render(glyph.dataset.icon);
-}
 ```
 
 Drag a window by its title. Drag it to the left or the right edge and it takes that half, to a corner and it takes that
 quarter, to the top and it fills the workspace. Pull it away and it has its own size again.
 
-Add `@abgin/move/window.css` beside `move.css`. A window is an object with `data-move-window`, and the rest is yours:
+Add `@abgin/move/window.css` beside `move.css`, and `@abgin/css/components/window-bar.css` for the bar. A window is an
+object with `data-move-window`, and the rest is yours:
 
-- `move-window-bar` with `data-move-handle` is the title bar. Only the bar drags the window, so the content stays free
+- A [window bar](../components/window-bar.md) with `data-move-handle` is the title bar. Only the bar drags the window, so the content stays free
   for reading, selecting and scrolling.
-- `move-window-title` is its title. It names the window for a screen reader, on its buttons and in the dock.
+- `window-bar-title` is its title. It names the window for a screen reader, on its buttons and in the dock.
 - `move-window-body` is the content. It scrolls by itself when the window is smaller than it.
 - `data-move-resize` gives it sides and corners to pull. See [Resize and snap](resize-and-snap.md).
 
@@ -52,16 +45,31 @@ the active one: it comes to the front, with a deeper shadow, and the others are 
 
 ## The buttons
 
-Move adds three buttons to the bar: minimize, maximize (restore when it is maximized), and close. They are Abgin ghost
-buttons, named in `aria-label`, as in "Close Mail". They come at the end of the bar; `data-move-window-buttons="start"`
-on the window or on the area puts them at its start.
+Move adds three buttons to the bar: minimize, maximize (restore when it is maximized), and close. They are named in
+`aria-label`, as in "Close Mail", and the bar draws their signs.
 
-Each holds a `span` with a Hugeicons name in `data-icon`: `minus-sign`, `arrow-expand-01`, `arrow-shrink-01` and
-`cancel-01`. Move draws no icons. Your page draws them, as above, with any icons you like, and
-`data-move-icon-minimize`, `data-move-icon-maximize`, `data-move-icon-restore` or `data-move-icon-close` on the window or
-the area names another. Without an icon drawn, a button still has its name.
+The bar has three layouts, and Move works with each. Put the class on one bar, or `data-window-bar` on the area or the
+page:
 
-An icon in the bar with the class `move-window-icon` stands for the window in the dock too.
+| Layout | On one bar | On everything in a part |
+|---|---|---|
+| The title at the start, round buttons at the end | `window-bar` | |
+| Three beads at the start, as on a Mac | `window-bar-dots` | `data-window-bar="dots"` |
+| Flat keys up to the corner, as on Windows | `window-bar-signs` | `data-window-bar="signs"` |
+| The one of the visitor's computer | | `data-window-bar="auto"`, with `@abgin/ui/window-bar` |
+
+Write the buttons yourself when a window needs fewer, and Move uses them as they are:
+
+```html
+<header class="window-bar" data-move-handle>
+  <h2 class="window-bar-title">Notes</h2>
+  <div class="window-bar-buttons">
+    <button type="button" class="btn btn-circle window-bar-close" aria-label="Close Notes"></button>
+  </div>
+</header>
+```
+
+An icon in the title, an `<svg>`, an `<img>` or anything with `aria-hidden="true"`, stands for the window in the dock too.
 
 ## Halves, corners and the whole
 
@@ -99,7 +107,7 @@ The minimize button sends a window to the dock, and a screen reader hears "Mail 
 <button type="button" class="btn btn-sm" id="open-notes">Open notes</button>
 <template id="notes">
   <section class="card" data-move="notes" data-move-window style="inline-size: 16rem">
-    <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header>
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">Notes</h2></header>
     <div class="move-window-body"><p>Buy milk.</p></div>
   </section>
 </template>
@@ -150,16 +158,14 @@ there opens filled.
 |---|---|---|
 | `moveWindows` | Behavior, `@abgin/move/window` | Mount it on the area. It mounts the engine too |
 | `data-move-window` | Attribute, object | Makes the object a window |
-| `move-window-bar` | Class | The title bar. Give it `data-move-handle` |
-| `move-window-title` | Class | The title, which names the window |
+| `window-bar` | Class, of [window bar](../components/window-bar.md) | The title bar. Give it `data-move-handle` |
+| `window-bar-title` | Class | The title, which names the window. An icon in it is shown in the dock too |
 | `move-window-body` | Class | The content, which scrolls |
-| `move-window-icon` | Class | An icon in the bar, shown in the dock too |
-| `data-move-window-buttons` | Attribute, window or area | `start` puts the buttons at the start of the bar |
-| `data-move-icon-minimize`, `data-move-icon-maximize`, `data-move-icon-restore`, `data-move-icon-close` | Attribute, window or area | Another icon name for a button |
 | `data-move-zones` | Attribute, area | `off`: no halves or corners from a drag to an edge |
 | `data-move-zone` | Attribute, window, set by Move | Its zone: `max`, `start`, `end`, `start-top`, `start-bottom`, `end-top`, `end-bottom` |
 | `data-move-minimized` | Attribute, window, set by Move | It is in the dock |
 | `data-move-active` | Attribute, window, set by Move | It is the active one |
+| `data-inactive`, `data-maximized` | Attribute, window, set by Move | Another one is active; it fills the area. The bar reads both |
 | `data-move-restore` | Attribute, window, set by Move | The place and size it goes back to |
 | `move-dock` | Class, set by Move | The dock |
 | `abgin:close` | Event, window | Before it closes. Cancel it to keep it open |

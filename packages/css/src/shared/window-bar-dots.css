@@ -1,0 +1,89 @@
+/* The layout of a window bar with three beads at the start and the title in the middle (components/window-bar.css).
+   CLASS is a bar that has it. */
+.CLASS {
+  --ab-private-window-bar-bead: calc(var(--ab-space) * 3.5);
+
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  padding-inline: var(--ab-private-window-bar-start);
+}
+.CLASS > .window-bar-buttons {
+  grid-column: 1;
+  gap: calc(var(--ab-private-window-bar-target) - var(--ab-private-window-bar-bead));
+}
+.CLASS > .window-bar-title {
+  grid-row: 1;
+  grid-column: 2;
+}
+.CLASS > .window-bar-tools {
+  grid-column: 3;
+  justify-self: end;
+}
+/* Solid pieces in a color: brighter than the theme's own red, amber and green where those are deep, so the dark signs
+   read on them. */
+.CLASS > .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+  --ab-private-window-bar-side: var(--ab-private-window-bar-bead);
+  --ab-private-window-bar-sign: calc(var(--ab-private-window-bar-side) * 0.78);
+  --ab-btn-bg: var(--ab-control-fill-color, var(--ab-btn-color));
+  --ab-private-btn-add: initial;
+  --ab-private-btn-face: var(--ab-control-face-color, var(--ab-control-face));
+  --ab-part-vivid: 1;
+  --ab-private-window-bar-fill: var(--ab-window-bar-bead-fill);
+  --ab-private-window-bar-face: var(--ab-window-bar-bead-face);
+  --ab-private-window-bar-depth: var(--ab-window-bar-bead-depth);
+}
+.CLASS > .window-bar-buttons > .window-bar-close {
+  --ab-btn-color: oklch(from var(--ab-color-error) max(l, 0.65) max(c, 0.19) h);
+  --ab-private-window-bar-sign: calc(var(--ab-private-window-bar-side) * 0.58);
+
+  order: -1;
+}
+.CLASS > .window-bar-buttons > .window-bar-minimize {
+  --ab-btn-color: oklch(from var(--ab-color-warning) max(l, 0.8) max(c, 0.15) h);
+}
+.CLASS > .window-bar-buttons > .window-bar-maximize {
+  --ab-btn-color: oklch(from var(--ab-color-success) max(l, 0.7) max(c, 0.17) h);
+}
+/* The signs come when people point at a bead or reach one with the keyboard. */
+.CLASS > .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+  background-color: oklch(24% 0.03 60);
+  opacity: 0;
+  transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+}
+.CLASS
+  > .window-bar-buttons:where(:hover, :focus-within)
+  > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+  opacity: 1;
+}
+/* Not saved: a dot in the close bead. */
+:where([data-unsaved]).CLASS > .window-bar-title::after {
+  content: none;
+}
+:where([data-unsaved]).CLASS > .window-bar-buttons:where(:not(:hover, :focus-within)) > .window-bar-close::after {
+  inline-size: 40%;
+  block-size: 40%;
+  border-radius: 50%;
+  mask: none;
+  opacity: 1;
+}
+/* A window that isn't in front has gray beads. */
+:where([data-inactive])
+  .CLASS
+  > .window-bar-buttons:where(:not(:hover, :focus-within))
+  > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+  --ab-btn-color: color-mix(in oklab, var(--ab-color-base-content) 24%, var(--ab-color-base-100));
+  --ab-control-fill-color: initial;
+}
+/* A finger can't point, so the signs are always there, on larger beads. */
+@media (pointer: coarse) {
+  .CLASS {
+    --ab-private-window-bar-bead: calc(var(--ab-space) * 5);
+  }
+  .CLASS > .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+    opacity: 1;
+  }
+}
+@media (prefers-contrast: more) {
+  .CLASS > .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
+    opacity: 1;
+  }
+}

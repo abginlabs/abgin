@@ -7,8 +7,13 @@ Use a drawer for navigation, filters, or details that open from the edge of the 
 ```html
 <button type="button" class="btn" command="show-modal" commandfor="site-menu">Menu</button>
 
-<dialog class="drawer" id="site-menu" aria-label="Site menu" closedby="any">
-  <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
+<dialog class="drawer" id="site-menu" aria-labelledby="site-menu-title" closedby="any">
+  <div class="window-bar">
+    <h2 class="window-bar-title" id="site-menu-title">Menu</h2>
+    <div class="window-bar-buttons">
+      <button type="button" class="btn btn-circle window-bar-close" command="close" commandfor="site-menu" aria-label="Close"></button>
+    </div>
+  </div>
   <nav aria-label="Main">
     <ul class="menu">
       <li><a class="menu-item" href="/">Home</a></li>
@@ -21,6 +26,9 @@ Use a drawer for navigation, filters, or details that open from the edge of the 
 look, and its code for HTML, React, and Vue.
 
 Try the [Drawer example](../../examples/documentation/overlays.html#drawer) for native and enhanced opening, closing, and focus behavior.
+
+The title and the close button stand in a [window bar](window-bar.md), which goes up to the edges of the drawer. It
+needs `@abgin/css/components/window-bar.css`. Leave it out when the drawer has a heading and a button of its own.
 
 ## Classes
 

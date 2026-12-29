@@ -91,6 +91,24 @@ for an icon, and `btn btn-soft btn-pill` for a word. The action that confirms, s
 
 A form with `method="dialog"` closes the sheet when it is submitted.
 
+## A title and a close button
+
+When close is the only button, a [window bar](window-bar.md) can stand in place of the header. It has the title at the
+start and close at the end, and people pull the sheet by it as they do by the header.
+
+```html
+<dialog id="places" class="sheet" aria-labelledby="places-title" closedby="any">
+  <span class="sheet-grabber" aria-hidden="true"></span>
+  <div class="window-bar">
+    <h2 class="window-bar-title" id="places-title">Places</h2>
+    <div class="window-bar-buttons">
+      <button class="btn btn-circle window-bar-close" type="button" command="close" commandfor="places" aria-label="Close"></button>
+    </div>
+  </div>
+  <div class="sheet-body">…</div>
+</dialog>
+```
+
 ## Action sheets
 
 When someone does something that needs one more choice, such as closing a message they haven't sent, an action sheet

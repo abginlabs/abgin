@@ -156,6 +156,7 @@ is `@abgin/css/components.json`.
 | [Tour](tour.md) | `tour`, with `button` | `@abgin/css/components/tour.css`, `@abgin/styles/glass/tour.css`, and `@abgin/ui/tour`, which moves the light |
 | [Tree view](tree.md) | `tree` | `@abgin/css/components/tree.css`, and `@abgin/ui/tree` for the arrow keys |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/styles/glass/sheet.css`, and `@abgin/ui/sheet` |
+| [Window bar](window-bar.md) | `window-bar`, with `button` | `@abgin/css/components/window-bar.css`, `@abgin/styles/glass/window-bar.css`, and `@abgin/ui/window-bar` for the layout of the visitor's computer |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/styles/glass/tabbar.css`, and `@abgin/ui/tabbar` |
 | [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/styles/glass/sidebar.css`, and `@abgin/ui/sidebar` |
 

@@ -129,6 +129,7 @@ const OPTIONAL = [
   "to-top",
   "tour",
   "tree",
+  "window-bar",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 
@@ -193,6 +194,7 @@ describe("the component registry (D-88)", () => {
       "look-switch": ["segmented"],
       screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
       tabbar: ["indicator-item"],
+      "window-bar": ["drawer", "modal-body", "modal-box", "sheet"],
     };
     for (const c of optional) {
       const declared = classes(c);
@@ -211,7 +213,7 @@ describe("the component registry (D-88)", () => {
       // The faces of app icons are small panes of CSS glass, and host no layer of the engine.
       // In pure glass (D-132) a chip is a capsule of glass and a list a pane of it, and the initials of an avatar sit on a
       // disc of glass. Keys, code, the numbers of a countdown, a file field, a meter, a stat, steps, and tiles are glass
-      // of their own there too.
+      // of their own there too. The buttons of a window bar take their glass off.
       if (
         [
           "app-icon",
@@ -240,6 +242,7 @@ describe("the component registry (D-88)", () => {
           "swap",
           "tile",
           "tree",
+          "window-bar",
         ].includes(c.name)
       )
         expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
@@ -333,6 +336,7 @@ describe("the component registry (D-88)", () => {
       "tooltip",
       "tour",
       "tree",
+      "window-bar",
     ]);
     for (const c of components)
       if (c.surfaces.some((s) => s.role !== "container")) expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
@@ -467,6 +471,7 @@ describe("the component registry (D-88)", () => {
       ["to-top", ["button"]],
       ["toast", ["button"]],
       ["tour", ["button"]],
+      ["window-bar", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);
   });

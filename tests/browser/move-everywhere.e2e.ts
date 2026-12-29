@@ -98,7 +98,7 @@ test.describe("no axe violations", () => {
           TILE("b", "Beta", 120, 0, "data-move-locked") +
           `<section class="card move-window" data-move="notes" data-move-window data-move-resize tabindex="-1"
                    style="--ab-move-x: 200px; --ab-move-y: 100px; inline-size: 300px">
-             <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header>
+             <header class="window-bar" data-move-handle><h2 class="window-bar-title">Notes</h2></header>
              <div class="move-window-body"><p>Notes text</p></div>
            </section>`,
         'aria-label="Desk"',
@@ -127,7 +127,7 @@ test("unmounting leaves no listener, observer or part behind", async ({ page }) 
     TILE("a", "Alpha", 0, 0, 'data-move-resize data-move-kind="file"') +
       TILE("f", "Folder", 200, 0, 'data-move-accepts="file"') +
       `<section class="card move-window" data-move="notes" data-move-window tabindex="-1" style="--ab-move-y: 150px">
-         <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header>
+         <header class="window-bar" data-move-handle><h2 class="window-bar-title">Notes</h2></header>
        </section>`,
     'data-move-snap="edges" data-move-menu-object="m"',
   )}

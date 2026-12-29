@@ -190,6 +190,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tooltip",
       "@abgin/ui/tour",
       "@abgin/ui/tree",
+      "@abgin/ui/window-bar",
       "@abgin/widgets",
       "@abgin/widgets/about",
       ...WIDGET_SCRIPTS,

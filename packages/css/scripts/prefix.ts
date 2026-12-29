@@ -26,6 +26,8 @@ export const CONFIG_ATTRIBUTES: readonly string[] = [
   "data-glass-morph",
   "data-glass-motion",
   "data-glass-shape",
+  "data-window-bar",
+  "data-window-bar-auto",
 ];
 
 const PREFIX = /^[a-z][a-z0-9]*-$/;

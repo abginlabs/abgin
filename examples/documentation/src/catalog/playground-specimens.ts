@@ -2308,6 +2308,21 @@ ${SCROLL}`,
 </div>`,
     states: { disabled: disabled("select"), invalid: invalid("select"), required: set("select", "required") },
   },
+  "window-bar": {
+    height: 300,
+    options: ["dots", "signs"],
+    html: `<section class="card" aria-labelledby="notes-title">
+  <header class="window-bar">
+    <h3 class="window-bar-title" id="notes-title"><span data-icon="calendar" aria-hidden="true"></span><span>Notes</span></h3>
+    <div class="window-bar-buttons">
+      <button type="button" class="btn btn-circle window-bar-minimize" aria-label="Minimize Notes"></button>
+      <button type="button" class="btn btn-circle window-bar-maximize" aria-label="Maximize Notes"></button>
+      <button type="button" class="btn btn-circle window-bar-close" aria-label="Close Notes"></button>
+    </div>
+  </header>
+  <div class="card-body">Two bags of soil, basil and mint, and a longer hose.</div>
+</section>`,
+  },
   sheet: {
     phone: true,
     options: ["medium", "expanded"],

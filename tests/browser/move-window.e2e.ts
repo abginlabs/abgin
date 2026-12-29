@@ -1,4 +1,4 @@
-// @abgin/move, windows: plain Abgin buttons named for the window, with the page's icons; maximize, halves and restore
+// @abgin/move, windows: the window bar with its buttons named for the window; maximize, halves and restore
 // by a button, a double click, the keys and a drag to an edge; minimize to the dock and back; a close the page refuses;
 // and undo, which names each of these steps.
 
@@ -9,7 +9,7 @@ import { desk, drag, heard, middle, object, place, restsAt, sent, still, WINDOW_
 const WINDOW = (name: string, title: string, x: number, y: number, extra = ""): string => `
   <section class="card move-window w" data-move="${name}" data-move-window data-move-resize tabindex="-1" ${extra}
            style="--ab-move-x: ${String(x)}px; --ab-move-y: ${String(y)}px">
-    <header class="move-window-bar" data-move-handle><h2 class="move-window-title">${title}</h2></header>
+    <header class="window-bar" data-move-handle><h2 class="window-bar-title">${title}</h2></header>
     <div class="move-window-body"><p>${title} text</p></div>
   </section>`;
 const DESK = (windows: string): string => `
@@ -40,25 +40,23 @@ test("the role descriptions of an object and a window are words the page can giv
   expect(roles).toEqual(["ventana", "movible"]);
 });
 
-test("its buttons are Abgin ghost buttons named for it, with the page's icons", async ({ page }) => {
+test("its bar gets the three buttons, named for the window, and keeps the buttons of the page", async ({ page }) => {
   const errors = pageErrors(page);
-  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60, 'data-move-icon-close="multiplication-sign"')), OPTIONS);
-  const bar = win(page).locator(".move-window-bar");
-  const names = ["Minimize Notes", "Maximize Notes", "Close Notes"];
-  for (const name of names) {
-    // No icon is drawn on this page: each button keeps its name all the same.
-    const button = bar.getByRole("button", { name, exact: true });
-    await expect(button).toHaveClass(/\bbtn\b/);
-    await expect(button).toHaveClass(/\bbtn-ghost\b/);
-  }
-  await expect(bar.getByRole("button", { name: "Minimize Notes" }).locator("[data-icon]")).toHaveAttribute(
-    "data-icon",
-    "minus-sign",
+  const only = WINDOW("mail", "Mail", 420, 60).replace(
+    "</h2>",
+    '</h2><div class="window-bar-buttons"><button type="button" class="btn btn-circle window-bar-close" aria-label="Put the mail away"></button></div>',
   );
-  await expect(bar.getByRole("button", { name: "Close Notes" }).locator("[data-icon]")).toHaveAttribute(
-    "data-icon",
-    "multiplication-sign",
-  );
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60) + only), OPTIONS);
+  const bar = win(page).locator(".window-bar");
+  for (const name of ["Minimize Notes", "Maximize Notes", "Close Notes"])
+    await expect(bar.getByRole("button", { name, exact: true })).toHaveClass(/\bbtn\b/);
+  // The window in front has a strong title, the others a lighter one.
+  await win(page).focus();
+  await expect(win(page, "mail")).toHaveAttribute("data-inactive");
+  await expect(win(page)).not.toHaveAttribute("data-inactive");
+  await expect(win(page, "mail").getByRole("button")).toHaveCount(1);
+  await win(page, "mail").getByRole("button", { name: "Put the mail away" }).click();
+  await expect(win(page, "mail")).toHaveCount(0);
   const dock = page.getByRole("toolbar", { name: "Windows" });
   await expect(dock.getByRole("button", { name: "Notes" })).toBeVisible();
   expect(errors).toEqual([]);
@@ -78,9 +76,9 @@ test("maximize and restore by the button, a double click and the keys, and undo 
   await restsAt(page, "notes", 100, 60);
   await expect.poll(async () => (await place(page, "notes")).width).toBe(300);
 
-  await win(page).locator(".move-window-title").dblclick();
+  await win(page).locator(".window-bar-title").dblclick();
   await expect.poll(() => zoneOf(page)).toBe("max");
-  await win(page).locator(".move-window-title").dblclick();
+  await win(page).locator(".window-bar-title").dblclick();
   await expect.poll(() => zoneOf(page)).toBeNull();
 
   await win(page).focus();
@@ -124,7 +122,7 @@ test("a drag to an edge offers a half, and a drag away gives the size back", asy
   await desk(page, DESK(WINDOW("notes", "Notes", 300, 100)), OPTIONS);
   const area = await page.locator("#desk").boundingBox();
   if (!area) throw new Error("no area");
-  const title = await middle(win(page).locator(".move-window-title"));
+  const title = await middle(win(page).locator(".window-bar-title"));
   await drag(page, title, area.x + 4 - title.x, 0, { steps: 12, release: false });
   await expect(page.locator(".move-zone")).toBeVisible();
   await page.mouse.up();
@@ -133,7 +131,7 @@ test("a drag to an edge offers a half, and a drag away gives the size back", asy
   // Its size glides into the half: the bar is where it ends.
   await expect(win(page)).not.toHaveAttribute("data-move-zoning");
   await still(page, "notes");
-  const now = await middle(win(page).locator(".move-window-title"));
+  const now = await middle(win(page).locator(".window-bar-title"));
   await drag(page, now, 300, 100, { steps: 12 });
   await expect.poll(() => zoneOf(page)).toBeNull();
   await expect.poll(async () => (await place(page, "notes")).width).toBe(300);
@@ -203,7 +201,7 @@ test("a close the page refuses keeps the window; otherwise it goes, and opens ag
     const { openWindow } = await import("@abgin/move/window");
     const made = document.createElement("template");
     made.innerHTML = `<section class="card move-window w" data-move="notes" data-move-window tabindex="-1">
-      <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header></section>`;
+      <header class="window-bar" data-move-handle><h2 class="window-bar-title">Notes</h2></header></section>`;
     const area = document.getElementById("desk");
     const el = made.content.firstElementChild;
     if (area && el instanceof HTMLElement) openWindow(area, el);

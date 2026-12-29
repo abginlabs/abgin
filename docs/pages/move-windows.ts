@@ -12,8 +12,8 @@ const window = (
 ) =>
   `<section class="card" data-move="${name}" [[data-move-window]] data-move-resize${extra}
   style="${place}; ${size}">
-  <header class="[[move-window-bar]]" data-move-handle>
-    <h3 class="[[move-window-title]]">${title}</h3>
+  <header class="[[window-bar]]" data-move-handle>
+    <h3 class="[[window-bar-title]]">${title}</h3>
   </header>
   <div class="[[move-window-body]] card-body">
     <p>${text}</p>
@@ -22,18 +22,12 @@ const window = (
 
 const small = "min-inline-size: 0; inline-size: 11rem; block-size: 7rem";
 
-/** The website draws the icons from these. In an app they are where its other icons are. */
-const drawings = `<template data-draw="minus-sign">{{minus}}</template>
-<template data-draw="arrow-expand-01">{{expand}}</template>
-<template data-draw="arrow-shrink-01">{{shrink}}</template>
-<template data-draw="cancel-01">{{close}}</template>`;
-
 const desk = `<div class="move-area" id="desk" aria-label="Desk" style="block-size: 26rem">
 ${window("notes", "Notes", "Call the printer about the new cards.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
 ${window("trip", "Trip", "The train leaves on Friday at 8:40.", "--ab-move-x: 10rem; --ab-move-y: 7rem")}
 </div>`;
 
-const start = `<div class="move-area" id="studio" aria-label="Studio" [[data-move-window-buttons="start"]] style="block-size: 20rem">
+const start = `<div class="move-area" id="studio" aria-label="Studio" [[data-window-bar="dots"]] style="block-size: 20rem">
 ${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
 </div>
 <button class="btn" id="open">Open Photos</button>`;
@@ -48,7 +42,7 @@ ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; 
 </div>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
@@ -61,14 +55,13 @@ export const page: Page = {
       window("trip", "Trip", "Friday at 8:40.", "--ab-move-x: 3.5rem; --ab-move-y: 5rem", "", "  ", small),
     ]),
   },
-  sheets: ["move/move", "move/window", "dock"],
+  sheets: ["move/move", "move/window", "window-bar", "dock"],
   samples: [
     {
       title: "Basic",
       note: "Drag one to an edge or a corner for a half or a quarter. A double click on its bar fills the area.",
       wide: true,
       code: desk,
-      live: `${desk}\n${drawings}`,
       next: [
         `import { moveResize } from "@abgin/move/resize";
 import { moveWindows } from "@abgin/move/window";
@@ -76,23 +69,11 @@ import { moveWindows } from "@abgin/move/window";
 const desk = document.getElementById("desk");
 moveWindows.mount(desk);
 moveResize.mount(desk);`,
-        `// The buttons name their icons. Draw them as you draw your others.
-const icons = {
-  "minus-sign": \`{{minus}}\`,
-  "arrow-expand-01": \`{{expand}}\`,
-  "arrow-shrink-01": \`{{shrink}}\`,
-  "cancel-01": \`{{close}}\`,
-};
-for (const place of desk.querySelectorAll("[data-icon]")) {
-  place.innerHTML = icons[place.dataset.icon];
-  place.firstChild.setAttribute("class", place.className);
-  place.replaceWith(place.firstChild);
-}`,
       ],
     },
     {
       title: "Open and close",
-      note: "A closed window comes back where it was. Here the buttons stand at the start of the bar.",
+      note: "A closed window comes back where it was. Here the bar looks as on a Mac.",
       wide: true,
       code: start,
       next: [
@@ -114,11 +95,20 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
       title: "Attributes",
       settings: [
         ["data-move-window", "Makes the object a window. It overlaps the others in every rule."],
-        ["data-move-window-buttons", "start puts the buttons at the start of the bar."],
+        ["data-window-bar", "On the area or the page: dots or signs, for the look of the bars."],
         ["data-move-dock", "On the area: the id of your own dock."],
         ["data-move-zones", "off, on the area, and dragging to an edge does nothing."],
-        ["data-move-icon-…", "The name of another icon for close, minimize, maximize or restore."],
       ],
+    },
+    {
+      title: "Only the buttons you want",
+      text: "Write the buttons yourself, one, two or all three, and Move uses them as they are.",
+      code: `<header class="window-bar" data-move-handle>
+  <h3 class="window-bar-title">Notes</h3>
+  <div class="[[window-bar-buttons]]">
+    <button class="btn btn-circle window-bar-close" aria-label="Close Notes"></button>
+  </div>
+</header>`,
     },
     {
       title: "Ask before it closes",

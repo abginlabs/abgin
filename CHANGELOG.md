@@ -27,6 +27,10 @@
 - `primaries` in a theme file: more main colors, each with a name, and `data-primary="cherry"` on a card or a section puts
   one on. Its buttons, links, fields and focus rings follow, checked for every style in light and dark. A color takes
   about 1 KB, where a whole theme for it took 15.
+- [`window-bar`](docs/components/window-bar.md): the bar at the top of a window or a dialog, with its title and the
+  buttons to minimize, maximize and close. It draws the signs itself. `window-bar-dots` looks as on a Mac,
+  `window-bar-signs` as on Windows, and `data-window-bar` on the page chooses for all, with `auto` for the visitor's own
+  computer (`@abgin/ui/window-bar`). A modal, a sheet and a drawer take it with close alone.
 - [`app-icon`](docs/components/app-icon.md): apps, folders and files as things to open, in the material of each style. A
   face takes a symbol, a picture or a letter; a folder tips open and its papers fan out; a folder of apps grows into a
   panel; a file shows its kind. Shapes for iPhone, Android and Windows, a dark look and one in a single color, and a sign
@@ -104,6 +108,10 @@
 
 ### Changed
 
+- **Windows of Move have the window bar now.** Write `window-bar` in place of `move-window-bar` and `window-bar-title` in
+  place of `move-window-title`, and load `@abgin/css/components/window-bar.css`. Put an icon into the title, without the
+  class `move-window-icon`. `data-move-window-buttons="start"` is `data-window-bar="dots"`. The bar draws the signs, so
+  the `data-move-icon-…` attributes and your code that drew the icons can go.
 - Glass on a plain white page can be seen: buttons, the segmented control, the stepper, soft tabs and the search field
   have a faint line and a small shadow around them. The segmented control had lost its edge altogether.
 - Colored buttons in Glass are stronger. `--ab-material-color-opacity` starts at 0.9 instead of 0.75.

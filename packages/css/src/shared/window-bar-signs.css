@@ -1,0 +1,40 @@
+/* The layout of a window bar with flat keys as high as the bar, up to its corner (components/window-bar.css). CLASS is
+   a bar that has it. */
+.CLASS {
+  --ab-private-window-bar-end: 0px;
+
+  overflow: clip;
+}
+.CLASS > .window-bar-title {
+  --ab-private-title-weight: var(--ab-weight-medium);
+}
+.CLASS > .window-bar-buttons {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0;
+}
+.CLASS > .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close) {
+  --ab-btn-radius: 0px;
+  --ab-shape-radius: 0px;
+  --ab-private-window-bar-side: calc(var(--ab-private-window-bar-size) - var(--ab-border-width));
+  --ab-private-window-bar-sign: calc(var(--ab-space) * 4);
+
+  inline-size: calc(var(--ab-private-window-bar-size) * 1.1);
+  block-size: auto;
+}
+.CLASS > .window-bar-buttons > .window-bar-close {
+  --ab-btn-bg: transparent;
+  --ab-btn-fg: var(--ab-color-base-content);
+  --ab-private-btn-add: 0 0 transparent;
+  --ab-private-btn-face: none;
+  --ab-private-window-bar-sign: calc(var(--ab-space) * 3);
+  --ab-private-window-bar-fill: initial;
+  --ab-private-window-bar-depth: initial;
+}
+/* The one button that throws something away says so. */
+@media (hover: hover) {
+  .CLASS > .window-bar-buttons > .window-bar-close:where(:hover:not(:disabled, [aria-disabled="true"])) {
+    --ab-btn-bg: var(--ab-color-error);
+    --ab-btn-fg: var(--ab-color-error-content);
+  }
+}

@@ -103,7 +103,7 @@ test("windows of Move use the page's dock: marks, forward, minimize, back, and a
   const win = (name: string, x: number): string => `
     <section class="card move-window" data-move="${name}" data-move-window tabindex="-1"
              style="inline-size: 260px; block-size: 180px; --ab-move-x: ${String(x)}px; --ab-move-y: 20px">
-      <header class="move-window-bar" data-move-handle><h2 class="move-window-title">${name}</h2></header>
+      <header class="window-bar" data-move-handle><h2 class="window-bar-title">${name}</h2></header>
       <div class="move-window-body">${name}</div></section>`;
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(

@@ -164,7 +164,18 @@
     {
       "title": "Overlays",
       "part": "components",
-      "places": ["command", "context-menu", "drawer", "dropdown", "modal", "popover", "sheet", "tooltip", "tour"]
+      "places": [
+        "command",
+        "context-menu",
+        "drawer",
+        "dropdown",
+        "modal",
+        "popover",
+        "sheet",
+        "tooltip",
+        "tour",
+        "window-bar"
+      ]
     },
     {
       "title": "Move",
