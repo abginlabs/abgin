@@ -297,7 +297,14 @@ test("legible pure glass leaves the glass letters of display text clear", async 
   );
   const style = await page.evaluate(() => {
     const s = getComputedStyle(document.getElementById("letters")!);
-    return { shadow: s.textShadow, filter: s.backdropFilter };
+    // Firefox can't cut a backdrop to the shape of letters: there the letters brighten what is behind them, with no
+    // backdrop filter (display-text.e2e.ts).
+    const cuts =
+      window.CSS.supports("-webkit-mask-clip", "text") &&
+      (window.CSS.supports("backdrop-filter", "blur(1px)") ||
+        window.CSS.supports("-webkit-backdrop-filter", "blur(1px)"));
+    const filter = s.backdropFilter || s.getPropertyValue("-webkit-backdrop-filter");
+    return { shadow: s.textShadow, filter: cuts ? filter : "brightens instead" };
   });
   expect(style.filter).not.toBe("none");
   expect(style.shadow).toBe("none");

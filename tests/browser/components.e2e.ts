@@ -504,7 +504,9 @@ test.describe("contrast", () => {
         await open(
           page,
           [CSS.all],
-          `${still}<div data-theme="${theme}" data-style="glass" data-material="${preset}">${markup}</div>`,
+          // Pure glass has no reading help by default (D-132, legibility is the designer's): measure it with
+          // data-glass-legible, which brings the floors and the shade back.
+          `${still}<div data-theme="${theme}" data-style="glass" data-material="${preset}"${preset === "clear" ? " data-glass-legible" : ""}>${markup}</div>`,
         );
         const measure = (): Promise<{ id: string; alpha: number; worst: number }[]> =>
           page.evaluate(() =>
@@ -514,8 +516,8 @@ test.describe("contrast", () => {
             }),
           );
         for (const b of await measure()) {
-          // Pure glass (D-132): a neutral or outline button has no fill floor; its letters keep 4.5:1 through the shade
-          // behind them (clear-letters.e2e.ts).
+          // Legible pure glass (D-132): a neutral or outline button has no fill floor; its letters keep 4.5:1 through the
+          // shade behind them (clear-letters.e2e.ts).
           if (preset === "clear" && (b.id === "btn" || b.id.includes("btn-outline"))) continue;
           expect(b.worst, `${preset} ${b.id}`).toBeGreaterThanOrEqual(4.5);
           expect(b.alpha, `${preset} ${b.id}`).toBeGreaterThan(0.5);
