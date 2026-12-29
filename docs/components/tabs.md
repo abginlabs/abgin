@@ -128,6 +128,7 @@ The list, the mark, and the arrow keys follow the direction, also when it change
 ## Standard and glass
 
 - The list of `tabs-soft` is a bar surface (role `bar`) with the mark of the selection on it; the other variants have no material.
+- In pure glass (`data-material="clear"`) the mark of `tabs-soft` is a bright clear pill, as in the segmented control.
 - `data-surface="container"` on the list takes its material away and gives it to the mark (role `control`): the selection is a piece of
   glass over what is behind the tabs. The labels are then on the page itself: use it over calm backdrops.
 - The mark stretches on two CSS springs (see How it moves). When the engine renders it, `@abgin/glass/components` moves it as one shape.

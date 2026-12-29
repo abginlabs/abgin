@@ -88,6 +88,9 @@ Children follow the inline axis. Icons that point along it need the `mirror-rtl`
 Alerts use the same styles in both appearances. Place the transparent `alert-outline` on a page background or an opaque
 card.
 
+In pure glass (`data-material="clear"`) an alert is glass tinted with its color, with a bright rim; a soft one is
+tinted lightly. An outline alert stays only its border.
+
 ## Unsupported
 
 Size and shape modifiers, `ghost`, and `link` are unavailable. Use a [toast](toast.md) for timed or dismissible

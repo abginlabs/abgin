@@ -1,0 +1,48 @@
+/* Alert, glass: in pure glass (D-132) an alert is glass tinted with its color (a neutral one a pane of clear glass), with
+   the sheen at its rim. An outline alert has no face. Inside another glass surface it has no glass of its own. In any
+   other material every value is the component's own. */
+
+@layer abgin.design {
+  .alert {
+    --ab-private-alert-glass: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+    --ab-private-alert-pure: var(--ab-private-if-clear)
+      var(
+        --ab-private-in-glass,
+        color-mix(
+          in oklab,
+          var(--ab-alert-color, transparent) var(--ab-private-clear-tint),
+          var(--ab-private-clear-pane)
+        )
+      );
+    --ab-alert-bg: var(--ab-private-alert-pure, var(--ab-alert-color, var(--ab-color-base-200)));
+    --ab-alert-depth: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+
+    backdrop-filter: var(--ab-private-alert-glass, revert-layer);
+  }
+  .alert-soft {
+    --ab-private-alert-pure: var(--ab-private-if-clear)
+      var(
+        --ab-private-in-glass,
+        color-mix(
+          in oklab,
+          var(--ab-private-alert-vivid, var(--ab-alert-color, var(--ab-color-base-content))) 22%,
+          var(--ab-private-clear-pane)
+        )
+      );
+    --ab-alert-bg: var(
+      --ab-private-alert-pure,
+      color-mix(
+        in oklab,
+        var(--ab-private-alert-vivid, var(--ab-alert-color, var(--ab-color-base-content)))
+          calc(var(--ab-state-soft-mix) * 100%),
+        var(--ab-color-base-100)
+      )
+    );
+  }
+  .alert-outline {
+    --ab-alert-bg: transparent;
+    --ab-private-alert-glass: initial;
+    --ab-alert-depth: initial;
+  }
+}

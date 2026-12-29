@@ -4,8 +4,10 @@
 //
 // The address holds the choices: ?photo=flowers|lake|city|night|white&theme=light|dark&mark=on. Bars, shells and phone
 // screens lay out a whole page, so each is shown in a frame: this same page with ?frame=<component>. ?set=eight shows
-// the eight components that got pure glass first, ?set=next the eight after them. The glass engine runs, so where the browser can, glass bends
-// what is behind it; ?engine=off shows the CSS material alone, to compare.
+// the eight components that got pure glass first, ?set=next the eight after them, ?set=third the group after that.
+// ?tint=auto tints all the glass with the main color of the photo (data-glass-tint), ?tint=primary with a theme color.
+// The glass engine runs, so where the browser can, glass bends what is behind it; ?engine=off shows the CSS material
+// alone, to compare.
 
 import surfaces from "@abgin/css/surfaces.json" with { type: "json" };
 import { createScope } from "@abgin/core/lifecycle";
@@ -65,7 +67,9 @@ const state = {
   engine: query.get("engine") !== "off",
   /** The glass material of the components (the bar keeps regular): clear is the pure glass mode. */
   material: pick(["regular", "clear"], query.get("material"), "regular"),
-  set: pick(["all", "eight", "next"], query.get("set"), "all"),
+  set: pick(["all", "eight", "next", "third"], query.get("set"), "all"),
+  /** data-glass-tint on the page: a theme color by name, or auto, the main color of the photo. */
+  tint: query.get("tint"),
 };
 const look = { ...lookFrom("?design=glass"), theme: state.theme, picture: false };
 
@@ -73,6 +77,7 @@ const look = { ...lookFrom("?design=glass"), theme: state.theme, picture: false 
 const SETS = {
   eight: new Set(["toggle", "range", "button", "search", "segmented", "dropdown", "tabbar", "card"]),
   next: new Set(["input", "select", "chip", "badge", "progress", "list", "accordion", "sheet"]),
+  third: new Set(["tabs", "alert", "toast", "tooltip", "modal", "table", "calendar", "avatar", "card", "button"]),
 };
 /** The components, once each: a kind of a component (such as combobox-tags) is left out. */
 const shown = components.filter((c) => !c.of && (state.set === "all" || SETS[state.set].has(c.name)));
@@ -86,6 +91,7 @@ function setPhoto(photo: Photo): void {
 
 function dress(doc: Document): void {
   applyLook(doc.documentElement, look, state.theme);
+  if (state.tint) doc.body.dataset["glassTint"] = state.tint;
   // The gallery keeps glass to CSS; here the engine may take it further.
   if (state.engine) doc.documentElement.removeAttribute("data-quality");
   doc.documentElement.classList.toggle("pg-mark", state.mark);
@@ -342,6 +348,14 @@ function tile(c: Component): HTMLElement {
     uniquify(fragment, `p${String(count++)}`);
     for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("data-shortcut", "none");
     box.append(fragment);
+    // Tabs come twice: on the page, and soft, with a track of glass.
+    const tabs = c.name === "tabs" ? box.querySelector(".tabs") : null;
+    if (tabs) {
+      const soft = tabs.cloneNode(true) as HTMLElement;
+      soft.classList.add("tabs-soft");
+      uniquify(soft, `p${String(count++)}`);
+      box.append(soft);
+    }
     figure.append(box);
   }
   return figure;
@@ -446,7 +460,7 @@ function page(): void {
   own.replaceSync(specimenCss());
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
   const grid = document.getElementById("grid");
-  if (grid && state.set !== "all") studio(grid, state.set === "eight" ? STUDIO : NEXT);
+  if (grid && (state.set === "eight" || state.set === "next")) studio(grid, state.set === "eight" ? STUDIO : NEXT);
   else grid?.append(...shown.map(tile));
 
   dials?.addEventListener("change", (event) => {

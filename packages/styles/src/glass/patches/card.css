@@ -1,7 +1,21 @@
 /* Card, glass: cards are content and stay opaque (role `container`). `data-surface="overlay"` makes one a glass surface:
-   <article class="card" data-surface="overlay">. Its fill is the one for text of any kind (D-89). */
+   <article class="card" data-surface="overlay">. Its fill is the one for text of any kind (D-89). In pure glass (D-132)
+   every card is a pane of clear glass by itself, and what lies in it has no glass of its own. */
 
 @layer abgin.design {
+  /* First, so that the rules for a card set as glass come after it. */
+  /* @include clear-pane */
+  .card:where([data-material="clear"], [data-material="clear"] *) > * {
+    --ab-private-in-glass: var(--ab-private-parent-glass);
+  }
+  /* A card with a color is glass tinted with it. */
+  .card:where(.card-primary, .card-secondary, .card-accent, .card-info, .card-success, .card-warning, .card-error) {
+    --ab-private-card-pane: var(--ab-private-if-clear)
+      var(
+        --ab-private-in-glass,
+        color-mix(in oklab, var(--ab-card-bg) var(--ab-private-clear-tint), var(--ab-private-clear-pane))
+      );
+  }
   /* What is in a card lies on a panel (shared/bare-region.css). */
   .card {
     --ab-private-on-panel:;
@@ -35,6 +49,6 @@
       [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"],
       [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"] *
     ) {
-    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-overlay-filter));
+    backdrop-filter: var(--ab-private-card-filter, var(--ab-private-in-glass, var(--ab-private-overlay-filter)));
   }
 }

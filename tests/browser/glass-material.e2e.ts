@@ -390,6 +390,97 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
   }
 });
 
+test("glass tint (D-134): a tinted part keeps the words of an overlay at the text target and a button's label at 4.5:1, over black and white, in both themes", async ({
+  page,
+}) => {
+  // The names of the theme, and a loud color of an app's own at full strength.
+  const TINTS = ["", "primary", "secondary", "accent", "info", "success", "warning", "error", "neutral", "own"];
+  const OWN = 'style="--ab-glass-tint-color: oklch(70% 0.3 145); --ab-glass-tint-strength: 100%"';
+  await open(
+    page,
+    [CSS.all],
+    (["light", "dark"] as const)
+      .map(
+        (scheme) =>
+          `<div data-theme="${scheme}" data-style="glass">${TINTS.map(
+            (tint) =>
+              `<section${tint === "own" ? ` data-glass-tint ${OWN}` : tint ? ` data-glass-tint="${tint}"` : ""}><article class="card" data-surface="overlay" id="${scheme}-${tint || "none"}"><p>Words</p></article><button type="button" class="btn" id="${scheme}-${tint || "none"}-button">Save</button></section>`,
+          ).join("")}</div>`,
+      )
+      .join(""),
+  );
+  const results = await page.evaluate(() => {
+    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    if (!probe) throw new Error("no 2d canvas");
+    const rgba = (color: string): number[] => {
+      probe.clearRect(0, 0, 1, 1);
+      probe.fillStyle = "oklch(0% 0 0 / 0)";
+      probe.fillStyle = color;
+      probe.fillRect(0, 0, 1, 1);
+      return [...probe.getImageData(0, 0, 1, 1).data].map((v) => v / 255);
+    };
+    const linear = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    const lum = (c: number[]): number =>
+      0.2126 * linear(c[0] ?? 0) + 0.7152 * linear(c[1] ?? 0) + 0.0722 * linear(c[2] ?? 0);
+    const over = (top: number[], under: number[]): number[] =>
+      [0, 1, 2].map((i) => (top[i] ?? 0) * (top[3] ?? 0) + (under[i] ?? 0) * (1 - (top[3] ?? 0)));
+    const ratio = (a: number, b: number): number => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return [...document.querySelectorAll<HTMLElement>(".card, .btn")].map((card) => {
+      const fill = rgba(getComputedStyle(card).backgroundColor);
+      const ink = rgba(getComputedStyle(card.querySelector("p") ?? card).color);
+      const worst = Math.min(
+        ...[
+          [0, 0, 0],
+          [1, 1, 1],
+        ].map((under) => ratio(lum(over(fill, under)), lum(over(ink, over(fill, under))))),
+      );
+      return { id: card.id, worst, tint: getComputedStyle(card).getPropertyValue("--ab-material-tint") };
+    });
+  });
+  expect(results).toHaveLength(2 * 2 * TINTS.length);
+  // A pane for running text keeps the text target; a button keeps 4.5:1 for its label.
+  const target = value("material.text-contrast");
+  for (const r of results) expect(r.worst, r.id).toBeGreaterThanOrEqual(r.id.endsWith("-button") ? 4.5 : target);
+  // The tint reaches the surface: a named color gives another tint than the page's own.
+  for (const scheme of ["light", "dark"])
+    expect(results.find((r) => r.id === `${scheme}-primary`)?.tint).not.toBe(
+      results.find((r) => r.id === `${scheme}-none`)?.tint,
+    );
+});
+
+test("glass tint auto (D-134): the color of the part, or the main color of its picture, in oklch", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all],
+    `<div data-style="glass"><section id="wall" data-glass-tint="auto" style="background-color: oklch(62.8% 0.258 29.2)"></section><section id="photo" data-glass-tint="auto"><img alt="" width="8" height="8"></section></div>`,
+  );
+  const colors = await page.evaluate(async () => {
+    // A picture that is two thirds green and one third blue: its color is the green.
+    const canvas = document.createElement("canvas");
+    canvas.width = 3;
+    canvas.height = 1;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("no 2d canvas");
+    context.fillStyle = "oklch(86.6% 0.295 142.5)";
+    context.fillRect(0, 0, 2, 1);
+    context.fillStyle = "oklch(45.2% 0.313 264.1)";
+    context.fillRect(2, 0, 1, 1);
+    const img = document.querySelector("img");
+    if (!img) throw new Error("no picture");
+    img.src = canvas.toDataURL();
+    await img.decode();
+    const { glassTint } = await import("@abgin/ui/glass-tint");
+    for (const part of document.querySelectorAll<HTMLElement>("[data-glass-tint]")) glassTint.mount(part);
+    const read = (id: string): string =>
+      document.getElementById(id)?.style.getPropertyValue("--ab-glass-tint-color") ?? "";
+    await new Promise((done) => setTimeout(done, 100));
+    return { wall: read("wall"), photo: read("photo") };
+  });
+  expect(colors.wall).toBe("oklch(62.8% 0.258 29.2)");
+  const [, hue] = /oklch\([\d.]+% [\d.]+ ([\d.]+)\)/.exec(colors.photo) ?? [];
+  expect(Math.abs(Number(hue) - 142.5), colors.photo).toBeLessThan(3);
+});
+
 /** The theme files of @abgin/css, light and dark, each with the stylesheet it comes in. */
 const NAMED_THEMES = (
   JSON.parse(readFileSync(new URL("../../packages/css/dist/themes.json", import.meta.url), "utf8")) as {

@@ -93,6 +93,9 @@ keeps its plus sign in front, and initials in Persian or Arabic read right to le
 An avatar is a picture, not a surface, so it looks the same in both appearances. The gap in a group is cut out, not
 painted, so on glass, such as a [sheet](sheet.md), or over a picture, whatever is behind shows through it.
 
+In pure glass (`data-material="clear"`) initials sit on a disc of glass instead, tinted with the avatar's color, with a
+bright rim. For that, also import `@abgin/styles/glass/avatar.css`. A picture looks the same everywhere.
+
 ## Disabled
 
 An avatar has no disabled state. When the link or button around it is off, that is where it shows.

@@ -232,6 +232,10 @@
       "types": "./dist/smooth-scroll.d.ts",
       "default": "./dist/smooth-scroll.js"
     },
+    "./glass-tint": {
+      "types": "./dist/glass-tint.d.ts",
+      "default": "./dist/glass-tint.js"
+    },
     "./gallery": {
       "types": "./dist/gallery.d.ts",
       "default": "./dist/gallery.js"

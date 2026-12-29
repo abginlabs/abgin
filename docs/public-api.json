@@ -1005,6 +1005,10 @@
           "types": "./dist/gallery.d.ts",
           "default": "./dist/gallery.js"
         },
+        "./glass-tint": {
+          "types": "./dist/glass-tint.d.ts",
+          "default": "./dist/glass-tint.js"
+        },
         "./input-format": {
           "types": "./dist/input-format.d.ts",
           "default": "./dist/input-format.js"
@@ -1352,6 +1356,11 @@
           "closeGallery",
           "gallery",
           "openGallery"
+        ],
+        "./glass-tint": [
+          "colorOf",
+          "glassTint",
+          "oklchOf"
         ],
         "./input-format": [
           "Context",
@@ -3935,6 +3944,8 @@
     "--ab-glass-morph-radius",
     "--ab-glass-morph-width",
     "--ab-glass-radius",
+    "--ab-glass-tint-color",
+    "--ab-glass-tint-strength",
     "--ab-groove-depth",
     "--ab-groove-fill",
     "--ab-hero-center-measure",

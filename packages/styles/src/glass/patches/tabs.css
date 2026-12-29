@@ -36,7 +36,8 @@
   .tabs-soft > .tabs-list > .tabs-indicator {
     --ab-private-tabs-wash: var(--ab-private-in-glass)
       color-mix(in oklab, var(--ab-color-base-100) calc((1 - var(--ab-private-gw) * 0.35) * 100%), transparent);
-    --ab-tabs-indicator: var(--ab-private-tabs-wash, var(--ab-material-text-fill));
+    /* In pure glass (D-132) the choice is a bright pill, as in the segmented control. */
+    --ab-tabs-indicator: var(--ab-private-clear-pill, var(--ab-private-tabs-wash, var(--ab-material-text-fill)));
     --ab-private-glass-fill: color-mix(
       in oklab,
       var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)) * 100%),

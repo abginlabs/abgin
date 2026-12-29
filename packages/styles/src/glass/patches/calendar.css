@@ -1,5 +1,19 @@
-/* Calendar, glass: a calendar on the page itself lies on a region, so its days can be read over artwork. */
+/* Calendar, glass: a calendar on the page itself lies on a region, so its days can be read over artwork. In pure glass
+   (D-132) that region is a pane of clear glass, with the sheen at its rim; in a panel it stays bare. */
 
 @layer abgin.design {
   /* @include bare-region */
+  .calendar:where(:not([popover])) {
+    --ab-calendar-fill: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-pane)));
+    --ab-calendar-depth: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim)));
+    --ab-private-calendar-filter: var(--ab-private-if-clear)
+      var(
+        --ab-private-in-glass,
+        var(--ab-private-on-panel, var(--ab-private-clear-filter) var(--ab-private-refraction,))
+      );
+
+    backdrop-filter: var(--ab-private-calendar-filter, revert-layer);
+  }
 }

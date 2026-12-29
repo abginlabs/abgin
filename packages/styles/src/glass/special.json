@@ -1,8 +1,16 @@
 {
+  "alert": {
+    "why": "The blur behind an alert in pure glass (D-132).",
+    "properties": ["backdrop-filter"]
+  },
   "appbar": {
     "why": "The blurred band that fades out behind the app bar, on its ::before.",
     "properties": ["backdrop-filter", "background", "mask-image"],
     "own": ["appbar::before"]
+  },
+  "avatar": {
+    "why": "The blur behind the disc of an avatar with initials in pure glass (D-132).",
+    "properties": ["backdrop-filter"]
   },
   "badge": {
     "why": "The blur behind a badge in pure glass (a badge has no slot for it).",
@@ -10,6 +18,10 @@
   },
   "button": {
     "why": "The blur behind a glass control.",
+    "properties": ["backdrop-filter"]
+  },
+  "calendar": {
+    "why": "The blur behind a calendar on the page in pure glass (D-132).",
     "properties": ["backdrop-filter"]
   },
   "card": {
@@ -54,6 +66,10 @@
     "why": "The lens that follows the current item, the bar's ::before.",
     "properties": ["background-color", "box-shadow", "scale"],
     "own": ["tabbar::before"]
+  },
+  "table": {
+    "why": "In pure glass (D-132) the scroller is clear glass: its fill and edge are shared surface tokens, which a style may not set for one component.",
+    "properties": ["background-color", "backdrop-filter", "box-shadow"]
   },
   "tabs": {
     "why": "The blur behind soft tabs and their indicator, a tab's ::before.",

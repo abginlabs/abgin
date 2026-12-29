@@ -661,7 +661,7 @@ ${[
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
-${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
+${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-transparency], [data-glass-tint], ", surfaceBoundaries, largeBoundaries)}
   /* Text that lies on the page itself, over whatever picture is there: a halo in the page's color carries it. On a plain
      page the halo can't be seen. A surface has its own fill, so its text needs none. */
   :root, [data-theme], [data-style] {
@@ -672,6 +672,25 @@ ${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-t
     --ab-text-bare-muted: var(--ab-private-bare-muted);
   }
   :where(${haloEnds.join(", ")}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
+  /* One tint for all the glass in a part of the page (data-glass-tint, D-134), as glass takes on the color of the room it
+     stands in: a color of the theme by its name, or --ab-glass-tint-color, which @abgin/ui/glass-tint writes for "auto"
+     from the part's own color or picture. A control or a bar takes --ab-glass-tint-strength of it, at the lightness of
+     the page's own tint or lighter in light and darker in dark, so its label keeps the side of the theme it was made
+     for. A pane for running text (the text fill) needs 8:1 and takes only a trace of it, at the lightness of a page
+     tint. A theme inside starts over with its own tint. In pure glass the clear pane is made here again, or it would
+     keep the tint of the page. Without relative colors the theme's tint stays. */
+  [data-theme] { --ab-private-text-tint: initial; }
+  [data-glass-tint] {
+    --ab-private-clear-pane: var(--ab-private-if-clear) var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
+  }
+  @supports (color: oklch(from red l c h)) {
+    [data-glass-tint] {
+      --ab-private-tint-mix: color-mix(in oklab, var(--ab-glass-tint-color, var(--ab-color-base-100)) var(--ab-glass-tint-strength, 30%), var(--ab-color-base-100));
+      --ab-material-tint: oklch(from var(--ab-private-tint-mix) calc((1 - var(--ab-private-dark)) * max(l, 0.92) + var(--ab-private-dark) * min(l, 0.32)) min(c, 0.06) h);
+      --ab-private-text-tint: oklch(from var(--ab-private-tint-mix) calc((1 - var(--ab-private-dark)) * max(l, 0.995) + var(--ab-private-dark) * min(l, 0.25)) min(c, 0.025) h);
+    }
+  }
+${SEMANTIC_ROLES.map((role) => `  [data-glass-tint="${role}"] { --ab-glass-tint-color: var(--ab-color-${role}); }`).join("\n")}
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -737,7 +756,7 @@ const oppositeShade = (alpha: number): string =>
 const fill = (thickness: string, standard: string): string =>
   `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-private-clear-floor, var(--ab-material-legibility-floor)), var(--ab-private-clear-floor, var(--ab-private-floor))) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
 // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.
-const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-private-clear-floor-text, var(--ab-material-legibility-floor-text)), var(--ab-private-clear-floor-text, var(--ab-private-floor-text))) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
+const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-private-text-tint, var(--ab-material-tint)) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-private-clear-floor-text, var(--ab-material-legibility-floor-text)), var(--ab-private-clear-floor-text, var(--ab-private-floor-text))) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
 // The dimming layer of a preset (DESIGN_TOKENS.md) darkens the backdrop below the tint: a black layer at alpha
 // `dim` composited over the backdrop equals brightness(1 - dim). It narrows the backdrop's range toward black,
 // which the legibility floors already cover (they are derived over black and white).
@@ -753,7 +772,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
     --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.08);
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.08)), 0 1px 3px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.08));
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
   ${roots}${large} {

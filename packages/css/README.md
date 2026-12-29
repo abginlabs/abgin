@@ -79,6 +79,11 @@ Import Prose and Background explicitly even when a build script selects componen
   (`brightness(1 - dim)` in the filter). Material tokens (`--ab-material-opacity`, `-blur`, `-saturation`,
   `-brightness`, `-dim`, `-edge-strength`, and the optical tokens) can also be set on a subtree or on the component
   itself. Surfaces redeclare the derived fill and filter (D-75).
+- `data-glass-tint` on any element tints all the glass in it, as glass takes on the color of its room: a theme color by
+  its name (`primary`, `success`, ...), `--ab-glass-tint-color` set by you, or `auto`, where `@abgin/ui/glass-tint`
+  takes the part's own color or the main color of its picture. `--ab-glass-tint-strength` (30%) says how much of it
+  buttons and other controls take; the rest is the page color. A pane for running text takes only a trace, so its
+  words keep 8:1.
 - The button supports `btn-pill`, `btn-square`, and `btn-circle`. In the glass appearance,
   `data-glass-shape` (`auto`, `rect`, `capsule`, `circle`, `squircle`), `--ab-glass-radius`, and
   `--ab-glass-corner-smoothing` change the glass shape of the surfaces inside (inert in standard); the squircle uses

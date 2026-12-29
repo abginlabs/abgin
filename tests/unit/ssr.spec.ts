@@ -149,6 +149,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/file-input",
       "@abgin/ui/focus",
       "@abgin/ui/gallery",
+      "@abgin/ui/glass-tint",
       "@abgin/ui/input-format",
       "@abgin/ui/input-group",
       "@abgin/ui/input-rules",

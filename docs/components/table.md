@@ -91,7 +91,9 @@ Columns, alignment, and the line of a selected row follow the inline axis.
 
 ## Standard and glass
 
-The table uses the `container` surface role and stays opaque in both appearances. Buttons within cells can render their
+The table uses the `container` surface role and stays opaque in both appearances, except in pure glass
+(`data-material="clear"`): there its scroller, or a table on its own, is a pane of clear glass, and a selected row is
+tinted glass. Buttons within cells can render their
 own material. Use `btn-ghost` where a dense table benefits from lighter actions.
 
 ## Unsupported

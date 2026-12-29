@@ -203,9 +203,11 @@ describe("the component registry (D-88)", () => {
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
       // in glass a band of light crosses it as it turns on. The handle of a compare is a button that lies on a picture, so
       // it keeps its glass inside glass. The frame of a mockup is a pane of glass when it is of the page's own material.
-      // In pure glass (D-132) a chip is a capsule of glass and a list a pane of it.
+      // In pure glass (D-132) a chip is a capsule of glass and a list a pane of it, and the initials of an avatar sit on a
+      // disc of glass.
       if (
         [
+          "avatar",
           "calendar",
           "chip",
           "compare",
@@ -245,7 +247,9 @@ describe("the component registry (D-88)", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "accordion",
+      "alert",
       "appbar",
+      "avatar",
       "badge",
       "button",
       "calendar",
@@ -284,6 +288,7 @@ describe("the component registry (D-88)", () => {
       "stepper",
       "swap",
       "tabbar",
+      "table",
       "tabs",
       "textarea",
       "toast",

@@ -1,0 +1,25 @@
+/* Table, glass: in pure glass (D-132) the scroller of a table, or a table on its own, is a pane of clear glass with the
+   sheen at its rim, and the rows lie on it. Inside another glass surface it has no glass of its own. In any other
+   material the values are the component's own. */
+
+@layer abgin.design {
+  .table-scroll,
+  .table:where(:not(.table-scroll > *)) {
+    --ab-private-table-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+    --ab-private-table-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+    --ab-private-table-filter: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+    background-color: var(--ab-private-table-pane, revert-layer);
+    box-shadow: var(--ab-private-table-rim, revert-layer);
+    backdrop-filter: var(--ab-private-table-filter, revert-layer);
+  }
+  .table-scroll > .table {
+    --ab-table-fill: var(--ab-private-if-clear) transparent;
+  }
+  /* A selected row is tinted glass, not a solid band. */
+  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(th, td) {
+    --ab-table-cell-fill: var(--ab-private-if-clear)
+      color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 200%), transparent);
+  }
+}

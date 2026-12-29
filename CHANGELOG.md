@@ -76,6 +76,10 @@
 - Pure glass: `data-material="clear"` turns components into real glass on a photo. Fields, lists, accordions, chips,
   badges and progress bars become panes of glass, and a switch's knob and a slider's thumb are lenses. A soft shade
   right behind the letters keeps every word at 4.5:1, on a photo and on a plain white or black page alike.
+  Cards are glass by themselves there, alerts and colored cards are tinted glass, the initials of an avatar sit on a
+  disc of glass, and a table or a calendar on the page lies on a clear pane.
+- `data-glass-tint` tints all the glass in a part of the page: a theme color by name, `--ab-glass-tint-color`, or `auto`,
+  where `@abgin/ui/glass-tint` takes the part's own color or the main color of its photo.
 - In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the
   engine. A glass group (`data-glass-group`) melts there too: a menu grows out of its button, a search button out of the
   tab bar. Other browsers keep the blur.

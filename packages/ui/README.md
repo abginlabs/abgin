@@ -32,6 +32,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/tour` | Leads people through a page: lights up one part after another, with [five ways to travel](../../docs/components/tour.md). `tourStart(element, step)` and `tourEnd(element)`, or `startTour(list)` without HTML, and it sends `abgin:tour` | a `tour` element |
 | `@abgin/ui/to-top` | Says when a [back to top](../../docs/components/to-top.md) button comes and goes, and moves a box that scrolls without the page around it | a `to-top` |
 | `@abgin/ui/smooth-scroll` | Makes one movement of the steps of a mouse wheel, with [five ways to stop](../../docs/SMOOTH_SCROLL.md), and `smoothScrollTo(id)` | `<html>` or a box that scrolls, with `data-smooth-scroll` |
+| `@abgin/ui/glass-tint` | Tints all the glass in a part of the page with that part's own color or the main color of its picture ([data-glass-tint](../css/README.md)) | an element with `data-glass-tint="auto"` |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 
 ```ts

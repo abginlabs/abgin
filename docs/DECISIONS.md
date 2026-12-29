@@ -2119,6 +2119,29 @@ Deviations from D-33 and their reasons:
 - **The engine draws pure glass only.** The filter path (D-131) loads with the first surface in pure glass, and a container
   is watched for its rim only there. Elsewhere the engine does what it did before. A Content Security Policy that refuses
   `data:` images turns the filter path off; pure glass then keeps its CSS material.
+- **More of it, from the shop showcase.** In pure glass a card is glass by itself, with no `data-surface` needed, and what lies
+  in it has none of its own; a card with a color is glass tinted with it. An alert is glass tinted with its color, the
+  disc of an avatar with initials is a tinted lens, a calendar on the page and the scroller of a table are clear panes,
+  and the mark of soft tabs is the clear pill. In light Glass a control's outer hairline is darker, so a plain button
+  is seen on a white page.
+
+### D-134 One tint for the glass of a part (Accepted, 2026-12-29)
+
+- **`data-glass-tint` tints every glass material inside it**, as glass takes on the color of the room it stands in. The
+  value is a color of the theme by name, `auto`, or empty with `--ab-glass-tint-color` set by the app. The cosmetics shop
+  showcase set `--ab-material-tint` by hand in its own CSS for the same thing.
+- **Two strengths, so words keep their contrast.** A control or a bar takes `--ab-glass-tint-strength` (30%) of the
+  color, mixed with the page color and kept at least as light as 92% in light and at most 32% in dark, with at most
+  0.06 of chroma: its label keeps 4.5:1. A pane for running text (the text fill, 8:1) takes only a trace, at the
+  lightness of a page tint. Both are measured in `glass-material.e2e.ts`, with every theme color and a loud color of an
+  app's own at full strength. A theme inside the part starts over with its own tint.
+- **`auto` needs a script, `@abgin/ui/glass-tint`.** It reads the part's own background color, or else the main color of
+  its picture (a background image, or the first picture in it), drawn 16 by 16 pixels: the hue that most of it has, as a
+  room looks green with green walls. A mean of all the pixels would turn a blue sky over orange flowers gray. A gray
+  picture gives its mean color. It is written in oklch. A picture from another site that may not be read gives no color,
+  and the glass keeps the page's tint. Nothing else on the page waits for it.
+- **The tint is redeclared on the element with the attribute** like a theme, so the fills of the surfaces inside follow,
+  and in pure glass the clear pane does too.
 
 ### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
 

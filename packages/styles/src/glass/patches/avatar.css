@@ -1,0 +1,25 @@
+/* Avatar, glass: in pure glass (D-132) the initials sit on a disc of glass, tinted with the avatar's color (a bright
+   clear one without a color), with the sheen at its rim. Inside another glass surface the disc keeps its tint but has
+   no blur of its own. An <img class="avatar"> is the picture itself, so it gets no glass. In any other material the
+   values are the component's own. */
+
+@layer abgin.design {
+  .avatar:where(:not(img)) {
+    /* Invalid without a color, and then the disc is a bright clear pill. */
+    --ab-private-avatar-tinted: color-mix(in oklab, var(--ab-avatar-color) var(--ab-private-clear-tint), transparent);
+    --ab-private-avatar-wash: var(--ab-private-avatar-tinted, var(--ab-private-clear-pill));
+    --ab-avatar-face: var(--ab-private-if-clear)
+      linear-gradient(
+        var(--ab-private-avatar-wash),
+        color-mix(in oklab, var(--ab-private-avatar-wash) 70%, transparent)
+      );
+    /* A hairline outside, so a clear disc is still seen on a white page. */
+    --ab-avatar-depth:
+      var(--ab-private-if-clear) var(--ab-private-clear-rim),
+      0 0 0 1px light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0.06));
+    --ab-private-avatar-filter: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+    backdrop-filter: var(--ab-private-avatar-filter, revert-layer);
+  }
+}

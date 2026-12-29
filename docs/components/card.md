@@ -101,6 +101,9 @@ Cards have the `container` surface role by default. Their filled variants stay o
 In glass appearance, an overlay card uses the built-in text material’s 8:1 target so muted and semantic text can meet
 4.5:1. Controls inside share that material. Standard rendering stays the same.
 
+In pure glass (`data-material="clear"`) every card is a pane of clear glass by itself, no attribute needed, and a card
+with a color is glass tinted with it. What lies in the card has no glass of its own, so there is never glass on glass.
+
 ## Limits
 
 Cards leave content overflow visible to make room for focus rings. `card-media` rounds its exposed corners when it is
