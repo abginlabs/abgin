@@ -11,7 +11,7 @@
   --ab-private-NAME-tone: var(--ab-NAME-text);
   --ab-NAME-bg: var(
     --ab-field-fill,
-    var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-base-content) 2.5%, var(--ab-color-base-100)))
+    var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100)))
   );
   --ab-NAME-fg: var(--ab-color-base-content);
   --ab-NAME-border: color-mix(

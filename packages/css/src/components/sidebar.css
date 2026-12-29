@@ -19,7 +19,7 @@
     --ab-sidebar-muted: var(--ab-color-muted);
     --ab-sidebar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
     --ab-sidebar-shadow: none;
-    --ab-sidebar-radius: 0;
+    --ab-sidebar-radius: 0px;
     --ab-sidebar-item-radius: max(var(--ab-radius-indicator), calc(var(--ab-sidebar-radius) - var(--ab-sidebar-inset)));
     --ab-sidebar-item-bg: transparent;
     /* Unset, the current item takes the look a style gives a chosen item, or Standard's soft wash. */

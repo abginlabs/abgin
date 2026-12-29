@@ -25,8 +25,17 @@
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on
   cream by day and on a deep green by night.
 
+### Changed
+
+- Glass on a plain white page can be seen: buttons, the segmented control, the stepper, soft tabs and the search field
+  have a faint line and a small shadow around them. The segmented control had lost its edge altogether.
+- Colored buttons in Glass are stronger. `--ab-material-color-opacity` starts at 0.9 instead of 0.75.
+- Lists, tables, accordions and fields in Glass take the warmth of the page by day, instead of a cold gray.
+
 ### Fixed
 
+- `list-plain` keeps the padding and the lines of its rows, and the items of a sidebar have their round corners. Both
+  read a length from a plain `0`, which the browser threw away.
 - `@abgin/tailwind` writes the classes that Abgin's own scripts make. A photo opened with no layout, because Tailwind only
   finds the classes that stand in your files. Now `gallery` brings the viewer with its buttons, `countdown` its digits,
   `sheet` its full height, `date-field` the calendar, `tour` its light and card, and `createToaster` in your script a

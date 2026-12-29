@@ -25,7 +25,7 @@
     /* The fill of the well, which glass mixes its material into. */
     --ab-private-color-field-fill: var(
       --ab-surface-well-fill,
-      color-mix(in oklab, var(--ab-color-base-content) 2.5%, var(--ab-color-base-100))
+      color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100))
     );
     --ab-color-field-bg: var(--ab-field-fill, var(--ab-private-color-field-fill));
     --ab-color-field-border: color-mix(

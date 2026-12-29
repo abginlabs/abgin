@@ -27,7 +27,7 @@
       "$description": "Label contrast of surfaces that carry text of any kind (cards, outline buttons), so that muted text and semantic colors keep 4.5:1 on them (D-89). Their floor and the shares of the text color are derived from it at build time; raise-only, like min-contrast."
     },
     "color-opacity": {
-      "$value": 0.75,
+      "$value": 0.9,
       "$description": "Design alpha of semantic-color tints in glass, before the legibility floor."
     },
     "adaptivity": {

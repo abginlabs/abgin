@@ -43,7 +43,7 @@
   /* Plain: rows run edge to edge on the page, with no card behind them. */
   .list-plain {
     --ab-list-bg: transparent;
-    --ab-list-radius: 0;
+    --ab-list-radius: 0px;
 
     box-shadow: none;
     text-shadow: var(--ab-text-halo, none);

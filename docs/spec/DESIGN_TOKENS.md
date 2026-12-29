@@ -170,7 +170,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-color-primary`, `-secondary`, `-accent`, `-neutral` | Brand and emphasis fills |
 | `--ab-color-info`, `-success`, `-warning`, `-error` | Status fills |
 | `--ab-color-<role>-content` | Foreground on each fill |
-| `--ab-color-region` | The quiet fill of a region: a list, an accordion, or a table |
+| `--ab-color-region` | The quiet fill of a region: a list, an accordion, or a table. In Glass by day half of it is `--ab-color-base-200`, so it keeps the warmth of the page. |
 | `--ab-color-border` | The edge of a group, and a divider between groups |
 | `--ab-color-separator` | The line between the things of one group: softer than its edge |
 | `--ab-connector-color` | The line that joins things |
@@ -550,7 +550,7 @@ In the glass appearance, the role tokens above are derived (redeclared at every 
 | Role | `--ab-material-<role>-thickness` (`<number>`, multiplier of opacity and blur, with bar `1`, control `0.8`, and overlay `1.3`) | Token defaults on `:root` |
 
 Derived values: fill alpha = `min(1, opacity × thickness)`; blur = `blur × thickness`; saturation and
-brightness from the preset; edge color = role tint mixed with white by `edge-strength`. In the CSS material the
+brightness from the preset; edge color = role tint mixed with white by `edge-strength`; around it lie a faint dark line and a small shadow, so glass can be seen on a white page. In the CSS material the
 fill alpha is raised to the legibility floor (below).
 
 ### Legibility floor
@@ -566,7 +566,7 @@ The following defaults apply to the bundled themes (D-58, D-75).
 | `--ab-material-legibility-floor-text` | `<number>`, 0 to 1 | Minimum tint alpha for text-bearing surfaces, including Glass cards and native controls | 0.72, 0.87 |
 | `--ab-material-legibility-floor-soft` | `<number>`, 0 to 1 | Minimum fill alpha for soft and outline buttons | 0.85, 0.92 |
 | `--ab-material-text-contrast` | `<number>`, 4.5 to 21 | Label contrast target for text-bearing surfaces. The optical tiers apply it per pixel | 8 |
-| `--ab-material-color-opacity` | `<number>`, 0 to 1 | Design alpha of semantic-color tints in glass | 0.75 |
+| `--ab-material-color-opacity` | `<number>`, 0 to 1 | Design alpha of semantic-color tints in glass | 0.9 |
 | `--ab-material-min-contrast` | `<number>`, 4.5 to 21 | Label contrast target the GPU engine enforces per pixel; raise-only: lower values are clamped to 4.5 (D-75) | 4.5 |
 
 - **CSS material:** tint alpha = `max(min(1, opacity × thickness), floor)`.

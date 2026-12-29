@@ -423,6 +423,8 @@ function glassTextRules(boundaries: string): string {
 ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(role)};`).join("\n")}
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share("muted", MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share("border", BORDER_STRONG)}, var(--ab-color-base-100));
+    /* By day a list, a table and a field take the warmth of the theme's own surfaces, not only a share of the text. */
+    --ab-color-region: color-mix(in oklab, color-mix(in oklab, var(--ab-color-base-content) ${REGION * 100}%, var(--ab-color-base-100)), var(--ab-color-base-200) calc(50% * (1 - var(--ab-private-dark)) * var(--ab-private-gw)));
   }`;
 }
 
@@ -682,7 +684,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
     --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent);
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), 0 0 0 1px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.08);
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
   ${roots}${large} {
