@@ -22,12 +22,16 @@ export const showAfter: Behavior = /* @__PURE__ */ defineBehavior({
     };
     const part = doc.getElementById(element.dataset["showAfter"] ?? "");
     if (part) {
-      const watch = new view.IntersectionObserver((entries) => {
-        const last = entries.at(-1);
-        if (!last) return;
-        there = !last.isIntersecting && last.boundingClientRect.top < 0;
-        show();
-      });
+      // Everything below the top edge counts as in view, so a jump right past the part is noticed too.
+      const watch = new view.IntersectionObserver(
+        (entries) => {
+          const last = entries.at(-1);
+          if (!last) return;
+          there = !last.isIntersecting && last.boundingClientRect.top < 0;
+          show();
+        },
+        { root: doc, rootMargin: "0px 0px 1000000px" },
+      );
       watch.observe(part);
       scope.onDispose(() => {
         watch.disconnect();

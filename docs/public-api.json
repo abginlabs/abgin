@@ -4373,6 +4373,7 @@
     "--ab-range-picture",
     "--ab-range-progress-depth",
     "--ab-range-progress-face",
+    "--ab-range-ratio",
     "--ab-range-size",
     "--ab-range-target",
     "--ab-range-text",

@@ -57,5 +57,13 @@ for (const [after, before, past] of [
     await expect(box).toHaveJSProperty("inert", false);
     await page.getByRole("button", { name: "Fig" }).blur();
     await expect(box).toBeHidden();
+
+    // A jump from above the part to far below it.
+    await page.evaluate(() => {
+      document.body.style.paddingTop = "1000px";
+    });
+    await page.waitForTimeout(100);
+    await go(page, 2000);
+    await expect(bar).toBeVisible();
     expect(errors).toEqual([]);
   });

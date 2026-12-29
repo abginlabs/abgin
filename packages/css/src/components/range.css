@@ -356,13 +356,14 @@
     --ab-range-count: initial;
     --ab-range-at: 0.5;
     --ab-private-range-strip: calc(var(--ab-range-lens-size) * 0.62);
+    /* A photo keeps its shape and is cut above and below. */
+    --ab-private-range-tall: max(var(--ab-private-range-strip), 100cqi / var(--ab-range-ratio, 999));
     --ab-private-range-field: calc(100cqi / var(--ab-range-count));
     --ab-private-range-place: var(--ab-range-at);
     --ab-private-range-rim: var(
       --ab-range-lens-depth,
       inset 0 0 0 2px oklch(100% 0 0 / 0.9),
-      inset 0 0 0 3px oklch(0% 0 0 / 0.15),
-      0 0 0 1px oklch(0% 0 0 / 0.15),
+      inset 0 0 12px oklch(0% 0 0 / 0.2),
       var(--ab-elevation-3)
     );
 
@@ -371,11 +372,13 @@
   }
   .range-lens::-webkit-slider-runnable-track {
     block-size: var(--ab-private-range-strip);
-    background: var(--ab-range-picture) center / 100% 100% no-repeat var(--ab-range-track);
+    background: var(--ab-range-picture) center / 100% max(100%, var(--ab-private-range-tall)) no-repeat
+      var(--ab-range-track);
   }
   .range-lens::-moz-range-track {
     block-size: var(--ab-private-range-strip);
-    background: var(--ab-range-picture) center / 100% 100% no-repeat var(--ab-range-track);
+    background: var(--ab-range-picture) center / 100% max(100%, var(--ab-private-range-tall)) no-repeat
+      var(--ab-range-track);
   }
   .range-lens::-webkit-slider-thumb {
     inline-size: var(--ab-range-lens-size);
@@ -393,7 +396,7 @@
           )
       )
       50% / calc(100cqi * var(--ab-range-zoom))
-      max(var(--ab-range-lens-size), var(--ab-private-range-strip) * var(--ab-range-zoom)) no-repeat
+      max(var(--ab-range-lens-size), var(--ab-private-range-tall) * var(--ab-range-zoom)) no-repeat
       var(--ab-range-track);
     box-shadow: var(--ab-private-range-rim);
   }
@@ -410,7 +413,7 @@
           )
       )
       50% / calc(100cqi * var(--ab-range-zoom))
-      max(var(--ab-range-lens-size), var(--ab-private-range-strip) * var(--ab-range-zoom)) no-repeat
+      max(var(--ab-range-lens-size), var(--ab-private-range-tall) * var(--ab-range-zoom)) no-repeat
       var(--ab-range-track);
     box-shadow: var(--ab-private-range-rim);
   }

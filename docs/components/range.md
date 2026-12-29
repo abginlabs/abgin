@@ -74,8 +74,9 @@ is a magnifier that glides over it:
 />
 ```
 
-- `--ab-range-picture` is any image: a gradient, a photo, or an SVG with the days of a month. It is drawn as wide as the
-  track, so draw it wide.
+- `--ab-range-picture` is any image: a gradient, a photo, or an SVG with the days of a month. It fills the track.
+- `--ab-range-ratio` is the width of a photo divided by its height, such as `1.5`. The photo then keeps its shape, and the
+  track shows a strip out of its middle.
 - `--ab-range-count` says how many equal fields it has, one for each value. The chosen one then stands in the middle of
   the lens, the first and the last too. Leave it out for a picture without fields, such as all hues from red to red.
 - `--ab-range-track` shows past the ends of the picture. Give it the color of the picture there.
@@ -141,6 +142,7 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-zero` | `0.5` | Where a `range-center` fills from, `0` at the start and `1` at the end |
 | `--ab-range-picture` | all hues | The track of a `range-lens`, and what its handle magnifies |
 | `--ab-range-count` | Unset | How many equal fields that picture has |
+| `--ab-range-ratio` | Unset | The width of a photo by its height, so it keeps its shape |
 | `--ab-range-zoom` | `1.8` | How much the lens magnifies |
 | `--ab-range-lens-size` | 2.75 times the thumb | The lens; the track is 62% of it |
 | `--ab-range-at` | `0.5` | Where the lens is, from 0 to 1. Only for Firefox; the script writes it |
