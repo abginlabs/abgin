@@ -4,6 +4,7 @@ export const release: Release = {
   date: "next",
   lead: "Snap layouts, a menu bar, file tabs, and what twelve whole apps taught us.",
   improved: [
+    ["taste", "The cat of Halloween is whole, and each figure sits right on the edge of its card."],
     ["split", "A new pane takes half of its neighbor and slides in, and gives the room back."],
     ["split", "One pane can have all the room for a while, with `data-split-large` on a button."],
     ["split", "A pane that holds other panes is never smaller than they need."],
