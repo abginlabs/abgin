@@ -1,6 +1,6 @@
 # Icon grid
 
-Use an icon grid where [app icons](app-icon.md), folders, files and [widgets](widgets.md) stand in order: the home screen
+Use an icon grid where [app icons](app-icon.md), folders, files and [widgets](../widgets/README.md) stand in order: the home screen
 of a phone, a desktop in the browser, a launcher, a file window, or the list of all apps. With one small script people
 also move them, make folders, and take things away.
 
