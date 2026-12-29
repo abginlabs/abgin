@@ -132,6 +132,7 @@ ${three}
     },
     {
       title: "With the parts of the page",
+      formerly: ["the-parts-of-a-page"],
       note: "The parts unfold under the page people are on. The one they are reading is marked while they scroll.",
       columns: true,
       code: `<nav class="sidebar" aria-label="Handbook">
