@@ -108,7 +108,6 @@ html[data-photo="white"] {
   inline-size: 100%;
   max-inline-size: 100%;
   border: 0;
-  border-radius: var(--ab-radius-container);
   background: transparent;
 }
 
@@ -132,7 +131,8 @@ html.pg-mark [data-pg="kept"] {
   outline-offset: 1px;
 }
 
-/* A frame: the one component, alone on the photo. */
+/* A frame: the one component, alone on the photo. The frame draws the page's photo at the same size and place as the big
+   one (lineUpPhoto), so it has no picture of its own and needs no corners. */
 html.pg-frame #stage {
   display: flow-root;
   min-block-size: 100dvh;

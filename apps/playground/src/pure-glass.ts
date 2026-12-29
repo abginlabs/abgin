@@ -223,6 +223,39 @@ function frame(c: Component): void {
   own.replaceSync(specimenCss(c));
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
   stage.append(markup(c, {}));
+  lineUpPhoto();
+}
+
+/**
+ * A frame shows the page's own photo, at the same size and place as the big one behind it, so the frame has no picture
+ * of its own: the component sits on the one photo, and its glass still has that photo to blur and bend.
+ */
+function lineUpPhoto(): void {
+  const host = window.frameElement;
+  const outer = window.parent;
+  const image = document.getElementById("photo");
+  if (!host || outer === window || !image) return;
+  let pending = 0;
+  const place = (): void => {
+    pending = 0;
+    const box = host.getBoundingClientRect();
+    const big = outer.document.getElementById("photo")?.getBoundingClientRect();
+    if (!big) return;
+    Object.assign(image.style, {
+      inset: "auto",
+      left: `${String(big.left - box.left - host.clientLeft)}px`,
+      top: `${String(big.top - box.top - host.clientTop)}px`,
+      inlineSize: `${String(big.width)}px`,
+      blockSize: `${String(big.height)}px`,
+    });
+  };
+  const soon = (): void => {
+    if (pending === 0) pending = requestAnimationFrame(place);
+  };
+  outer.addEventListener("scroll", soon, { passive: true });
+  outer.addEventListener("resize", soon);
+  window.addEventListener("resize", soon);
+  place();
 }
 
 /* ---- The eight: one board, laid out like the pictures of the target look ---- */
