@@ -96,6 +96,14 @@ Tailwind cannot find a name that you put together in code. Write it out with Tai
 @source inline("btn-{primary,secondary,error}");
 ```
 
+The other way round, Tailwind reads `!gallery` or `gallery!` in a script as an important class. For a component whose
+script makes buttons or other components of its own (`gallery`, `chart`, `combobox`), their rules become important too,
+and your utilities no longer win over them. Leave the word out:
+
+```css
+@source not inline("{!gallery,gallery!}");
+```
+
 ## Limits
 
 - Tailwind's preflight styles the root element (its line height, for example), and takes precedence over Abgin's base styles there.

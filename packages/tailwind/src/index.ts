@@ -5,7 +5,7 @@
 // (scripts/build.ts); the plugin needs nothing else at run time.
 
 import plugin from "tailwindcss/plugin";
-import data, { type CssObject, type Entry } from "#data";
+import data, { type CssObject, type Entry, type GlobalEntry, type Place } from "#data";
 import { themeFileStyles } from "./theme-file.ts";
 
 export interface AbginTailwindOptions {
@@ -85,14 +85,15 @@ function rules(entries: readonly Entry[]): CssObject[] {
   });
 }
 
-/** The global rules of a style that a component needs, once for each place it is registered at. */
-const globals = (list: readonly Entry[], anchors: readonly string[], needs: readonly number[]): Entry[] =>
-  anchors.flatMap((anchor) =>
-    needs.flatMap((index): Entry[] => {
-      const entry = list[index];
+/** The global rules of a style that a place needs, once for each of its anchors. */
+const globals = (list: readonly GlobalEntry[], { anchors, needs }: Place): Entry[] =>
+  anchors.flatMap((anchor, index) =>
+    needs.flatMap((need): Entry[] => {
+      const entry = list[need];
       if (!entry) return [];
-      const [selector, ...rest] = entry;
-      return [[selector.replaceAll(data.anchors, anchor), ...rest]];
+      const [selector, level, conditions, declarations, keyed] = entry;
+      if (keyed && index > 0) return [];
+      return [[selector.replaceAll(data.anchors, anchor), level, conditions, declarations]];
     }),
   );
 
@@ -121,7 +122,7 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     base.push(...data.glassBase);
     // Global glass rules that can conflict with the rules of a component come with it, registered where its rules are
     // (scripts/build.ts); for everything else they are base styles, written once.
-    for (const { anchors, needs } of selected) entries.push(...globals(data.glassGlobal, anchors, needs));
+    for (const place of [...data.glassRegions, ...selected]) entries.push(...globals(data.glassGlobal, place));
     entries.push(...selected.flatMap((c) => c.glass));
   }
   // A style: its global rules as base styles, and its patches for the components included, each with the global rules
@@ -133,10 +134,11 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     const gate = JSON.stringify(stored.gate).slice(1, -1);
     const style = JSON.parse(JSON.stringify(stored).replaceAll(data.gate, gate)) as typeof stored;
     base.push(...style.base);
+    for (const place of style.regions) entries.push(...globals(style.global, place));
     for (const component of selectComponents(options.components)) {
       const patch = style.components[component];
       if (!patch) continue;
-      entries.push(...globals(style.global, patch.anchors, patch.needs), ...patch.rules);
+      entries.push(...globals(style.global, patch), ...patch.rules);
     }
   }
   entries.push(...data.utilities);

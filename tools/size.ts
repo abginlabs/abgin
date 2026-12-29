@@ -612,7 +612,8 @@ async function tailwind(candidates: readonly string[], options = ""): Promise<Si
      @import "tailwindcss/theme.css" layer(theme);
      @import "tailwindcss/utilities.css" layer(utilities);
      @plugin "@abgin/tailwind"${options ? ` { ${options} }` : ""};`,
-    candidates,
+    // The names of the attributes that a page with a style has, as Tailwind finds them.
+    options ? [...candidates, "data-style", "data-theme"] : candidates,
   );
   const { code } = transform({
     filename: "tailwind.css",

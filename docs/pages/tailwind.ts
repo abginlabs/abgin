@@ -67,7 +67,13 @@ export const page: Page = {
       formerly: ["classes-that-are-not-in-your-sources"],
       note: "What Abgin’s own scripts make comes by itself, such as the viewer of a gallery. A name you put together in code you write out here.",
       codeOnly: true,
-      code: `[[@source inline]]("btn-{primary,secondary,error}");`,
+      code: `[[@source inline]]("btn-{primary,secondary,error} chart-{bars,line,split}");`,
+    },
+    {
+      title: "Words that are not classes",
+      note: "Tailwind reads !gallery in a script as an important class. Leave such a word out when buttons ignore your utilities.",
+      codeOnly: true,
+      code: `[[@source not inline]]("{!gallery,gallery!}");`,
     },
   ],
   settings: [

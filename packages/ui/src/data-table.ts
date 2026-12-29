@@ -330,8 +330,14 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       }
     };
     const shape = (next: string): void => {
-      if (mode() !== next) element.setAttribute(DATA_TABLE_ATTRIBUTE, next);
-      if (next === "stacked") label();
+      if (mode() !== next) {
+        element.setAttribute(DATA_TABLE_ATTRIBUTE, next);
+        if (next === "stacked") {
+          label();
+          // The titles take more lines now, so the head is measured again.
+          together(place);
+        }
+      }
       // Only a box that scrolls needs to be a stop of the Tab key.
       const stop = next === "scrolls" ? 0 : -1;
       if (scroller !== element && scroller.tabIndex !== stop) scroller.tabIndex = stop;

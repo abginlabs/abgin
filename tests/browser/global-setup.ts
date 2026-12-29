@@ -112,7 +112,8 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
        @import "tailwindcss/theme.css" layer(theme);
        @import "tailwindcss/utilities.css" layer(utilities);
        @plugin "@abgin/tailwind" { languages: ${languages}; prefix: "${prefix}"; }`,
-      names.map((n) => `${prefix}${n}`),
+      // Beside the classes, the words a page with a style or a theme has: the names of the two attributes.
+      [...names.map((n) => `${prefix}${n}`), ...["style", "theme"].map((name) => `data-${prefix}${name}`)],
     );
     writeFileSync(join(out, `${file}.css`), css);
     const { code } = transform({

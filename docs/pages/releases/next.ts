@@ -65,6 +65,10 @@ export const release: Release = {
     ["button", "A plain Glass button can be seen on a white page."],
   ],
   fixed: [
+    ["tailwind", "With several styles the CSS is about a quarter smaller."],
+    ["tailwind", "A word such as `progress!` in a script no longer changes other components."],
+    ["data-table", "On a phone the titles you sort by take a second line, so none is out of sight."],
+    ["accessibility", "A radio or checkbox with `visually-hidden` stays hidden while it has the focus."],
     ["segmented", "On a colored widget its track is seen, also over a picture or glass."],
     ["tailwind", "Abgin's font stays on the page, also after Tailwind's reset."],
     ["tailwind", "A gallery, a toast or a tour opened by a script has its full look with Tailwind."],

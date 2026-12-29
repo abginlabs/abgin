@@ -2,8 +2,9 @@
    while giving unlayered application CSS precedence. */
 
 @layer abgin.utilities {
-  /* Text for assistive technology only. Anything focusable inside becomes visible while it has focus. */
-  .visually-hidden:where(:not(:focus-within, :active)) {
+  /* Text for assistive technology only. Anything focusable inside becomes visible while it has focus. A radio, checkbox
+     or file input stays hidden: its label shows the focus, and growing back would move the page under the press. */
+  .visually-hidden:where(input, :not(:active, :focus-within)) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

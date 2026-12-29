@@ -162,6 +162,17 @@ describe("@abgin/tailwind", () => {
     expect(glass).toContain("backdrop-filter");
   });
 
+  // Tailwind reads `progress!` in TypeScript, and `!card` in any script, as an important class.
+  it("styles no other component with an important class", async () => {
+    for (const word of ["progress!", "!card", "!badge"]) {
+      const made = await build(css("languages: jelly;"), [word]);
+      const name = word.replace("!", "\\!");
+      const important = [...made.matchAll(/([^{};]+)\{[^{}]*!important/g)].map(([, selector = ""]) => selector.trim());
+      expect(important.length, word).toBeGreaterThan(10);
+      expect(important.filter((selector) => selector.includes(`:where(.${name}:not(*))`))).toEqual([]);
+    }
+  });
+
   it("adds a style of @abgin/styles by name, with its patches for the components used", async () => {
     const standard = await build(css(), ["btn", "navbar"]);
     expect(standard).not.toContain('data-style="clay"');
@@ -169,11 +180,9 @@ describe("@abgin/tailwind", () => {
     // The region's material is a base style. The button is a control: its look is on the control role in the style
     // (the Look Contract), behind the style's gate.
     expect(clay).toContain("--cl-page");
-    expect(clay).toMatch(
-      /\[data-style="clay"\] :is\(:not\(:not\(\.btn\)\), :not\(:not\(\.checkbox\)\)[^{]*:where\(:not\(\[data-style="clay"\] \[data-style\]/,
-    );
+    expect(clay).toMatch(/\[data-style="clay"\] :is\(\.btn\):where\(:not\(\[data-style="clay"\] \[data-style\]/);
     const prefixed = await build(css(`languages: clay; prefix: "ab-";`), ["ab-btn"]);
-    expect(prefixed).toMatch(/\[data-ab-style="clay"\] :is\(:not\(:not\(\.ab-btn\)\)/);
+    expect(prefixed).toMatch(/\[data-ab-style="clay"\] :is\(\.ab-btn\)/);
     expect(prefixed).not.toMatch(/\[data-style=|[^-]\.btn\b/);
     expect(() => styles({ languages: "clay, glass, jelly, neumorphism, skeuo" })).not.toThrow();
     expect(() => styles({ languages: "clay, neon" })).toThrow(/known: glass, clay, jelly, neumorphism, skeuo/);

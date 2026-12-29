@@ -100,6 +100,14 @@
 
 ### Fixed
 
+- `@abgin/tailwind` writes a rule that several components share only where it can win over one of theirs, and for each
+  class alone. With all six styles and every component the minified CSS goes from 3.1 MB to 2.4 MB, with one style about
+  a sixth smaller.
+- Tailwind reads `progress!` or `!card` in a script as an important class. The shared rules of the styles no longer
+  become important for every other component then, which made badges in Jelly white on white.
+- On a phone, the titles a `data-table` sorts by take as many lines as they need. They ran out of sight at the side.
+- An input with `visually-hidden` stays hidden while it has the focus. A radio or checkbox grew back, so the page moved
+  and the press was lost.
 - The track of a `segmented` in a colored widget is a thin veil of the ink, so it is seen on a gradient, a picture or
   glass too, and in dark Jelly its words can be read on a light color.
 - With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.

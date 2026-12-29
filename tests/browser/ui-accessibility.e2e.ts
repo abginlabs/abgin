@@ -6,6 +6,17 @@ import { CSS, open, pageErrors } from "./helpers.ts";
 
 const active = (page: Page) => page.evaluate(() => document.activeElement?.id ?? "");
 
+test("a visually hidden radio stays hidden with the focus, a skip link shows", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all],
+    `<label><input class="visually-hidden" type="radio">A</label><a class="visually-hidden" href="#x">Skip to the content</a>`,
+  );
+  const width = (tag: string) => page.locator(tag).evaluate((el: HTMLElement) => (el.focus(), el.offsetWidth));
+  expect(await width("input")).toBe(1);
+  expect(await width("a")).toBeGreaterThan(40);
+});
+
 test("focusability and tab order agree with the browser", async ({ page }) => {
   const errors = pageErrors(page);
   await open(

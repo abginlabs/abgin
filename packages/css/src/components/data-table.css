@@ -621,46 +621,29 @@
   .data-table[data-abgin-data-table="stacked"] table > thead:not(:has(.data-table-sort, .data-table-select)) {
     display: none;
   }
-  /* The head becomes one row of what you can sort by, which scrolls sideways when it has to. */
+  /* The head becomes what you can sort by, on as many lines as it needs. Each starts where the titles of the rows do. */
   .data-table[data-abgin-data-table="stacked"] table > thead > tr {
     display: flex;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    padding-inline-start: calc(var(--ab-private-data-table-cell-inline) - var(--ab-gap-related));
     border-block-end: var(--ab-border-width-strong) solid var(--ab-private-data-table-line);
-    scrollbar-width: none;
+    background-color: var(--ab-private-data-table-under);
+  }
+  .data-table[data-abgin-data-table="stacked"] table > thead > tr > .data-table-select {
+    margin-inline-start: calc(var(--ab-gap-related) - var(--ab-private-data-table-cell-inline));
   }
   .data-table[data-abgin-data-table="stacked"] table > thead > tr > * {
-    flex: none;
     align-content: center;
     inline-size: auto;
     border: 0;
+    background: none;
   }
   .data-table[data-abgin-data-table="stacked"] table > thead > tr > :not(.data-table-select, :has(> .data-table-sort)) {
     display: none;
   }
-  /*
-   * The last title reaches the end, so the fill of the head does too. Not `:nth-last-child(1 of :has(…))`: with that
-   * anywhere in its CSS, Chrome styles the whole page again for each element that comes or goes.
-   */
-  .data-table[data-abgin-data-table="stacked"]
-    table
-    > thead
-    > tr
-    > :has(> .data-table-sort):not(:has(~ * > .data-table-sort)) {
-    flex: 1 0 auto;
-    text-align: start;
-  }
   .data-table[data-abgin-data-table="stacked"] .data-table-sort {
     flex-direction: row;
     padding-inline: var(--ab-gap-related);
-  }
-  /* The first title starts where the titles of the rows do. */
-  .data-table[data-abgin-data-table="stacked"]
-    table
-    > thead
-    > tr
-    > :is(:first-child, .data-table-select + *)
-    > .data-table-sort {
-    padding-inline-start: var(--ab-private-data-table-cell-inline);
   }
   /* The checkbox at the start, the title, and at the end of its line what opens the row and its menu. */
   .data-table[data-abgin-data-table="stacked"] table > :is(tbody, tfoot) > tr {

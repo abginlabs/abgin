@@ -279,6 +279,55 @@ export function requiredClasses(selector: Complex): string[] {
   return selector.flatMap((p) => (p.kind === "class" ? [p.name] : []));
 }
 
+/**
+ * Classes of which the page must have one for a selector to match: the last of its last compound, those of a list there,
+ * as in `[data-x] :where(.card, .alert)`, or one around it. Null when it can match without a class.
+ */
+export function oneOfClasses(selector: Complex): string[] | null {
+  const compound = selector.slice(selector.findLastIndex((p) => p.kind === "combinator") + 1);
+  const own = requiredClasses(compound);
+  if (own.length) return own.slice(-1);
+  for (const part of compound) {
+    if (part.kind !== "pseudo" || !part.list || (part.name !== ":is" && part.name !== ":where")) continue;
+    const found = part.list.map(oneOfClasses);
+    if (found.every((classes) => classes !== null)) return [...new Set(found.flat())];
+  }
+  const around = requiredClasses(selector);
+  return around.length ? around.slice(-1) : null;
+}
+
+/** `selector` for the classes of its list that `keep` takes alone. Null when that changes its specificity. */
+export function narrowed(selector: Complex, keep: (name: string) => boolean): Complex | null {
+  const start = selector.findLastIndex((p) => p.kind === "combinator") + 1;
+  const at = selector.findIndex(
+    (part, index) =>
+      index >= start &&
+      part.kind === "pseudo" &&
+      (part.name === ":is" || part.name === ":where") &&
+      part.list?.every((s) => oneOfClasses(s) !== null),
+  );
+  const part = selector[at];
+  if (requiredClasses(selector.slice(start)).length || part?.kind !== "pseudo" || !part.list) return selector;
+  const list = part.list
+    .filter((s) => oneOfClasses(s)?.some(keep))
+    .map((s) => narrowed(s, keep))
+    .filter((s) => s !== null);
+  const out = [...selector.slice(0, at), { ...part, list }, ...selector.slice(at + 1)];
+  return compareSpecificity(specificity(out), specificity(selector)) === 0 ? out : null;
+}
+
+/** Whether an element needs the attribute `name` to match. */
+export function needsAttribute(selector: Complex, name: string): boolean {
+  const compound = selector.slice(selector.findLastIndex((p) => p.kind === "combinator") + 1);
+  return compound.some(
+    (part) =>
+      (part.kind === "attribute" && part.name === name) ||
+      (part.kind === "pseudo" &&
+        (part.name === ":is" || part.name === ":where") &&
+        (part.list?.every((s) => needsAttribute(s, name)) ?? false)),
+  );
+}
+
 export interface Subject {
   readonly classes: readonly string[];
   readonly element: string | null;
@@ -430,6 +479,16 @@ export function conflicts(rule: Rule, others: readonly Rule[], exclusive: Readon
   );
 }
 
+/** Which of two rules wins in @abgin/css on an element both style: 1 for `a`, -1 for `b`, 0 when it does not matter. */
+export function winner(a: Rule, b: Rule): -1 | 0 | 1 {
+  if (a.layer !== b.layer) return a.layer > b.layer ? 1 : -1;
+  const bySpecificity = compareSpecificity(a.specificity, b.specificity);
+  if (bySpecificity !== 0) return bySpecificity > 0 ? 1 : -1;
+  // Within a layer, the order of two components does not matter; only their specificity does.
+  if (a.group !== b.group && (a.family ?? "") === (b.family ?? "")) return 0;
+  return Math.sign(a.order - b.order) as -1 | 0 | 1;
+}
+
 /**
  * Levels (0 = lowest) such that, for every two rules that can style one element and set related properties, the rule
  * that wins in @abgin/css also wins when the rules are sorted in any order within a level: it is on a higher level, or on
@@ -455,20 +514,17 @@ export function cascadeLevels(rules: readonly Rule[], exclusive: ReadonlyMap<str
     const a = rules[i];
     const b = rules[j];
     if (!a || !b || !canMeet(a.subject, b.subject, exclusive)) return;
-    const bySpecificity = compareSpecificity(a.specificity, b.specificity);
-    // Within a layer, the order of two components does not matter; only their specificity does.
-    if (a.layer === b.layer && a.group !== b.group && (a.family ?? "") === (b.family ?? "") && bySpecificity === 0)
-      return;
-    const bWins = a.layer !== b.layer ? b.layer > a.layer : bySpecificity !== 0 ? bySpecificity < 0 : b.order > a.order;
-    const [winner, loser] = bWins ? [j, i] : [i, j];
-    const w = rules[winner];
+    const order = winner(a, b);
+    if (order === 0) return;
+    const [winning, loser] = order > 0 ? [i, j] : [j, i];
+    const w = rules[winning];
     const l = rules[loser];
     if (!w || !l) return;
     const ordered = w.layer === l.layer && w.key === l.key;
     const weight = compareSpecificity(w.specificity, l.specificity) > 0 || ordered ? 0 : 1;
     let list = edges.get(loser);
     if (!list) edges.set(loser, (list = []));
-    list.push([winner, weight]);
+    list.push([winning, weight]);
   };
   for (const [group, members] of byGroup) {
     for (let x = 0; x < members.length; x++) {

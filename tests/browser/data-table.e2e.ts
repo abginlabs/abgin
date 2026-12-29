@@ -418,6 +418,10 @@ test("a narrow table does without its less important columns, and a phone gets b
   expect(
     await page.locator("#r0 > td[data-label=Customer]").evaluate((cell) => getComputedStyle(cell, "::before").content),
   ).toContain("Customer");
+  // Every title that sorts is in sight, on a second line when it has to be.
+  const sorts = await page.locator("#t thead .data-table-sort").filter({ visible: true }).all();
+  expect(sorts).toHaveLength(4);
+  for (const sort of sorts) await expect(sort).toBeInViewport({ ratio: 1 });
   // It still reads as a table, and nothing sticks out.
   await expect(page.getByRole("row").nth(1)).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
