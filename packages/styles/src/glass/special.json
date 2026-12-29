@@ -4,6 +4,10 @@
     "properties": ["backdrop-filter", "background", "mask-image"],
     "own": ["appbar::before"]
   },
+  "badge": {
+    "why": "The blur behind a badge in pure glass, and the shade under its words (a badge has no slot for either).",
+    "properties": ["backdrop-filter", "text-shadow"]
+  },
   "button": {
     "why": "The blur behind a glass control.",
     "properties": ["backdrop-filter"]
@@ -12,12 +16,20 @@
     "why": "The blur behind a card set as glass with data-surface.",
     "properties": ["backdrop-filter"]
   },
+  "chip": {
+    "why": "The blur behind a chip in pure glass.",
+    "properties": ["backdrop-filter"]
+  },
   "display-text": {
     "why": "Letters cut from the glass, where the browser can clip a background to text.",
     "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode"]
   },
   "knob": {
     "why": "The lens that magnifies under the dial's thumb while it is pressed.",
+    "properties": ["backdrop-filter"]
+  },
+  "progress": {
+    "why": "The blur behind the track of a progress bar in pure glass.",
     "properties": ["backdrop-filter"]
   },
   "range": {

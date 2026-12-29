@@ -1,0 +1,29 @@
+/* Chip, glass: in pure glass an off chip is a capsule of clear glass and an on chip glass tinted with its color, both
+   with the sheen at the rim. The focus ring stays. */
+
+@layer abgin.design {
+  .chip {
+    --ab-private-chip-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+    --ab-private-chip-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    backdrop-filter: var(--ab-private-chip-filter, revert-layer);
+  }
+  .chip:not(:focus-visible, :has(:focus-visible)) {
+    --ab-chip-depth: var(--ab-private-if-clear) var(--ab-private-clear-rim);
+  }
+  .chip:where(:not(.chip-soft, .chip-outline, [aria-pressed="true"], [aria-selected="true"], :has(> input:checked))) {
+    --ab-private-chip-bg: var(--ab-private-chip-pane, var(--ab-chip-fill));
+    --ab-chip-ink-shadow: var(--ab-private-clear-halo);
+  }
+  .chip:where(:not(.chip-soft, .chip-outline)):where(
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      :has(> input:checked)
+    ) {
+    --ab-private-chip-bg: color-mix(
+      in oklab,
+      var(--ab-private-chip-on) var(--ab-private-clear-tint, 100%),
+      transparent
+    );
+    --ab-chip-ink-shadow: var(--ab-control-ink-shadow-color);
+  }
+}

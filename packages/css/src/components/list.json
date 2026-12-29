@@ -24,5 +24,10 @@
   "exceptions": {
     "color": "Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge."
   },
-  "surfaces": []
+  "surfaces": [
+    {
+      "selector": ".list",
+      "role": "container"
+    }
+  ]
 }

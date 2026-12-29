@@ -132,3 +132,133 @@ html.pg-frame #stage {
   display: flow-root;
   min-block-size: 100dvh;
 }
+
+/* The eight (?set=eight): one board laid out like the pictures of the target look. */
+.pg-board {
+  display: block;
+}
+.pg-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    "toggle segmented card"
+    "range menu card"
+    "search menu card"
+    "buttons menu ."
+    "tabbar tabbar tabbar";
+  gap: 2.5rem 3rem;
+  align-items: center;
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+.pg-cell {
+  min-inline-size: 0;
+}
+.pg-toggle {
+  grid-area: toggle;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.pg-range {
+  grid-area: range;
+  display: grid;
+  gap: 0.5rem;
+}
+.pg-search {
+  grid-area: search;
+}
+.pg-buttons {
+  grid-area: buttons;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.pg-segmented {
+  grid-area: segmented;
+  justify-self: start;
+}
+.pg-menu {
+  grid-area: menu;
+  align-self: start;
+}
+.pg-card {
+  grid-area: card;
+  align-self: stretch;
+}
+.pg-tabbar {
+  grid-area: tabbar;
+  position: relative;
+  justify-self: center;
+  inline-size: min(28rem, 100%);
+}
+.pg-studio :is(.field-label, .field-inline) {
+  color: oklch(100% 0 0);
+  text-shadow: 0 1px 2px oklch(0% 0 0 / 0.5);
+}
+/* The board shows the controls at the size of the pictures. */
+.pg-studio .toggle {
+  --ab-toggle-size: 2.25rem;
+}
+.pg-studio .range {
+  --ab-range-size: 2.25rem;
+}
+
+/* The next eight. */
+.pg-next {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "input list accordion"
+    "select list accordion"
+    "chips progress sheet"
+    "badges progress sheet";
+}
+.pg-input {
+  grid-area: input;
+}
+.pg-select {
+  grid-area: select;
+}
+.pg-chips {
+  grid-area: chips;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.pg-badges {
+  grid-area: badges;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pg-progress {
+  grid-area: progress;
+  display: grid;
+  gap: 0.5rem;
+}
+.pg-list {
+  grid-area: list;
+}
+.pg-accordion {
+  grid-area: accordion;
+}
+.pg-sheet-spot {
+  grid-area: sheet;
+  position: relative;
+  min-block-size: 15rem;
+}
+/* The board's sheet sits in its cell instead of at the bottom of the window. */
+.pg-sheet-spot .sheet {
+  position: absolute;
+  inset: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  margin: 0;
+  translate: none;
+  transform: none;
+}

@@ -201,10 +201,21 @@ describe("the component registry (D-88)", () => {
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
       // in glass a band of light crosses it as it turns on. The handle of a compare is a button that lies on a picture, so
       // it keeps its glass inside glass. The frame of a mockup is a pane of glass when it is of the page's own material.
+      // In pure glass (D-132) a chip is a capsule of glass and a list a pane of it.
       if (
-        ["calendar", "compare", "display-text", "field", "input-group", "knob", "mockup", "swap", "tree"].includes(
-          c.name,
-        )
+        [
+          "calendar",
+          "chip",
+          "compare",
+          "display-text",
+          "field",
+          "input-group",
+          "knob",
+          "list",
+          "mockup",
+          "swap",
+          "tree",
+        ].includes(c.name)
       )
         expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(glassOf(c), c.name).toBeNull();
@@ -228,14 +239,17 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the frame of a mockup, the buttons in a field, the list of a select, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the handle of a compare, the frame of a mockup, the buttons in a field, the list of a select, the groups that get a region, and what pure glass turns into glass", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
+      "accordion",
       "appbar",
+      "badge",
       "button",
       "calendar",
       "card",
       "checkbox",
+      "chip",
       "color-field",
       "combobox",
       "command",
@@ -246,14 +260,17 @@ describe("the component registry (D-88)", () => {
       "drawer",
       "dropdown",
       "field",
+      "input",
       "input-group",
       "join",
       "knob",
+      "list",
       "menu",
       "mockup",
       "modal",
       "navbar",
       "popover",
+      "progress",
       "radio",
       "range",
       "search",
@@ -266,6 +283,7 @@ describe("the component registry (D-88)", () => {
       "swap",
       "tabbar",
       "tabs",
+      "textarea",
       "toast",
       "toggle",
       "toolbar",

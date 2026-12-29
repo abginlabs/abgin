@@ -13,10 +13,10 @@
     );
   }
   .tabbar-dock {
-    --ab-tabbar-lens: color-mix(
-      in oklab,
-      var(--ab-color-base-content) calc((0.09 + var(--ab-private-gw) * 0.05) * 100%),
-      transparent
+    /* In pure glass (D-132) the current tab is a bright pill. */
+    --ab-tabbar-lens: var(
+      --ab-private-clear-pill,
+      color-mix(in oklab, var(--ab-color-base-content) calc((0.09 + var(--ab-private-gw) * 0.05) * 100%), transparent)
     );
   }
   .tabbar::before {

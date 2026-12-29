@@ -94,6 +94,11 @@ export interface SurfaceInfo {
   readonly path: RenderPath;
   /** Why the path was chosen (for example `layer`, `backdrop-b0`, `scroll-independent`, `quality-lite`). */
   readonly pathReason: string;
+  /**
+   * On the `css` path: the browser bends the backdrop through an SVG filter the engine made for the surface's shape and
+   * optics (the filter path, D-131). Blink only.
+   */
+  readonly refracted: boolean;
   /** Border-box rectangle in viewport CSS pixels at the last measurement. */
   readonly rect: Readonly<{ x: number; y: number; width: number; height: number }>;
   /** Geometry (D-76): the shape kind, the corner exponent, and the morph progress in use (1 when not morphing). */
@@ -234,6 +239,11 @@ export interface GlassOptions {
   readonly backend?: BackendDescriptor;
   /** Milliseconds before unused backend resources are released (provisional 2000, D-60). */
   readonly gracePeriod?: number;
+  /**
+   * The filter path (D-131): surfaces the WebGL backend does not draw bend their backdrop through an SVG filter, where
+   * the browser draws one in `backdrop-filter` (Blink). `true` by default.
+   */
+  readonly refraction?: boolean;
 }
 
 export interface GlassController {

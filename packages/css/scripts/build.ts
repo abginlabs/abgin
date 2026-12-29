@@ -519,6 +519,8 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
       (name) =>
         `@property --ab-glass-morph-${name} { syntax: "<length> | auto"; inherits: true; initial-value: auto; }`,
     ),
+    // The engine's filter of a surface (D-131): the surface's own, never its children's.
+    `@property --ab-private-refraction { syntax: "*"; inherits: false; }`,
   ].join("\n");
   // Motion tokens (D-79): registered like the geometry tokens. The spring of a preset has mass 1 and the stiffness and
   // damping of the design parameters, so the engine's springs and the generated linear() easings are the same motion.
@@ -555,8 +557,9 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
     .surfaces.filter((e) => e.role === "container")
     .map((e) => e.selector)
     .join(", ");
-  // A field may have no fill (field-underline, field-ghost): its text then needs the halo of the page it stands on.
-  const FIELDS = [".input", ".select", ".textarea", ".file-input", ".search", ".stepper"];
+  // A field may have no fill (field-underline, field-ghost), nor may a list (list-plain): its text then needs the halo
+  // of the page it stands on.
+  const FIELDS = [".input", ".select", ".textarea", ".file-input", ".search", ".stepper", ".list"];
   const haloEnds = [...new Set([...opaqueBoundaries.split(", "), ...surfaceBoundaries.split(", ")])].filter(
     (selector) => !FIELDS.includes(selector),
   );
@@ -599,6 +602,43 @@ ${presets
       `  ${name === "regular" ? ':root, [data-material="regular"]' : `[data-material="${name}"]`} {\n${presetBlock(model, name)}\n  }`,
   )
   .join("\n")}
+  /* Pure glass (data-material="clear", D-132): the backdrop shows nearly as it is and bends at the rim. Legibility moves
+     from the tint to the words: the floors drop, words on surfaces glow in the page color, and words on colored
+     controls get a shade. The rim gets its sheen. A space toggle tells the patches (lens at rest, pills). */
+  :root, [data-material]:not([data-material="clear"]), [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; }
+  [data-material="clear"] {
+    --ab-private-if-clear: ;
+    /* The sheen: light on the edge facing the light, a fainter one opposite, a glow in the lower rim, a thick slab's lift. */
+    --ab-private-sheen: inset 1.5px 2px 1px -1px oklch(100% 0 0 / 0.95), inset -1.5px -2px 1.5px -1px oklch(100% 0 0 / 0.45), inset 0 -8px 16px -12px oklch(100% 0 0 / 0.5), 0 12px 32px -10px oklch(15% 0.02 255 / 0.45);
+    /* A thicker slab: a wider rim that bends further, a stronger lens, a color fringe. */
+    --ab-optics-bevel: 20px;
+    --ab-optics-thickness: 20;
+    --ab-optics-lens: 0.14;
+    --ab-optics-max-shift: 30px;
+    --ab-optics-dispersion: 0.3;
+${[
+  "",
+  "-text",
+  ...["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error", "color", "soft"].map(
+    (r) => `-${r}`,
+  ),
+]
+  .map((suffix) => {
+    const floor = suffix === "" ? 0.06 : suffix === "-text" ? 0.24 : suffix === "-soft" ? 0.2 : 0.62;
+    return `    --ab-material-legibility-floor${suffix}: ${String(floor)};\n    --ab-private-floor${suffix}: 0;`;
+  })
+  .join("\n")}
+    --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo};
+    --ab-private-clear-pill: var(--ab-private-if-glass) var(--ab-private-if-transparent) light-dark(oklch(100% 0 0 / 0.42), oklch(100% 0 0 / 0.15));
+    /* A pane of it, for a component that is solid in the other materials: a list, an accordion, a field, an off chip. */
+    --ab-private-clear-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
+    --ab-private-clear-rim: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.4), oklch(100% 0 0 / 0.16)), var(--ab-private-sheen);
+    --ab-private-clear-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-filter);
+    /* How much of its color a small colored part keeps (a badge, an on chip): the rest is the glass. */
+    --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) 64%;
+    --ab-control-ink-shadow: var(--ab-private-clear-halo);
+    --ab-control-ink-shadow-color: var(--ab-private-if-glass) var(--ab-private-if-transparent) 0 1px 2px oklch(0% 0 0 / 0.35);
+  }
   /* Transparency can only be reduced (D-27); reduced transparency and increased contrast use the opaque fill. */
   :root { --ab-private-transparent: 1; --ab-private-if-transparent: ; }
   [data-transparency="reduced"] { --ab-private-transparent: 0; --ab-private-if-transparent: initial; }
@@ -624,6 +664,8 @@ ${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-t
     --ab-text-bare-muted: var(--ab-private-bare-muted);
   }
   :where(${haloEnds.join(", ")}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
+  /* Pure glass (D-132): words on a surface glow too; a control carries its own (--ab-control-ink-shadow). */
+  :where(${largeBoundaries}):where([data-material="clear"], [data-material="clear"] *) { text-shadow: var(--ab-private-clear-halo, revert-layer); }
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -666,6 +708,17 @@ ${glassSlotRules(manifest(components).surfaces)}`;
 
 /** The halo of text over a picture: tight layers that fill the space around the letters, and a wide one that fades out. */
 const textHalo = [1, 1, 2, 2, 3, 6].map((blur) => `0 0 ${blur}px var(--ab-color-base-100)`).join(", ");
+// Pure glass (D-132): a softer glow behind the words on a surface, which lets the backdrop show around them.
+const clearHalo = [
+  [2, 90],
+  [6, 75],
+  [14, 50],
+]
+  .map(
+    ([blur, share]) =>
+      `0 0 ${String(blur)}px color-mix(in oklab, var(--ab-color-base-100) ${String(share)}%, transparent)`,
+  )
+  .join(", ");
 const fill = (thickness: string, standard: string): string =>
   `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
 // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.
@@ -673,8 +726,9 @@ const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint
 // The dimming layer of a preset (DESIGN_TOKENS.md) darkens the backdrop below the tint: a black layer at alpha
 // `dim` composited over the backdrop equals brightness(1 - dim). It narrows the backdrop's range toward black,
 // which the legibility floors already cover (they are derived over black and white).
+// The engine bends what the filter leaves (D-131): `--ab-private-refraction` is the filter it made for the surface.
 const filter = (thickness: string): string =>
-  `var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(calc(var(--ab-material-blur) * var(${thickness}))) saturate(var(--ab-material-saturation)) brightness(calc(var(--ab-material-brightness) * (1 - var(--ab-material-dim)))) contrast(var(--ab-material-contrast))`;
+  `var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(calc(var(--ab-material-blur) * var(${thickness}))) saturate(var(--ab-material-saturation)) brightness(calc(var(--ab-material-brightness) * (1 - var(--ab-material-dim)))) contrast(var(--ab-material-contrast)) var(--ab-private-refraction,)`;
 
 /** The derived material tokens, redeclared on the configuration roots and on surfaces (\`roots\` ends with ", " or is empty). */
 function surfaceTokenRules(roots: string, surfaces: string, large: string): string {
@@ -684,7 +738,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
     --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), 0 0 0 1px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.08);
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.08);
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
   ${roots}${large} {

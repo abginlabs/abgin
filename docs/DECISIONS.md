@@ -2082,6 +2082,35 @@ Deviations from D-33 and their reasons:
   list is open.
 - **`select-list` gives the list to a select that keeps a look of its own,** in a sentence or an input group.
 
+### D-131 Glass bends any backdrop with a filter, where the browser can (Accepted, 2026-12-29)
+
+- **The engine has a third way to draw.** WebGL draws real optics, but only over a picture the page declares (D-54). Blink
+  also takes an SVG filter in `backdrop-filter`, and `feDisplacementMap` there bends whatever lies behind: text, video, other
+  glass. The engine draws a displacement map for each surface on the CSS path (its size, corners and optics tokens) and
+  sets it as `--ab-private-refraction`, which the material's filter ends with. Surfaces of one size share one filter.
+- **Only Blink gets it.** WebKit and Gecko accept the value and draw nothing, and nothing reports what is drawn, so the
+  engine asks for `userAgentData`, which only Blink has. The others keep the blur and the rim light.
+- **Blink scales the shift by the box's width on both axes** when the filter counts in the box's own units: the map is
+  written that way. The rim is at most a quarter of the short side and the shift a fifth, or a thin bar smears.
+- **Containers are watched for their rim only.** A list, an accordion or a field never gets a layer, a group or motion;
+  it is observed so its edge can bend when its material has a filter (D-132), an `<input>` too.
+- **A glass group melts on this path too.** Members that would each bend alone share one canvas behind them: the union of
+  their shapes as a mask, their tint and rim light drawn into it, and one map that bends the joined edge. They join where
+  the gap between them is smaller than `--ab-glass-merge-distance`.
+- `refraction: false` in the engine's options turns it off.
+
+### D-132 Pure glass: every component can be glass (Accepted, 2026-12-29)
+
+- **`data-material="clear"` is pure glass.** The maintainer found that most components in Glass looked like plain ones on a
+  photo, with glass only on cards and bars. In pure glass the backdrop shows nearly as it is and bends at the rim (D-131).
+- **Legibility moves from the tint to the words.** The floors drop; words on glass glow in the page color, and words on a
+  colored control get a soft shade. A sheet keeps more frost under its words, because it holds running text and buttons.
+- **What is solid in the other materials turns into glass:** a field with no look of its own, a list, an accordion, an off
+  chip (a capsule of glass) and the track of a progress bar. An on chip and a badge are glass tinted with their color, a
+  knob and a slider's thumb are lenses at rest, and the pill of the tab bar and the segmented control is clear.
+- **No glass on glass, as everywhere.** Inside another glass surface these have no glass of their own.
+- **Another style, or another material, keeps every value of its own.**
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

@@ -1,0 +1,19 @@
+/* Pure glass (D-132): a text field with no look of its own (NAME: input, select, textarea) is a pane of clear glass,
+   like the search field, and its words glow in the page color. A look (field-*) keeps its own. Inside another glass
+   surface it has no glass of its own. In any other material every value is the component's own. */
+.NAME {
+  --ab-private-NAME-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+  --ab-NAME-bg: var(
+    --ab-field-fill,
+    var(
+      --ab-private-NAME-pane,
+      var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100)))
+    )
+  );
+  --ab-NAME-shadow: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+  --ab-private-NAME-filter: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+  backdrop-filter: var(--ab-surface-field-backdrop, var(--ab-private-NAME-filter,));
+  text-shadow: var(--ab-private-clear-halo, var(--ab-field-text-halo, none));
+}

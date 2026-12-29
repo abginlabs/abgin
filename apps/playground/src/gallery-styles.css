@@ -85,6 +85,8 @@
 @import "@abgin/styles/glass/stepper.css";
 @import "@abgin/styles/glass/tabbar.css";
 @import "@abgin/styles/glass/tour.css";
+@import "@abgin/styles/glass/chip.css";
+@import "@abgin/styles/glass/list.css";
 @import "@abgin/styles/glass/tree.css";
 @import "@abgin/styles/glass/input-group.css";
 @import "@abgin/styles/glass/knob.css";

@@ -8,12 +8,16 @@
   .segmented {
     --ab-private-segmented-wash: var(--ab-private-in-glass)
       color-mix(in oklab, var(--ab-color-base-100) calc((1 - var(--ab-private-gw) * 0.35) * 100%), transparent);
+    /* In pure glass (D-132) the choice is a bright pill. */
     --ab-private-segmented-thumb: var(
-      --ab-private-segmented-wash,
-      color-mix(
-        in oklab,
-        var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%),
-        var(--ab-private-segmented-solid)
+      --ab-private-clear-pill,
+      var(
+        --ab-private-segmented-wash,
+        color-mix(
+          in oklab,
+          var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%),
+          var(--ab-private-segmented-solid)
+        )
       )
     );
     --ab-private-segmented-thumb-edge: var(

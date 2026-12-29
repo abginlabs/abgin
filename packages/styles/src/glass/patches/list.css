@@ -1,0 +1,5 @@
+/* List, glass: in pure glass the inset list is a pane of clear glass. */
+
+@layer abgin.design {
+  /* @include clear-pane */
+}

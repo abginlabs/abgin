@@ -81,10 +81,14 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
   let queued = false;
 
   const backend = (): BackendDescriptor | undefined => options.backends?.find((b) => b.supported());
+  // The filter path (D-131) needs no backend, only a browser that draws an SVG filter in backdrop-filter (Blink; the
+  // controller explains the check).
+  const refracts = (v: Window & typeof globalThis): boolean =>
+    options.refraction !== false && v.CSS.supports("backdrop-filter", "url(#a)") && "userAgentData" in v.navigator;
 
   function conditions(): boolean {
     if (options.demand) return options.demand();
-    if (!doc || !view || !backend()) return false;
+    if (!doc || !view || !(backend() || refracts(view))) return false;
     if (view.matchMedia(MEDIA.forcedColors).matches) return false;
     for (const el of regions) {
       if (!el.isConnected || !visible.has(el)) continue;
@@ -227,6 +231,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
         ...(options.maxQuality ? { maxQuality: options.maxQuality } : {}),
         ...(options.prefix !== undefined ? { prefix: options.prefix } : {}),
         ...(options.gracePeriod !== undefined ? { gracePeriod: options.gracePeriod } : {}),
+        ...(options.refraction !== undefined ? { refraction: options.refraction } : {}),
         ...(backend() ? { backend: backend() } : {}),
         onDemand,
       } as GlassOptions & { onDemand: (demand: boolean) => void });

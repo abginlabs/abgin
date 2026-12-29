@@ -32,6 +32,7 @@ import { MEDIA, readPrefix, resolve, type Quality } from "@abgin/core/config";
 import { createScope, isDisposedError, LifecycleDisposedError, type Scope } from "@abgin/core/lifecycle";
 import { createFrameScheduler } from "@abgin/core/scheduler";
 import { backgroundSceneOf } from "./background.ts";
+import type { Refraction, RefractionInput } from "./refraction.ts";
 import { createGovernor } from "./governor.ts";
 import {
   classify,
@@ -92,6 +93,7 @@ import {
   DEFAULT_OPTICS,
   readCorners,
   readOpticsTokens,
+  readRadii,
   resolveQuality,
   type OpticalParameters,
   type OpticalQuality,
@@ -153,6 +155,8 @@ interface SurfaceRecord extends MotionSurface {
   readonly id: number;
   readonly element: HTMLElement;
   role: SurfaceRole;
+  /** A container of the manifest, observed for the filter path only: never a layer, a group member or a demand. */
+  rimOnly: boolean;
   materialActive: boolean;
   quality: Quality;
   reducedTransparency: boolean;
@@ -255,6 +259,13 @@ interface SurfaceRecord extends MotionSurface {
   glyphs: Glyphs | null;
   /** The distance field last made from them, for the layer's size. */
   field: TextField | null;
+  // Filter path (D-131).
+  /** The box, corners and optics of the last measurement, when the surface can be refracted by a filter. */
+  refraction: RefractionInput | null;
+  /** The filter the surface has now (`url(#…)`), or `null`. */
+  refracted: string | null;
+  /** Its CSS backdrop filter without the engine's, for a melted group's plate. */
+  cssFilter: string;
 }
 
 /** Boxes of a surface and of its source's media at the last measurement, in viewport CSS px, and the page's scroll. */
@@ -348,11 +359,22 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   const prefix = options.prefix ?? readPrefix(doc.documentElement);
   const N = names(prefix);
   // Containers are opaque content, and native controls have a CSS material only: nothing to observe. An explicit role still
-  // makes a container a surface.
+  // makes a container a surface. Where the browser can bend a backdrop with a filter (D-131), a container is observed
+  // too, for its rim only: in pure glass (D-132) a list, an accordion or a field is a pane of glass.
+  const bends =
+    options.refraction !== false &&
+    view.CSS.supports("backdrop-filter", "url(#a)") &&
+    "userAgentData" in view.navigator;
   const manifest = options.surfaces
-    .filter((entry) => entry.role !== "container" && entry.layer !== false)
+    .filter((entry) => (entry.role !== "container" || bends) && entry.layer !== false)
     .map((entry) => ({ selector: prefixSelector(entry.selector, prefix), role: entry.role }));
-  const surfaceSelector = `:is(${[...manifest.map((m) => m.selector), `[${N.surface}]`].join(", ")}):not(${HOSTLESS})`;
+  // A container observed for its rim needs no layer inside it, so a field (an <input>, a <select>) can be one.
+  const containers = manifest.filter((m) => m.role === "container");
+  const hosts = manifest.filter((m) => m.role !== "container");
+  const surfaceSelector = [
+    `:is(${[...hosts.map((m) => m.selector), `[${N.surface}]`].join(", ")}):not(${HOSTLESS})`,
+    ...containers.map((m) => m.selector),
+  ].join(", ");
   const sourceSelector = `[${N.source}]`;
   const glassSelector = `[${N.style}="glass"]`;
   const grace = options.gracePeriod ?? 2000;
@@ -415,6 +437,171 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   // Adaptive quality of `auto` surfaces (D-84).
   const governor = createGovernor((level) => level !== "economy" || (view.devicePixelRatio || 1) > 1);
+
+  // The filter path (D-131): its module loads only where the browser draws an SVG filter in backdrop-filter. Parsing
+  // is not enough (WebKit and Gecko accept the value and draw nothing), and nothing reports what is drawn, so the
+  // engine is named: `userAgentData` exists only in Blink.
+  let refraction: Refraction | null = null;
+  if (bends)
+    void import("./refraction.ts").then(
+      (module) => {
+        if (stopped) return;
+        melting = module;
+        refraction = module.createRefraction(doc);
+        // Knobs and thumbs that turn into a lens read it from the root (lens.css).
+        doc.documentElement.style.setProperty("--ab-refraction-lens", refraction.lens);
+        noteEngineStyle(doc.documentElement);
+        for (const s of surfaces.values()) s.needsMeasure = true;
+        schedule();
+      },
+      (error: unknown) => {
+        counters.error = error instanceof Error ? error.message : String(error);
+      },
+    );
+
+  // Melted groups on the filter path (D-132): one plate behind the members of a glass group.
+  interface Plate {
+    readonly layer: Layer;
+    key: string;
+    url: string | null;
+    members: SurfaceRecord[];
+  }
+  const plates = new Map<GroupRecord, Plate>();
+  const melted = new Set<SurfaceRecord>();
+  let melting: typeof import("./refraction.ts") | null = null;
+
+  function dropPlate(g: GroupRecord, plate: Plate, keep: ReadonlySet<SurfaceRecord>): void {
+    plates.delete(g);
+    if (plate.url) refraction?.release(plate.url);
+    removeLayer(plate.layer);
+    counters.layers--;
+    noteEngineStyle(g.element);
+    for (const m of plate.members)
+      if (!keep.has(m)) {
+        melted.delete(m);
+        share(m, false);
+        m.needsMeasure = true;
+      }
+  }
+
+  /** Plans the melted groups of this pass and draws their plates. */
+  function melt(dpr: number): void {
+    const plans = new Map<GroupRecord, SurfaceRecord[]>();
+    if (refraction && melting)
+      for (const s of surfaces.values()) {
+        if (!s.group || s.mergeOff || s.path !== "css" || !s.refraction || !s.group.element.isConnected) continue;
+        const list = plans.get(s.group) ?? [];
+        list.push(s);
+        plans.set(s.group, list);
+      }
+    for (const [g, list] of plans) if (list.length < 2 || list.length > MAX_SHAPES) plans.delete(g);
+    const keep = new Set([...plans.values()].flat());
+    for (const [g, plate] of plates) if (!plans.has(g)) dropPlate(g, plate, keep);
+    if (!refraction || !melting) return;
+    for (const [g, members] of plans) {
+      const style = getComputedStyle(g.element);
+      const distance = Number.parseFloat(style.getPropertyValue("--ab-glass-merge-distance"));
+      const smoothness = Number.parseFloat(style.getPropertyValue("--ab-glass-merge-smoothness"));
+      const merge = {
+        distance: Number.isFinite(distance) ? Math.min(128, Math.max(0, distance)) : 16,
+        smoothness: Number.isFinite(smoothness) ? Math.min(1, Math.max(0, smoothness)) : 1,
+      };
+      // The plate covers the members and the furthest a junction can reach.
+      const pad = merge.distance + 2;
+      const left = Math.min(...members.map((m) => m.rect.x)) - pad;
+      const top = Math.min(...members.map((m) => m.rect.y)) - pad;
+      const right = Math.max(...members.map((m) => m.rect.x + m.rect.width)) + pad;
+      const bottom = Math.max(...members.map((m) => m.rect.y + m.rect.height)) + pad;
+      const rect = { x: left, y: top, width: right - left, height: bottom - top };
+      const shapes = members.map((m) => {
+        const box = m.refraction as RefractionInput;
+        return {
+          cx: m.rect.x + m.rect.width / 2 - left,
+          cy: m.rect.y + m.rect.height / 2 - top,
+          hw: box.width / 2,
+          hh: box.height / 2,
+          radii: box.radii,
+          exponent: CIRCULAR,
+        };
+      });
+      const first = members[0] as SurfaceRecord;
+      const light = first.opticsReading?.optics ?? DEFAULT_OPTICS;
+      const optics = (first.refraction as RefractionInput).optics;
+      const module = melting;
+      const fills = members.map((m) => module.rgbaOf(doc, m.fill));
+      const key = JSON.stringify([
+        shapes.map((sh) => [sh.cx, sh.cy, sh.hw, sh.hh, sh.radii].flat().map((n) => Math.round(n))),
+        merge,
+        optics,
+        fills,
+        light.rimLight,
+        light.lightAngle,
+        first.cssFilter,
+        Math.round(rect.width),
+        Math.round(rect.height),
+      ]);
+      let plate = plates.get(g);
+      if (!plate) {
+        plate = { layer: createLayer(g.element, "", true), key: "", url: null, members };
+        counters.layers++;
+        plates.set(g, plate);
+      } else if (ensureAttached(plate.layer, "")) plate.key = "";
+      for (const m of plate.members)
+        if (!members.includes(m) && !keep.has(m)) {
+          melted.delete(m);
+          share(m, false);
+        }
+      plate.members = members;
+      if (placeLayerAt(plate.layer, rect, g.scale, dpr)) plate.key = "";
+      if (plate.key !== key) {
+        plate.key = key;
+        const images = module.plateImages(
+          {
+            width: rect.width,
+            height: rect.height,
+            shapes,
+            merge,
+            optics,
+            fills,
+            rimLight: light.rimLight,
+            lightAngle: light.lightAngle,
+          },
+          plate.layer.pixelWidth / rect.width,
+        );
+        const context = plate.layer.canvas.getContext("2d");
+        if (context) {
+          const picture = context.createImageData(images.face.width, images.face.height);
+          picture.data.set(images.face.data);
+          context.putImageData(picture, 0, 0);
+        }
+        const before = plate.url;
+        plate.url = refraction.acquireMap(key, () => images.map, 0);
+        if (before) refraction.release(before);
+        const { style } = plate.layer.canvas;
+        style.backdropFilter = `${first.cssFilter} ${plate.url}`;
+        style.setProperty("mask-image", `url(${module.mapUrl(doc, images.mask)})`);
+        style.setProperty("mask-size", "100% 100%");
+      }
+      noteLayerStyle(plate.layer);
+      for (const m of members) {
+        melted.add(m);
+        refract(m, null);
+        share(m, true);
+      }
+    }
+  }
+
+  /** Gives a surface the filter of its last measurement, or takes it away (`null`). */
+  function refract(s: SurfaceRecord, input: RefractionInput | null): void {
+    const url = input && refraction ? refraction.acquire(input) : null;
+    const before = s.refracted;
+    if (before) refraction?.release(before);
+    s.refracted = url;
+    if (url === before) return;
+    if (url) s.element.style.setProperty("--ab-private-refraction", url);
+    else s.element.style.removeProperty("--ab-private-refraction");
+    noteEngineStyle(s.element);
+  }
   let raiseTimer: number | null = null;
   /** The last pass asked for the next one: it is drawn one display interval later. */
   let consecutive = false;
@@ -1029,7 +1216,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   // Discovery and registration.
 
   function roleOf(element: Element): SurfaceRole | null {
-    if (element.matches(HOSTLESS)) return null;
+    if (element.matches(HOSTLESS)) return containers.some((m) => element.matches(m.selector)) ? "container" : null;
     const explicit = element.getAttribute(N.surface);
     if (explicit !== null) return ROLES.has(explicit) ? (explicit as SurfaceRole) : null;
     for (const entry of manifest) if (element.matches(entry.selector)) return entry.role;
@@ -1051,8 +1238,11 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       if (existing) unregisterSurface(existing);
       return;
     }
+    const rimOnly =
+      el.matches(HOSTLESS) || (role === "container" && explicit === undefined && !el.hasAttribute(N.surface));
     if (existing) {
       existing.role = role;
+      existing.rimOnly = rimOnly;
       existing.needsMeasure = true;
       return;
     }
@@ -1060,6 +1250,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       id: nextSurfaceId++,
       element: el,
       role,
+      rimOnly,
       materialActive: false,
       quality: "auto",
       reducedTransparency: false,
@@ -1124,6 +1315,9 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       shared: false,
       glyphs: null,
       field: null,
+      refraction: null,
+      refracted: null,
+      cssFilter: "",
     };
     surfaces.set(el, s);
     intersection.observe(el);
@@ -1137,6 +1331,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     if (s.group?.layer && s.group.members.includes(s)) suspendGroup(s.group);
     share(s, false);
     releaseLayer(s);
+    refract(s, null);
     intersection.unobserve(s.element);
     screen.unobserve(s.element);
     sizeObserver.unobserve(s.element);
@@ -1178,7 +1373,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   }
 
   function releaseLayer(s: SurfaceRecord): void {
-    if (!s.group?.members.includes(s)) share(s, false);
+    if (!s.group?.members.includes(s) && !melted.has(s)) share(s, false);
     if (!s.layer) return;
     const layer = s.layer;
     s.layer = null;
@@ -1352,8 +1547,9 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     group: (element) => groups.get(element as HTMLElement) ?? null,
     eligible: (s) =>
       !stopped &&
-      // Letters do not move or stretch like a control (D-112).
+      // Letters do not move or stretch like a control (D-112); a container observed for its rim stays still.
       s.role !== "text" &&
+      !s.rimOnly &&
       s.motion.enabled &&
       s.materialActive &&
       aboveLite(s.quality) &&
@@ -1446,7 +1642,24 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   // Measurement and decisions.
 
+  /** A melted member is measured with its own material showing, in the same task, so nothing is painted meanwhile. */
   function measure(
+    s: SurfaceRecord,
+    viewport: Rect,
+    cache: ReturnType<typeof createSampleCache>,
+    dpr: number,
+    animations: Map<Element, boolean>,
+  ): void {
+    const lifted = melted.has(s) && s.shared;
+    if (lifted) s.element.removeAttribute(SHARED_ATTRIBUTE);
+    try {
+      measureOwn(s, viewport, cache, dpr, animations);
+    } finally {
+      if (lifted) s.element.setAttribute(SHARED_ATTRIBUTE, "");
+    }
+  }
+
+  function measureOwn(
     s: SurfaceRecord,
     viewport: Rect,
     cache: ReturnType<typeof createSampleCache>,
@@ -1471,7 +1684,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     // A surface with a material has its own layer; one that is declared a container has none.
     const host = groupElement ? surfaces.get(groupElement) : undefined;
     // Letters are never merged with boxes (D-112).
-    s.group = s.role !== "text" && groupElement && (!host || host.role === "container") ? groupFor(groupElement) : null;
+    s.group =
+      s.role !== "text" && !s.rimOnly && groupElement && (!host || host.role === "container")
+        ? groupFor(groupElement)
+        : null;
     if (s.group) s.group.name = groupElement?.getAttribute(N.group) ?? "";
     s.mergeOff = el.closest(`[${N.merge}]`)?.getAttribute(N.merge) === "off";
     const morphKind = el.getAttribute(N.morph);
@@ -1495,6 +1711,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     s.reducedTransparency = config.reducedTransparency;
     const filter = style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
     s.materialActive = Boolean(filter) && filter !== "none";
+    s.cssFilter = filter.replace(/url\([^)]*\)/g, "").trim();
     s.rect = toRect(el.getBoundingClientRect());
     s.borderLeft = Number.parseFloat(style.borderLeftWidth) || 0;
     s.borderTop = Number.parseFloat(style.borderTopWidth) || 0;
@@ -1512,6 +1729,20 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const seen = intersect(s.rect, viewport);
     s.onScreen = seen.width > 0 && seen.height > 0;
     s.partial = seen.width < s.rect.width || seen.height < s.rect.height;
+    // The filter path draws in the element's own coordinates: its layout box, untransformed, and its own corners. A
+    // size change during a transition or an animation stretches the filter it has until it settles.
+    const refractable =
+      refraction !== null && s.materialActive && aboveLite(s.quality) && !s.reducedTransparency && s.role !== "text";
+    if (!refractable) s.refraction = null;
+    else if (!s.transitioning || !s.refraction) {
+      const width = el.offsetWidth;
+      const height = el.offsetHeight;
+      s.opticsReading = readOpticsTokens(style, s.opticsReading);
+      s.refraction =
+        width > 0 && height > 0
+          ? { width, height, radii: readRadii(style, width, height), optics: s.opticsReading.optics }
+          : null;
+    }
     if (!s.materialActive || !aboveLite(s.quality) || s.reducedTransparency || !s.visible) {
       s.classification = null;
       s.evidence = null;
@@ -1784,6 +2015,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   function decide(s: SurfaceRecord): { path: RenderPath; reason: string } {
     const css = (reason: string): { path: RenderPath; reason: string } => ({ path: "css", reason });
     if (!s.materialActive) return css("css-material-inactive");
+    if (s.rimOnly) return css("container");
     if (!aboveLite(s.quality)) return css("quality-lite");
     if (s.reducedTransparency) return css("reduced-transparency");
     if (s.quality === "auto" && governor.level === "lite") return css("adaptive-lite");
@@ -2249,6 +2481,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       if (decision.path === "group") {
         // Drawn on the group's shared layer; its own layer (if any) goes.
         demandLayers = true;
+        if (s.refracted) refract(s, null);
         if (s.layer) {
           releaseLayer(s);
           s.needsRender = true;
@@ -2258,8 +2491,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       if (decision.path !== "layer") {
         releaseLayer(s);
         s.needsRender = false; // the CSS material needs no rendering
+        if (s.refraction !== null || s.refracted !== null) refract(s, melted.has(s) ? null : s.refraction);
         continue;
       }
+      if (s.refracted) refract(s, null);
       demandLayers = true;
       if (!s.layer) {
         s.layer = createLayer(s.element, s.position);
@@ -2288,6 +2523,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
         resumed = true;
       }
     }
+    melt(dpr);
     // Groups: the shared layer covers the members plus the furthest a junction can bulge (half the merge distance).
     const renderGroups: GroupRecord[] = [];
     for (const g of [...groups.values()]) {
@@ -2399,7 +2635,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     }
 
     const demand = [...surfaces.values()].some(
-      (s) => s.materialActive && aboveLite(s.quality) && !s.reducedTransparency,
+      (s) => !s.rimOnly && s.materialActive && aboveLite(s.quality) && !s.reducedTransparency,
     );
     if (demand !== lastDemand) {
       lastDemand = demand;
@@ -2652,6 +2888,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     scroll: s.scroll,
     path: s.path,
     pathReason: s.pathReason,
+    refracted: s.refracted !== null,
     rect: s.rect,
     shape: { kind: kindOf(s), exponent: s.shape.exponent, morph: progressOf(s) },
     group: s.group ? s.group.name : null,
@@ -2776,6 +3013,16 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       groups.clear();
       attempt(() => {
         disposeBackend("stopped");
+      });
+      for (const [g, plate] of [...plates])
+        attempt(() => {
+          dropPlate(g, plate, new Set());
+        });
+      attempt(() => {
+        if (!refraction) return;
+        refraction.dispose();
+        refraction = null;
+        doc.documentElement.style.removeProperty("--ab-refraction-lens");
       });
       backendState = "none";
       attempt(() => {

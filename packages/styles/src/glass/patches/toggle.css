@@ -9,6 +9,14 @@
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
   }
 
+  /* Pure glass (data-material="clear", D-132): the knob is a lens at rest too. Before the press, which it would undo
+     outside pure glass. */
+  .toggle::before {
+    --ab-toggle-before-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
+    --ab-toggle-before-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
+  }
+
   .toggle:where(:active:not(:disabled, [aria-disabled="true"]), [data-abgin-toggle~="pressed"])::before {
     --ab-toggle-before-fill: color-mix(
       in oklab,

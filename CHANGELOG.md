@@ -52,6 +52,13 @@
   gives the attributes and the markup to any other framework.
 - `@abgin/tailwind` names the five gaps (`gap-related`, `p-group`) and the corners (`rounded-box`, `rounded-control`).
 
+- Pure glass: `data-material="clear"` turns components into real glass on a photo. Fields, lists, accordions, chips,
+  badges and progress bars become panes of glass, a switch's knob and a slider's thumb are lenses, and the words glow in
+  the page color so they stay readable.
+- In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the
+  engine. A glass group (`data-glass-group`) melts there too: a menu grows out of its button, a search button out of the
+  tab bar. Other browsers keep the blur.
+
 ### Changed
 
 - Glass on a plain white page can be seen: buttons, the segmented control, the stepper, soft tabs and the search field

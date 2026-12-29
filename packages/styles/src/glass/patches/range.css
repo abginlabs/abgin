@@ -8,6 +8,19 @@
     --ab-range-thumb: var(--ab-material-text-fill);
   }
 
+  /* Pure glass (data-material="clear", D-132): the thumb is a lens at rest too. Before the drag, which it would undo
+     outside pure glass. */
+  .range::-webkit-slider-thumb {
+    --ab-range-thumb-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
+    --ab-range-thumb-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
+  }
+  .range::-moz-range-thumb {
+    --ab-range-thumb-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
+    --ab-range-thumb-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
+  }
+
   /* The thumb grows as far as the input's height allows: the input clips what is outside it. */
   .range:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-range-thumb: min(

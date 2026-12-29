@@ -1,0 +1,14 @@
+/* Pure glass (D-132): NAME, solid in the other materials, is a pane of clear glass, with the sheen at its rim and words
+   that glow in the page color. Inside another glass surface it has no glass of its own (no glass on glass). In any
+   other material every value falls back to the component's own. */
+.NAME {
+  --ab-private-NAME-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+  --ab-private-NAME-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+  --ab-private-NAME-filter: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+  background-color: var(--ab-private-NAME-pane, revert-layer);
+  box-shadow: var(--ab-private-NAME-rim, revert-layer);
+  backdrop-filter: var(--ab-private-NAME-filter, revert-layer);
+  text-shadow: var(--ab-private-clear-halo, revert-layer);
+}

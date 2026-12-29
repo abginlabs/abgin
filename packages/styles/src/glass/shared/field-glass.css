@@ -22,4 +22,6 @@
   );
 
   backdrop-filter: var(--ab-surface-field-backdrop, var(--ab-private-in-glass, var(--ab-private-bar-filter)));
+  /* In pure glass (D-132) the words glow in the page color, as on every glass surface. */
+  text-shadow: var(--ab-private-clear-halo, var(--ab-field-text-halo, none));
 }

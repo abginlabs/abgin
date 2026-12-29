@@ -3,9 +3,15 @@
 // on the photo. It is the starting point for giving every component a pure glass look. Development only.
 //
 // The address holds the choices: ?photo=flowers|lake|city|night|white&theme=light|dark&mark=on. Bars, shells and phone
-// screens lay out a whole page, so each is shown in a frame: this same page with ?frame=<component>.
+// screens lay out a whole page, so each is shown in a frame: this same page with ?frame=<component>. ?set=eight shows
+// the eight components that got pure glass first, ?set=next the eight after them. The glass engine runs, so where the browser can, glass bends
+// what is behind it; ?engine=off shows the CSS material alone, to compare.
 
+import surfaces from "@abgin/css/surfaces.json" with { type: "json" };
 import { createScope } from "@abgin/core/lifecycle";
+import type { SurfaceManifest } from "@abgin/glass";
+import { createGlassLoader } from "@abgin/glass/loader";
+import { createWebGLDescriptor } from "@abgin/glass/webgl";
 import { startLook } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
@@ -56,11 +62,20 @@ const state = {
   ),
   theme: pick<ThemeName>(["light", "dark"], query.get("theme"), "light"),
   mark: query.get("mark") === "on",
+  engine: query.get("engine") !== "off",
+  /** The glass material of the components (the bar keeps regular): clear is the pure glass mode. */
+  material: pick(["regular", "clear"], query.get("material"), "regular"),
+  set: pick(["all", "eight", "next"], query.get("set"), "all"),
 };
 const look = { ...lookFrom("?design=glass"), theme: state.theme, picture: false };
 
+/** The boards: the eight that got pure glass first, and the eight after them. */
+const SETS = {
+  eight: new Set(["toggle", "range", "button", "search", "segmented", "dropdown", "tabbar", "card"]),
+  next: new Set(["input", "select", "chip", "badge", "progress", "list", "accordion", "sheet"]),
+};
 /** The components, once each: a kind of a component (such as combobox-tags) is left out. */
-const shown = components.filter((c) => !c.of);
+const shown = components.filter((c) => !c.of && (state.set === "all" || SETS[state.set].has(c.name)));
 
 function setPhoto(photo: Photo): void {
   state.photo = photo;
@@ -71,7 +86,13 @@ function setPhoto(photo: Photo): void {
 
 function dress(doc: Document): void {
   applyLook(doc.documentElement, look, state.theme);
+  // The gallery keeps glass to CSS; here the engine may take it further.
+  if (state.engine) doc.documentElement.removeAttribute("data-quality");
   doc.documentElement.classList.toggle("pg-mark", state.mark);
+  for (const id of ["grid", "stage"]) {
+    const box = doc.getElementById(id);
+    if (box) box.dataset["material"] = state.material;
+  }
 }
 
 /* ---- The check: is a component glass? ---- */
@@ -143,11 +164,148 @@ function frame(c: Component): void {
   stage.append(markup(c, {}));
 }
 
+/* ---- The eight: one board, laid out like the pictures of the target look ---- */
+
+const STUDIO = `<div class="pg-studio">
+  <div class="pg-cell pg-toggle">
+    <label class="field-inline"><input class="toggle toggle-lg toggle-success" type="checkbox" role="switch" switch checked /><span class="field-label">Wi-Fi</span></label>
+    <label class="field-inline"><input class="toggle toggle-lg" type="checkbox" role="switch" switch /><span class="field-label">Night mode</span></label>
+  </div>
+  <div class="pg-cell pg-range">
+    <label class="field-label" for="pg-volume">Volume</label>
+    <input class="range" type="range" id="pg-volume" min="0" max="100" value="45" />
+  </div>
+  <form class="pg-cell pg-search search search-lg" role="search">
+    <span class="search-icon" data-icon="search"></span>
+    <input class="search-input" type="search" placeholder="Search photos" aria-label="Search photos" />
+    <button class="search-clear" type="reset" aria-label="Clear search"></button>
+  </form>
+  <div class="pg-cell pg-buttons">
+    <button type="button" class="btn btn-circle btn-xl" aria-label="Add"><span data-icon="plus"></span></button>
+    <button type="button" class="btn btn-lg">Not now</button>
+    <button type="button" class="btn btn-primary btn-lg">Continue</button>
+  </div>
+  <fieldset class="pg-cell pg-segmented segmented" aria-label="Show">
+    <label class="segmented-item"><input type="radio" name="pg-span" value="day" checked />Day</label>
+    <label class="segmented-item"><input type="radio" name="pg-span" value="week" />Week</label>
+    <label class="segmented-item"><input type="radio" name="pg-span" value="month" />Month</label>
+  </fieldset>
+  <div class="pg-cell pg-menu dropdown" data-glass-group>
+    <button type="button" class="btn btn-circle btn-lg" popovertarget="pg-more" aria-haspopup="menu" aria-label="More"><span data-icon="more"></span></button>
+    <div class="dropdown-menu" popover id="pg-more" role="menu" aria-label="More" data-placement="inline-end start">
+      <ul class="menu" role="none">
+        <li role="none"><button type="button" class="menu-item" role="menuitem"><span class="icon" data-icon="share"></span>Share</button></li>
+        <li role="none"><button type="button" class="menu-item" role="menuitem"><span class="icon" data-icon="copy"></span>Duplicate</button></li>
+        <li role="none"><button type="button" class="menu-item" role="menuitem"><span class="icon" data-icon="folder"></span>Move</button></li>
+        <li role="separator"></li>
+        <li role="none"><button type="button" class="menu-item text-error" role="menuitem"><span class="icon" data-icon="trash"></span>Delete</button></li>
+      </ul>
+    </div>
+  </div>
+  <article class="pg-cell pg-card card" data-surface="overlay">
+    <div class="card-body">
+      <h2 class="card-title">Morning walk</h2>
+      <p>24 songs, 1 hour 12 minutes</p>
+      <div class="card-actions">
+        <button type="button" class="btn btn-primary">Play</button>
+        <button type="button" class="btn">Shuffle</button>
+      </div>
+    </div>
+  </article>
+  <div class="pg-cell pg-tabbar tabbar-dock" data-glass-group>
+    <nav class="tabbar" aria-label="Main">
+      <a class="tabbar-item" href="#" aria-current="page"><span class="icon" data-icon="home"></span><span class="tabbar-label">Home</span></a>
+      <a class="tabbar-item" href="#"><span class="icon" data-icon="library"></span><span class="tabbar-label">Library</span></a>
+      <a class="tabbar-item" href="#"><span class="icon" data-icon="radio"></span><span class="tabbar-label">Radio</span></a>
+    </nav>
+    <a class="tabbar-search" href="#" aria-label="Search"><span data-icon="search"></span></a>
+  </div>
+</div>`;
+
+/* ---- The next eight: fields, chips, badges, progress, a list, an accordion and a sheet ---- */
+
+const row = (icon: string, title: string, subtitle: string, trailing: string): string =>
+  `<li><a class="list-row" href="#"><span class="list-leading"><span class="icon" data-icon="${icon}"></span></span><span class="list-content"><span class="list-title">${title}</span><span class="list-subtitle">${subtitle}</span></span><span class="list-trailing">${trailing}</span><span class="list-chevron" aria-hidden="true"></span></a></li>`;
+
+const NEXT = `<div class="pg-studio pg-next">
+  <div class="pg-cell pg-input field">
+    <label class="field-label" for="pg-name">Album name</label>
+    <input class="input input-lg" id="pg-name" type="text" value="Summer in the hills" />
+  </div>
+  <div class="pg-cell pg-select field">
+    <label class="field-label" for="pg-sort">Sort by</label>
+    <select class="select select-lg" id="pg-sort"><option>Newest first</option><option>Oldest first</option><option>Name</option></select>
+  </div>
+  <fieldset class="pg-cell pg-chips" aria-label="Show">
+    <label class="chip"><input type="radio" name="pg-kind" value="all" checked /> All</label>
+    <label class="chip"><input type="radio" name="pg-kind" value="photos" /> Photos</label>
+    <label class="chip"><input type="radio" name="pg-kind" value="videos" /> Videos</label>
+    <label class="chip"><input type="radio" name="pg-kind" value="people" /> People</label>
+  </fieldset>
+  <div class="pg-cell pg-badges">
+    <span class="badge">New</span>
+    <span class="badge badge-primary">12</span>
+    <span class="badge badge-success">Synced</span>
+    <span class="badge badge-error">3 left</span>
+  </div>
+  <div class="pg-cell pg-progress">
+    <label class="field-label" for="pg-upload">Uploading 18 of 24</label>
+    <progress class="progress progress-lg" id="pg-upload" max="100" value="72"></progress>
+    <label class="field-label" for="pg-space">Space used</label>
+    <progress class="progress progress-lg progress-warning" id="pg-space" max="100" value="38"></progress>
+  </div>
+  <ul class="pg-cell pg-list list" aria-label="Albums">
+${row("sun", "The old bridge", "48 photos", "Today")}
+${row("leaf", "The garden", "126 photos", "Mon")}
+${row("video", "The concert", "17 videos", "Sat")}
+  </ul>
+  <div class="pg-cell pg-accordion accordion">
+    <details class="accordion-item" name="pg-faq" open>
+      <summary>Who can see this album?</summary>
+      <p>Only the people you share it with.</p>
+    </details>
+    <details class="accordion-item" name="pg-faq">
+      <summary>Can I add more photos later?</summary>
+      <p>Yes, at any time.</p>
+    </details>
+    <details class="accordion-item" name="pg-faq">
+      <summary>Where are my originals?</summary>
+      <p>On your device, as they were.</p>
+    </details>
+  </div>
+  <div class="pg-cell pg-sheet-spot">
+    <dialog class="sheet" id="pg-sheet" aria-labelledby="pg-sheet-title">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="pg-sheet-title">Share album</h2>
+      </div>
+      <div class="sheet-body">
+        <p>Anyone with the link can look at the photos.</p>
+        <button type="button" class="btn btn-primary btn-lg btn-block">Copy link</button>
+      </div>
+    </dialog>
+  </div>
+</div>`;
+
+function studio(grid: HTMLElement, board: string): void {
+  grid.classList.add("pg-board");
+  grid.innerHTML = board;
+  // The sheet stays open on the board, in its place, so its glass can be looked at.
+  const sheet = grid.querySelector<HTMLDialogElement>("#pg-sheet");
+  if (sheet) {
+    sheet.show();
+    // Opened by a script, not a key: no focus ring on its button.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }
+}
+
 /* ---- The page ---- */
 
 const frameAddress = (c: Component): string => {
   const q = new URLSearchParams({ frame: c.name, photo: state.photo, theme: state.theme });
   if (state.mark) q.set("mark", "on");
+  if (!state.engine) q.set("engine", "off");
+  if (state.material !== "regular") q.set("material", state.material);
   return `./pure-glass.html?${q.toString()}`;
 };
 
@@ -241,6 +399,9 @@ function remember(): void {
   if (state.photo !== "flowers") q.set("photo", state.photo);
   if (state.theme !== "light") q.set("theme", state.theme);
   if (state.mark) q.set("mark", "on");
+  if (state.material !== "regular") q.set("material", state.material);
+  if (state.set !== "all") q.set("set", state.set);
+  if (!state.engine) q.set("engine", "off");
   const search = q.toString();
   history.replaceState(null, "", search ? `?${search}` : location.pathname);
 }
@@ -262,6 +423,15 @@ function page(): void {
     dials.innerHTML = [
       segmented("photo", PHOTOS, state.photo, "Photo"),
       segmented(
+        "material",
+        [
+          ["regular", "Regular"],
+          ["clear", "Pure"],
+        ],
+        state.material,
+        "Glass",
+      ),
+      segmented(
         "theme",
         [
           ["light", "Light"],
@@ -276,7 +446,8 @@ function page(): void {
   own.replaceSync(specimenCss());
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
   const grid = document.getElementById("grid");
-  grid?.append(...shown.map(tile));
+  if (grid && state.set !== "all") studio(grid, state.set === "eight" ? STUDIO : NEXT);
+  else grid?.append(...shown.map(tile));
 
   dials?.addEventListener("change", (event) => {
     const input = event.target as HTMLInputElement;
@@ -286,6 +457,7 @@ function page(): void {
       look.theme = state.theme;
     }
     if (input.name === "mark") state.mark = input.checked;
+    if (input.name === "material") state.material = input.value === "clear" ? "clear" : "regular";
     dress(document);
     remember();
     refreshFrames();
@@ -298,6 +470,7 @@ setPhoto(state.photo);
 dress(document);
 if (framed) frame(framed);
 else page();
+dress(document);
 drawHugeicons(document);
 drawIcons(document);
 
@@ -319,7 +492,23 @@ for (const clock of document.querySelectorAll<HTMLElement>(
   if (clock.dataset["countdownFrom"] === "") clock.dataset["countdownFrom"] = before;
   countdown.mount(clock);
 }
+if (state.engine) {
+  const loader = createGlassLoader({
+    surfaces: (surfaces as SurfaceManifest).surfaces,
+    backends: [createWebGLDescriptor()],
+  });
+  scope.onDispose(() => {
+    loader.close();
+  });
+}
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   if (!framed) setTimeout(judgeAll, 300);
+  // The board's menu is shown open, beside its button, so its glass can be looked at.
+  if (state.set !== "eight") return;
+  document.querySelector<HTMLButtonElement>('[popovertarget="pg-more"]')?.click();
+  // Opened by a script, not a key: no focus ring on its first item.
+  requestAnimationFrame(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
 });

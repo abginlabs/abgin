@@ -1,0 +1,5 @@
+/* Textarea, glass: in pure glass a pane of clear glass, like the search field. */
+
+@layer abgin.design {
+  /* @include field-clear */
+}
