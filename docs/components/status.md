@@ -109,6 +109,9 @@ are the same both ways. The dot follows the text around it.
 
 The dot looks the same in both. On a glass bar, set `--ab-status-hole` to the color the bar shows behind the dot.
 
+In pure glass (`data-material="clear"`) the dot is a small bead of glass in its color: a little clear, with light
+caught at its top and a fine rim. The dot an indicator draws on a corner stays as it is.
+
 ## Unsupported
 
 Semantic colors and sizes. Each status has its own color and shape, and the dot takes the size of the text around it,

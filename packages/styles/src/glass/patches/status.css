@@ -1,0 +1,15 @@
+/* Status, glass: in pure glass a status dot is a bead of glass in its color, a little clear, with light caught at its
+   top and a fine rim. The dot an indicator draws stays its own. */
+
+@layer abgin.design {
+  .status:where(:not([class~="indicator-item"])) {
+    --ab-private-status-bead: var(--ab-private-if-clear) color-mix(in oklab, var(--ab-private-status) 78%, transparent);
+    --ab-private-status-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    --ab-status-face: var(--ab-private-if-clear)
+      radial-gradient(circle at 35% 30%, oklch(100% 0 0 / 0.6), transparent 55%);
+    --ab-status-depth: var(--ab-private-if-clear) inset 0 0 0 1px oklch(100% 0 0 / 0.3), 0 1px 2px oklch(0% 0 0 / 0.25);
+
+    background-color: var(--ab-private-status-bead, revert-layer);
+    backdrop-filter: var(--ab-private-status-filter, revert-layer);
+  }
+}

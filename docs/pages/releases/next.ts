@@ -69,6 +69,8 @@ export const release: Release = {
     ["screen", "In pure glass the page of a screen is a pane of clear glass."],
     ["dock", "In pure glass a button in the dock is clear glass, as an app icon is there."],
     ["badge", "In pure glass a soft badge is glass with a trace of its color."],
+    ["status", "In pure glass a status dot is a small bead of glass in its color."],
+    ["icon", "In pure glass an icon gets the soft shade of the words, so it stays clear on a photo."],
     ["styles", "`data-glass-tint` gives all the glass in a part one tint, also from its photo."],
     ["button", "A plain Glass button can be seen on a white page."],
   ],

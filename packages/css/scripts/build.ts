@@ -611,7 +611,7 @@ ${presets
     .map((name) => `[data-material="${name}"]`)
     .join(
       ", ",
-    )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
+    )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-glyph: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
   [data-material="clear"] {
     --ab-private-if-clear: ;
     /* The sheen: light on the edge facing the light, a fainter one opposite, a glow in the lower rim, a thick slab's lift. */
@@ -634,6 +634,8 @@ ${[
   })
   .join("\n")}
     --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(pageShade)};
+    /* The same shade behind an icon, which has no text to cast one. */
+    --ab-private-clear-glyph: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearGlyph(pageShade)};
     --ab-private-clear-pill: var(--ab-private-if-glass) var(--ab-private-if-transparent) light-dark(oklch(100% 0 0 / 0.42), oklch(100% 0 0 / 0.15));
     /* A pane of it, for a component that is solid in the other materials: a list, an accordion, a field, an off chip. */
     --ab-private-clear-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
@@ -645,7 +647,7 @@ ${[
     --ab-item-chosen-ink-shadow: var(--ab-private-clear-halo);
   }
   @supports (color: oklch(from red l c h)) {
-    [data-material="clear"] { --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(oppositeShade)}; }
+    [data-material="clear"] { --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(oppositeShade)}; --ab-private-clear-glyph: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearGlyph(oppositeShade)}; }
   }
   /* Transparency can only be reduced (D-27); reduced transparency and increased contrast use the opaque fill. */
   :root { --ab-private-transparent: 1; --ab-private-if-transparent: ; }
@@ -730,6 +732,12 @@ ${glassTextRules("[data-theme], [data-style], [data-transparency], [data-primary
   :root [data-abgin-motion~="dragging"] { user-select: none; -webkit-user-select: none; }
 }
 
+/* Pure glass (D-132): an icon gets the same soft shade as the words, as a drop shadow. In the base layer, so an icon's
+   own filter (--ab-icon-filter, a swap's blur) still wins. */
+@layer abgin.base {
+  :where([data-material="clear"]) :where([class~="icon"]) { filter: var(--ab-private-clear-glyph, revert-layer); }
+}
+
 ${nestedSurfaceCss(materialSurfaces(components))}
 ${glassSlotRules(manifest(components).surfaces)}`;
 }
@@ -749,6 +757,9 @@ const clearHalo = (color: (alpha: number) => string): string =>
   ]
     .map(([blur, alpha]) => `0 0 ${String(blur)}px ${color(alpha!)}`)
     .join(", ");
+// For an icon: two soft shades, as drop-shadow() draws one around the other.
+const clearGlyph = (color: (alpha: number) => string): string =>
+  `drop-shadow(0 0 1px ${color(0.9)}) drop-shadow(0 0 3px ${color(0.5)})`;
 const pageShade = (alpha: number): string =>
   `color-mix(in oklab, var(--ab-color-base-100) ${String(alpha * 100)}%, transparent)`;
 const oppositeShade = (alpha: number): string =>

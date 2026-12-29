@@ -159,3 +159,7 @@ around in right-to-left pages.
 
 Icons have no material of their own. On a glass bar or menu they take the bar's text color, which adapts to whatever
 is behind the glass, so they stay legible in both appearances and in light and dark themes.
+
+In pure glass (`data-material="clear"`) an icon gets the same soft shade as the words, a light one under a dark icon
+and a dark one under a light icon, so a thin line stays clear on any photo. The shade is a `drop-shadow`, so an icon's
+own `--ab-icon-filter` still wins.

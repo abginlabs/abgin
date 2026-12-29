@@ -813,7 +813,7 @@
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
-      "budget": 2700,
+      "budget": 2750,
       "accepted": 2655
     },
     "css-pack": {
@@ -973,7 +973,7 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 5150,
+      "budget": 5250,
       "accepted": 5076
     },
     "css-glass-menu": {
@@ -1020,6 +1020,11 @@
       "what": "Glass rules of one component: screen (increment)",
       "budget": 150,
       "accepted": 57
+    },
+    "css-glass-status": {
+      "what": "Glass rules of one component: status (increment)",
+      "budget": 150,
+      "accepted": 110
     },
     "css-glass-chip": {
       "what": "Glass rules of one component: chip (increment)",
@@ -1068,7 +1073,7 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 31800,
+      "budget": 31900,
       "accepted": 31717
     },
     "js-core": {
@@ -1228,7 +1233,7 @@
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 31900,
+      "budget": 32000,
       "accepted": 31857
     },
     "dist-background-css": {
@@ -1323,7 +1328,7 @@
     },
     "style-glass-core": {
       "what": "Style: Glass, the core every page of it loads",
-      "budget": 3000,
+      "budget": 3100,
       "accepted": 2963
     },
     "style-glass-largest-slice": {
