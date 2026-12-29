@@ -30,6 +30,7 @@ export const release: Release = {
     ["segmented", "Its track in Glass can be seen on a white page."],
     ["stepper", "Its frame in Glass can be seen on a white page."],
     ["list", "In Glass a list takes the warmth of the page."],
+    ["widgets", "A link in the title opens the whole widget, also over a chart or a picture."],
   ],
   fixed: [
     ["tailwind", "Abgin's font stays on the page, also after Tailwind's reset."],
@@ -49,5 +50,5 @@ export const release: Release = {
     ["themes", "Bright page colors no longer leave a cyan line at round corners in Jelly."],
   ],
   quiet:
-    "calendar chip color-field countdown empty-state field indicator menu pagination picker select tabs tile toggle",
+    "calendar chip color-field countdown empty-state field indicator menu pagination picker select tabs tile toggle widget-analog-clock widget-countdown",
 };

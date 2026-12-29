@@ -23,4 +23,13 @@
       inset 0 0 0 1px oklch(38% 0.01 265), inset 0 0 0 4px oklch(84% 0.006 265),
       inset 0 0 0 5px oklch(36% 0.01 265 / 0.8), inset 0 9px 10px -3px oklch(0% 0 0 / 0.45);
   }
+
+  /* A tiny widget has a small light, a thin edge and a small shadow. */
+  .widget:is(.widget-circle, .widget-strip)[data-theme="tint"]:--skeuo {
+    --ab-widget-lip: 3px;
+    --ab-widget-rim:
+      inset 0 0 0 1px oklch(48% 0.01 265), inset 0 0 0 2.5px oklch(88% 0.006 265),
+      inset 0 0 0 3px oklch(38% 0.01 265 / 0.75), inset 0 5px 5px -2px oklch(0% 0 0 / 0.38);
+    --ab-widget-depth: 0 1px 0 oklch(100% 0 0 / 0.5), 0 3px 6px -2px oklch(25% 0.02 265 / 0.45);
+  }
 }

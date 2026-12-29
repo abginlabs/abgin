@@ -46,4 +46,25 @@
   .widget[data-theme="tint"]:has(.widget-detail, .widget-rows):--jelly {
     --ab-private-jelly-bubble: transparent;
   }
+
+  /* A tiny widget has a small light, a thin edge and a small shadow. */
+  .widget:is(.widget-circle, .widget-strip)[data-theme="tint"]:--jelly {
+    --ab-widget-gloss:
+      radial-gradient(farthest-side at 50% 0, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.2) 74%, transparent) 50% 2px /
+        calc(100% - 1.75rem) 8px no-repeat,
+      linear-gradient(transparent 55%, oklch(100% 0 0 / 0.12));
+    --ab-widget-rim:
+      inset 0 0 0 1px oklch(100% 0 0 / 0.34),
+      inset 0 -4px 7px -3px color-mix(in oklab, var(--ab-private-jelly-lit) 90%, transparent),
+      inset 0 5px 8px -4px color-mix(in oklab, var(--ab-private-jelly-deep) 55%, transparent);
+    --ab-widget-depth:
+      0 7px 14px -6px oklch(from var(--ab-widget-tone-2) l c h / 0.55),
+      0 2px 3px -1px oklch(from var(--ab-widget-tone) calc(l - 0.2) c h / 0.4);
+  }
+  .widget.widget-circle[data-theme="tint"]:--jelly {
+    --ab-widget-gloss:
+      radial-gradient(farthest-side at 50% 0, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.16) 74%, transparent) 50% 3px /
+        58% 20% no-repeat,
+      linear-gradient(transparent 55%, oklch(100% 0 0 / 0.12));
+  }
 }

@@ -1,0 +1,171 @@
+/* Stack: several widgets in the place of one. Swipe sideways and the next one slides over the one before, which gives way
+   under it. It is Abgin's carousel with its page control, so the track scrolls and stops by itself, the arrow keys work
+   once it has the focus, and the dots are links. No script is needed to swipe or to press a dot; @abgin/ui/page-control
+   lights the dot of the widget on show, and stack.js lets a mouse pull it.
+
+   <section class="carousel widget-stack widget-m" aria-label="The shop">
+     <div class="carousel-track" tabindex="0">
+       <div class="carousel-item" id="shop-1"><article class="card widget …">…</article></div>
+       …
+     </div>
+     <nav class="page-control" aria-label="Widgets of the shop">
+       <a class="page-control-dot" href="#shop-1" aria-label="Sales, 1 of 3"></a> …
+     </nav>
+   </section> */
+/* Numbers of their own, so a widget reads the place of its item and not its own. */
+@property --ab-private-stack-at {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --ab-private-stack-of {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@layer abgin.components {
+  .widget-stack {
+    /* The track is larger than the widget, so that no style's shadow is cut. On a phone it is no larger than the edge of
+       the page at the sides, or the page could be scrolled sideways. */
+    --ab-private-stack-room: var(--ab-stack-room, 2rem);
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 9.75rem;
+  }
+
+  @media (width < 40rem) {
+    .widget-stack {
+      --ab-private-stack-room: var(--ab-stack-room, 1rem);
+    }
+  }
+
+  .widget-stack.widget-s,
+  .widget-stack.widget-m,
+  .widget-stack.widget-l {
+    block-size: auto;
+  }
+
+  .widget-stack > .carousel-track {
+    --ab-carousel-gap: calc(2 * var(--ab-private-stack-room));
+    --ab-carousel-inset: var(--ab-private-stack-room);
+    position: absolute;
+    inset: -2rem calc(-1 * var(--ab-private-stack-room));
+    margin: 0;
+    padding: 2rem var(--ab-private-stack-room);
+    /* No bar under the widget: the dots, a pull with the mouse and the keys reach the others. A plain carousel without its
+       script shows one. */
+    scrollbar-width: none;
+    /* Around the widget it lies over its neighbors, which stay in reach. */
+    pointer-events: none;
+  }
+
+  .widget-stack .carousel-item {
+    pointer-events: auto;
+    view-timeline: --ab-stack inline;
+    border-radius: 0;
+    box-shadow: none;
+    /* One at a time, however fast the swipe. */
+    scroll-snap-stop: always;
+  }
+
+  .widget-stack .carousel-item > .widget {
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* The ring goes around the widget, whose corners a stack doesn't know. */
+  .widget-stack:has(> .carousel-track:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+  .widget-stack > .carousel-track:focus-visible .widget {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  /* The dots lie in the gap under the widget, as on a phone, so a stack lines up with the widgets beside it. */
+  .widget-stack > .page-control {
+    --ab-page-control-dot: 0.375rem;
+    position: absolute;
+    /* In the middle of a gap of 1rem. The room to press is larger than the gap and lies over the neighbors a little. */
+    inset-block-start: calc(100% + 0.5rem - var(--ab-page-control-target) / 2);
+    inset-inline: 0;
+    z-index: 1;
+    padding-block: 0;
+    --ab-page-control-fill: none !important;
+    --ab-page-control-depth: none !important;
+    --ab-page-control-margin-block: 0 !important;
+  }
+
+  /* The one that leaves stays in its place, smaller and fainter, and the next slides over it, seen only inside the frame of
+     the widget. A browser that can't tie this to the scrolling just moves them side by side. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .widget-stack:dir(ltr) .carousel-item > .widget {
+        animation:
+          ab-stack-over linear both,
+          ab-stack-under linear both;
+        animation-timeline: --ab-stack, --ab-stack;
+        animation-range:
+          entry-crossing 0% entry-crossing 100%,
+          exit-crossing 0% exit-crossing 100%;
+      }
+
+      /* From right to left Chrome takes the last item for the first (seen in 159), so there the place of each item is
+         counted. Without sibling-index() they move side by side. */
+      @supports (z-index: sibling-index()) {
+        .widget-stack:dir(rtl) .carousel-item {
+          --ab-private-stack-at: sibling-index();
+          --ab-private-stack-of: sibling-count();
+        }
+        .widget-stack:dir(rtl) .carousel-item > .widget {
+          --ab-private-stack-step: calc(100% / max(1, var(--ab-private-stack-of) - 1));
+          animation:
+            ab-stack-over linear both,
+            ab-stack-under linear both;
+          animation-timeline: scroll(nearest inline), scroll(nearest inline);
+          animation-range:
+            calc((var(--ab-private-stack-at) - 2) * var(--ab-private-stack-step))
+              calc((var(--ab-private-stack-at) - 1) * var(--ab-private-stack-step)),
+            calc((var(--ab-private-stack-at) - 1) * var(--ab-private-stack-step))
+              calc(var(--ab-private-stack-at) * var(--ab-private-stack-step));
+        }
+      }
+    }
+  }
+  @keyframes ab-stack-over {
+    from {
+      clip-path: inset(
+        0 calc((1 + var(--ab-private-stack-way, 1)) / 2 * (100% + 2rem) - 2rem) 0
+          calc((1 - var(--ab-private-stack-way, 1)) / 2 * (100% + 2rem) - 2rem) round var(--ab-card-radius)
+      );
+    }
+    90% {
+      clip-path: inset(
+        0 calc((1 + var(--ab-private-stack-way, 1)) / 2 * (10% + 2rem) - 2rem) 0
+          calc((1 - var(--ab-private-stack-way, 1)) / 2 * (10% + 2rem) - 2rem) round var(--ab-card-radius)
+      );
+    }
+    to {
+      clip-path: inset(-2rem round var(--ab-card-radius));
+    }
+  }
+  @keyframes ab-stack-under {
+    to {
+      opacity: 0;
+      translate: calc(100% * var(--ab-private-stack-way, 1)) 0;
+      scale: 0.86;
+    }
+  }
+  .widget-stack:dir(rtl) {
+    --ab-private-stack-way: -1;
+  }
+
+  .widget-stack[data-pulled] > .carousel-track {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+}

@@ -821,6 +821,11 @@
       "hash": "f756b82d003912ee",
       "first": "0.5.0"
     },
+    "widget-stack": {
+      "since": "next",
+      "hash": "3d76618dacf4a2ac",
+      "first": "next"
+    },
     "widget-story": {
       "since": "0.5.0",
       "hash": "770c02df33c474cf",
@@ -835,6 +840,11 @@
       "since": "0.5.0",
       "hash": "9e1722fbe26b3479",
       "first": "0.5.0"
+    },
+    "widget-tiny": {
+      "since": "next",
+      "hash": "a11ea1f7acfbdc41",
+      "first": "next"
     },
     "widget-tracker": {
       "since": "0.5.0",
@@ -857,8 +867,8 @@
       "first": "0.5.0"
     },
     "widgets": {
-      "since": "0.5.0",
-      "hash": "af53d4166a247a11",
+      "since": "next",
+      "hash": "17ef0c3af2650c72",
       "first": "0.5.0"
     },
     "write-a-style": {

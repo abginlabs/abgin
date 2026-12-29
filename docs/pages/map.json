@@ -181,6 +181,8 @@
       "part": "components",
       "places": [
         ["widgets", "Overview"],
+        ["widget-stack", "Stacks"],
+        ["widget-tiny", "Tiny widgets"],
         ["widget-number", "Number"],
         ["widget-goal", "Goal"],
         ["widget-list", "List"],

@@ -1323,8 +1323,8 @@
     },
     "js-widgets": {
       "what": "Widgets: the scripts of all widgets, with the parent",
-      "budget": 3500,
-      "accepted": 3303
+      "budget": 3900,
+      "accepted": 3740
     },
     "taste-set": {
       "what": "Taste: what the largest set loads at once, with the engine (@abgin/taste/nowruz)",

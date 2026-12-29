@@ -337,7 +337,7 @@ describe("the changelog", () => {
     const all = new Set(placesOf().filter((id) => id === "chart" || /^(?:widgets?|move)(?:-|$)/.test(id)));
     expect(addedIn(all, map)).toEqual(["chart", "move", "widgets"]);
     all.delete("widget-gauge");
-    expect(addedIn(all, map).slice(0, 4)).toEqual(["chart", "move", "widgets", "widget-number"]);
+    expect(addedIn(all, map).slice(0, 4)).toEqual(["chart", "move", "widgets", "widget-stack"]);
   });
 
   it("knows which page a file belongs to", () => {

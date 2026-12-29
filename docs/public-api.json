@@ -1579,6 +1579,10 @@
           "default": "./dist/month.js"
         },
         "./package.json": "./package.json",
+        "./stack": {
+          "types": "./dist/stack.d.ts",
+          "default": "./dist/stack.js"
+        },
         "./sun-moon": {
           "types": "./dist/sun-moon.d.ts",
           "default": "./dist/sun-moon.js"
@@ -1612,6 +1616,9 @@
         ],
         "./month": [
           "month"
+        ],
+        "./stack": [
+          "stack"
         ],
         "./sun-moon": [
           "SunMoon",

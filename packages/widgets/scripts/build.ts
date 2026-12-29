@@ -1,5 +1,6 @@
-// Build of @abgin/widgets. src/ holds the parent (base.css), one stylesheet for each widget (analog-clock.css) and one
-// for each material (materials/jelly.css); this script checks them and writes them to dist/ under the same names.
+// Build of @abgin/widgets. src/ holds the parent (base.css), one stylesheet for each widget (analog-clock.css), one for
+// each material (materials/jelly.css), and two that hold or shape widgets (stack.css, tiny.css); this script checks them
+// and writes them to dist/ under the same names.
 // TypeScript is built by `tsc -b` after this.
 //
 // What it checks, so 200 widgets cost an app no more than the ones it uses:
@@ -28,6 +29,10 @@ const SRC = join(ROOT, "src");
 const DIST = join(ROOT, "dist");
 const ABOUT = join(ROOT, "about");
 const PARENT = "base";
+/** What several widgets share and only some apps load: they are no widgets, and hold none. */
+const EXTRAS = ["stack", "tiny"];
+/** The name of a widget, not of the parent, an extra or a material. */
+export const isWidget = (name: string): boolean => name !== PARENT && !EXTRAS.includes(name) && !name.includes("/");
 
 export interface Sheet {
   /** The path without `.css`: `base`, `analog-clock` or `materials/jelly`. */
@@ -72,7 +77,7 @@ function outerSelectors(bare: string): string[] {
 /** What is wrong with the package's stylesheets, one line each; empty when all is well. */
 export function problemsOf(sheets: readonly Sheet[]): string[] {
   const problems: string[] = [];
-  const widgets = sheets.map(({ name }) => name).filter((name) => name !== PARENT && !name.includes("/"));
+  const widgets = sheets.map(({ name }) => name).filter(isWidget);
   for (const { name, css } of sheets) {
     const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
     if (/@import\b/.test(bare))
@@ -208,9 +213,7 @@ export function readWidgets(sheets: readonly Sheet[]): { widgets: Widget[]; shar
     return existsSync(file) ? readFileSync(file, "utf8") : "";
   };
   return {
-    widgets: sheets
-      .filter(({ name }) => name !== PARENT && !name.includes("/"))
-      .map((sheet) => ({ ...sheet, script: script(sheet.name) })),
+    widgets: sheets.filter(({ name }) => isWidget(name)).map((sheet) => ({ ...sheet, script: script(sheet.name) })),
     shared: [
       sheets.find(({ name }) => name === PARENT)?.css ?? "",
       readFileSync(join(css, "tokens.css"), "utf8"),

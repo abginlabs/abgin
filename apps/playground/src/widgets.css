@@ -55,6 +55,19 @@ body {
   grid-row: span 2;
 }
 
+/* A stack stands in the grid as the widget it holds. */
+.w-row > .widget-stack {
+  margin-block-end: var(--ab-gap-group);
+}
+
+.w-row > .w-tiny {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: var(--ab-gap-group);
+  align-items: center;
+}
+
 @media (width < 26rem) {
   .w-row > :is(.widget-m, .widget-l) {
     grid-column: 1 / -1;

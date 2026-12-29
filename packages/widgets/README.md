@@ -38,6 +38,9 @@ start(analogClock);
 `base.css` and `start` are the parent of every widget. Each widget adds one small file of its own, so your bundle holds
 only the widgets you name.
 
+A link in the title opens the whole widget. `stack.css` puts several widgets in the place of one, to swipe through, and
+`tiny.css` has a circle and a strip for one fact in a bar.
+
 A tool that shows or edits widgets, as Abgin's own widget generator does, can read what each one is from
 `@abgin/widgets/about`: its name, a sample of its HTML, what it needs, and every setting. `@abgin/widgets/about/all.css`
 has the stylesheets of all of them. An app needs neither.

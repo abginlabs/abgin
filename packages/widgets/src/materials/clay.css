@@ -21,4 +21,12 @@
       inset 4px 5px 10px color-mix(in oklab, var(--ab-private-clay-shade) 60%, transparent),
       inset -3px -4px 7px oklch(100% 0 0 / 0.28);
   }
+
+  /* A tiny widget has a small light, a thin edge and a small shadow. */
+  .widget:is(.widget-circle, .widget-strip)[data-theme="tint"]:--clay {
+    --ab-widget-rim:
+      inset 1px 2px 3px oklch(100% 0 0 / 0.45),
+      inset -4px -5px 9px color-mix(in oklab, var(--ab-private-clay-shade) 48%, transparent);
+    --ab-widget-depth: 3px 7px 14px -5px oklch(from var(--ab-widget-tone) calc(l - 0.22) calc(c * 0.8) h / 0.5);
+  }
 }

@@ -128,6 +128,24 @@ Two more parts know the size by themselves:
 So you can send the same six rows to every size. A row that didn't fit is still there for a screen reader, and if it
 has a link, it comes into view when the keyboard reaches it.
 
+Two more shapes are for places too small for a widget, and several widgets can share one place:
+
+- [Tiny widgets](tiny.md): a circle or a strip with one fact, for a bar or the head of a page.
+- [Stacks](stack.md): people swipe from one widget to the next.
+
+## A whole widget as a link
+
+Put a link in the title, and the whole widget opens the page behind it:
+
+```html
+<h3 class="widget-title"><a href="/sales">Sales today</a></h3>
+```
+
+It works in every widget and needs no script. A screen reader hears one short link, "Sales today", and not all the
+words in the widget. Buttons, boxes and other links in the widget keep their own press.
+
+A widget that is only there to be pressed, such as [quick actions](quick-actions.md), needs no link in its title.
+
 ## Colors
 
 Without any setting, a widget looks like the page. Two things make it colorful:

@@ -81,10 +81,11 @@
     @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
       &:not([data-state="empty"], [data-state="error"]) .widget-title {
         position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
+        inset: 0;
         overflow: hidden;
-        clip-path: inset(50%);
+        text-indent: -99rem;
+        white-space: nowrap;
+        pointer-events: none;
       }
     }
 

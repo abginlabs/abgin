@@ -5,8 +5,10 @@ import { start } from "@abgin/widgets";
 import { calendar } from "@abgin/ui/calendar";
 import { chart } from "@abgin/ui/chart";
 import { countdown as countdownBehavior } from "@abgin/ui/countdown";
+import { pageControl } from "@abgin/ui/page-control";
 import { tooltip } from "@abgin/ui/tooltip";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
+import { CIRCLES, linked, stack, STRIPS, TINY_COLORS } from "./widget-extras.ts";
 import { SCRIPTS } from "./widget-scripts.ts";
 import { ownLook, specimen, WIDGETS, type Look, type WidgetName } from "./widget-specimens.ts";
 
@@ -100,6 +102,47 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
     ],
   ],
   [
+    "A whole widget as a link",
+    [
+      linked(specimen("trend", { size: "m" })),
+      linked(specimen("story", { size: "s" })),
+      linked(specimen("goal", { size: "s", ...ownLook("goal") })),
+    ],
+  ],
+  [
+    "Stacks",
+    [
+      stack("shop", "The shop", "m", [
+        specimen("trend", { size: "m" }),
+        specimen("number", { size: "m", ...ownLook("number") }),
+        specimen("ranking", { size: "m" }),
+      ]),
+      stack("day", "The day", "s", [
+        specimen("weather", { size: "s", ...ownLook("weather") }),
+        specimen("agenda", { size: "s" }),
+        specimen("goal", { size: "s", ...ownLook("goal") }),
+      ]),
+      stack("dir", "From right to left", "s", [
+        specimen("goal", { size: "s" }),
+        specimen("agenda", { size: "s", ...ownLook("agenda") }),
+        specimen("weather", { size: "s" }),
+      ]).replace("<section ", '<section dir="rtl" '),
+    ],
+  ],
+  [
+    "Tiny widgets",
+    [
+      ...[CIRCLES, STRIPS].flatMap((group) => [
+        `<div class="w-tiny">${Object.values(group)
+          .map((show) => show())
+          .join("")}</div>`,
+        `<div class="w-tiny">${Object.values(group)
+          .map((show, i) => show({ color: TINY_COLORS[i % TINY_COLORS.length] }))
+          .join("")}</div>`,
+      ]),
+    ],
+  ],
+  [
     "While it loads, and when something went wrong",
     [
       ...NAMES.map((name) => specimen(name, { size: "m", attributes: 'data-state="loading" aria-busy="true"' })),
@@ -162,5 +205,6 @@ main.innerHTML = BLOCKS.map(
 show();
 for (const [name, behavior] of Object.entries({ calendar, chart, countdown: countdownBehavior }))
   for (const element of main.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
+for (const dots of main.querySelectorAll<HTMLElement>(".page-control")) pageControl.mount(dots);
 start(...SCRIPTS);
 tooltip.mount(document);

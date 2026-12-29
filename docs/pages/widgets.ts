@@ -54,7 +54,7 @@ const small = (attributes: string) =>
   `<article class="card widget widget-s widget-number" data-surface="bar" ${attributes}>…</article>`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Widgets",
   route: "/docs/widgets/",
   source: "docs/widgets/README.md",
@@ -94,6 +94,19 @@ start(analogClock);`,
         .map((size) => `<article class="card widget [[widget-${size}]] widget-number" data-surface="bar">…</article>`)
         .join("\n"),
       live: (["s", "m", "l"] as const).map((size) => widget(sales, { size, rows })).join("\n"),
+    },
+    {
+      title: "A whole widget as a link",
+      note: "Put the link in the title. Buttons in the widget keep their own press.",
+      code: `<article class="card widget widget-s widget-goal" data-surface="bar">
+  <div class="widget-body">
+    <h3 class="widget-title">[[<a href="#goal">Monthly goal</a>]]</h3>
+    …
+  </div>
+</article>`,
+      live: [widget(goal, {}), widget(sales, { size: "m", rows })]
+        .map((html) => html.replace(/(<h3 class="widget-title">)(.*)(<\/h3>)/, '$1<a href="#goal">$2</a>$3'))
+        .join("\n"),
     },
     {
       title: "Colors",

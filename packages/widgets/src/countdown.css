@@ -34,7 +34,16 @@
     }
 
     /* Words stay over the shadow of the tiles beside them. */
-    :is(.widget-title, .widget-note, .countdown-label) {
+    .widget-body {
+      isolation: isolate;
+    }
+
+    .countdown {
+      position: relative;
+      z-index: -1;
+    }
+
+    .countdown-label {
       position: relative;
       z-index: 1;
     }

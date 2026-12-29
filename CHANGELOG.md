@@ -51,6 +51,11 @@
 - `@abgin/icons/react`: `iconComponent(createElement, set)` makes a React component of an icon set. `set.parts(name)`
   gives the attributes and the markup to any other framework.
 - `@abgin/tailwind` names the five gaps (`gap-related`, `p-group`) and the corners (`rounded-box`, `rounded-control`).
+- Stacks of widgets, `@abgin/widgets/stack.css`: several widgets in the place of one. The next one slides over the one
+  before, by a swipe, the arrow keys or the dots. `stack` from `@abgin/widgets/stack` lets a mouse pull them too.
+- Tiny widgets, `@abgin/widgets/tiny.css`: `widget-circle` and `widget-strip` hold one fact in a bar or at the head of a
+  page, in every style and color.
+- A link in the title of a widget covers all of it in every widget. A chart, a picture and a hidden title were in its way.
 
 - Pure glass: `data-material="clear"` turns components into real glass on a photo. Fields, lists, accordions, chips,
   badges and progress bars become panes of glass, a switch's knob and a slider's thumb are lenses, and the words glow in

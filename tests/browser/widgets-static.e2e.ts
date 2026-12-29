@@ -537,7 +537,10 @@ for (const style of STYLES)
               const room = (el.closest(".widget-rows") ?? widget).getBoundingClientRect();
               const seen = box.right < room.right + 1 && box.left > room.left - 1 && box.bottom < room.bottom + 1;
               // The number of a mark is for a screen reader, in a box of one pixel, which may be turned.
-              const shown = box.width > 1.5 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+              // A title that only a screen reader says covers the widget for its link, with its words far outside.
+              const outside = parseFloat(getComputedStyle(el).textIndent) < -500;
+              const shown =
+                box.width > 1.5 && !outside && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
               if (el.children.length || !el.textContent.trim() || !shown || !seen) continue;
               el.dataset["name"] =
                 `${String(widget.classList.item(widget.classList.length - 1))} ${String(i % count)} ${el.textContent}`;

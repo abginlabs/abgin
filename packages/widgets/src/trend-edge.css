@@ -2,13 +2,13 @@
    chart-plain, because a picture this quiet has no scale. */
 @layer abgin.components {
   .widget-trend-edge {
+    /* The line lies behind the words, and those stay unplaced, so that a link in the title can cover the widget. */
     .widget-body {
       display: flex;
+      isolation: isolate;
     }
 
     .widget-body > :not(.chart) {
-      position: relative;
-      z-index: 1;
       align-self: start;
     }
 
@@ -21,6 +21,7 @@
       --ab-chart-names: 0;
       --ab-chart-side: 0px;
       position: absolute;
+      z-index: -1;
       inset: 42% 0 0.375rem;
       inline-size: auto;
       margin: 0;

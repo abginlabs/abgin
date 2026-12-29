@@ -1,0 +1,156 @@
+/* Tiny widgets: one fact, for a bar, a side menu or the head of a page. A circle holds a sign and a short value, a strip
+   holds one line. Load it after base.css, only if you use them:
+
+   <article class="card widget widget-circle" data-surface="bar">
+     <div class="widget-body">
+       <h3 class="widget-title">Orders today</h3>
+       <svg aria-hidden="true">…</svg>
+       <p class="widget-value">38</p>
+     </div>
+   </article>
+
+   The title of a circle is there for screen readers and for a link, and out of sight. A .meter-circle becomes a ring at
+   its edge. In a strip, .widget-fill with --ab-strip-share fills the strip up to there, and .widget-spark is a small line.
+
+     --ab-circle-size   how wide a circle is
+     --ab-strip-size    how high a strip is; without it, as high as a button
+     --ab-strip-share   how far it is filled, from 0 to 1
+     --ab-strip-color   the color of the fill */
+@layer abgin.components {
+  :is(.widget-circle, .widget-strip) {
+    flex: none;
+    min-block-size: 0;
+    --ab-card-padding: 0px;
+  }
+  .widget-circle .widget-title {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    text-indent: -99rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ---- Circle ---- */
+  .widget-circle {
+    --ab-card-radius: 50%;
+    inline-size: var(--ab-circle-size, 4.5rem);
+    block-size: var(--ab-circle-size, 4.5rem);
+    corner-shape: round;
+  }
+  .widget-circle > .widget-body {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .widget-circle .widget-value {
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .widget-circle .widget-note {
+    margin: 0;
+    font-size: max(0.6875rem, var(--ab-text-min));
+    line-height: 1.15;
+  }
+  .widget-circle svg {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+  .widget-circle svg + .widget-value {
+    font-size: var(--ab-text-md);
+  }
+  /* A ring at the edge, with the value in it. */
+  .widget-circle > .widget-body > .meter {
+    --ab-meter-ring: calc(var(--ab-circle-size, 4.5rem) - 0.625rem);
+    --ab-meter-thickness: 0.3125rem;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+  .widget-circle > .widget-body:has(> .meter) .widget-value {
+    font-size: 1.0625rem;
+  }
+  .widget-circle > .widget-body:has(> .meter) svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  .widget-circle > .widget-body:has(> .meter) svg + .widget-value {
+    font-size: var(--ab-text-sm);
+  }
+
+  /* ---- Strip ---- */
+  .widget-strip {
+    container: none;
+    --ab-card-radius: min(var(--ab-radius-pill), var(--ab-strip-radius, 1.25rem));
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    block-size: var(--ab-strip-size, var(--ab-control-height-md));
+  }
+  .widget-strip > .widget-body {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    padding: 0 0.875rem;
+    white-space: nowrap;
+  }
+  .widget-strip .widget-title {
+    overflow: hidden;
+    flex: 0 1 auto;
+    font-size: var(--ab-text-sm);
+    font-weight: var(--ab-weight-medium);
+    text-overflow: ellipsis;
+  }
+  .widget-strip .widget-value {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: var(--ab-text-sm);
+    letter-spacing: 0;
+    line-height: inherit;
+  }
+  .widget-strip .widget-note {
+    flex: none;
+    margin: 0;
+    font-size: max(0.8125rem, var(--ab-text-min));
+  }
+  .widget-strip .widget-body > svg:not(.widget-spark) {
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  /* How far something is: the strip fills behind its words. */
+  .widget-strip .widget-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        color-mix(
+            in oklab,
+            var(--ab-strip-color, var(--ab-private-strip-fill, var(--ab-color-primary))) 18%,
+            transparent
+          )
+          0 0
+      )
+      0 0 / calc(100% * clamp(0, var(--ab-strip-share, 0), 1)) 100% no-repeat;
+  }
+  /* On a color the fill goes away from the words: deeper under light ones, lighter under dark ones. */
+  .widget-strip[data-theme="tint"] .widget-fill {
+    --ab-private-strip-fill: oklch(from currentcolor clamp(0, (0.6 - l) * 999, 1) 0 0);
+  }
+  .widget-strip .widget-fill:dir(rtl) {
+    background-position-x: 100%;
+  }
+  /* As far from the round end as from the top. */
+  .widget-strip .avatar-group {
+    margin-inline-start: calc(var(--ab-gap-related) * -1);
+  }
+  .widget-strip .widget-spark {
+    flex: none;
+    inline-size: 3.5rem;
+    block-size: 1.25rem;
+  }
+}

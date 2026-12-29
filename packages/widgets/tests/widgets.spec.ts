@@ -10,6 +10,7 @@ import {
   aboutIndex,
   aboutSheet,
   builtCss,
+  isWidget,
   missingFrom,
   problemsOf,
   readAbouts,
@@ -21,7 +22,7 @@ import {
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
 const sheets = readSheets();
-const widgets = sheets.map(({ name }) => name).filter((name) => name !== "base" && !name.includes("/"));
+const widgets = sheets.map(({ name }) => name).filter(isWidget);
 const exported = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { exports: Record<string, unknown> };
 
 const layer = (rules: string): string => `@layer abgin.components {\n${rules}\n}`;
@@ -204,6 +205,7 @@ describe("@abgin/widgets", () => {
   });
 
   it("exports every script, and only those", () => {
+    const names = sheets.map(({ name }) => name);
     const scripts = readdirSync(join(ROOT, "src"))
       .filter((file) => file.endsWith(".ts") && file !== "index.ts")
       .map((file) => `./${file.slice(0, -3)}`);
@@ -211,7 +213,7 @@ describe("@abgin/widgets", () => {
       [".", "./*.css", "./about", "./package.json", ...scripts].sort(),
     );
     for (const name of scripts)
-      expect(widgets, "a script belongs to a widget with a stylesheet").toContain(name.slice(2));
+      expect(names, "a script belongs to a widget with a stylesheet").toContain(name.slice(2));
     for (const { name } of sheets) expect(existsSync(join(DIST, `${name}.css`)), name).toBe(true);
   });
 

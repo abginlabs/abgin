@@ -158,10 +158,11 @@
     @container ab-widget (inline-size < 17rem) {
       .widget-title {
         position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: clip;
-        clip-path: inset(50%);
+        inset: 0;
+        overflow: hidden;
+        text-indent: -99rem;
+        white-space: nowrap;
+        pointer-events: none;
       }
     }
 

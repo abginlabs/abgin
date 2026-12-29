@@ -11,4 +11,14 @@
       inset 4px 5px 10px oklch(from var(--ab-widget-tone) calc(l - 0.16) c h / 0.6),
       inset -4px -4px 9px oklch(100% 0 0 / 0.16);
   }
+
+  /* The shadows of a tiny widget are small ones. The style draws its own in a later layer, so these insist. */
+  .widget:is(.widget-circle, .widget-strip):--neumorphism {
+    --ab-card-depth: 5px 5px 11px var(--nm-lo), -5px -5px 11px var(--nm-hi) !important;
+  }
+  .widget:is(.widget-circle, .widget-strip)[data-theme="tint"]:--neumorphism {
+    --ab-card-depth:
+      4px 5px 11px -1px oklch(from var(--ab-widget-tone-2) calc(l * 0.85) calc(c * 0.6) h / 0.55),
+      -4px -4px 9px light-dark(oklch(100% 0 0 / 0.85), oklch(100% 0 0 / 0.05)) !important;
+  }
 }

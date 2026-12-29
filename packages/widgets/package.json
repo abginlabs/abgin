@@ -45,6 +45,10 @@
       "types": "./dist/month.d.ts",
       "default": "./dist/month.js"
     },
+    "./stack": {
+      "types": "./dist/stack.d.ts",
+      "default": "./dist/stack.js"
+    },
     "./sun-moon": {
       "types": "./dist/sun-moon.d.ts",
       "default": "./dist/sun-moon.js"
