@@ -11,7 +11,7 @@
   }
   /* In pure glass the sheet keeps a frost under its words: it holds running text and buttons, not one label. */
   :where([data-material="clear"]) .sheet {
-    --ab-material-legibility-floor-text: 0.5;
+    --ab-private-clear-floor-text: 0.5;
   }
   .sheet-expanded {
     --ab-surface-overlay-fill: initial;

@@ -440,9 +440,13 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   // The filter path (D-131): its module loads only where the browser draws an SVG filter in backdrop-filter. Parsing
   // is not enough (WebKit and Gecko accept the value and draw nothing), and nothing reports what is drawn, so the
-  // engine is named: `userAgentData` exists only in Blink.
+  // engine is named: `userAgentData` exists only in Blink. It serves pure glass (D-132), so it loads with the first
+  // surface measured in it.
   let refraction: Refraction | null = null;
-  if (bends)
+  let refractionAsked = false;
+  const loadRefraction = (): void => {
+    if (refractionAsked || !bends) return;
+    refractionAsked = true;
     void import("./refraction.ts").then(
       (module) => {
         if (stopped) return;
@@ -458,6 +462,23 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
         counters.error = error instanceof Error ? error.message : String(error);
       },
     );
+    // The maps are data: images. A Content Security Policy that refuses them leaves the filter path off: pure glass
+    // keeps its CSS material.
+    scope.listen(doc, "securitypolicyviolation", (e: Event) => {
+      const event = e as SecurityPolicyViolationEvent;
+      if (!refraction || event.effectiveDirective !== "img-src" || !event.blockedURI.startsWith("data")) return;
+      for (const [g, plate] of [...plates]) dropPlate(g, plate, new Set());
+      for (const s of surfaces.values()) refract(s, null);
+      refraction.dispose();
+      refraction = null;
+      melting = null;
+      doc.documentElement.style.removeProperty("--ab-refraction-lens");
+      for (const s of surfaces.values()) s.needsMeasure = true;
+      schedule();
+    });
+  };
+  /** Whether the element is in pure glass: its nearest material is `clear`. */
+  const pureOf = (el: Element): boolean => el.closest(`[${N.material}]`)?.getAttribute(N.material) === "clear";
 
   // Melted groups on the filter path (D-132): one plate behind the members of a glass group.
   interface Plate {
@@ -1234,12 +1255,14 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const explicit = explicitRoles.get(el);
     const role = explicit ?? roleOf(el);
     const glass = explicit !== undefined || resolve(el, resolveOptions).style === "glass";
-    if (!role || !glass) {
+    const rimOnly =
+      el.matches(HOSTLESS) || (role === "container" && explicit === undefined && !el.hasAttribute(N.surface));
+    // A container is glass only in pure glass (D-132): elsewhere it is content, and the engine leaves it alone.
+    const pure = !rimOnly || (bends && pureOf(el));
+    if (!role || !glass || !pure) {
       if (existing) unregisterSurface(existing);
       return;
     }
-    const rimOnly =
-      el.matches(HOSTLESS) || (role === "container" && explicit === undefined && !el.hasAttribute(N.surface));
     if (existing) {
       existing.role = role;
       existing.rimOnly = rimOnly;
@@ -1732,8 +1755,9 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     // The filter path draws in the element's own coordinates: its layout box, untransformed, and its own corners. A
     // size change during a transition or an animation stretches the filter it has until it settles.
     const refractable =
-      refraction !== null && s.materialActive && aboveLite(s.quality) && !s.reducedTransparency && s.role !== "text";
-    if (!refractable) s.refraction = null;
+      bends && s.materialActive && aboveLite(s.quality) && !s.reducedTransparency && s.role !== "text" && pureOf(el);
+    if (refractable) loadRefraction();
+    if (!refractable || refraction === null) s.refraction = null;
     else if (!s.transitioning || !s.refraction) {
       const width = el.offsetWidth;
       const height = el.offsetHeight;

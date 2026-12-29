@@ -2093,7 +2093,7 @@ Deviations from D-33 and their reasons:
 - **Blink scales the shift by the box's width on both axes** when the filter counts in the box's own units: the map is
   written that way. The rim is at most a quarter of the short side and the shift a fifth, or a thin bar smears.
 - **Containers are watched for their rim only.** A list, an accordion or a field never gets a layer, a group or motion;
-  it is observed so its edge can bend when its material has a filter (D-132), an `<input>` too.
+  it is observed so its edge can bend in pure glass (D-132), an `<input>` too.
 - **A glass group melts on this path too.** Members that would each bend alone share one canvas behind them: the union of
   their shapes as a mask, their tint and rim light drawn into it, and one map that bends the joined edge. They join where
   the gap between them is smaller than `--ab-glass-merge-distance`.
@@ -2103,13 +2103,22 @@ Deviations from D-33 and their reasons:
 
 - **`data-material="clear"` is pure glass.** The maintainer found that most components in Glass looked like plain ones on a
   photo, with glass only on cards and bars. In pure glass the backdrop shows nearly as it is and bends at the rim (D-131).
-- **Legibility moves from the tint to the words.** The floors drop; words on glass glow in the page color, and words on a
-  colored control get a soft shade. A sheet keeps more frost under its words, because it holds running text and buttons.
+- **Legibility moves from the tint to the words.** The floors of neutral glass drop. Every word gets a soft shade of the
+  opposite tone right behind its letters: light behind dark words, dark behind light ones. It keeps 4.5:1 over any
+  backdrop, plain white and black included, while the rest of the surface stays clear. The maintainer chose this over a
+  milky face and over pure glass that is legible only on photos. Colored controls keep their own floors. A sheet keeps more
+  frost under its words, because it holds running text and buttons.
+- **The check measures letters.** A face without words can't show the shade, so for neutral pure glass the face checks give
+  way to `clear-letters.e2e.ts`: every letter pixel against what is drawn right under it, without the engine.
 - **What is solid in the other materials turns into glass:** a field with no look of its own, a list, an accordion, an off
   chip (a capsule of glass) and the track of a progress bar. An on chip and a badge are glass tinted with their color, a
   knob and a slider's thumb are lenses at rest, and the pill of the tab bar and the segmented control is clear.
 - **No glass on glass, as everywhere.** Inside another glass surface these have no glass of their own.
-- **Another style, or another material, keeps every value of its own.**
+- **Another style, or another built-in material, keeps every value of its own.** A name that is no preset keeps the
+  material around it.
+- **The engine draws pure glass only.** The filter path (D-131) loads with the first surface in pure glass, and a container
+  is watched for its rim only there. Elsewhere the engine does what it did before. A Content Security Policy that refuses
+  `data:` images turns the filter path off; pure glass then keeps its CSS material.
 
 ### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
 

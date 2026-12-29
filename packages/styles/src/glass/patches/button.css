@@ -126,8 +126,8 @@
                     1 -
                       max(
                         var(--ab-material-color-opacity),
-                        var(--ab-material-legibility-floor-soft),
-                        var(--ab-private-floor-soft)
+                        var(--ab-private-clear-floor-soft, var(--ab-material-legibility-floor-soft)),
+                        var(--ab-private-clear-floor-soft, var(--ab-private-floor-soft))
                       )
                   )
               ) *
@@ -154,8 +154,8 @@
               var(--ab-private-gw) *
                 max(
                   min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)),
-                  var(--ab-material-legibility-floor-soft),
-                  var(--ab-private-floor-soft)
+                  var(--ab-private-clear-floor-soft, var(--ab-material-legibility-floor-soft)),
+                  var(--ab-private-clear-floor-soft, var(--ab-private-floor-soft))
                 ) *
                 100%
             ),

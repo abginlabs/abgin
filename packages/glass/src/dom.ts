@@ -80,8 +80,11 @@ export function isElement(node: unknown): node is Element {
   return typeof node === "object" && node !== null && (node as Node).nodeType === 1;
 }
 
+/** The engine's hidden SVG with the filters of the filter path (D-131): engine-owned, but it draws nothing itself. */
+export const FILTERS_ATTRIBUTE = "data-abgin-filters";
+
 export function isLayer(node: Node): boolean {
-  return isElement(node) && node.hasAttribute(LAYER_ATTRIBUTE);
+  return isElement(node) && (node.hasAttribute(LAYER_ATTRIBUTE) || node.hasAttribute(FILTERS_ATTRIBUTE));
 }
 
 /** The host of a shadow root; null for a document or the root of a detached tree (whose `host` can be a URL part). */

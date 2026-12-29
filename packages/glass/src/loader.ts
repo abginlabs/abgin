@@ -62,11 +62,12 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
   /** After the engine was stopped for lack of demand, wait for a change before evaluating again. */
   let suppressed = false;
 
-  // Reduced observer set (glass regions, three attributes, three media queries).
+  // Reduced observer set (glass regions, four attributes, three media queries).
   const prefix = doc ? (options.prefix ?? readPrefix(doc.documentElement)) : "";
   const design = attributeName("style", prefix);
   const quality = attributeName("quality", prefix);
   const transparency = attributeName("transparency", prefix);
+  const material = attributeName("material", prefix);
   const tracked = `[${design}="glass"], [${quality}]`;
   // Containers are opaque content, and native controls have a CSS material only: neither needs the engine.
   const surfaceSelector = `:is(${[
@@ -88,12 +89,21 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
 
   function conditions(): boolean {
     if (options.demand) return options.demand();
-    if (!doc || !view || !(backend() || refracts(view))) return false;
+    if (!doc || !view) return false;
+    // Without a backend the engine draws only the filter path, and that serves pure glass alone (D-132).
+    const drawsAll = backend() !== undefined;
+    if (!drawsAll && !refracts(view)) return false;
     if (view.matchMedia(MEDIA.forcedColors).matches) return false;
     for (const el of regions) {
       if (!el.isConnected || !visible.has(el)) continue;
       const config = resolve(el, { prefix });
       if (config.style !== "glass" || !qualityAllows(config.quality, options.maxQuality) || config.reducedTransparency)
+        continue;
+      if (
+        !drawsAll &&
+        el.closest(`[${material}]`)?.getAttribute(material) !== "clear" &&
+        !el.querySelector(`[${material}="clear"]`)
+      )
         continue;
       if (el.matches(surfaceSelector) || el.querySelector(surfaceSelector)) return true;
     }
@@ -169,7 +179,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: [design, quality, transparency],
+      attributeFilter: [design, quality, transparency, material],
     });
     for (const el of doc.querySelectorAll(tracked)) track(el, io);
     for (const query of [MEDIA.forcedColors, MEDIA.reducedTransparency, MEDIA.moreContrast]) {

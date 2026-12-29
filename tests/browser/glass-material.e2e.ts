@@ -34,6 +34,18 @@ const BRAND_VALUES: Record<string, number> = {
 const preset = (name: string, key: string): number =>
   name === "brand" ? (BRAND_VALUES[key] ?? Number.NaN) : value(`presets.${name}.${key}`);
 const THICKNESS = value("material.control-thickness");
+/**
+ * Pure glass (D-132): a neutral surface in `clear` has no fill floor. Its words keep 4.5:1 through a soft shade behind
+ * the letters, which a face without words cannot show: tests/browser/clear-letters.e2e.ts measures real letters.
+ */
+const PURE: ReadonlySet<string> = new Set(["clear"]);
+/** Pure glass has no dimming of its own; the adaptation test gives it this one. */
+const DIM = 0.35;
+/** The fill alpha of a neutral control of a preset. */
+const neutralAlpha = (p: string, floor: number): number =>
+  PURE.has(p)
+    ? Math.min(1, preset(p, "opacity") * THICKNESS)
+    : Math.max(Math.min(1, preset(p, "opacity") * THICKNESS), floor);
 const VARIANTS = ["", "btn-primary", "btn-warning"] as const;
 
 // These tests load the GPU and read many pixels: they run in file order in one worker per browser, so at most one of
@@ -104,10 +116,12 @@ test("presets: regular, clear, frosted, and a custom preset set the CSS material
         expect(s.brightness, id).toBeCloseTo(preset(p, "brightness") * (1 - preset(p, "dim")), 3);
         const alpha = v
           ? Math.max(value("material.color-opacity"), floors.roles[v.slice(4)] ?? Number.NaN)
-          : Math.max(Math.min(1, preset(p, "opacity") * THICKNESS), floors.neutral);
+          : neutralAlpha(p, floors.neutral);
         expect(Math.abs(s.contrast.alpha - alpha), `${id} alpha ${s.contrast.alpha}`).toBeLessThanOrEqual(0.01);
-        expect(s.contrast.black, `${id} over black`).toBeGreaterThanOrEqual(4.5);
-        expect(s.contrast.white, `${id} over white`).toBeGreaterThanOrEqual(4.5);
+        if (v || !PURE.has(p)) {
+          expect(s.contrast.black, `${id} over black`).toBeGreaterThanOrEqual(4.5);
+          expect(s.contrast.white, `${id} over white`).toBeGreaterThanOrEqual(4.5);
+        }
         // The GPU tiers read the preset's optical tokens from the same element.
         expect(s.optics.blur, id).toBeCloseTo(preset(p, "optics.blur"), 3);
         expect(s.optics.specular, id).toBeCloseTo(preset(p, "optics.specular"), 3);
@@ -157,7 +171,7 @@ test("override hierarchy: defaults, theme, global preset, subtree, and component
   expect(s.get("preset")?.blur).toBeCloseTo(blur("frosted"), 3);
   expect(s.get("preset")?.contrast.alpha).toBeCloseTo(alpha(preset("frosted", "opacity")), 2);
   expect(s.get("subtree")?.blur).toBeCloseTo(blur("clear"), 3);
-  expect(s.get("subtree")?.brightness).toBeCloseTo(1 - preset("clear", "dim"), 3);
+  expect(s.get("subtree")?.brightness).toBeCloseTo(preset("clear", "brightness") * (1 - preset("clear", "dim")), 3);
   expect(s.get("component-attr")?.blur).toBeCloseTo(blur("regular"), 3);
   expect(s.get("component-attr")?.optics.specular).toBeCloseTo(preset("regular", "optics.specular"), 3);
   // Token overrides on the component itself reach its own fill, filter, and optics (surfaces redeclare the
@@ -171,6 +185,8 @@ test("override hierarchy: defaults, theme, global preset, subtree, and component
   expect(s.get("subtree-token")?.brightness).toBeCloseTo(0.5, 3);
   expect(s.get("subtree-token")?.saturate).toBeCloseTo(preset("frosted", "saturation"), 3);
   for (const [id, x] of s) {
+    // A neutral face in pure glass: its letters are measured in clear-letters.e2e.ts.
+    if (id === "subtree") continue;
     expect(x.contrast.black, id).toBeGreaterThanOrEqual(4.5);
     expect(x.contrast.white, id).toBeGreaterThanOrEqual(4.5);
   }
@@ -182,7 +198,7 @@ test("override hierarchy: defaults, theme, global preset, subtree, and component
     configure({ material: null });
     return { value, attribute: document.documentElement.getAttribute("data-material") };
   });
-  expect(global.value).toContain(`blur(${blur("clear")}px)`);
+  expect(global.value).toContain(`blur(${String(Math.round(blur("clear") * 1000) / 1000)}px)`);
   expect(global.attribute).toBeNull();
 });
 
@@ -232,15 +248,12 @@ test("themes: auto follows the color scheme for every preset", async ({ page }) 
     for (const p of PRESETS) {
       const neutral = s.get(p)!;
       const primary = s.get(`${p}-primary`)!;
-      expect(neutral.contrast.alpha, `${scheme} ${p}`).toBeCloseTo(
-        Math.max(Math.min(1, preset(p, "opacity") * THICKNESS), floors.neutral),
-        2,
-      );
+      expect(neutral.contrast.alpha, `${scheme} ${p}`).toBeCloseTo(neutralAlpha(p, floors.neutral), 2);
       expect(primary.contrast.alpha, `${scheme} ${p}`).toBeCloseTo(
         Math.max(value("material.color-opacity"), floors.roles["primary"] ?? Number.NaN),
         2,
       );
-      for (const x of [neutral, primary]) {
+      for (const x of PURE.has(p) ? [primary] : [neutral, primary]) {
         expect(x.contrast.black, `${scheme} ${x.id}`).toBeGreaterThanOrEqual(4.5);
         expect(x.contrast.white, `${scheme} ${x.id}`).toBeGreaterThanOrEqual(4.5);
       }
@@ -371,6 +384,8 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
   expect(Object.keys(results)).toHaveLength(4 * 2 * PRESETS.length * VARIANTS.length);
   for (const [id, r] of Object.entries(results)) {
     expect(r.samples, id).toBeGreaterThan(1000);
+    // A neutral face in pure glass: its letters are measured in clear-letters.e2e.ts.
+    if (/-clear-neutral$/.test(id)) continue;
     expect(r.below, `${id} min ${r.min}`).toBe(0);
   }
 });
@@ -410,7 +425,7 @@ test("CSS material in the theme files: every preset and color keeps its label at
   );
   expect(Object.keys(results)).toHaveLength(4 * NAMED_THEMES.length * BUILT_IN.length * THEME_VARIANTS.length);
   const low = Object.entries(results)
-    .filter(([, r]) => r.below > 0 || r.samples <= 300)
+    .filter(([id, r]) => r.samples <= 300 || (r.below > 0 && !/-clear-neutral$/.test(id)))
     .map(([id, r]) => `${id} min ${String(r.min)}`);
   expect(low).toEqual([]);
 });
@@ -559,7 +574,7 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
 }) => {
   const errors = pageErrors(page);
   await glassPage(page, ADAPT_STAGE());
-  const r = await page.evaluate(async () => {
+  const r = await page.evaluate(async (dim) => {
     const h = await import("glass-harness");
     const { startGlass } = await import("@abgin/glass");
     const img = document.getElementById("src") as HTMLImageElement;
@@ -626,8 +641,10 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
     };
     const out: Record<string, ReturnType<typeof read> & { contrast?: number }> = {};
     let versions = 0;
+    // Pure glass (D-132) has no dimming of its own: the test gives clear the dimming it shows adaptation with.
     for (const material of ["regular", "clear"]) {
       region.dataset["material"] = material;
+      region.style.setProperty("--ab-material-dim", material === "clear" ? String(dim) : "");
       for (const theme of ["light", "dark"]) {
         stage.dataset["theme"] = theme;
         for (const name of ["white", "black", "gray", "stripes"]) {
@@ -642,6 +659,7 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
     const asyncReads = state.backend!.stats().asyncBackdropReads;
     // Adaptivity 0: the preset values.
     region.dataset["material"] = "clear";
+    region.style.setProperty("--ab-material-dim", String(dim));
     stage.dataset["theme"] = "light";
     await show("black");
     await h.rerender(state, () => {
@@ -690,7 +708,7 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
       uniform: { on: uniformOn, off: uniformOff, halves: halvesOn },
       fill,
     };
-  });
+  }, DIM);
   test.info().annotations.push({ type: "adaptation", description: JSON.stringify(r) });
   const o = r.out;
   for (const [id, v] of Object.entries(o)) {
@@ -714,8 +732,8 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
       for (const b of ["white", "black", "gray"]) expect(o[`${k}/${b}`]!.blurScale, `${k}/${b}`).toBe(1);
     }
   }
-  // Dimming of clear: kept over bright backdrops, removed over dark ones.
-  expect(o["clear/light/white"]!.dim).toBeCloseTo(value("presets.clear.dim"), 3);
+  // Dimming: kept over bright backdrops, removed over dark ones.
+  expect(o["clear/light/white"]!.dim).toBeCloseTo(DIM, 3);
   expect(o["clear/light/black"]!.dim).toBe(0);
   // Tint: raised where the label needs it (dark label over black, light label over white), not elsewhere.
   expect(o["regular/light/black"]!.baseAlpha).toBeGreaterThan(o["regular/light/black"]!.designAlpha + 0.05);
@@ -727,7 +745,7 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
   expect(r.reads).toBeLessThanOrEqual(r.uploads);
   expect(r.asyncReads).toBe(0);
   // Adaptivity 0 keeps the preset values.
-  expect(r.off).toMatchObject({ dim: value("presets.clear.dim"), lightScale: 1, blurScale: 1 });
+  expect(r.off).toMatchObject({ dim: DIM, lightScale: 1, blurScale: 1 });
   expect(r.off.baseAlpha).toBe(r.off.designAlpha);
   // Less dimming over mid gray shows as a brighter material, still legible.
   expect(r.gray.on).toBeGreaterThan(r.gray.off + 0.005);

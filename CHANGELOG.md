@@ -67,8 +67,8 @@
 - A link in the title of a widget covers all of it in every widget. A chart, a picture and a hidden title were in its way.
 
 - Pure glass: `data-material="clear"` turns components into real glass on a photo. Fields, lists, accordions, chips,
-  badges and progress bars become panes of glass, a switch's knob and a slider's thumb are lenses, and the words glow in
-  the page color so they stay readable.
+  badges and progress bars become panes of glass, and a switch's knob and a slider's thumb are lenses. A soft shade
+  right behind the letters keeps every word at 4.5:1, on a photo and on a plain white or black page alike.
 - In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the
   engine. A glass group (`data-glass-group`) melts there too: a menu grows out of its button, a search button out of the
   tab bar. Other browsers keep the blur.

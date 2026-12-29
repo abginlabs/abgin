@@ -554,12 +554,11 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
   // component overrides) reach its own fill and filter (D-75), not only values set with a configuration attribute.
   const surfaceBoundaries = [...materialSurfaces(components).map((e) => e.selector), "[data-surface]"].join(", ");
   const opaqueBoundaries = manifest(components)
-    .surfaces.filter((e) => e.role === "container")
+    .surfaces.filter((e) => e.role === "container" && e.look !== false)
     .map((e) => e.selector)
     .join(", ");
-  // A field may have no fill (field-underline, field-ghost), nor may a list (list-plain): its text then needs the halo
-  // of the page it stands on.
-  const FIELDS = [".input", ".select", ".textarea", ".file-input", ".search", ".stepper", ".list"];
+  // A field may have no fill (field-underline, field-ghost): its text then needs the halo of the page it stands on.
+  const FIELDS = [".input", ".select", ".textarea", ".file-input", ".search", ".stepper"];
   const haloEnds = [...new Set([...opaqueBoundaries.split(", "), ...surfaceBoundaries.split(", ")])].filter(
     (selector) => !FIELDS.includes(selector),
   );
@@ -603,13 +602,20 @@ ${presets
   )
   .join("\n")}
   /* Pure glass (data-material="clear", D-132): the backdrop shows nearly as it is and bends at the rim. Legibility moves
-     from the tint to the words: the floors drop, words on surfaces glow in the page color, and words on colored
-     controls get a shade. The rim gets its sheen. A space toggle tells the patches (lens at rest, pills). */
-  :root, [data-material]:not([data-material="clear"]), [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; }
+     from the tint to the words: the floors drop, and a soft shade of the opposite tone lies behind the words, on
+     colored controls too. The rim gets its sheen. A space toggle tells the patches (lens at rest, pills).
+     Another built-in preset inside it turns all of this off again; a name that is not a preset keeps the material around
+     it. */
+  :root, ${presets
+    .filter((name) => name !== "clear" && !(NARROW_PRESETS as readonly string[]).includes(name))
+    .map((name) => `[data-material="${name}"]`)
+    .join(
+      ", ",
+    )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
   [data-material="clear"] {
     --ab-private-if-clear: ;
     /* The sheen: light on the edge facing the light, a fainter one opposite, a glow in the lower rim, a thick slab's lift. */
-    --ab-private-sheen: inset 1.5px 2px 1px -1px oklch(100% 0 0 / 0.95), inset -1.5px -2px 1.5px -1px oklch(100% 0 0 / 0.45), inset 0 -8px 16px -12px oklch(100% 0 0 / 0.5), 0 12px 32px -10px oklch(15% 0.02 255 / 0.45);
+    --ab-private-sheen: inset 1.5px 2px 1px -1px oklch(100% 0 0 / 0.95), inset -1.5px -2px 1.5px -1px oklch(100% 0 0 / 0.45), inset 0 -8px 16px -12px oklch(100% 0 0 / 0.15), 0 12px 32px -10px oklch(15% 0.02 255 / 0.45);
     /* A thicker slab: a wider rim that bends further, a stronger lens, a color fringe. */
     --ab-optics-bevel: 20px;
     --ab-optics-thickness: 20;
@@ -617,18 +623,17 @@ ${presets
     --ab-optics-max-shift: 30px;
     --ab-optics-dispersion: 0.3;
 ${[
+  // Colored controls keep their own floors: their face carries the label.
   "",
   "-text",
-  ...["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error", "color", "soft"].map(
-    (r) => `-${r}`,
-  ),
+  "-soft",
 ]
   .map((suffix) => {
-    const floor = suffix === "" ? 0.06 : suffix === "-text" ? 0.24 : suffix === "-soft" ? 0.2 : 0.62;
-    return `    --ab-material-legibility-floor${suffix}: ${String(floor)};\n    --ab-private-floor${suffix}: 0;`;
+    const floor = suffix === "" ? 0.06 : suffix === "-text" ? 0.24 : 0.2;
+    return `    --ab-private-clear-floor${suffix}: ${String(floor)};`;
   })
   .join("\n")}
-    --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo};
+    --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(pageShade)};
     --ab-private-clear-pill: var(--ab-private-if-glass) var(--ab-private-if-transparent) light-dark(oklch(100% 0 0 / 0.42), oklch(100% 0 0 / 0.15));
     /* A pane of it, for a component that is solid in the other materials: a list, an accordion, a field, an off chip. */
     --ab-private-clear-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
@@ -637,7 +642,10 @@ ${[
     /* How much of its color a small colored part keeps (a badge, an on chip): the rest is the glass. */
     --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) 64%;
     --ab-control-ink-shadow: var(--ab-private-clear-halo);
-    --ab-control-ink-shadow-color: var(--ab-private-if-glass) var(--ab-private-if-transparent) 0 1px 2px oklch(0% 0 0 / 0.35);
+    --ab-item-chosen-ink-shadow: var(--ab-private-clear-halo);
+  }
+  @supports (color: oklch(from red l c h)) {
+    [data-material="clear"] { --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(oppositeShade)}; }
   }
   /* Transparency can only be reduced (D-27); reduced transparency and increased contrast use the opaque fill. */
   :root { --ab-private-transparent: 1; --ab-private-if-transparent: ; }
@@ -664,8 +672,6 @@ ${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-t
     --ab-text-bare-muted: var(--ab-private-bare-muted);
   }
   :where(${haloEnds.join(", ")}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
-  /* Pure glass (D-132): words on a surface glow too; a control carries its own (--ab-control-ink-shadow). */
-  :where(${largeBoundaries}):where([data-material="clear"], [data-material="clear"] *) { text-shadow: var(--ab-private-clear-halo, revert-layer); }
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -681,6 +687,9 @@ ${surfaceShapeRules(surfaceBoundaries)}
 
 @layer abgin.design {
 ${glassTextRules("[data-theme], [data-style], [data-transparency], [data-primary]")}
+  /* Pure glass (D-132): every word gets the soft shade, over the shadow its component gives it. In this layer, so it
+     holds over the components' own rules. */
+  :where([data-material="clear"], [data-material="clear"] *) { text-shadow: var(--ab-private-clear-halo, revert-layer); }
   /* The type (DESIGN_TOKENS.md, "The type of each style"): letters over a blurred, moving background lose their thin
      parts, so running text goes one step heavier (medium) and titles open a little to keep their shape through the blur. In
      this layer, so it holds in a Glass region inside another style too. */
@@ -708,21 +717,27 @@ ${glassSlotRules(manifest(components).surfaces)}`;
 
 /** The halo of text over a picture: tight layers that fill the space around the letters, and a wide one that fades out. */
 const textHalo = [1, 1, 2, 2, 3, 6].map((blur) => `0 0 ${blur}px var(--ab-color-base-100)`).join(", ");
-// Pure glass (D-132): a softer glow behind the words on a surface, which lets the backdrop show around them.
-const clearHalo = [
-  [2, 90],
-  [6, 75],
-  [14, 50],
-]
-  .map(
-    ([blur, share]) =>
-      `0 0 ${String(blur)}px color-mix(in oklab, var(--ab-color-base-100) ${String(share)}%, transparent)`,
-  )
-  .join(", ");
+// Pure glass (D-132): a soft shade behind the words in the page color. It keeps the letters at 4.5:1 over any backdrop
+// while the rest of the surface stays clear (measured on real letters: tests/browser/clear-letters.e2e.ts).
+// The shade takes the opposite tone of the words' own color: light behind dark words, dark behind light ones (a colored
+// control's label too). Without relative colors it is the page color.
+const clearHalo = (color: (alpha: number) => string): string =>
+  [
+    [1, 1],
+    [2, 1],
+    [4, 0.75],
+    [10, 0.45],
+  ]
+    .map(([blur, alpha]) => `0 0 ${String(blur)}px ${color(alpha!)}`)
+    .join(", ");
+const pageShade = (alpha: number): string =>
+  `color-mix(in oklab, var(--ab-color-base-100) ${String(alpha * 100)}%, transparent)`;
+const oppositeShade = (alpha: number): string =>
+  `oklch(from currentColor clamp(0, (0.62 - l) * 1000, 1) 0 0 / ${String(alpha)})`;
 const fill = (thickness: string, standard: string): string =>
-  `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
+  `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-private-clear-floor, var(--ab-material-legibility-floor)), var(--ab-private-clear-floor, var(--ab-private-floor))) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
 // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.
-const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-material-legibility-floor-text), var(--ab-private-floor-text)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
+const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-private-clear-floor-text, var(--ab-material-legibility-floor-text)), var(--ab-private-clear-floor-text, var(--ab-private-floor-text))) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
 // The dimming layer of a preset (DESIGN_TOKENS.md) darkens the backdrop below the tint: a black layer at alpha
 // `dim` composited over the backdrop equals brightness(1 - dim). It narrows the backdrop's range toward black,
 // which the legibility floors already cover (they are derived over black and white).
@@ -1002,7 +1017,9 @@ export function buildCss(): BuildOutput {
   files.set("surfaces.json", `${JSON.stringify(manifest(components.map((c) => c.meta)), null, 2)}\n`);
   // Every part a style draws by its role: the surfaces, and the roles of components.json (docs/LOOK_CONTRACT.md).
   const looks = [
-    ...manifest(components.map((c) => c.meta)).surfaces.map(({ selector, role }) => ({ selector, role })),
+    ...manifest(components.map((c) => c.meta))
+      .surfaces.filter((s) => s.look !== false)
+      .map(({ selector, role }) => ({ selector, role })),
     ...components.flatMap((c) => c.meta.roles ?? []),
   ].sort((x, y) => x.role.localeCompare(y.role) || x.selector.localeCompare(y.selector));
   files.set("roles.json", `${JSON.stringify({ version: 1, roles: looks }, null, 2)}\n`);

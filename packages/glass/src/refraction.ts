@@ -10,6 +10,7 @@
 import type { Radii } from "./optics.ts";
 import { displacement, rimOffset, type OpticalParameters } from "./optics.ts";
 import { coverage, dominant, sceneField, type Merge, type Shape } from "./shape.ts";
+import { FILTERS_ATTRIBUTE } from "./dom.ts";
 
 /** What a refraction map is made from: a box in CSS px, its corner radii, and its optics. */
 export interface RefractionInput {
@@ -186,8 +187,16 @@ export function createRefraction(doc: Document): Refraction {
   const svg = doc.createElementNS(SVG, "svg");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  svg.setAttribute("data-abgin-layer", "refraction");
-  svg.setAttribute("style", "position:fixed;inline-size:0;block-size:0;overflow:hidden;pointer-events:none");
+  svg.setAttribute(FILTERS_ATTRIBUTE, "");
+  // Through the CSSOM: a strict Content Security Policy refuses a style attribute, not these.
+  for (const [name, value] of [
+    ["position", "fixed"],
+    ["inline-size", "0"],
+    ["block-size", "0"],
+    ["overflow", "hidden"],
+    ["pointer-events", "none"],
+  ] as const)
+    svg.style.setProperty(name, value);
   const defs = doc.createElementNS(SVG, "defs");
   svg.append(defs);
   doc.body.append(svg);

@@ -514,6 +514,9 @@ test.describe("contrast", () => {
             }),
           );
         for (const b of await measure()) {
+          // Pure glass (D-132): a neutral or outline button has no fill floor; its letters keep 4.5:1 through the shade
+          // behind them (clear-letters.e2e.ts).
+          if (preset === "clear" && (b.id === "btn" || b.id.includes("btn-outline"))) continue;
           expect(b.worst, `${preset} ${b.id}`).toBeGreaterThanOrEqual(4.5);
           expect(b.alpha, `${preset} ${b.id}`).toBeGreaterThan(0.5);
           expect(b.alpha, `${preset} ${b.id} is translucent`).toBeLessThan(1);

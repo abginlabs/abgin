@@ -24,6 +24,5 @@
       var(--ab-private-chip-on) var(--ab-private-clear-tint, 100%),
       transparent
     );
-    --ab-chip-ink-shadow: var(--ab-control-ink-shadow-color);
   }
 }

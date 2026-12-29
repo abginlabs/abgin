@@ -26,7 +26,9 @@ const ITEMS = `<h3>Title</h3><p>Text <a class="link" href="#x">link</a></p><p cl
 test.describe("text on glass, without the engine", () => {
   for (const theme of ["light", "dark"])
     test(`every kind of text of bars and overlays has 4.5:1 over black and over white (${theme})`, async ({ page }) => {
-      for (const preset of ["regular", "clear", "frosted"]) {
+      // Pure glass (D-132) has no fill floor for text: the shade behind the letters keeps them at 4.5:1, which
+      // clear-letters.e2e.ts measures on real letters.
+      for (const preset of ["regular", "frosted"]) {
         await open(
           page,
           [CSS.all],

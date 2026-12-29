@@ -833,7 +833,7 @@
     },
     "css-glass-select": {
       "what": "Glass rules of one component: select (increment)",
-      "budget": 100,
+      "budget": 110,
       "accepted": 27
     },
     "css-glass-dropdown": {
@@ -1118,7 +1118,7 @@
     },
     "glass-engine": {
       "what": "Glass engine (lazy chunk)",
-      "budget": 25900,
+      "budget": 26050,
       "accepted": 25858
     },
     "glass-optics": {
@@ -1143,7 +1143,7 @@
     },
     "glass-total": {
       "what": "Everything a page with glass, WebGL 2, motion, and glass letters loads",
-      "budget": 54150,
+      "budget": 54400,
       "accepted": 54076
     },
     "dist-abgin-js": {
@@ -1288,7 +1288,7 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 35200,
+      "budget": 35300,
       "accepted": 35123
     },
     "tailwind-all-clay": {

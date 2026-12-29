@@ -107,7 +107,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".drawer", role: "overlay" },
         { selector: ".dropdown-menu", role: "overlay" },
         { selector: ".input", role: "container" },
-        { selector: ".list", role: "container" },
+        { selector: ".list", role: "container", look: false },
         { selector: ".modal-box", role: "overlay" },
         { selector: ".navbar", role: "bar" },
         { selector: ".popover", role: "overlay" },

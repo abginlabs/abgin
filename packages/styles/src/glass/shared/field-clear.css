@@ -3,6 +3,15 @@
    surface it has no glass of its own. In any other material every value is the component's own. */
 .NAME {
   --ab-private-NAME-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+  --ab-NAME-shadow: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+  --ab-private-NAME-filter: var(--ab-private-if-clear)
+    var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
+
+  backdrop-filter: var(--ab-surface-field-backdrop, var(--ab-private-NAME-filter,));
+  text-shadow: var(--ab-private-clear-halo, var(--ab-field-text-halo, none));
+}
+/* A read-only or disabled field keeps the flat fill it has in every style. */
+.NAME:where(:not([readonly], :disabled, [aria-disabled="true"])) {
   --ab-NAME-bg: var(
     --ab-field-fill,
     var(
@@ -10,10 +19,4 @@
       var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100)))
     )
   );
-  --ab-NAME-shadow: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
-  --ab-private-NAME-filter: var(--ab-private-if-clear)
-    var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
-
-  backdrop-filter: var(--ab-surface-field-backdrop, var(--ab-private-NAME-filter,));
-  text-shadow: var(--ab-private-clear-halo, var(--ab-field-text-halo, none));
 }

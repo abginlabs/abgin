@@ -10,6 +10,8 @@ export interface SurfaceEntry {
   readonly role: SurfaceRole;
   /** `false`: a native control without child elements. Its material is CSS in every quality; it hosts no layer (D-90). */
   readonly layer?: boolean;
+  /** `false`: the engine bends its rim in pure glass (D-131), but a style doesn't draw it by its role. */
+  readonly look?: boolean;
 }
 
 export interface ComponentMeta {

@@ -1,0 +1,192 @@
+// Pure glass (D-132): a neutral surface in the `clear` material has no fill floor, so its face alone cannot keep words
+// legible over any backdrop. A soft shade in the page color lies behind the letters instead. These tests measure what a
+// reader sees: every letter pixel against the pixels drawn right under it (the backdrop through the glass, and the
+// shade), over white, black, stripes, and a bright gradient, without the engine.
+
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, open } from "./helpers.ts";
+
+const ROLES = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"];
+const BACKDROPS = {
+  white: "oklch(100% 0 0)",
+  black: "oklch(0% 0 0)",
+  stripes: "repeating-linear-gradient(90deg, oklch(100% 0 0) 0 4px, oklch(0% 0 0) 4px 8px)",
+  gradient: "linear-gradient(90deg, oklch(90% 0.19 100), oklch(70% 0.25 330), oklch(60% 0.2 250))",
+} as const;
+/** A test color for finding the letters: far from every backdrop and label. */
+const MARK = "oklch(70% 0.3 330)";
+const still = `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>`;
+
+interface Letters {
+  id: string;
+  samples: number;
+  min: number;
+  below: number;
+}
+
+/**
+ * Renders #shot four times: as it is, without the letters' fill (the shade stays), and twice without the shade to find
+ * the letters. Each element marked `data-letters` is measured over the letter pixels of its own text.
+ */
+async function letters(page: Page): Promise<Letters[]> {
+  const shot = async (css: string): Promise<string> => {
+    await page.evaluate((text) => {
+      let style = document.getElementById("letters-pass");
+      if (!style) {
+        style = document.createElement("style");
+        style.id = "letters-pass";
+        document.head.append(style);
+      }
+      style.textContent = text;
+    }, css);
+    return (await page.locator("#shot").screenshot({ animations: "disabled" })).toString("base64");
+  };
+  const words = "[data-letters], [data-letters] *";
+  // The fill of the letters only: the shade is made from the words' color, which must stay as it is.
+  const plain = await shot("");
+  const under = await shot(`:is(${words}) { -webkit-text-fill-color: transparent !important }`);
+  const none = await shot(
+    `:is(${words}) { -webkit-text-fill-color: transparent !important; text-shadow: none !important }`,
+  );
+  const marked = await shot(
+    `:is(${words}) { -webkit-text-fill-color: ${MARK} !important; text-shadow: none !important }`,
+  );
+  await shot("");
+  return page.evaluate(
+    async ({ pngs, mark }) => {
+      const decode = async (png: string): Promise<{ data: Uint8ClampedArray; width: number }> => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${png}`;
+        await img.decode();
+        const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+        const context = canvas.getContext("2d", { willReadFrequently: true })!;
+        context.drawImage(img, 0, 0);
+        return { data: context.getImageData(0, 0, img.width, img.height).data, width: img.width };
+      };
+      const [plain, under, none, marked] = await Promise.all(pngs.map(decode));
+      const origin = document.getElementById("shot")!.getBoundingClientRect();
+      const scale = plain!.width / origin.width;
+      const markRgb = window.probe.rgba(mark);
+      const out: { id: string; samples: number; min: number; below: number }[] = [];
+      for (const el of document.querySelectorAll<HTMLElement>("[data-letters]")) {
+        const label = window.probe.rgba(getComputedStyle(el).color);
+        let samples = 0;
+        let below = 0;
+        let min = Infinity;
+        const seen = new Set<number>();
+        for (const node of el.childNodes) {
+          if (node.nodeType !== 3 || !node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) {
+            for (let y = Math.floor((r.top - origin.top) * scale); y < (r.bottom - origin.top) * scale; y++) {
+              for (let x = Math.floor((r.left - origin.left) * scale); x < (r.right - origin.left) * scale; x++) {
+                const k = (y * plain!.width + x) * 4;
+                if (seen.has(k) || k < 0 || k >= plain!.data.length) continue;
+                seen.add(k);
+                const empty = [none!.data[k]!, none!.data[k + 1]!, none!.data[k + 2]!];
+                const span = Math.hypot(...[0, 1, 2].map((i) => markRgb[i]! - empty[i]!));
+                const moved = Math.hypot(...[0, 1, 2].map((i) => marked!.data[k + i]! - empty[i]!));
+                // The cores of the letters: where the test color covers at least 60% of the pixel.
+                if (span < 40 || moved / span < 0.6) continue;
+                const behind = [under!.data[k]!, under!.data[k + 1]!, under!.data[k + 2]!];
+                const ratio = window.probe.ratio(window.probe.over(label, behind), behind);
+                samples++;
+                min = Math.min(min, ratio);
+                if (ratio < 4.5) below++;
+              }
+            }
+          }
+        }
+        out.push({ id: el.dataset["letters"]!, samples, min: Math.round(min * 100) / 100, below });
+      }
+      return out;
+    },
+    { pngs: [plain, under, none, marked], mark: MARK },
+  );
+}
+
+/** One stage per backdrop and theme; `content` is the markup inside each, with `@` standing for the stage's name. */
+function stages(content: (stage: string) => string, themes: readonly string[] = ["light", "dark"]): string {
+  return `${still}<div id="shot" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; width: 1500px">${themes
+    .flatMap((theme) =>
+      Object.entries(BACKDROPS).map(
+        ([name, background]) =>
+          `<div data-theme="${theme}" data-style="glass" data-material="clear" style="background: ${background}; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: start; inline-size: 340px">${content(`${theme}/${name}`)}</div>`,
+      ),
+    )
+    .join("")}</div>`;
+}
+
+const failures = (results: Letters[]): string[] =>
+  results
+    .filter((r) => r.below > 0)
+    .map((r) => `${r.id} min ${String(r.min)} (${String(r.below)} of ${String(r.samples)})`);
+
+test.describe("pure glass: the letters keep 4.5:1", () => {
+  test.skip(
+    ({ browserName }) => browserName === "firefox",
+    "headless Firefox screenshots leave out the backdrop-filter output",
+  );
+
+  test("buttons: neutral and outline in every color, and the colored ones", async ({ page }) => {
+    const buttons = (stage: string): string =>
+      // A ghost button has no glass in any material: it is not on a surface here.
+      ["", "btn-outline"]
+        .flatMap((v) =>
+          ["", ...ROLES].map((r) => {
+            const cls = ["btn", v, r && `btn-${r}`].filter(Boolean).join(" ");
+            return `<button type="button" class="${cls}" data-letters="${stage} ${cls}">Save</button>`;
+          }),
+        )
+        .join("");
+    await open(page, [CSS.all], stages(buttons));
+    const results = await letters(page);
+    expect(results).toHaveLength(8 * 2 * (ROLES.length + 1));
+    for (const r of results) expect(r.samples, r.id).toBeGreaterThan(20);
+    expect(failures(results)).toEqual([]);
+  });
+
+  test("bars and overlays: every kind of text", async ({ page }) => {
+    const items = (stage: string): string =>
+      `<nav class="navbar" aria-label="Main"><a class="navbar-brand" href="#x" data-letters="${stage} navbar brand">Abgin</a><ul class="navbar-items"><li><a class="navbar-link" href="#x" aria-current="page" data-letters="${stage} navbar current">Docs</a></li><li><a class="navbar-link" href="#x" data-letters="${stage} navbar link">Blog</a></li></ul></nav>
+      <div class="toolbar" role="toolbar" aria-label="Tools"><button type="button" class="btn" data-letters="${stage} toolbar button">Bold</button></div>
+      <div class="tabs tabs-soft"><div class="tabs-list" role="tablist" aria-label="x"><button type="button" class="tab" role="tab" aria-selected="true" data-letters="${stage} tab selected">Profile</button><button type="button" class="tab" role="tab" aria-selected="false" data-letters="${stage} tab">Billing</button></div></div>
+      <div class="modal-box" style="position: static"><h2 class="modal-title" data-letters="${stage} modal title">Title</h2><p data-letters="${stage} modal text">Text</p><p class="field-hint" data-letters="${stage} modal hint">Hint</p><p class="field-error" data-letters="${stage} modal error">Error</p>${ROLES.map((r) => `<a class="link link-${r}" href="#x" data-letters="${stage} modal link-${r}">${r}</a> `).join("")}</div>
+      ${["", "info", "success", "warning", "error"].map((c) => `<div class="toast${c ? ` toast-${c}` : ""}" style="position: static"><div class="toast-body"><strong data-letters="${stage} toast${c ? `-${c}` : ""} title">Title</strong><p data-letters="${stage} toast${c ? `-${c}` : ""} text">Text</p></div></div>`).join("")}`;
+    await open(page, [CSS.all], stages(items));
+    const results = await letters(page);
+    const drawn = results.filter((r) => r.samples > 20);
+    // Everything above is on screen; a part that draws no letters would hide a failure.
+    expect(
+      results.filter((r) => r.samples <= 20).map((r) => r.id),
+      "not drawn",
+    ).toEqual([]);
+    expect(drawn.length).toBeGreaterThan(200);
+    expect(failures(results)).toEqual([]);
+  });
+
+  test("the theme files: a neutral button in every theme", async ({ page }) => {
+    test.setTimeout(120_000);
+    const files = (
+      JSON.parse(readFileSync(new URL("../../packages/css/dist/themes.json", import.meta.url), "utf8")) as {
+        themes: { light: string; dark: string; css: string }[];
+      }
+    ).themes;
+    const names = files.flatMap((f) => [f.light, f.dark]);
+    await open(
+      page,
+      [CSS.all, ...new Set(files.map((f) => `/packages/css/dist/${f.css}`))],
+      stages(
+        (stage) =>
+          `<button type="button" class="btn" data-letters="${stage} btn">Save</button><button type="button" class="btn btn-outline btn-primary" data-letters="${stage} btn-outline btn-primary">Save</button>`,
+        names,
+      ),
+    );
+    const results = await letters(page);
+    expect(results).toHaveLength(names.length * 4 * 2);
+    for (const r of results) expect(r.samples, r.id).toBeGreaterThan(20);
+    expect(failures(results)).toEqual([]);
+  });
+});

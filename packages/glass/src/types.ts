@@ -26,6 +26,8 @@ export interface SurfaceManifestEntry {
   readonly role: SurfaceRole;
   /** `false`: a native control without child elements; its material is CSS in every quality (D-90). */
   readonly layer?: boolean;
+  /** `false`: no style draws it by its role; the engine still bends its rim in pure glass (D-131). */
+  readonly look?: boolean;
 }
 
 export interface SurfaceManifest {
