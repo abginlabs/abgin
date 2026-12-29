@@ -176,6 +176,10 @@
       "types": "./dist/date-field.d.ts",
       "default": "./dist/date-field.js"
     },
+    "./icon-grid": {
+      "types": "./dist/icon-grid.d.ts",
+      "default": "./dist/icon-grid.js"
+    },
     "./input-format": {
       "types": "./dist/input-format.d.ts",
       "default": "./dist/input-format.js"

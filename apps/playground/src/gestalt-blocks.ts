@@ -600,6 +600,24 @@ const APP_ICONS = `<div class="stack stack-horizontal" role="group" aria-label="
   <button type="button" class="app-icon app-icon-file app-icon-error"><span class="app-icon-face"><span class="app-icon-page"><span class="app-icon-kind">PDF</span></span></span><span class="app-icon-label">Report</span></button>
 </div>`;
 
+/** A home screen: each name close under its picture, the rows apart, and a widget that lines up with the pictures. */
+const HOME_SCREEN = `<ul class="icon-grid" aria-label="Home screen" style="--ab-icon-grid-columns: 4">
+  <li data-span="2 2"><article class="card"><div class="card-body"><h3 class="card-title">Tuesday</h3><p>Three events</p></div></article></li>
+  ${[
+    ["Mail", "info"],
+    ["Maps", "success"],
+    ["Books", "error"],
+    ["Notes", "warning"],
+    ["Radio", "accent"],
+    ["Wallet", "secondary"],
+  ]
+    .map(
+      ([name = "", color = ""]) =>
+        `<li><button type="button" class="app-icon app-icon-${color}"><span class="app-icon-face" aria-hidden="true">${name.slice(0, 1)}</span><span class="app-icon-label">${name}</span></button></li>`,
+    )
+    .join("")}
+</ul>`;
+
 /** A conversation: the messages of one person sit close as one shape, and the runs stand apart. Your own are on the
     other side, in the main color, and not only by their color. */
 const CHAT = `<ol class="chat" aria-label="Messages with Sara">
@@ -1066,6 +1084,7 @@ export const BLOCKS: readonly Block[] = [
       ["A conversation", CHAT],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
+      ["A home screen: apps in rows, and a widget in line with them", HOME_SCREEN],
       ["A countdown: each number with its word", COUNTDOWN],
       ["A chart: each bar with its name, and the scale beside them", BARS],
       ["Three choices of a look", LOOK_SWITCH],

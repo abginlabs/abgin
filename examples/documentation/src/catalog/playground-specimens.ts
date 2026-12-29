@@ -2097,6 +2097,32 @@ ${SCROLL}`,
   </div>
 </fieldset>`,
   },
+  "icon-grid": {
+    phone: true,
+    layout: "fill",
+    height: 420,
+    hint: "Drag an app to another place, or drop it on another app to make a folder.",
+    html: `<ul class="icon-grid" data-icon-grid aria-label="Apps">
+  <li><button type="button" class="app-icon app-icon-info">
+    <span class="app-icon-face"><span data-icon="calendar"></span></span><span class="app-icon-label">Calendar</span>
+  </button></li>
+  <li><button type="button" class="app-icon app-icon-success">
+    <span class="app-icon-face"><span data-icon="people"></span></span><span class="app-icon-label">People</span>
+  </button></li>
+  <li><button type="button" class="app-icon app-icon-secondary">
+    <span class="app-icon-face"><span data-icon="chart"></span></span><span class="app-icon-label">Charts</span>
+  </button></li>
+  <li><button type="button" class="app-icon app-icon-accent">
+    <span class="app-icon-face"><span data-icon="library"></span></span><span class="app-icon-label">Books</span>
+  </button></li>
+  <li><button type="button" class="app-icon app-icon-warning">
+    <span class="app-icon-face"><span data-icon="video"></span></span><span class="app-icon-label">Films</span>
+  </button></li>
+  <li><button type="button" class="app-icon app-icon-error">
+    <span class="app-icon-face"><span data-icon="folder"></span></span><span class="app-icon-label">Files</span>
+  </button></li>
+</ul>`,
+  },
   sortable: {
     phone: true,
     layout: "fill",

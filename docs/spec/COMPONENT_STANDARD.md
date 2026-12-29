@@ -320,6 +320,7 @@ fail when a component has neither the classes nor a reason.
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
+| icon-grid | Each icon in it has its own color. | Its cells follow the icons: --ab-app-icon-size on the grid changes both. |
 | sortable | It has no color of its own. The slot and the line take --ab-sortable-color. | It has the size of the list it sorts. |
 | split | The panes bring the color. The line takes --ab-split-line and --ab-split-active. | Each pane takes --ab-split-size, and the split has the size of its place. |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
@@ -1074,6 +1075,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Mega menu | `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | A `<button popovertarget>` in an item of a navbar, and a popover panel after it with a `<section>` for each group of links | None | none | none | Implemented optional |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | App icon | `app-icon`, `app-icon-face`, `app-icon-label`, `app-icon-layers`, `app-icon-mark`, `app-icon-new`, `app-icon-folder`, `app-icon-sheet`, `app-icon-flap`, `app-icon-group`, `app-icon-mini`, `app-icon-panel`, `app-icon-title`, `app-icon-file`, `app-icon-page`, `app-icon-kind`, `app-icon-squircle`, `app-icon-arch`, `app-icon-free`, `app-icon-row`, `app-icon-dark`, `app-icon-tinted` | `<button>` or `<a>` around a picture and a name | None | control (its face, the flap of a folder, the page of a file); no layer | color, size, shape | Implemented optional |
+| Icon grid | `icon-grid`, `icon-grid-columns`, `icon-grid-pages`, `icon-grid-title`, `icon-grid-remove`, `icon-grid-hand`, `icon-grid-box` | `<ul>` of app icons, folders, files and widgets | Optional (moving, folders, choosing, arranging, keyboard); without it a grid of links | none | none | Implemented optional |
 | App dock | `dock`, `dock-item`, `dock-label`, `dock-tips`, `dock-fixed` | `role="toolbar"` of `<button>`s | Optional (one wave under the pointer and the keyboard, smaller icons where there is little room, a loading state) | none; the toolbar is the bar | size | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |

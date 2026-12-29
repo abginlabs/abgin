@@ -241,6 +241,11 @@
       "hash": "bd7700cdd338f3ce",
       "first": "0.4.0"
     },
+    "icon-grid": {
+      "since": "next",
+      "hash": "0ca79f163681c344",
+      "first": "next"
+    },
     "icons": {
       "since": "next",
       "hash": "c5da252a38c14f4e",

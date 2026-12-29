@@ -2,6 +2,7 @@ import { createScope } from "@abgin/core/lifecycle";
 import { carousel } from "@abgin/ui/carousel";
 import { dock, DOCK_EVENT, type DockDetail } from "@abgin/ui/dock";
 import { dropdown } from "@abgin/ui/dropdown";
+import { ICON_GRID_EVENT, iconGrid, type IconGridDetail } from "@abgin/ui/icon-grid";
 import { modal } from "@abgin/ui/modal";
 import { pageControl } from "@abgin/ui/page-control";
 import { popover } from "@abgin/ui/popover";
@@ -83,6 +84,17 @@ const drafts = document.querySelector<HTMLElement>("#shelf-files")!;
 folder.addEventListener("click", () => {
   drafts.hidden = !drafts.hidden;
   folder.setAttribute("aria-expanded", String(!drafts.hidden));
+});
+
+// The home screen: what changed is saved here, and said in words.
+const home = document.querySelector<HTMLElement>("#icon-grid")!;
+const homeStatus = document.querySelector<HTMLElement>("#icon-grid-status")!;
+iconGrid.mount(home);
+scope.onDispose(() => iconGrid.unmount(home));
+scope.listen(home, ICON_GRID_EVENT, (event) => {
+  const { action, ids, index } = (event as CustomEvent<IconGridDetail>).detail;
+  homeStatus.textContent =
+    action === "move" ? `${ids.join(", ")} is at place ${index + 1}.` : `${ids.join(", ")} is in a folder.`;
 });
 
 // The dock says which app was pressed. Here an app needs a moment to start; then it is in front.

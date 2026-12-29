@@ -1,0 +1,34 @@
+{
+  "name": "icon-grid",
+  "base": "icon-grid",
+  "category": "layout",
+  "native": "<ul> of app icons, folders, files and widgets",
+  "optional": true,
+  "parts": ["pages", "title", "remove", "hand", "box"],
+  "modifiers": {
+    "own": ["columns"]
+  },
+  "exceptions": {
+    "color": "Each icon in it has its own color.",
+    "size": "Its cells follow the icons: --ab-app-icon-size on the grid changes both."
+  },
+  "javascript": "optional",
+  "module": "icon-grid",
+  "created": {
+    "icon-grid": [
+      "icon-grid-hand",
+      "icon-grid-box",
+      "app-icon",
+      "app-icon-group",
+      "app-icon-face",
+      "app-icon-label",
+      "app-icon-mini",
+      "app-icon-panel",
+      "app-icon-title",
+      "indicator-item",
+      "popover"
+    ]
+  },
+  "requires": ["app-icon"],
+  "surfaces": []
+}

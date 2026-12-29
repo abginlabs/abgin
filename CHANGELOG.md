@@ -31,6 +31,12 @@
   face takes a symbol, a picture or a letter; a folder tips open and its papers fan out; a folder of apps grows into a
   panel; a file shows its kind. Shapes for iPhone, Android and Windows, a dark look and one in a single color, and a sign
   for each state: a count, new, installing, updating, locked, offline, open and chosen.
+- [`icon-grid`](docs/components/icon-grid.md): app icons, folders, files and widgets in order, as on the home screen of a
+  phone, on a desktop, or in a list of every app. With `@abgin/ui/icon-grid` people move them by mouse, finger or keyboard:
+  the others make room, an app on an app makes a folder, a folder opens for a file, a box chooses several, and holding an
+  icon at the side turns the page. One event, `abgin:icon-grid`, says what changed, and lets React and Vue draw it
+  themselves.
+- `glideFrom` in `@abgin/core/motion`: remembers where items are, so they glide from there once the page has changed.
 - A dock takes app icons and folders, with the markup they have everywhere.
 - [`composer`](docs/components/composer.md): the field at the foot of a chat, for a question to an AI or a message to a
   person. It is one quiet line that grows with the text, with a button for files, a choice, and one round button. On a phone
@@ -110,6 +116,9 @@
 - On a phone, the titles a `data-table` sorts by take as many lines as they need. They ran out of sight at the side.
 - An input with `visually-hidden` stays hidden while it has the focus. A radio or checkbox grew back, so the page moved
   and the press was lost.
+- With Glass on the page too, a colored `widget` in another style keeps the shadow of that style. Glass's shadow of a card
+  went over it, and in Neumorphism it had a bright cyan glow.
+- An `app-icon` with the focus has its ring around the picture alone, without a white box around the name.
 - The track of a `segmented` in a colored widget is a thin veil of the ink, so it is seen on a gradient, a picture or
   glass too, and in dark Jelly its words can be read on a light color.
 - With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.

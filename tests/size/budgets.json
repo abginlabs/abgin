@@ -306,6 +306,11 @@
       "budget": 9400,
       "accepted": 9276
     },
+    "js-icon-grid": {
+      "what": "One behavior with its runtime: icon-grid",
+      "budget": 10050,
+      "accepted": 9950
+    },
     "css-sortable": {
       "what": "Optional component CSS: sortable (increment)",
       "budget": 1200,
@@ -535,6 +540,11 @@
       "what": "Optional component CSS: app-icon (increment)",
       "budget": 3350,
       "accepted": 3318
+    },
+    "css-icon-grid": {
+      "what": "Optional component CSS: icon-grid (increment)",
+      "budget": 1400,
+      "accepted": 1320
     },
     "css-mockup": {
       "what": "Optional component CSS: mockup (increment)",
@@ -1128,13 +1138,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 71600,
-      "accepted": 71131
+      "budget": 77550,
+      "accepted": 77178
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3400,
-      "accepted": 3394
+      "budget": 3450,
+      "accepted": 3426
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1308,8 +1318,8 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 5550,
-      "accepted": 5522
+      "budget": 5600,
+      "accepted": 5553
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
@@ -1318,8 +1328,8 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 30050,
-      "accepted": 29993
+      "budget": 30100,
+      "accepted": 30054
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",

@@ -393,29 +393,41 @@ export async function leaveTogether(items: Iterable<HTMLElement>, options: Leave
   for (const item of leaving) item.inert = false;
 }
 
-/** Makes a change to the page, and lets `items` glide on one spring from where they were to where they are now. */
-export function moveTogether(items: Iterable<HTMLElement>, change: () => void): void {
+/**
+ * Remembers where `items` are now. Call what it returns once the page has changed, at once or a moment later, and they
+ * glide on one spring from there to where they are then.
+ */
+export function glideFrom(items: Iterable<HTMLElement>): () => void {
   const from = [...items].map((item) => [item, item.getBoundingClientRect()] as const);
   for (const [item] of from) glides.get(item)?.cancel();
+  return () => {
+    const first = from.find(([item]) => item.isConnected)?.[0];
+    if (!first) return;
+    const scale = motionScale(first);
+    if (scale === 0) return;
+    const style = getComputedStyle(first);
+    const duration = seconds(style.getPropertyValue("--ab-spring-snappy-duration"), 0.4) * 1000 * scale;
+    const easing = style.getPropertyValue("--ab-spring-snappy");
+    const moved = from.map(([item, was]) => {
+      const now = item.getBoundingClientRect();
+      return [item, was.left - now.left, was.top - now.top] as const;
+    });
+    for (const [item, x, y] of moved) {
+      if (!item.isConnected || Math.abs(x) + Math.abs(y) < 0.5) continue;
+      const glide = play(
+        item,
+        [{ translate: `${String(x)}px ${String(y)}px` }, { translate: "0px 0px" }],
+        { duration, composite: "add" },
+        easing,
+      );
+      glides.set(item, glide);
+    }
+  };
+}
+
+/** Makes a change to the page, and lets `items` glide on one spring from where they were to where they are now. */
+export function moveTogether(items: Iterable<HTMLElement>, change: () => void): void {
+  const glide = glideFrom(items);
   change();
-  const first = from.find(([item]) => item.isConnected)?.[0];
-  const scale = first ? motionScale(first) : 0;
-  if (!first || scale === 0) return;
-  const style = getComputedStyle(first);
-  const duration = seconds(style.getPropertyValue("--ab-spring-snappy-duration"), 0.4) * 1000 * scale;
-  const easing = style.getPropertyValue("--ab-spring-snappy");
-  const moved = from.map(([item, was]) => {
-    const now = item.getBoundingClientRect();
-    return [item, was.left - now.left, was.top - now.top] as const;
-  });
-  for (const [item, x, y] of moved) {
-    if (!item.isConnected || Math.abs(x) + Math.abs(y) < 0.5) continue;
-    const glide = play(
-      item,
-      [{ translate: `${String(x)}px ${String(y)}px` }, { translate: "0px 0px" }],
-      { duration, composite: "add" },
-      easing,
-    );
-    glides.set(item, glide);
-  }
+  glide();
 }

@@ -129,6 +129,7 @@
           "createScope",
           "createSpring",
           "enterTogether",
+          "glideFrom",
           "isDisposedError",
           "leaveTogether",
           "matchesMedia",
@@ -214,6 +215,7 @@
           "clampSpring",
           "createSpring",
           "enterTogether",
+          "glideFrom",
           "leaveTogether",
           "motionScale",
           "moveTogether",
@@ -1009,6 +1011,10 @@
           "types": "./dist/glass-tint.d.ts",
           "default": "./dist/glass-tint.js"
         },
+        "./icon-grid": {
+          "types": "./dist/icon-grid.d.ts",
+          "default": "./dist/icon-grid.js"
+        },
         "./input-format": {
           "types": "./dist/input-format.d.ts",
           "default": "./dist/input-format.js"
@@ -1312,6 +1318,7 @@
           "CountdownEndDetail",
           "ExpandDetail",
           "GalleryDetail",
+          "IconGridDetail",
           "LoaderDetail",
           "OptionsDetail",
           "RefreshDetail",
@@ -1361,6 +1368,14 @@
           "colorOf",
           "glassTint",
           "oklchOf"
+        ],
+        "./icon-grid": [
+          "ICON_GRID_EVENT",
+          "IconGridDetail",
+          "arrangeIcons",
+          "iconGrid",
+          "joinIcons",
+          "removeIcon"
         ],
         "./input-format": [
           "Context",
@@ -2364,6 +2379,15 @@
       "icon-warning",
       "icon-xl",
       "icon-xs"
+    ],
+    "icon-grid": [
+      "icon-grid",
+      "icon-grid-box",
+      "icon-grid-columns",
+      "icon-grid-hand",
+      "icon-grid-pages",
+      "icon-grid-remove",
+      "icon-grid-title"
     ],
     "indicator": [
       "indicator",
@@ -4018,6 +4042,10 @@
     "--ab-icon-align",
     "--ab-icon-color",
     "--ab-icon-filter",
+    "--ab-icon-grid-columns",
+    "--ab-icon-grid-gap",
+    "--ab-icon-grid-x",
+    "--ab-icon-grid-y",
     "--ab-icon-size",
     "--ab-icon-src",
     "--ab-icon-stroke-cap",

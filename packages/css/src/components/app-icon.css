@@ -186,10 +186,12 @@
   }
   .app-icon:focus-visible {
     outline: none;
+    box-shadow: none;
   }
   .app-icon:where(:focus-visible) > .app-icon-face {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);
+    box-shadow: var(--ab-private-focus-halo), var(--ab-app-icon-depth, var(--ab-private-app-icon-depth));
   }
 
   /* Shapes. The rounded square is a squircle where the browser can draw one. */

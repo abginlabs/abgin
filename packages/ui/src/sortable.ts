@@ -17,6 +17,7 @@ import { animate, createSpring, motionScale, readSpring, velocityOf, type Pointe
 import { createAnnouncer, type Announcer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf } from "./direction.ts";
+import { copyOf, edgeScroll, scrollersOf } from "./drag.ts";
 
 /** Marks a mounted list: `sorting` while one of its group is on the way, `over` where it would land, `full` where not. */
 export const SORTABLE_ATTRIBUTE = "data-abgin-sortable";
@@ -39,9 +40,6 @@ export interface SortDetail {
 /** How far a press moves before it is a drag, and how long a finger rests on an item that has no handle. */
 const SLOP = { mouse: 4, pen: 6, touch: 10 } as const;
 const HOLD = 260;
-/** The strip at the edge of what scrolls where a drag scrolls it, in CSS px, and the most it scrolls in a second. */
-const EDGE = 56;
-const SCROLL = 1100;
 /** How long the app may take to draw a new order it canceled the event for, in milliseconds. */
 const WAIT = 1200;
 const OWN = 'a, button, input, select, textarea, label, summary, [contenteditable=""], [contenteditable="true"]';
@@ -151,17 +149,6 @@ const corner = (list: HTMLElement): readonly [number, number] => {
   const box = list.getBoundingClientRect();
   return [box.left + list.clientLeft - list.scrollLeft, box.top + list.clientTop - list.scrollTop];
 };
-
-function scrollersOf(list: HTMLElement): Element[] {
-  const found: Element[] = [];
-  for (let each: Element | null = list; each; each = each.parentElement) {
-    const { overflowX, overflowY } = getComputedStyle(each);
-    if (/auto|scroll/.test(overflowX + overflowY)) found.push(each);
-  }
-  const page = list.ownerDocument.scrollingElement;
-  if (page && !found.includes(page)) found.push(page);
-  return found;
-}
 
 function laneOf(list: HTMLElement, moving: HTMLElement): Lane {
   const all = own(list);
@@ -276,30 +263,6 @@ function nearest(lane: Lane, size: Box, x: number, y: number): number {
   return best;
 }
 
-/** A copy to look at: no names, no ids, and what people typed or drew in it. */
-function copyOf(item: HTMLElement): HTMLElement {
-  const copy = item.cloneNode(true) as HTMLElement;
-  const [from, to] = [item, copy].map((root) => [root, ...root.querySelectorAll<HTMLElement>("*")]) as [
-    HTMLElement[],
-    HTMLElement[],
-  ];
-  to.forEach((el, i) => {
-    const real = from[i];
-    for (const name of ["id", "name", "autofocus", "data-sort-id"]) el.removeAttribute(name);
-    if (el instanceof HTMLInputElement && real instanceof HTMLInputElement) {
-      if (el.type !== "file") el.value = real.value;
-      el.checked = real.checked;
-    } else if (
-      (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) &&
-      el.constructor === real?.constructor
-    )
-      el.value = (real as typeof el).value;
-    else if (el instanceof HTMLCanvasElement && real instanceof HTMLCanvasElement && real.width)
-      el.getContext("2d")?.drawImage(real, 0, 0);
-  });
-  return copy;
-}
-
 function shiftTo(item: HTMLElement, from: Box, to: Box): void {
   const [x, y] = [to.x - from.x, to.y - from.y];
   item.style.translate = Math.abs(x) < 0.5 && Math.abs(y) < 0.5 ? "" : `${x}px ${y}px`;
@@ -369,28 +332,6 @@ function beside(t: Trip, dx: number, dy: number): Lane | null {
   return best;
 }
 
-/** What a drag at this point scrolls, by how much in a second. */
-function edgeScroll(t: Trip, dt: number): boolean {
-  const view = t.item.ownerDocument.documentElement;
-  for (const box of t.lane.scrolls) {
-    const page = box === view || box === view.ownerDocument.scrollingElement;
-    const r = page
-      ? { left: 0, top: 0, right: view.clientWidth, bottom: view.clientHeight }
-      : box.getBoundingClientRect();
-    const pull = (at: number, from: number, to: number): number => {
-      const edge = Math.min(EDGE, (to - from) / 4);
-      const share = at < from + edge ? (at - from - edge) / edge : at > to - edge ? (at - to + edge) / edge : 0;
-      return Math.max(-1, Math.min(1, share)) * Math.abs(share) ** 0.5;
-    };
-    const [x, y] = [pull(t.x, r.left, r.right), pull(t.y, r.top, r.bottom)];
-    if (!x && !y) continue;
-    const before = [box.scrollLeft, box.scrollTop];
-    box.scrollBy({ left: x * SCROLL * dt, top: y * SCROLL * dt, behavior: "instant" });
-    if (box.scrollLeft !== before[0] || box.scrollTop !== before[1]) return true;
-  }
-  return false;
-}
-
 /** Picks an item up. `at` is the pointer; without one the keys, a tap or your code move it. */
 function pick(list: HTMLElement, item: HTMLElement, announcer: Announcer, at: PointerEvent | null): Trip | null {
   // One that is only on its last steps to its place is there now.
@@ -447,7 +388,7 @@ function pick(list: HTMLElement, item: HTMLElement, announcer: Announcer, at: Po
     inside.append(shell);
     inside = shell;
   }
-  const copy = copyOf(item);
+  const copy = copyOf(item, "data-sort-id");
   [...item.children].forEach((cell, i) => {
     const mine = copy.children[i];
     if (item.localName === "tr" && mine instanceof HTMLElement) {
@@ -542,7 +483,7 @@ function pick(list: HTMLElement, item: HTMLElement, announcer: Announcer, at: Po
       else drop(t, announcer, true);
     }
     if (carried) {
-      edgeScroll(t, dt);
+      edgeScroll(t.lane.scrolls, t.x, t.y, dt);
       follow(t);
     }
     const place = placeNow();

@@ -2161,7 +2161,25 @@ Deviations from D-33 and their reasons:
   which says which app it is, would be only a line.
 - **No script.** The browser opens the panel of a folder of apps; `aria-expanded` is the page's word for an open folder.
 - **A dock takes it as `app-icon dock-item`,** beside the older `btn dock-item`, so an app looks the same in both places.
-- The grid of a home screen, with pages and dragging, is a component of its own, for later.
+- The grid of a home screen, with pages and dragging, is a component of its own: D-136.
+
+### D-136 One grid for a home screen, a desktop and a launcher (Accepted, 2026-12-29)
+
+- **The arrangement is a class, moving is an attribute.** `icon-grid`, `icon-grid-columns` and `icon-grid-pages` are CSS
+  alone. `data-icon-grid` asks for the script, so a launcher that nobody rearranges loads none.
+- **Not `sortable`.** A list has an order; here an icon may land on another, a desktop has cells and holes, several move at
+  once, and pages turn. The two share what every drag needs (`drag.ts`): the copy in the hand and scrolling at the edges.
+- **The page is put back before the event.** While something moves, the real elements make room, so what people see is what
+  they get. At the end everything stands as before, the event goes out, and then the script or the app makes the change.
+  React and Vue find the elements where they left them.
+- **One event with four actions,** not four events: an app saves all of them in one place.
+- **A folder made by the script is the markup of the app icon,** a button and a popover with the same items in it. Its
+  small icons are drawn again from what is inside, so they can't be out of date. It goes when it is empty.
+- **`data-arranging` is the page's word.** Holding an icon sets it only where there are remove buttons.
+- **A first press chooses only with `data-icon-grid="choose"`,** and is kept from the app, so its handler hears the press
+  that opens and no other.
+- **Shift and an arrow key do what dropping on an icon does.** Two taps move an icon while people arrange. WCAG 2.5.7 asks
+  for a way without dragging.
 
 ### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
 

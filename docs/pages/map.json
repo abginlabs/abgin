@@ -99,6 +99,7 @@
       "part": "components",
       "places": [
         "app-icon",
+        "icon-grid",
         "avatar",
         "badge",
         "chart",

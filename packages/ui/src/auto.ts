@@ -38,6 +38,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   split: ["split", async () => (await import("./split.ts")).split],
   gallery: ["gallery", async () => (await import("./gallery.ts")).gallery],
   "glass-tint": ['[data-glass-tint="auto"]', async () => (await import("./glass-tint.ts")).glassTint],
+  "icon-grid": ["[data-icon-grid]", async () => (await import("./icon-grid.ts")).iconGrid],
   sortable: ["sortable", async () => (await import("./sortable.ts")).sortable],
   "sidebar-parts": ["sidebar-parts", async () => (await import("./sidebar-parts.ts")).sidebarParts],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],

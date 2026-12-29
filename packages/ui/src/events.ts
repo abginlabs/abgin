@@ -13,6 +13,7 @@ import type { CountdownEndDetail } from "./countdown.ts";
 import type { ColumnsDetail, RowsDetail } from "./data-table-parts.ts";
 import type { ExpandDetail, SelectDetail } from "./data-table.ts";
 import type { DockDetail } from "./dock.ts";
+import type { IconGridDetail } from "./icon-grid.ts";
 import type { ValueDetail } from "./input-format.ts";
 import type { LoaderDetail } from "./loader.ts";
 import type { GalleryDetail } from "./gallery.ts";
@@ -33,6 +34,7 @@ export type {
   CountdownEndDetail,
   ExpandDetail,
   GalleryDetail,
+  IconGridDetail,
   LoaderDetail,
   OptionsDetail,
   RefreshDetail,
@@ -64,6 +66,9 @@ export interface AbginEventMap {
   "abgin:dock": CustomEvent<DockDetail>;
   /** A row of a data table opened or closed its details. Sent on the table. */
   "abgin:expand": CustomEvent<ExpandDetail>;
+  /** An icon was moved, went into a folder, made one, or was removed; cancel it when your app makes the change. Sent on
+   * the grid. */
+  "abgin:icon-grid": CustomEvent<IconGridDetail>;
   /** A page loader starts to open, or covers the page again. Sent on the loader. */
   "abgin:loader": CustomEvent<LoaderDetail>;
   /** A combobox wants options for what was typed. Sent on the combobox. */

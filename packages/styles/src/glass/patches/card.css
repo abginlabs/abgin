@@ -32,15 +32,9 @@
       var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)) * 100%),
       transparent
     );
-
-    --ab-card-depth: var(
-      --ab-private-card-edge,
-      var(--ab-surface-container-shadow, 0 0 transparent),
-      var(--ab-card-shadow)
-    );
   }
-  /* The blur, only where Glass is the nearest style: a card inside another style keeps the backdrop that style gives
-     it (the same gate as the surface slots, packages/css/scripts/build.ts). */
+  /* The blur and the shadow, only where Glass is the nearest style: a card inside another style keeps the backdrop and
+     the depth that style gives it (the same gate as the surface slots, packages/css/scripts/build.ts). */
   .card:where([data-surface="bar"], [data-surface="control"], [data-surface="overlay"]):where(
       :not(
         [data-style]:not([data-style="glass"], [data-style="standard"]),
@@ -49,6 +43,11 @@
       [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"],
       [data-style]:not([data-style="glass"], [data-style="standard"]) [data-style="glass"] *
     ) {
+    --ab-card-depth: var(
+      --ab-private-card-edge,
+      var(--ab-surface-container-shadow, 0 0 transparent),
+      var(--ab-card-shadow)
+    );
     backdrop-filter: var(--ab-private-card-filter, var(--ab-private-in-glass, var(--ab-private-overlay-filter)));
   }
 }

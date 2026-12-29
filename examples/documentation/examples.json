@@ -60,6 +60,10 @@
           "anchor": "app-icon",
           "interaction": "enhanced"
         },
+        "icon-grid": {
+          "anchor": "icon-grid",
+          "interaction": "enhanced"
+        },
         "breadcrumbs": {
           "anchor": "breadcrumbs",
           "interaction": "native"

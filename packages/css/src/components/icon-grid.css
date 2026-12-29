@@ -1,0 +1,292 @@
+/* Icon grid: app icons, folders, files and widgets that stand in order, as on the home screen of a phone, on a desktop
+   or in a launcher.
+     <ul class="icon-grid" aria-label="Apps"><li><a class="app-icon" href="/mail">…</a></li> … </ul>
+   - icon-grid fills the width with rows. Its cells follow the size of the icons, --ab-app-icon-size.
+   - icon-grid-columns is a desktop: it fills the height from top to bottom, and an item may have a cell of its own,
+     --ab-icon-grid-x and --ab-icon-grid-y.
+   - icon-grid-pages holds several grids side by side, and people swipe from one to the next.
+   - icon-grid-title is a heading between the icons: a list of all apps, kind by kind.
+   - data-span="2 2", "4 2" or "4 4" on an item gives a widget room for so many columns and rows.
+   People move things with @abgin/ui/icon-grid. It marks what it moves with data-icon-lifted, what a hand is over with
+   data-icon-target, and the grid with data-arranging while icons can be moved and removed at a touch. */
+
+@layer abgin.components {
+  @keyframes ab-icon-grid-loose {
+    from {
+      rotate: -1.6deg;
+    }
+    to {
+      rotate: 1.6deg;
+    }
+  }
+  @keyframes ab-icon-grid-loose-wide {
+    from {
+      rotate: -0.5deg;
+    }
+    to {
+      rotate: 0.5deg;
+    }
+  }
+
+  .icon-grid {
+    --ab-private-icon-grid-side: var(--ab-app-icon-size, 3.75rem);
+    /* The name below an icon: one line, and its distance from the picture. */
+    --ab-private-icon-grid-name: calc(var(--ab-gap-related) + 1.25rem);
+    --ab-private-icon-grid-cell: calc(var(--ab-private-icon-grid-side) + var(--ab-space) * 6);
+    --ab-private-icon-grid-row: calc(var(--ab-private-icon-grid-side) + var(--ab-private-icon-grid-name));
+
+    display: grid;
+    grid-template-columns: repeat(
+      var(--ab-icon-grid-columns, auto-fill),
+      minmax(min(var(--ab-private-icon-grid-cell), 100% / var(--ab-icon-grid-columns, 1)), 1fr)
+    );
+    grid-auto-rows: var(--ab-private-icon-grid-row);
+    /* A small icon fills the hole a widget leaves. */
+    grid-auto-flow: row dense;
+    align-content: start;
+    gap: var(--ab-icon-grid-gap, var(--ab-gap-group)) 0;
+    box-sizing: border-box;
+    isolation: isolate;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .icon-grid > * {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .icon-grid > * > :first-child {
+    max-inline-size: 100%;
+  }
+
+  /* Widgets, in line with the pictures of the icons beside them. */
+  .icon-grid > [data-span] {
+    justify-items: stretch;
+    align-items: stretch;
+    padding-block-end: var(--ab-private-icon-grid-name);
+    padding-inline: calc(var(--ab-space) * 2);
+  }
+  .icon-grid > [data-span="2 2"] {
+    grid-area: span 2 / span 2;
+  }
+  .icon-grid > [data-span="4 2"] {
+    grid-area: span 2 / span 4;
+  }
+  .icon-grid > [data-span="4 4"] {
+    grid-area: span 4 / span 4;
+  }
+  .icon-grid > [data-span] > :first-child {
+    aspect-ratio: auto;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  /* With headings: every app, kind by kind. */
+  .icon-grid:has(> .icon-grid-title) {
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+  }
+  .icon-grid > .icon-grid-title {
+    grid-column: 1 / -1;
+    justify-items: start;
+    padding-inline: calc(var(--ab-space) * 3);
+    font: var(--ab-weight-semibold) var(--ab-text-md) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
+  }
+  .icon-grid > .icon-grid-title:not(:first-child) {
+    margin-block-start: var(--ab-icon-grid-gap, var(--ab-gap-group));
+  }
+
+  /* A desktop. */
+  .icon-grid-columns {
+    grid-template:
+      repeat(auto-fill, var(--ab-private-icon-grid-row)) /
+      repeat(auto-fill, var(--ab-private-icon-grid-cell));
+    grid-auto-columns: var(--ab-private-icon-grid-cell);
+    grid-auto-flow: column;
+    align-content: space-between;
+    block-size: 100%;
+  }
+  .icon-grid-columns > * {
+    grid-area: var(--ab-icon-grid-y, auto) / var(--ab-icon-grid-x, auto);
+  }
+
+  /* Pages. */
+  .icon-grid-pages {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .icon-grid-pages > .icon-grid {
+    flex: 0 0 100%;
+    min-inline-size: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  /* In the panel of a folder of apps. */
+  .app-icon-panel > .icon-grid {
+    --ab-icon-grid-columns: 3;
+    grid-column: 1 / -1;
+    min-inline-size: calc(var(--ab-private-icon-grid-cell) * var(--ab-icon-grid-columns));
+  }
+  .app-icon-panel > .icon-grid:not(:has(> :nth-child(3))) {
+    --ab-icon-grid-columns: 2;
+  }
+
+  /* While people move things (@abgin/ui/icon-grid). */
+  .icon-grid[data-icon-grid] > * > :first-child {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  :root[data-icon-dragging],
+  :root[data-icon-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  /* The place something left, where it will land: the shape of the icon, or of the widget. */
+  .icon-grid > [data-icon-lifted=""] > * {
+    visibility: hidden;
+  }
+  .icon-grid > [data-icon-lifted=""]::before,
+  .icon-grid > ::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(50% - var(--ab-private-icon-grid-side) / 2);
+    box-sizing: border-box;
+    inline-size: var(--ab-private-icon-grid-side);
+    block-size: var(--ab-private-icon-grid-side);
+    border-radius: calc(var(--ab-private-icon-grid-side) * 0.27);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+    pointer-events: none;
+  }
+  .icon-grid > [data-span][data-icon-lifted=""]::before {
+    inset: 0 calc(var(--ab-space) * 2) var(--ab-private-icon-grid-name);
+    inline-size: auto;
+    block-size: auto;
+    border-radius: var(--ab-radius-container);
+  }
+
+  /* An app over another: a folder begins to form around the two. */
+  .icon-grid > ::after {
+    z-index: -1;
+    border: var(--ab-border-width-strong) solid color-mix(in oklab, var(--ab-color-base-content) 45%, transparent);
+    opacity: 0;
+    transition:
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .icon-grid > [data-icon-target]::after {
+    opacity: 1;
+    scale: 1.26;
+  }
+  .icon-grid > [data-icon-target] > .app-icon:not(.app-icon-group, .app-icon-folder) > :where(.app-icon-face) {
+    scale: 0.8;
+  }
+
+  /* Picked up with a key or a tap: larger, and with the ring of the focus. */
+  .icon-grid > [data-icon-lifted="keys"] {
+    z-index: 1;
+  }
+  .icon-grid > [data-icon-lifted="keys"] > .app-icon > :where(.app-icon-face),
+  .icon-grid > [data-icon-lifted="keys"] > :first-child:not(.app-icon) {
+    scale: 1.08;
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  /* What is in the hand floats over everything. */
+  .icon-grid-hand {
+    position: fixed;
+    inset: 0 auto auto 0;
+    display: block;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: var(--ab-color-base-content);
+    pointer-events: none;
+  }
+  .icon-grid-hand > * {
+    block-size: 100%;
+    transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+  .icon-grid-hand[data-up] > * {
+    scale: 1.08;
+  }
+  .icon-grid-hand > * > * {
+    filter: drop-shadow(0 calc(var(--ab-space) * 3) calc(var(--ab-space) * 3) oklch(20% 0.03 275 / 0.28));
+  }
+
+  /* The box people draw on a desktop to choose what it touches. */
+  .icon-grid-box {
+    position: fixed;
+    z-index: 1;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    border: var(--ab-border-width) solid var(--ab-color-primary);
+    border-radius: calc(var(--ab-radius-control) * 0.4);
+    background-color: color-mix(in oklab, var(--ab-color-primary) 16%, transparent);
+    pointer-events: none;
+  }
+
+  /* Arranging: the icons rest loosely, and each shows the button that removes it. */
+  .icon-grid > * > .icon-grid-remove {
+    --ab-btn-target: 1.75rem;
+    --ab-btn-height: 1.5rem;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(var(--ab-space) * -3);
+    inset-inline-start: calc(50% - var(--ab-private-icon-grid-side) / 2 - var(--ab-space) * 3);
+    display: none;
+  }
+  .icon-grid > [data-span] > .icon-grid-remove {
+    inset-inline-start: calc(var(--ab-space) * -1);
+  }
+  .icon-grid-remove:where(:empty)::before {
+    content: "";
+    inline-size: calc(var(--ab-space) * 2.5);
+    block-size: calc(var(--ab-space) * 0.5);
+    border-radius: var(--ab-radius-pill);
+    background-color: currentcolor;
+  }
+  :is([data-arranging], [data-arranging] *).icon-grid > * > .icon-grid-remove {
+    display: inline-flex;
+  }
+  :is([data-arranging], [data-arranging] *).icon-grid > * > :first-child {
+    cursor: grab;
+    touch-action: none;
+  }
+  :is([data-arranging], [data-arranging] *).icon-grid > :not([data-icon-lifted], .icon-grid-title) > :first-child {
+    animation: ab-icon-grid-loose calc(var(--ab-duration-loop) * 0.55 * var(--ab-motion-scale)) var(--ab-ease-loop)
+      infinite alternate;
+    transform-origin: 50% 35%;
+  }
+  :is([data-arranging], [data-arranging] *).icon-grid > [data-span]:not([data-icon-lifted]) > :first-child {
+    animation-name: ab-icon-grid-loose-wide;
+  }
+  /* Not all of them at the same time. */
+  .icon-grid > :nth-child(3n + 1) > * {
+    animation-delay: calc(var(--ab-duration-loop) * -0.16);
+  }
+  .icon-grid > :nth-child(3n + 2) > * {
+    animation-delay: calc(var(--ab-duration-loop) * -0.39);
+  }
+
+  @media (forced-colors: active) {
+    .icon-grid > [data-icon-lifted=""]::before,
+    .icon-grid > [data-icon-target]::after {
+      border: var(--ab-border-width-strong) solid Highlight;
+    }
+  }
+}

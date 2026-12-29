@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/styles/glass/app-icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
     <link rel="stylesheet" href="@abgin/css/components/dock.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon-grid.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
     <link rel="stylesheet" href="@abgin/css/components/steps.css" />
     <link rel="stylesheet" href="@abgin/css/components/to-top.css" />
@@ -300,6 +301,37 @@
             <span class="app-icon-label">Charts</span>
           </button>
         </div>
+      </section>
+
+      <section aria-labelledby="icon-grid-title">
+        <h2 id="icon-grid-title">Your home screen</h2>
+        <ul class="icon-grid" id="icon-grid" data-icon-grid aria-labelledby="icon-grid-title">
+          <li data-icon-id="calendar">
+            <button type="button" class="app-icon app-icon-info">
+              <span class="app-icon-face"><span data-icon="calendar"></span></span>
+              <span class="app-icon-label">Calendar</span>
+            </button>
+          </li>
+          <li data-icon-id="people">
+            <button type="button" class="app-icon app-icon-success">
+              <span class="app-icon-face"><span data-icon="people"></span></span>
+              <span class="app-icon-label">People</span>
+            </button>
+          </li>
+          <li data-icon-id="charts">
+            <button type="button" class="app-icon app-icon-secondary">
+              <span class="app-icon-face"><span data-icon="chart"></span></span>
+              <span class="app-icon-label">Charts</span>
+            </button>
+          </li>
+          <li data-icon-id="books">
+            <button type="button" class="app-icon app-icon-accent">
+              <span class="app-icon-face"><span data-icon="library"></span></span>
+              <span class="app-icon-label">Books</span>
+            </button>
+          </li>
+        </ul>
+        <p id="icon-grid-status" role="status">Drag an app to another place, or onto another app.</p>
       </section>
 
       <section aria-labelledby="navigation-notes-title">
