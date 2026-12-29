@@ -11,6 +11,11 @@
     );
   }
   .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
+    /* In pure glass (D-132) every tab, the chosen one too, is written in the full text color: the pill tells which one
+       is chosen, and the shade behind the words keeps them well above 4.5:1 in every font. */
+    --ab-private-tabs-clear-ink: var(--ab-private-if-clear) var(--ab-color-base-content);
+    --ab-text-bare-muted: var(--ab-private-tabs-clear-ink, var(--ab-private-bare-muted));
+    --ab-private-tabs-ink: var(--ab-private-if-clear) 100%;
     --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-tabs-bg: var(
       --ab-private-in-glass,
