@@ -1,0 +1,26 @@
+{
+  "name": "yalda",
+  "label": "Yalda",
+  "kind": "set",
+  "description": "The longest night: a woven cloth with tassels over the cards, pomegranates, candles, and a warm table under the moon.",
+  "template": "template.theme.json",
+  "edge": {
+    "make": "cloth",
+    "colors": ["oklch(44% 0.17 18)", "oklch(82% 0.14 84)"],
+    "ground": ["oklch(50% 0.11 272)", "oklch(35% 0.1 276)"]
+  },
+  "sitter": "fruit.svg",
+  "garland": "lamps.svg",
+  "hat": "crown.svg",
+  "hatOn": "letter",
+  "handle": "pomegranate.svg",
+  "lead": "candle.svg",
+  "mark": "pomegranate.svg",
+  "turn": "open.svg",
+  "empty": "book.svg",
+  "scene": "table.svg",
+  "air": {
+    "make": "arils",
+    "colors": ["oklch(48% 0.19 19)", "oklch(57% 0.21 20)", "oklch(64% 0.19 22)", "oklch(74% 0.14 80)"]
+  }
+}

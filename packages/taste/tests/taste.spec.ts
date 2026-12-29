@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { placesOf, problemsOf, readFolder, type Folder } from "../scripts/build.ts";
 import type { Effect, Stage } from "../src/air.ts";
 import { hearts } from "../src/effects/hearts.ts";
+import { arils } from "../src/effects/arils.ts";
 import { bats } from "../src/effects/bats.ts";
 import { petals } from "../src/effects/petals.ts";
 import { rain } from "../src/effects/rain.ts";
@@ -15,6 +16,7 @@ import { seeds } from "../src/effects/seeds.ts";
 import { slices } from "../src/effects/slices.ts";
 import { snow } from "../src/effects/snow.ts";
 import { stars } from "../src/effects/stars.ts";
+import { cloth } from "../src/cloth.ts";
 import { lace } from "../src/lace.ts";
 import { pour } from "../src/pour.ts";
 import { run } from "../src/run.ts";
@@ -65,7 +67,7 @@ describe("the edge of a panel", () => {
   });
 
   it.each(["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])(
-    "lets the snow, the juice, the lace and the wreath of %s hang no further than the first words allow",
+    "lets the snow, the juice, the lace, the wreath and the cloth of %s hang no further than the first words allow",
     (material) => {
       const snow = pour([1, 0, 0], [0.9, 0.035, 245]);
       const juice = pour([0.8, 0.16, 68], [0.7, 0.18, 50], run);
@@ -96,6 +98,20 @@ describe("the edge of a panel", () => {
       };
       expect(hang(20)).toBeGreaterThan(8);
       expect(hang(8)).toBeLessThanOrEqual(8);
+      // The lower end of each tassel.
+      const hem = cloth(
+        [0.44, 0.17, 18],
+        [0.82, 0.14, 84],
+        [
+          [0.5, 0.11, 272],
+          [0.35, 0.1, 276],
+        ],
+      );
+      const woven = hem(edgeLine(300, 28, 2), { material, tall: 0.8, deep: 12, random: seeded(7) });
+      const tassels = [...woven.matchAll(/M\S+ (\S+)q\S+ \S+ \S+ (\S+)q\S+ (\S+)/g)];
+      expect(tassels.length).toBeGreaterThan(8);
+      for (const [, y, long, round] of tassels)
+        expect(Number(y) + Number(long) + Number(round)).toBeLessThanOrEqual(12);
       // The tips of its leaves, and the lowest petal of each flower.
       const bound = wreath(
         [
@@ -235,6 +251,7 @@ describe("an effect of its own", () => {
 
   describe.each([
     ["petals", petals([...light, ...dark])],
+    ["arils", arils([...light, ...dark])],
     ["hearts", hearts([...light, ...dark])],
     ["slices", slices([...light, ...light, ...dark, ...dark])],
     ["seeds", seeds(light, dark)],
@@ -254,7 +271,7 @@ describe("an effect of its own", () => {
       for (let i = 0; i < 40 && effect.thrown; i++) expect(frames(effect.thrown(600, 260, stage))).toBeLessThan(3000);
     });
 
-    it("has a color for a light page and one for a dark page, and petals, hearts and slices the same for both", () => {
+    it("has a color for a light page and one for a dark page, and petals, arils, hearts and slices the same for both", () => {
       for (const night of [false, true]) {
         const { pen, colors } = penOf();
         for (let i = 0; i < 40; i++) {
@@ -263,7 +280,7 @@ describe("an effect of its own", () => {
         }
         const used = [...colors].join(" ");
         expect(used).toContain((night ? dark : light)[0]);
-        if (["petals", "hearts", "slices"].includes(name)) expect(used).toContain((night ? light : dark)[0]);
+        if (["petals", "arils", "hearts", "slices"].includes(name)) expect(used).toContain((night ? light : dark)[0]);
         else expect(used).not.toContain((night ? light : dark)[0]);
       }
     });

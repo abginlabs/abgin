@@ -814,7 +814,13 @@
           "node": "./dist/winter.server.js",
           "default": "./dist/winter.js"
         },
-        "./winter.css": "./dist/winter.css"
+        "./winter.css": "./dist/winter.css",
+        "./yalda": {
+          "types": "./dist/yalda.d.ts",
+          "node": "./dist/yalda.server.js",
+          "default": "./dist/yalda.js"
+        },
+        "./yalda.css": "./dist/yalda.css"
       },
       "declarations": {
         ".": [
@@ -863,6 +869,9 @@
           "default"
         ],
         "./winter": [
+          "default"
+        ],
+        "./yalda": [
           "default"
         ]
       }

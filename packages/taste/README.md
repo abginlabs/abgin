@@ -17,6 +17,7 @@ Your HTML stays as it is, and nothing on the page moves when a taste goes on. On
 | `valentine` | Lace with hearts on a ribbon | Two lovebirds | A tree of hearts with a swing | Hearts |
 | `midsummer` | A wreath of leaves and meadow flowers | A hedgehog with a crown | A feast around the pole | Dandelion seeds, and fireflies on a dark page |
 | `halloween` | Green slime | A black cat in a hat | A crooked house under the moon | Bats that fly past |
+| `yalda`, the longest night | A woven cloth with tassels | Pomegranates and a candle | A warm table under the moon | Pomegranate seeds |
 | `orange`, a flavor | Fresh juice | A glass of juice | A table full of oranges | Slices and drops |
 
 There are four effects of their own too: snow, rain, stars and petals. The package is new, and names may still change.
@@ -26,7 +27,7 @@ npm install @abgin/css @abgin/core @abgin/taste
 ```
 
 ```js
-import "@abgin/taste/nowruz"; // or winter, valentine, midsummer, halloween, orange
+import "@abgin/taste/nowruz"; // or winter, valentine, midsummer, halloween, yalda, orange
 ```
 
 A page wears one set at a time.
@@ -84,7 +85,7 @@ and your theme is back the moment the template is off.
 
 The edge of a card is drawn for its width and its corners, as high as the space above it allows, and it ends before the
 first words inside. A card with an error or a warning stays plain. The picture of a hero is as large as your words leave
-room for. Each of the six styles has its own grass, snow, lace, leaves and juice. No picture covers a word, takes a click or is read aloud by a screen reader.
+room for. Each of the six styles has its own grass, snow, lace, leaves, cloth and juice. No picture covers a word, takes a click or is read aloud by a screen reader.
 People who ask for less motion get the pictures without the movement, and print and high contrast show none.
 
 It all works with a [class prefix](https://github.com/abginlabs/abgin/blob/main/docs/INSTALLATION.md) too, and on a page

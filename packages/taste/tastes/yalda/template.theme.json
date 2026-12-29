@@ -1,0 +1,54 @@
+{
+  "name": "yalda",
+  "label": "Yalda",
+  "description": "Night indigo, pomegranate and candle gold, on warm paper by day and under a dark sky by night.",
+  "version": 1,
+  "extends": "yalda",
+  "light": {
+    "primary": "oklch(37% 0.13 276)",
+    "primary-content": "oklch(98.5% 0.012 85)",
+    "secondary": "oklch(47% 0.18 18)",
+    "secondary-content": "oklch(98.5% 0.012 60)",
+    "accent": "oklch(81% 0.14 84)",
+    "accent-content": "oklch(26% 0.06 60)",
+    "neutral": "oklch(30% 0.06 276)",
+    "neutral-content": "oklch(98.5% 0.01 85)",
+    "base-100": "oklch(99.2% 0.008 85)",
+    "base-200": "oklch(96.6% 0.018 82)",
+    "base-300": "oklch(92% 0.032 80)",
+    "base-content": "oklch(25% 0.055 276)",
+    "muted": "oklch(47% 0.045 276)",
+    "border": "oklch(88.5% 0.036 80)",
+    "border-strong": "oklch(75% 0.06 78)",
+    "ink": {
+      "accent": 0.3
+    }
+  },
+  "dark": {
+    "primary": "oklch(84% 0.135 84)",
+    "primary-content": "oklch(23% 0.05 60)",
+    "secondary": "oklch(72% 0.165 20)",
+    "secondary-content": "oklch(18% 0.05 18)",
+    "accent": "oklch(76% 0.11 272)",
+    "accent-content": "oklch(20% 0.06 276)",
+    "neutral": "oklch(87% 0.035 280)",
+    "neutral-content": "oklch(20% 0.05 276)",
+    "base-100": "oklch(26% 0.065 276)",
+    "base-200": "oklch(20% 0.06 276)",
+    "base-300": "oklch(15% 0.05 276)",
+    "base-content": "oklch(96% 0.018 85)",
+    "muted": "oklch(81% 0.035 280)",
+    "border": "oklch(37% 0.075 276)",
+    "border-strong": "oklch(51% 0.1 274)"
+  },
+  "radius": {
+    "small": "0.375rem",
+    "control": "0.75rem",
+    "box": "1.125rem"
+  },
+  "depth": 1,
+  "field": "solo",
+  "motion": {
+    "speed": 0.9
+  }
+}

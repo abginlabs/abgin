@@ -7,6 +7,7 @@ export const release: Release = {
     ["taste", "Valentine’s Day is new: lace on your cards, two lovebirds and falling hearts."],
     ["taste", "Midsummer is new: wreaths on your cards, a hedgehog, and fireflies at night."],
     ["taste", "Halloween is new: green slime on your cards, a black cat, and bats that fly past."],
+    ["taste", "Yalda is new: a woven cloth with tassels, pomegranates and candlelight."],
     ["taste", "Orange is new: fresh juice along your cards and falling slices."],
   ],
 };

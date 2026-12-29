@@ -37,9 +37,9 @@ export interface TasteFile {
     /**
      * `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below.
      * `lace` sews lace on, in the color of its thread and of its ribbon. `wreath` binds leaves in three greens with
-     * flowers.
+     * flowers. `cloth` lays the hem of a cloth over, in the color of the cloth and of its thread.
      */
-    readonly make: "plant" | "pour" | "lace" | "wreath";
+    readonly make: "plant" | "pour" | "lace" | "wreath" | "cloth";
     readonly colors: readonly string[];
     /** For `pour`: it runs like juice, and does not lie like snow. */
     readonly wet?: true;
@@ -60,7 +60,7 @@ export interface TasteFile {
   readonly empty?: string;
   readonly scene?: string;
   readonly air?: {
-    readonly make: "bats" | "petals" | "hearts" | "snow" | "rain" | "seeds" | "slices" | "stars";
+    readonly make: "arils" | "bats" | "petals" | "hearts" | "snow" | "rain" | "seeds" | "slices" | "stars";
     readonly colors: readonly string[];
     /** On a dark page, for what would not show there in the first ones. */
     readonly dark?: readonly string[];
@@ -130,14 +130,17 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
   if (file.edge?.make === "wreath" && (file.edge.colors.length !== 3 || !file.edge.flowers?.length))
     problems.push("edge: a wreath has three greens, and flowers");
-  if (["pour", "lace"].includes(file.edge?.make ?? "") && (file.edge?.colors.length !== 2 || file.edge.flowers))
+  if (
+    ["pour", "lace", "cloth"].includes(file.edge?.make ?? "") &&
+    (file.edge?.colors.length !== 2 || file.edge.flowers)
+  )
     problems.push(`edge: "${file.edge?.make ?? ""}" takes two colors and no flowers`);
   if (
     file.edge?.ground
       ? file.edge.make === "plant" || file.edge.ground.length !== 2
-      : /lace|wreath/.test(file.edge?.make ?? "")
+      : /lace|wreath|cloth/.test(file.edge?.make ?? "")
   )
-    problems.push("edge: the ground has two colors. Lace and a wreath need one, and grass is its own");
+    problems.push("edge: the ground has two colors. Lace, a wreath and a cloth need one, and grass is its own");
   if (file.edge?.wet && file.edge.make !== "pour") problems.push("edge: only what is poured can be wet");
   if (file.air?.make === "slices" && file.air.colors.length !== 4)
     problems.push("air: slices have four colors, of the peel, the skin, the flesh and the leaves");

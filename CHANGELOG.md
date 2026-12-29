@@ -16,6 +16,10 @@
   a black cat in a witch's hat sits on the card that matters most, lanterns of pumpkin are the handles and marks, and a
   crooked house under the moon stands below the headline. Bats fly past. Its template is deep violet on a page of mist,
   and pumpkin orange by night.
+- `import "@abgin/taste/yalda"`, for the longest night of the year: the hem of a woven cloth with diamonds and tassels lies
+  over the cards, lanterns, pomegranates and glass stars hang under the bar, a candle between two pomegranates stands on
+  the card that matters most, and a low table with a feast waits under the moon below the headline. Pomegranate seeds
+  fall and rest on the cards. Its template is night indigo and pomegranate on warm paper, and candle gold by night.
 - `import "@abgin/taste/orange"`, the first flavor among the tastes: fresh juice runs along the top of the cards and drips
   over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on

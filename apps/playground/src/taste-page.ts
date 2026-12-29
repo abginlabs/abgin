@@ -17,6 +17,7 @@ const asked = new URLSearchParams(location.search);
 const sets = {
   nowruz: () => import("@abgin/taste/nowruz"),
   winter: () => import("@abgin/taste/winter"),
+  yalda: () => import("@abgin/taste/yalda"),
   valentine: () => import("@abgin/taste/valentine"),
   midsummer: () => import("@abgin/taste/midsummer"),
   halloween: () => import("@abgin/taste/halloween"),

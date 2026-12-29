@@ -64,7 +64,8 @@ setting, its description offers it in the same commit.
 
 A taste of `@abgin/taste` is a folder in `packages/taste/tastes`: `taste.json`, its pictures as SVG, and a template, which
 is an ordinary theme file. It has no code: the edge of a panel is grown (`"make": "plant"`, four greens and flowers), sewn
-on (`"make": "lace"`, the thread, the ribbon and a `ground`), bound (`"make": "wreath"`, three greens, flowers and a `ground`) or poured (`"make": "pour"`, the color on top and the one below; `"wet": true` for a liquid, and `ground` when the wall behind
+on (`"make": "lace"`, the thread, the ribbon and a `ground`), bound (`"make": "wreath"`, three greens, flowers and a `ground`), laid over
+(`"make": "cloth"`, the cloth, its thread and a `ground`) or poured (`"make": "pour"`, the color on top and the one below; `"wet": true` for a liquid, and `ground` when the wall behind
 it has colors of its own). Where a picture goes is decided once, for every taste, in
 `packages/taste/src/dress.ts` and `places.css`, so never name a single taste there. The eight rules a taste keeps are in
 [D-119](docs/DECISIONS.md). The drawings are our own, with no brand and no character in them.

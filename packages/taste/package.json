@@ -11,6 +11,7 @@
     "valentine",
     "halloween",
     "midsummer",
+    "yalda",
     "orange",
     "decoration",
     "svg"
@@ -37,7 +38,8 @@
     "./dist/snow.js",
     "./dist/stars.js",
     "./dist/valentine.js",
-    "./dist/winter.js"
+    "./dist/winter.js",
+    "./dist/yalda.js"
   ],
   "exports": {
     ".": {
@@ -100,6 +102,12 @@
       "default": "./dist/winter.js"
     },
     "./winter.css": "./dist/winter.css",
+    "./yalda": {
+      "types": "./dist/yalda.d.ts",
+      "node": "./dist/yalda.server.js",
+      "default": "./dist/yalda.js"
+    },
+    "./yalda.css": "./dist/yalda.css",
     "./tastes.json": "./dist/tastes.json",
     "./package.json": "./package.json"
   },
