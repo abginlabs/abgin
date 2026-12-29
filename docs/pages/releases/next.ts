@@ -29,6 +29,7 @@ export const release: Release = {
     ["list", "The rows of `list-plain` have their padding and lines back."],
     ["sidebar", "Its items have round corners in every style."],
     ["accordion", "A row you point at is round only where the panel is."],
+    ["button", "In Clay, the ring of a pressed square button follows its corners."],
     ["alert", "In Jelly a soft alert in a bright orange has no cyan line at its corners."],
     ["themes", "Bright page colors no longer leave a cyan line at round corners in Jelly."],
   ],

@@ -646,6 +646,10 @@
       ) {
       corner-shape: squircle;
     }
+    /* The ring of a square button that is on. */
+    [data-style="clay"] .btn-square::after {
+      corner-shape: inherit;
+    }
   }
 
   /* Cards and slabs: squircles look less round than circles of the same radius, so they get a bigger one. They also cut
