@@ -1,9 +1,9 @@
 // Pure glass: one of every component in Glass, straight on a photo, with no card around it. The page checks each one
-// and says whether it is really glass (the photo shows through it, blurred), only partly glass, or a solid shape sitting
-// on the photo. It is the starting point for giving every component a pure glass look. Development only.
+// and says whether it is really glass (the photo shows through it, blurred), only partly glass (blurred, but filled so
+// much that little of the photo comes through), or a solid shape sitting on the photo. It is the starting point for giving every component a pure glass look. Development only.
 //
 // The address holds the choices: ?photo=flowers|lake|city|night|white&theme=light|dark&mark=on. Bars, shells and phone
-// screens lay out a whole page, so each is shown in a frame: this same page with ?frame=<component>. ?set=eight shows
+// screens lay out a whole page, so each gets a stage of its own on this one, where what is fixed stays. ?set=eight shows
 // the eight components that got pure glass first, ?set=next the eight after them, ?set=third and ?set=fourth the groups after that.
 // ?tint=auto tints all the glass with the main color of the photo (data-glass-tint), ?tint=primary with a theme color.
 // The glass engine runs, so where the browser can, glass bends what is behind it; ?engine=off shows the CSS material
@@ -26,7 +26,7 @@ import {
   loadThemes,
   lookFrom,
   markup,
-  needsFrame,
+  needsFrame as laysOutPage,
   specimenCss,
   specimenOf,
   title,
@@ -47,7 +47,7 @@ type Photo = (typeof PHOTOS)[number][0];
 type Verdict = "glass" | "mixed" | "solid" | "bare";
 const VERDICTS: Record<Verdict, { readonly label: string; readonly badge: string; readonly about: string }> = {
   glass: { label: "Glass", badge: "badge-info", about: "the photo shows through, blurred" },
-  mixed: { label: "Partly glass", badge: "badge-warning", about: "glass, but with solid parts on it" },
+  mixed: { label: "Partly glass", badge: "badge-warning", about: "glass, but little of the photo comes through" },
   solid: { label: "Solid", badge: "badge-error", about: "a solid shape on the photo" },
   bare: { label: "No surface", badge: "", about: "only text, lines or icons" },
 };
@@ -126,10 +126,8 @@ function dress(doc: Document): void {
   // The gallery keeps glass to CSS; here the engine may take it further.
   if (state.engine) doc.documentElement.removeAttribute("data-quality");
   doc.documentElement.classList.toggle("pg-mark", state.mark);
-  for (const id of ["grid", "stage"]) {
-    const box = doc.getElementById(id);
-    if (box) box.dataset["material"] = state.material;
-  }
+  const grid = doc.getElementById("grid");
+  if (grid) grid.dataset["material"] = state.material;
 }
 
 /* ---- The check: is a component glass? ---- */
@@ -151,9 +149,33 @@ const filtered = (style: CSSStyleDeclaration): boolean => {
   return !!value && value !== "none";
 };
 
+const stopsOf = (image: string): readonly string[] =>
+  image.match(/(?:oklab|oklch|lab|lch|rgba?|hsla?|color)\([^()]*\)/g) ?? [];
+
 /**
- * Marks each painted part of a component as glass (it blurs what is behind it) or solid (an opaque fill or a
- * gradient), and sums their areas. A component is glass when its solid parts are small next to its glass.
+ * How much of a part its fill covers, from 0 to 1: its color, and each gradient over the whole part, by the average of
+ * its stops. A gradient with a size of its own is a line or an arrow, not a fill.
+ */
+function fillOf(style: CSSStyleDeclaration): number {
+  const sizes = style.backgroundSize.split(", ");
+  // The commas between the gradients, not the ones inside them.
+  const sheens = style.backgroundImage.split(/, (?=[a-z-]+-gradient\()/).map((image, index) => {
+    const stops = stopsOf(image);
+    const whole = ["auto", "cover", "100% 100%"].includes(sizes[index % sizes.length] ?? "auto");
+    return whole && stops.length ? stops.reduce((sum, stop) => sum + alphaOf(stop), 0) / stops.length : 0;
+  });
+  return 1 - sheens.reduce((clear, sheen) => clear * (1 - sheen), 1 - alphaOf(style.backgroundColor));
+}
+
+/** Glass lets the photo through: filled more than this, a blurred part is glass only in name. */
+const CLEAR = 0.6;
+/** From here on nothing of the photo is left, blurred or not. */
+const OPAQUE = 0.98;
+
+/**
+ * Marks each painted part of a component as glass (it blurs what is behind it and lets it through), thick (it blurs,
+ * but its fill hides most of the photo) or solid (an opaque fill or a gradient), and sums their areas. A component is
+ * glass when its thick and solid parts are small next to its glass.
  */
 /**
  * Parts that stay solid on purpose, in pure glass too: a count that must be seen at once, a picture or drawing, a device
@@ -169,93 +191,49 @@ const KEPT = [
   ".app-icon-sheet",
 ].join(", ");
 
-function inspect(box: Element, win: Window): Verdict {
+/** What the check found on each part. Written in one go at the end: a mark between two reads lays the page out again. */
+type Marks = Map<HTMLElement, "glass" | "thick" | "solid" | "kept">;
+
+function inspect(box: Element, marks: Marks): Verdict {
   let glass = 0;
+  let thick = 0;
   let solid = 0;
   for (const element of box.querySelectorAll<HTMLElement>("*")) {
-    delete element.dataset["pg"];
     const r = element.getBoundingClientRect();
     const area = r.width * r.height;
     if (area < 16) continue;
-    const style = win.getComputedStyle(element);
+    const style = getComputedStyle(element);
     if (style.visibility === "hidden" || Number(style.opacity) < 0.05) continue;
-    const before = win.getComputedStyle(element, "::before");
-    const after = win.getComputedStyle(element, "::after");
-    if (
-      filtered(style) ||
-      (before.content !== "none" && filtered(before)) ||
-      (after.content !== "none" && filtered(after))
-    ) {
-      element.dataset["pg"] = "glass";
-      glass += area;
-      continue;
+    const before = getComputedStyle(element, "::before");
+    const after = getComputedStyle(element, "::after");
+    const layers = [before, after].filter((layer) => layer.content !== "none" && filtered(layer));
+    if (filtered(style) || layers.length) {
+      // The fill of the part itself, and of the layer that holds its blur.
+      const fill = Math.max(...[style, ...layers].map(fillOf));
+      if (fill < OPAQUE) {
+        marks.set(element, fill <= CLEAR ? "glass" : "thick");
+        if (fill <= CLEAR) glass += area;
+        else thick += area;
+        continue;
+      }
     }
     // A gradient drawn zero pixels high (the unused underline of a code entry) paints nothing, and neither does one
     // whose colors are all clear (the light a button keeps ready for a press).
     const drawn = !/(^|[\s,])0px\b/.test(style.backgroundSize);
-    const stops = style.backgroundImage.match(/(?:oklab|oklch|lab|lch|rgba?|hsla?|color)\([^()]*\)/g) ?? [];
-    const opaque = stops.some((stop) => alphaOf(stop) >= 0.85);
+    const opaque = stopsOf(style.backgroundImage).some((stop) => alphaOf(stop) >= 0.85);
     const painted =
       alphaOf(style.backgroundColor) >= 0.85 || (/gradient/.test(style.backgroundImage) && drawn && opaque);
     if (painted && area >= 64 && element.matches(KEPT)) {
-      element.dataset["pg"] = "kept";
+      marks.set(element, "kept");
       continue;
     }
     if (painted && area >= 64) {
-      element.dataset["pg"] = "solid";
+      marks.set(element, "solid");
       solid += area;
     }
   }
-  if (glass > 0) return solid / (glass + solid) < 0.2 ? "glass" : "mixed";
+  if (glass + thick > 0) return (thick + solid) / (glass + thick + solid) < 0.2 ? "glass" : "mixed";
   return solid > 0 ? "solid" : "bare";
-}
-
-/* ---- A frame: one component alone on the photo ---- */
-
-function frame(c: Component): void {
-  root.classList.add("pg-frame");
-  document.getElementById("bar")?.remove();
-  document.getElementById("room")?.remove();
-  const stage = document.createElement("div");
-  stage.id = "stage";
-  document.body.append(stage);
-  const own = new CSSStyleSheet();
-  own.replaceSync(specimenCss(c));
-  document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
-  stage.append(markup(c, {}));
-  lineUpPhoto();
-}
-
-/**
- * A frame shows the page's own photo, at the same size and place as the big one behind it, so the frame has no picture
- * of its own: the component sits on the one photo, and its glass still has that photo to blur and bend.
- */
-function lineUpPhoto(): void {
-  const host = window.frameElement;
-  const outer = window.parent;
-  const image = document.getElementById("photo");
-  if (!host || outer === window || !image) return;
-  let pending = 0;
-  const place = (): void => {
-    pending = 0;
-    const box = host.getBoundingClientRect();
-    const big = outer.document.getElementById("photo")?.getBoundingClientRect();
-    if (!big) return;
-    Object.assign(image.style, {
-      inset: "auto",
-      left: `${String(big.left - box.left - host.clientLeft)}px`,
-      top: `${String(big.top - box.top - host.clientTop)}px`,
-      inlineSize: `${String(big.width)}px`,
-      blockSize: `${String(big.height)}px`,
-    });
-  };
-  const soon = (): void => {
-    if (pending === 0) pending = requestAnimationFrame(place);
-  };
-  outer.addEventListener("scroll", soon, { passive: true });
-  outer.addEventListener("resize", soon);
-  window.addEventListener("resize", soon);
-  place();
 }
 
 /* ---- The eight: one board, laid out like the pictures of the target look ---- */
@@ -395,13 +373,19 @@ function studio(grid: HTMLElement, board: string): void {
 
 /* ---- The page ---- */
 
-const frameAddress = (c: Component): string => {
-  const q = new URLSearchParams({ frame: c.name, photo: state.photo, theme: state.theme });
-  if (state.mark) q.set("mark", "on");
-  if (!state.engine) q.set("engine", "off");
-  if (state.material !== "regular") q.set("material", state.material);
-  return `./pure-glass.html?${q.toString()}`;
-};
+/**
+ * Gives the ids of a component a suffix, and its links to them too. A component whose own CSS names an id keeps its ids.
+ */
+function rename(fragment: DocumentFragment | Element, css = ""): void {
+  if (css.includes("#")) return;
+  const ids = new Set([...fragment.querySelectorAll("[id]")].map((element) => element.id));
+  const suffix = `p${String(count++)}`;
+  uniquify(fragment, suffix);
+  for (const link of fragment.querySelectorAll('a[href^="#"]')) {
+    const id = link.getAttribute("href")?.slice(1) ?? "";
+    if (ids.has(id)) link.setAttribute("href", `#${id}-${suffix}`);
+  }
+}
 
 let count = 0;
 function tile(c: Component): HTMLElement {
@@ -413,27 +397,20 @@ function tile(c: Component): HTMLElement {
   caption.className = "pg-name";
   caption.innerHTML = `<span class="badge">${title(c.name)}</span><span class="badge badge-sm" data-verdict></span>`;
   figure.append(caption);
-  if (needsFrame(s)) {
+  const box = document.createElement("div");
+  const fragment = markup(c, {});
+  if (laysOutPage(s)) {
+    // A bar, a shell or a phone screen: on a stage of its own, as wide as the page or as a phone.
     figure.classList.add("pg-wide");
-    const iframe = document.createElement("iframe");
-    iframe.title = title(c.name);
-    iframe.loading = "eager";
-    if (s.phone) iframe.className = "pg-phone";
-    iframe.height = String(s.height ?? (s.phone ? 720 : 360));
-    iframe.src = frameAddress(c);
-    iframe.addEventListener("load", () => {
-      // The frame draws its component a moment after it loads.
-      setTimeout(() => {
-        judge(figure);
-      }, 400);
-    });
-    figure.append(iframe);
+    box.className = s.phone ? "pg-specimen pg-stage pg-phone" : "pg-specimen pg-stage";
+    box.style.setProperty("--pg-height", `${String(s.height ?? (s.phone ? 720 : 360))}px`);
+    rename(fragment, s.css);
+    // The tab bar shrinks as its page scrolls; here that would be this page, so it keeps its full size.
+    for (const dock of fragment.querySelectorAll("[data-minimize]")) dock.removeAttribute("data-minimize");
+    box.append(fragment);
   } else {
-    if (s.layout === "page") figure.classList.add("pg-wide");
-    const box = document.createElement("div");
     box.className = `pg-specimen pg-${s.layout ?? "center"}`;
-    const fragment = markup(c, {});
-    uniquify(fragment, `p${String(count++)}`);
+    rename(fragment);
     for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("data-shortcut", "none");
     box.append(fragment);
     // Tabs come twice: on the page, and soft, with a track of glass.
@@ -441,31 +418,22 @@ function tile(c: Component): HTMLElement {
     if (tabs) {
       const soft = tabs.cloneNode(true) as HTMLElement;
       soft.classList.add("tabs-soft");
-      uniquify(soft, `p${String(count++)}`);
+      rename(soft);
       box.append(soft);
     }
-    figure.append(box);
   }
+  figure.append(box);
   return figure;
 }
 
 const verdicts = new Map<string, Verdict>();
 
-function judge(figure: HTMLElement): void {
-  const iframe = figure.querySelector("iframe");
-  const doc = iframe?.contentDocument;
-  const box = iframe ? doc?.getElementById("stage") : figure.querySelector(".pg-specimen");
-  const win = iframe ? iframe.contentWindow : window;
-  if (!box || !win) return;
-  const verdict = inspect(box, win);
-  verdicts.set(figure.id, verdict);
+function label(figure: HTMLElement, verdict: Verdict): void {
   const badge = figure.querySelector<HTMLElement>("[data-verdict]");
-  if (badge) {
-    badge.className = `badge badge-sm ${VERDICTS[verdict].badge}`;
-    badge.textContent = VERDICTS[verdict].label;
-    badge.title = VERDICTS[verdict].about;
-  }
-  summarize();
+  if (!badge) return;
+  badge.className = `badge badge-sm ${VERDICTS[verdict].badge}`;
+  badge.textContent = VERDICTS[verdict].label;
+  badge.title = VERDICTS[verdict].about;
 }
 
 function summarize(): void {
@@ -478,9 +446,20 @@ function summarize(): void {
 }
 
 function judgeAll(): void {
-  for (const figure of document.querySelectorAll<HTMLElement>(".pg-tile")) {
-    if (!figure.querySelector("iframe")) judge(figure);
+  const figures = [...document.querySelectorAll<HTMLElement>(".pg-tile")];
+  const marks: Marks = new Map();
+  for (const figure of figures) {
+    const box = figure.querySelector(".pg-specimen");
+    if (box) verdicts.set(figure.id, inspect(box, marks));
   }
+  for (const element of document.querySelectorAll<HTMLElement>("[data-pg]"))
+    if (!marks.has(element)) delete element.dataset["pg"];
+  for (const [element, mark] of marks) element.dataset["pg"] = mark;
+  for (const figure of figures) {
+    const verdict = verdicts.get(figure.id);
+    if (verdict) label(figure, verdict);
+  }
+  summarize();
 }
 
 const segmented = (
@@ -508,16 +487,22 @@ function remember(): void {
   history.replaceState(null, "", search ? `?${search}` : location.pathname);
 }
 
-/** Frames follow the page: they are given the new address, so they keep the same photo, theme and marks. */
-function refreshFrames(): void {
-  for (const figure of document.querySelectorAll<HTMLElement>(".pg-tile")) {
-    const iframe = figure.querySelector("iframe");
-    const c = shown.find((each) => each.name === figure.id);
-    if (iframe && c) iframe.src = frameAddress(c);
+/**
+ * Floating buttons move up when the page has a fixed tab bar. Here that bar is on another stage, so the rule would move
+ * them for nothing, and it ties the whole page to what is in it: every element that comes or goes restyles all of it,
+ * which made the page stutter as it scrolled. It goes before the first component is added.
+ */
+function dropPageRule(rules: CSSStyleSheet | CSSGroupingRule): void {
+  for (let i = rules.cssRules.length - 1; i >= 0; i--) {
+    const rule = rules.cssRules[i];
+    if (rule instanceof CSSStyleRule) {
+      if (/:root:has\(.*tabbar-fixed.*\.fab\b/.test(rule.selectorText)) rules.deleteRule(i);
+    } else if (rule instanceof CSSGroupingRule) dropPageRule(rule);
   }
 }
 
 function page(): void {
+  for (const sheet of document.styleSheets) dropPageRule(sheet);
   const total = document.getElementById("total");
   if (total) total.textContent = String(shown.length);
   const dials = document.getElementById("dials");
@@ -562,16 +547,13 @@ function page(): void {
     if (input.name === "material") state.material = input.value === "clear" ? "clear" : "regular";
     dress(document);
     remember();
-    refreshFrames();
     requestAnimationFrame(judgeAll);
   });
 }
 
-const framed = shown.find((c) => c.name === query.get("frame"));
 setPhoto(state.photo);
 dress(document);
-if (framed) frame(framed);
-else page();
+page();
 dress(document);
 drawHugeicons(document);
 drawIcons(document);
@@ -605,7 +587,7 @@ if (state.engine) {
 }
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
-  if (!framed) setTimeout(judgeAll, 300);
+  setTimeout(judgeAll, 300);
   // The board's menu is shown open, beside its button, so its glass can be looked at.
   if (state.set !== "eight") return;
   document.querySelector<HTMLButtonElement>('[popovertarget="pg-more"]')?.click();

@@ -94,8 +94,7 @@ html[data-photo="white"] {
   contain: layout;
 }
 
-.pg-specimen.pg-fill,
-.pg-specimen.pg-page {
+.pg-specimen.pg-fill {
   align-items: stretch;
 }
 
@@ -103,21 +102,47 @@ html[data-photo="white"] {
   padding-block: calc(var(--ab-space) * 12);
 }
 
-.pg-tile iframe {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  border: 0;
-  background: transparent;
+/* A bar, a shell or a phone screen lays out a whole page. Its stage is that page: layout containment (above) keeps what
+   is fixed inside it, and nothing sticks to the window while the page scrolls by. */
+.pg-specimen.pg-stage {
+  display: flow-root;
+  min-block-size: 0;
 }
-
-.pg-tile iframe.pg-phone {
+.pg-stage.pg-phone {
   inline-size: 390px;
 }
+.pg-stage:has(> :is(.fab, .tabbar-fixed)) {
+  min-block-size: var(--pg-height);
+}
+/* An open dial is placed from the window; here it opens from its own button. */
+.pg-stage {
+  anchor-scope: --pg-fab;
+}
+.pg-stage .fab {
+  anchor-name: --pg-fab;
+}
+.pg-stage .fab-dial {
+  --ab-fab-bottom: anchor(end);
 
-/* What the check found, drawn on the parts: glass in blue, solid paint in orange, and solid on purpose in gray. */
+  position-anchor: --pg-fab;
+  inset-inline-end: anchor(end);
+}
+.pg-stage .shell {
+  --ab-shell-height: var(--pg-height);
+}
+.pg-stage :is(.appbar, .shell-header, .shell-aside) {
+  inset-block-start: auto;
+}
+
+/* What the check found, drawn on the parts: glass in blue, glass with too much fill in yellow, solid paint in orange, and
+   solid on purpose in gray. */
 html.pg-mark [data-pg="glass"] {
   outline: 2px solid oklch(78% 0.15 230);
+  outline-offset: 1px;
+}
+
+html.pg-mark [data-pg="thick"] {
+  outline: 2px solid oklch(88% 0.17 95);
   outline-offset: 1px;
 }
 
@@ -129,13 +154,6 @@ html.pg-mark [data-pg="solid"] {
 html.pg-mark [data-pg="kept"] {
   outline: 2px dotted oklch(70% 0 0);
   outline-offset: 1px;
-}
-
-/* A frame: the one component, alone on the photo. The frame draws the page's photo at the same size and place as the big
-   one (lineUpPhoto), so it has no picture of its own and needs no corners. */
-html.pg-frame #stage {
-  display: flow-root;
-  min-block-size: 100dvh;
 }
 
 /* The eight (?set=eight): one board laid out like the pictures of the target look. */
