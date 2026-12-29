@@ -328,7 +328,7 @@ devices the application supports.
 | A replaced component loses its keyboard behavior | Call `refresh(node)` when replacing the internal parts of a mounted component. Pass the shadow root explicitly when the component is inside one. |
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
 | Dark mode shows light colors, or Neumorphism glows, after a build | Build with a `cssTarget` that keeps `light-dark()` ([how](#keep-light-dark-in-the-build)), and switch modes with `data-theme`, not an inline `color-scheme`. |
-| Dynamic classes are missing | Include complete component names in `selectCss`, or enumerate the Tailwind classes with `@source inline()`. |
+| Dynamic classes are missing | Include complete component names in `selectCss`, or write out the names you put together in code with Tailwind's `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
 
 ## Quick Start with the private candidate

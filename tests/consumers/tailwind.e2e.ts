@@ -14,7 +14,7 @@ const css = (): string =>
     .map((f) => readFileSync(join(assets, f), "utf8"))
     .join("\n");
 
-test("the build contains the classes the sources use and those named with @source inline()", () => {
+test("the build contains the classes the sources use and those a script writes", () => {
   const out = css();
   for (const used of [
     ".btn-primary",

@@ -140,9 +140,10 @@ and @abgin/styles when the package is built, so it has no run-time dependency bu
 - **Cascade.** Component rules are inside `@layer abgin` within Tailwind's `utilities` layer, so Tailwind's utilities
   override them. Tailwind sorts the rules it emits; to keep the outcome of @abgin/css, every rule is registered under one
   class and nested in as many `lower` layers as its cascade level requires (D-101). Rules without a class of their own and
-  classes that a behavior creates (`.tabs-indicator`) are registered under the component's base class.
-- **Explicit inclusion.** Classes created only by JavaScript (the toaster's) and names assembled at run time are named with
-  `@source inline()`; the plugin does not detect them.
+  classes that a behavior creates (`.tabs-indicator`, the list `created` of a component's JSON) are registered under the
+  component's base class, or under the function that makes it all (`createToaster`).
+- **Explicit inclusion.** Names an application assembles at run time are named with `@source inline()`; the plugin does
+  not detect them.
 - **Preflight.** Tailwind's preflight is unchanged; its root styles take precedence over Abgin's base (the font
   family is tested in `examples/tailwind`).
 - **Verified:** the output equals @abgin/css in every computed property of the component sheets (`tests/browser/tailwind.e2e.ts`);

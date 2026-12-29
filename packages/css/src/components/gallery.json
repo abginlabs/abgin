@@ -30,6 +30,28 @@
   },
   "javascript": "optional",
   "module": "gallery",
+  "created": {
+    "gallery openGallery": [
+      "gallery-view",
+      "gallery-room",
+      "gallery-track",
+      "gallery-slide",
+      "gallery-photo",
+      "gallery-bar",
+      "gallery-count",
+      "gallery-close",
+      "gallery-in",
+      "gallery-out",
+      "gallery-previous",
+      "gallery-next",
+      "gallery-foot",
+      "gallery-caption",
+      "gallery-strip",
+      "badge",
+      "btn",
+      "btn-circle"
+    ]
+  },
   "requires": ["badge", "button"],
   "surfaces": []
 }

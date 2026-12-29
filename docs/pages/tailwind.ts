@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Tailwind",
   route: "/docs/integrations/tailwind/",
   source: "packages/tailwind/README.md",
@@ -57,10 +57,9 @@ export const page: Page = {
     {
       title: "Names made by a script",
       formerly: ["classes-that-are-not-in-your-sources"],
-      note: "Tailwind finds only what is written out. Tell it about the rest.",
+      note: "What Abgin’s own scripts make comes by itself, such as the viewer of a gallery. A name you put together in code you write out here.",
       codeOnly: true,
-      code: `[[@source inline]]("btn-{primary,secondary,error}");
-@source inline("toast-region toast toast-success toast-error toast-body");`,
+      code: `[[@source inline]]("btn-{primary,secondary,error}");`,
     },
   ],
   settings: [

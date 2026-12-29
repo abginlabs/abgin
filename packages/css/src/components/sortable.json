@@ -14,6 +14,7 @@
   },
   "javascript": "optional",
   "module": "sortable",
+  "created": { "sortable": ["sortable-layer", "sortable-lane", "sortable-slot", "sortable-lift"] },
   "surfaces": [
     {
       "selector": ".sortable-lift",

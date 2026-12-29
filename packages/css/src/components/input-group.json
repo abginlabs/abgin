@@ -26,6 +26,9 @@
   },
   "javascript": "optional",
   "module": "input-group",
+  "created": {
+    "input-rules": ["input-strength", "progress", "progress-error", "progress-warning", "progress-success"]
+  },
   "requires": ["progress"],
   "surfaces": []
 }

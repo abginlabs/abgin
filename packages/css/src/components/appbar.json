@@ -12,5 +12,6 @@
   },
   "javascript": "optional",
   "module": "appbar",
+  "created": { "appbar": ["appbar-scrolled"] },
   "surfaces": [{ "selector": ".appbar-group", "role": "bar" }]
 }

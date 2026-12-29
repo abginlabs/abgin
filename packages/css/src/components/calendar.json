@@ -17,6 +17,21 @@
   },
   "javascript": "required",
   "module": "calendar",
+  "created": {
+    "calendar": [
+      "calendar-header",
+      "calendar-title",
+      "calendar-button",
+      "calendar-grid",
+      "calendar-week",
+      "calendar-weekday",
+      "calendar-weeks",
+      "calendar-day",
+      "btn",
+      "btn-ghost",
+      "btn-circle"
+    ]
+  },
   "requires": ["button"],
   "surfaces": []
 }

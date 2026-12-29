@@ -45,6 +45,7 @@
   },
   "javascript": "optional",
   "module": "data-table",
+  "created": { "data-table": ["data-table-grip", "menu", "menu-item", "skeleton"] },
   "requires": ["menu", "skeleton"],
   "surfaces": []
 }

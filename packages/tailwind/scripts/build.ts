@@ -43,23 +43,27 @@ export const ANCHORS = "%abgin-anchors%";
 /** Stands for a style's gate in its rules; the plugin puts the gate back. */
 export const GATE = "%abgin-gate%";
 const LAYERS = ["components", "design", "utilities"] as const;
-/**
- * Classes that a behavior adds to the page, which no source file contains: their rules are registered under the base
- * class of the component (the tabs behavior creates the mark of the selected tab, `.tabs-indicator`).
- */
-const CREATED: ReadonlySet<string> = new Set(["tabs-indicator"]);
 const GLOBAL_LAYERS = ["reset", "tokens", "base"] as const;
 
 interface Meta {
   name: string;
   base: string;
   requires?: string[];
+  /** Classes its JavaScript writes, which no source file contains, by the words that tell the script runs. */
+  created?: Record<string, string[]>;
   modifiers: { color: boolean; size: string[]; variant: string[]; shape: string[] };
   css: string;
 }
 
 const read = (file: string): string => readFileSync(join(CSS, file), "utf8");
 const components = (JSON.parse(read("components.json")) as { components: Meta[] }).components;
+/** The component's own classes that its script writes on or in an element with its base class: `.tabs-indicator`. */
+const createdBy = (meta: Meta): ReadonlySet<string> =>
+  new Set(
+    Object.entries(meta.created ?? {})
+      .filter(([words]) => words.split(" ").includes(meta.base))
+      .flatMap(([, names]) => names.filter((name) => name.startsWith(`${meta.base}-`))),
+  );
 const options = { prefix: PREFIX, attributes: CONFIG_ATTRIBUTES };
 
 /** A Tailwind CSS-in-JS object; values that repeat a property are arrays. */
@@ -117,6 +121,9 @@ function globalStyles(nodes: readonly CssNode[], layer: string | null = null): C
 interface Entry extends Rule {
   /** Written selector, with the prefix and the anchor placeholders. */
   readonly selector: string;
+  readonly parsed: Complex;
+  /** Its last class, or null in a rule without one. */
+  readonly last: string | null;
   /** The selector as @abgin/css writes it. */
   readonly source: string;
   readonly conditions: readonly string[];
@@ -133,6 +140,7 @@ function entries(
   nodes: readonly CssNode[],
   anchor: string | null,
   defs: CssObject[] = [],
+  created: ReadonlySet<string> = new Set(),
   layer = -1,
   conditions: string[] = [],
 ): Entry[] {
@@ -142,14 +150,14 @@ function entries(
     if (node.type === "at") {
       if (node.name === "layer") {
         const index = (LAYERS as readonly string[]).indexOf(node.prelude.replace(/^abgin\./, ""));
-        if (index >= 0) out.push(...entries(group, node.children, anchor, defs, index, conditions));
+        if (index >= 0) out.push(...entries(group, node.children, anchor, defs, created, index, conditions));
       } else if (layer >= 0) {
         if (DEFINITIONS.includes(node.name)) {
           if (conditions.length) throw new Error(`@${node.name} inside a condition`);
           defs.push(definition(node));
         } else
           out.push(
-            ...entries(group, node.children, anchor, defs, layer, [
+            ...entries(group, node.children, anchor, defs, created, layer, [
               ...conditions,
               `@${node.name} ${node.prelude}`.trim(),
             ]),
@@ -161,9 +169,12 @@ function entries(
     for (const text of splitList(node.selector)) {
       const selector = parseSelector(text);
       const last = [...selector].reverse().find((p): p is Part & { kind: "class" } => p.kind === "class") ?? null;
-      const key = last && CREATED.has(last.name) && anchor ? null : last;
+      // A rule for something the script makes is registered under the base class, which the page does have.
+      const key = anchor && last && created.has(last.name) ? null : last;
       out.push({
         selector: key ? writeSelector(selector, { ...options, key }) : anchored(selector, anchor, text),
+        parsed: selector,
+        last: last?.name ?? null,
         source: text,
         conditions,
         declarations: node.declarations,
@@ -211,16 +222,18 @@ const parsed = components.map((meta) => {
   const patch = glassPack.patches[meta.name];
   return { meta, standard: parseCss(read(meta.css)), glass: patch ? parseCss(inStyles(patch)) : null };
 });
-const anchorOf = (meta: Meta): string => `.${PREFIX}${meta.base}:not(*)`;
+/** A function has a capital letter in its name and no prefix. */
+const anchorFor = (word: string): string => `.${/[A-Z]/.test(word) ? "" : PREFIX}${word}:not(*)`;
+const anchorOf = (meta: Meta): string => anchorFor(meta.base);
 const standard = parsed.map((c) => {
   const defs: CssObject[] = [];
-  return { ...c, defs, rules: entries(c.meta.name, c.standard, anchorOf(c.meta), defs) };
+  return { ...c, defs, rules: entries(c.meta.name, c.standard, anchorOf(c.meta), defs, createdBy(c.meta)) };
 });
 const glassDefs: CssObject[] = [];
 const glassGlobal = entries("glass", glassBaseNodes, ANCHORS, glassDefs);
 const glass = parsed.map((c) => {
   const defs: CssObject[] = [];
-  return { ...c, defs, rules: c.glass ? entries(c.meta.name, c.glass, anchorOf(c.meta), defs) : [] };
+  return { ...c, defs, rules: c.glass ? entries(c.meta.name, c.glass, anchorOf(c.meta), defs, createdBy(c.meta)) : [] };
 });
 // The utilities, then the text classes of type.css: each emitted only when Tailwind finds its class.
 const utilities = [
@@ -246,11 +259,38 @@ const styleSheets = Object.entries(styleManifest.designs)
     const patches = Object.entries(design.patches).map(([component, path]): [string, Entry[]] => {
       const meta = metaOf.get(component);
       if (!meta) throw new Error(`${name}: no component "${component}"`);
-      const rules = entries(`${name}:${component}`, flat(path), anchorOf(meta), defs);
+      const rules = entries(`${name}:${component}`, flat(path), anchorOf(meta), defs, createdBy(meta));
       return [component, rules.map((e) => ({ ...e, family: name }))];
     });
     return { name, label: design.label, defs, global, patches };
   });
+
+/**
+ * What a script writes besides the classes above: those of other components (the round `btn` that closes a gallery), and
+ * everything it writes where no element of the page tells of it (`createToaster`). Each such rule is registered once
+ * more, under the word in the sources that tells the script runs. A rule that needs a class the script doesn't write
+ * stays out.
+ */
+function borrowed(meta: Meta, rulesOf: (component: string) => readonly Entry[]): (readonly [Entry, Entry])[] {
+  const own = createdBy(meta);
+  return Object.entries(meta.created ?? {}).flatMap(([words, names]) =>
+    words.split(" ").flatMap((word) => {
+      const wanted = new Set(word === meta.base ? names.filter((name) => !own.has(name) && name !== meta.base) : names);
+      if (!wanted.size) return [];
+      const known = new Set([...names, ...own, word]);
+      const anchor = anchorFor(word);
+      return components.flatMap((other) =>
+        rulesOf(other.name)
+          .filter(
+            (rule) =>
+              wanted.has(rule.last ?? other.base) &&
+              rule.parsed.every((part) => part.kind !== "class" || known.has(part.name)),
+          )
+          .map((rule) => [rule, { ...rule, selector: anchored(rule.parsed, anchor, rule.source) }] as const),
+      );
+    }),
+  );
+}
 
 // Exclusive modifier families: an element never has two sizes, two colors, two variants, or two shapes of one component.
 const exclusive = new Map<string, string>();
@@ -356,6 +396,29 @@ const levels = cascadeLevels(
 const levelOf = new Map(all.map((e, i) => [e, levels[i] ?? 0]));
 const depth = Math.max(...levels) + 1;
 
+/**
+ * Where a style's global rules are registered for a component it draws: under the base class, and under a function
+ * whose elements it draws too.
+ */
+const anchorsOf = (meta: Meta, own: number, more: readonly Entry[]): string[] => {
+  const words = Object.keys(meta.created ?? {}).flatMap((key) => key.split(" "));
+  return [
+    ...(own ? [anchorOf(meta)] : []),
+    ...words.map(anchorFor).filter((a) => !(own && a === anchorOf(meta)) && more.some((e) => e.selector.includes(a))),
+  ];
+};
+
+// A rule written once more keeps the level of the first.
+const again = (meta: Meta, rulesOf: (component: string) => readonly Entry[]): Entry[] =>
+  borrowed(meta, rulesOf).map(([rule, copy]) => {
+    levelOf.set(copy, levelOf.get(rule) ?? 0);
+    return copy;
+  });
+const rulesIn =
+  (list: readonly { meta: Meta; rules: readonly Entry[] }[]) =>
+  (name: string): readonly Entry[] =>
+    list.find((c) => c.meta.name === name)?.rules ?? [];
+
 type Compact = [selector: string, level: number, conditions: string[], declarations: CssObject];
 const compact = (list: readonly Entry[]): Compact[] =>
   list.map((e) => [e.selector, levelOf.get(e) ?? 0, [...e.conditions], declarations(e.declarations)]);
@@ -364,7 +427,7 @@ interface StyleOut {
   label: string;
   base: CssObject[];
   global: Compact[];
-  components: Record<string, Compact[]>;
+  components: Record<string, { rules: Compact[]; anchors: string[] }>;
 }
 /**
  * The style's data with its gate (packages/styles/scripts/nesting.ts), which every rule holds, written once as `gate`
@@ -414,8 +477,11 @@ const data = {
         base: c.meta.base,
         requires: c.meta.requires ?? [],
         defs: c.defs,
-        standard: compact(c.rules),
-        glass: compact(glass[index]?.rules ?? []),
+        standard: compact([...c.rules, ...again(c.meta, rulesIn(standard))]),
+        ...((own, more) => ({ glass: compact([...own, ...more]), anchors: anchorsOf(c.meta, own.length, more) }))(
+          glass[index]?.rules ?? [],
+          again(c.meta, rulesIn(glass)),
+        ),
       },
     ]),
   ),
@@ -457,7 +523,15 @@ const data = {
           },
         ],
         global: compact(style.anchored),
-        components: Object.fromEntries(style.patches.map(([component, rules]) => [component, compact(rules)])),
+        components: Object.fromEntries(
+          components.flatMap((meta) => {
+            const patches = new Map(style.patches);
+            const own = patches.get(meta.name) ?? [];
+            const more = again(meta, (component) => patches.get(component) ?? []);
+            if (!own.length && !more.length) return [];
+            return [[meta.name, { rules: compact([...own, ...more]), anchors: anchorsOf(meta, own.length, more) }]];
+          }),
+        ),
       }),
     ]),
   ),
@@ -494,6 +568,8 @@ export interface ComponentData {
   defs: CssObject[];
   standard: Entry[];
   glass: Entry[];
+  /** Where Glass's global rules are registered for this component. */
+  anchors: string[];
 }
 export interface Data {
   version: string;
@@ -524,8 +600,8 @@ export interface StyleData {
   base: CssObject[];
   /** Global rules registered under every component the style patches that the plugin includes. */
   global: Entry[];
-  /** The patches of the style, by component. */
-  components: Record<string, Entry[]>;
+  /** The patches of the style, by component, and where the global rules are registered for it. */
+  components: Record<string, { rules: Entry[]; anchors: string[] }>;
 }
 declare const data: Data;
 export default data;

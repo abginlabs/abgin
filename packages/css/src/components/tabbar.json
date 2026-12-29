@@ -18,6 +18,7 @@
   },
   "javascript": "optional",
   "module": "tabbar",
+  "created": { "tabbar": ["tabbar-minimized"] },
   "requires": ["indicator"],
   "surfaces": [
     {

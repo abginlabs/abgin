@@ -82,16 +82,15 @@ Tailwind's `dark:` variant follows the system setting; to follow Abgin's attribu
 
 ## Classes that are not in your sources
 
-Tailwind cannot find a class that is only created at run time. Name it with Tailwind's `@source inline()`:
+What Abgin's own scripts write comes by itself: with `gallery` in your page come the classes of the viewer it opens and
+of its buttons, with `date-field` those of the calendar, and with `createToaster` in your script those of a toast.
+
+Tailwind cannot find a name that you put together in code. Write it out with Tailwind's `@source inline()`:
 
 ```css
-/* The toaster of @abgin/ui creates its toasts and their buttons. */
-@source inline("toast-region toast toast-success toast-error toast-body btn btn-ghost btn-square btn-sm");
-/* Names assembled in code, such as `btn-${color}`. */
+/* `btn-${color}` */
 @source inline("btn-{primary,secondary,error}");
 ```
-
-The mark of tabs (`.tabs-indicator`), which the tabs behavior creates, comes with `tabs` and needs no inclusion.
 
 ## Limits
 

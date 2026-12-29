@@ -11,6 +11,35 @@
   },
   "javascript": "optional",
   "module": "date-field",
+  "created": {
+    "date-field": [
+      "date-field-button",
+      "date-field-box",
+      "date-field-part",
+      "date-field-dash",
+      "date-field-panel",
+      "date-field-presets",
+      "date-field-foot",
+      "date-field-summary",
+      "date-field-times",
+      "date-field-time",
+      "input-format",
+      "calendar",
+      "calendar-header",
+      "calendar-title",
+      "calendar-button",
+      "calendar-grid",
+      "calendar-week",
+      "calendar-weekday",
+      "calendar-weeks",
+      "calendar-day",
+      "btn",
+      "btn-ghost",
+      "btn-circle",
+      "btn-soft",
+      "btn-sm"
+    ]
+  },
   "requires": ["button", "calendar", "input"],
   "surfaces": [
     {

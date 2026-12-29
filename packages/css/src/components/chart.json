@@ -16,6 +16,7 @@
   "color": ["ink"],
   "javascript": "optional",
   "module": "chart",
+  "created": { "chart": ["chart-scale", "chart-average", "chart-legend", "chart-name", "chart-name-row", "tooltip"] },
   "requires": ["tooltip"],
   "surfaces": []
 }

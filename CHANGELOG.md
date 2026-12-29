@@ -25,6 +25,13 @@
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on
   cream by day and on a deep green by night.
 
+### Fixed
+
+- `@abgin/tailwind` writes the classes that Abgin's own scripts make. A photo opened with no layout, because Tailwind only
+  finds the classes that stand in your files. Now `gallery` brings the viewer with its buttons, `countdown` its digits,
+  `sheet` its full height, `date-field` the calendar, `tour` its light and card, and `createToaster` in your script a
+  toast. You can take the `@source inline()` lines for these out.
+
 ## [0.7.0] - 2026-12-27
 
 Ten new components, from an app dock to a photo gallery, and a select whose open list looks like the rest of your page.

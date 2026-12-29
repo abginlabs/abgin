@@ -1486,10 +1486,12 @@ Deviations from D-33 and their reasons:
   4.3.5 data has 803 rules on 17 levels. Tailwind's own utilities are direct rules of `utilities` and override components (`btn px-10`).
 - **Rules without a class of their own** (`[data-surface="bar"] > *`) are registered under the component's base class as
   `:is(:where(.btn:not(*)), [data-surface="bar"] > *)`, which matches and weighs the same. Classes a behavior creates (`.tabs-indicator`) are
-  registered under the base class too. Global glass rules that cannot conflict with component rules are base styles; the 12 that can are
+  registered under the base class too, from the list `created` of the component's JSON. Those of other components it
+  writes (the `btn` that closes a gallery) are registered once more under that class, and those of a script that no
+  element tells of under the function that starts it (`createToaster`). Global glass rules that cannot conflict with component rules are base styles; the 12 that can are
   repeated for each glass component a page uses (about 1.8 KB minified and 70 B Brotli each; P2, see the Phase 12 report).
-- **Dynamic names are not discovered.** Classes that only JavaScript creates (the toaster's) and names assembled at run time are named with
-  Tailwind's `@source inline()`; the plugin does not claim to find them.
+- **Dynamic names are not discovered.** Names an application assembles at run time are named with Tailwind's
+  `@source inline()`; the plugin does not claim to find them.
 - **Evidence:** the output of all 31 components, in Tailwind's development form and its minified production form, computes the same value for
   every property of every element and pseudo-element of the component sheets as @abgin/css, in both appearances, both themes, and both
   directions, with and without the prefix, with forced colors, with reduced motion and more contrast, and at 375 px, in Chrome, Edge,

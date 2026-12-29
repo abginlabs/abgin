@@ -361,7 +361,9 @@ An area has one main action, and it is the only button there filled with a color
    own. Where there is no element to use, as for the ring of a busy button drawn in its `::before`, the drawing comes
    from one shared file in `src/shared`, as the look of a field and a panel do: the busy ring, the arrow that turns, the
    check and the cross, the clear mark, the magnifier, and the sheet's grabber. A component whose script writes another
-   component lists it in `requires` in its JSON, so a selective build takes its CSS too. `node tools/check-drawings.ts`,
+   component lists it in `requires` in its JSON, so a selective build takes its CSS too. Every class a script writes also
+   stands under `created` there, by the word in people's files that tells the script runs (`gallery openGallery`); the
+   Tailwind plugin writes those classes with that word. `node tools/check-drawings.ts`,
    part of the lint, refuses a mark drawn by hand in a component or a style; one that truly belongs to its part is listed
    in `tools/drawing-exceptions.json` with the reason.
 

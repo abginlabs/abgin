@@ -62,6 +62,12 @@ export interface Component extends ComponentMeta {
   /** Components whose classes its JavaScript writes, so a scan of an application's sources cannot see them. */
   readonly requires?: readonly string[];
   /**
+   * The classes its JavaScript writes, by the words in an application's sources that tell it runs: the class of the
+   * element (`gallery`), or a function (`openGallery`), several with a space between them. The Tailwind plugin adds
+   * their rules when Tailwind finds such a word, because it can't find the classes themselves.
+   */
+  readonly created?: Readonly<Record<string, readonly string[]>>;
+  /**
    * What a semantic color sets besides `--ab-<base>-color`: `content` (`--ab-<base>-content`, the color on it), `ink`
    * (how much of the text color is mixed into the color so it is legible as text), and `shading` (`--ab-part-shading`,
    * how much of the light and shade a style puts on a colored piece its text still reads with, from the theme).
@@ -249,6 +255,8 @@ export interface PublishedComponent {
   readonly javascript: "none" | "optional" | "required";
   readonly module: string | null;
   readonly requires: readonly string[];
+  /** The classes its JavaScript writes, by the words in the sources that tell it runs. */
+  readonly created: Readonly<Record<string, readonly string[]>>;
   readonly css: string;
   /**
    * The pseudo-elements each part leaves free for a style (docs/LOOK_CONTRACT.md, section 4, rule 2), for the parts
@@ -282,6 +290,7 @@ export function publish(meta: Component, free: ReadonlyMap<string, readonly Pseu
     javascript: meta.javascript ?? "none",
     module: meta.module ? (meta.module.startsWith("@") ? meta.module : `@abgin/ui/${meta.module}`) : null,
     requires: meta.requires ?? [],
+    created: meta.created ?? {},
     css: `components/${meta.name}.css`,
     free: Object.fromEntries(
       classesOf(meta)

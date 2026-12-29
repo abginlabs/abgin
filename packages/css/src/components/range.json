@@ -11,6 +11,7 @@
   "parts": ["pair", "bubble"],
   "defaults": { "color": "primary" },
   "color": ["ink"],
+  "created": { "range-pair": ["range-bubble"] },
   "surfaces": [
     {
       "selector": ".range",

@@ -17,6 +17,7 @@
   "scale": ["height", "font-size"],
   "javascript": "optional",
   "module": "sidebar",
+  "created": { "sidebar": ["sidebar-collapsed", "tooltip"] },
   "requires": ["tooltip"],
   "surfaces": [
     {

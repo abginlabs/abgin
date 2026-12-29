@@ -12,5 +12,6 @@
   },
   "javascript": "optional",
   "module": "sheet",
+  "created": { "sheet": ["sheet-expanded"] },
   "surfaces": [{ "selector": ".sheet", "role": "overlay" }]
 }

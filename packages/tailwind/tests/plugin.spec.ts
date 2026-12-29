@@ -2,7 +2,7 @@
 // prefix, the component selection, glass, the cascade layers, and explicit inclusion with `@source inline()`. That the
 // output draws what @abgin/css draws is tested in the browsers (tests/browser/tailwind.e2e.ts).
 
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -224,9 +224,36 @@ export default abgin({ themes: "zarin", themeFile: brand, prefix: "ab-" });`,
     expect(() => styles({ themes: "sadaf, sunset" })).toThrow(/unknown theme "sunset"/);
   });
 
-  it("emits what a behavior creates with the component that uses it", async () => {
-    const out = await build(css(), ["tabs", "tabs-list", "tab"]);
-    expect(out).toContain(".tabs-indicator");
+  describe("what a script of Abgin writes", () => {
+    const dist = new URL("../../css/dist/", import.meta.url);
+    const { components } = JSON.parse(readFileSync(new URL("components.json", dist), "utf8")) as {
+      components: { css: string; created: Record<string, string[]> }[];
+    };
+
+    it("comes with the word in the sources that tells it runs", async () => {
+      const rules = components.map((c) => readFileSync(new URL(c.css, dist), "utf8")).join("");
+      const has = (text: string, name: string): boolean => new RegExp(`\\.${name}(?![\\w-])`).test(text);
+      for (const { created } of components)
+        for (const [words, classes] of Object.entries(created))
+          for (const word of words.split(" ")) {
+            const out = await build(css(), [word]);
+            for (const name of classes) if (has(rules, name)) expect(has(out, name), `${name} with ${word}`).toBe(true);
+          }
+    }, 60_000);
+
+    it("is listed as `created` in the component's JSON", () => {
+      const known = new Set(components.flatMap((c) => Object.values(c.created).flat()));
+      const ui = new URL("../../ui/src/", import.meta.url);
+      const missing = readdirSync(ui).flatMap((file) =>
+        readFileSync(new URL(file, ui), "utf8")
+          .split("\n")
+          .filter((line) => /className = |classList\.add\(/.test(line))
+          .flatMap((line) => [...line.matchAll(/\$\{prefix\}([a-z][a-z-]*[a-z])(?=[ `])/g)].map((m) => m[1] ?? ""))
+          .filter((name) => !known.has(name))
+          .map((name) => `${file}: ${name}`),
+      );
+      expect(missing).toEqual([]);
+    });
   });
 
   it("includes classes that no source contains with @source inline()", async () => {

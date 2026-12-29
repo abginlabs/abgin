@@ -14,6 +14,7 @@
   },
   "javascript": "required",
   "module": "compare",
+  "created": { "compare": ["compare-handle", "btn", "btn-circle"] },
   "requires": ["button"],
   "surfaces": []
 }

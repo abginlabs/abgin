@@ -14,6 +14,20 @@
   },
   "javascript": "required",
   "module": "tour",
+  "created": {
+    "tour startTour": [
+      "tour",
+      "tour-light",
+      "tour-shade",
+      "tour-ring",
+      "tour-foot",
+      "tour-count",
+      "btn",
+      "btn-sm",
+      "btn-ghost",
+      "btn-primary"
+    ]
+  },
   "requires": ["button"],
   "surfaces": [{ "selector": ".tour", "role": "overlay" }]
 }

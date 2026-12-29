@@ -108,10 +108,9 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
       );
   if (packs.includes("glass")) {
     base.push(...data.glassBase);
-    // Global glass rules that can conflict with component rules come with every glass component, registered under its
-    // base class; a page that uses several of them has identical copies (scripts/build.ts).
-    for (const component of selected.filter((c) => c.glass.length)) {
-      const anchor = `.${data.prefix}${component.base}:not(*)`;
+    // Global glass rules that can conflict with component rules come with every glass component, registered where
+    // its rules are; a page that uses several of them has identical copies (scripts/build.ts).
+    for (const anchor of selected.flatMap((c) => c.anchors)) {
       for (const [selector, ...rest] of data.glassGlobal)
         entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
     }
@@ -128,12 +127,11 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     base.push(...style.base);
     for (const component of selectComponents(options.components)) {
       const patch = style.components[component];
-      const meta = data.components[component];
-      if (!patch || !meta) continue;
-      const anchor = `.${data.prefix}${meta.base}:not(*)`;
-      for (const [selector, ...rest] of style.global)
-        entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
-      entries.push(...patch);
+      if (!patch) continue;
+      for (const anchor of patch.anchors)
+        for (const [selector, ...rest] of style.global)
+          entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
+      entries.push(...patch.rules);
     }
   }
   entries.push(...data.utilities);

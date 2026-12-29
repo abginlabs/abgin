@@ -13,5 +13,6 @@
   "exceptions": {
     "color": "The numbers take the colors of the surface they sit on."
   },
+  "created": { "countdown": ["countdown-digit", "countdown-text"] },
   "surfaces": []
 }

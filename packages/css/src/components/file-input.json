@@ -16,6 +16,21 @@
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "file-input",
+  "created": {
+    "file-input": [
+      "file-input-list",
+      "file-input-item",
+      "file-input-thumb",
+      "file-input-name",
+      "file-input-remove",
+      "file-input-progress",
+      "progress",
+      "btn",
+      "btn-ghost",
+      "btn-circle",
+      "btn-sm"
+    ]
+  },
   "requires": ["button", "progress"],
   "surfaces": []
 }

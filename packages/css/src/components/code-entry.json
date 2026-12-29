@@ -12,5 +12,6 @@
   },
   "defaults": { "color": "none" },
   "color": ["ink"],
+  "created": { "code-entry": ["input-format"] },
   "surfaces": []
 }

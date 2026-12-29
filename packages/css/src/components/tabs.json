@@ -17,6 +17,7 @@
   "scale": ["height", "padding", "font-size"],
   "javascript": "required",
   "module": "tabs",
+  "created": { "tabs": ["tabs-indicator"] },
   "surfaces": [
     {
       "selector": ".tabs-list",

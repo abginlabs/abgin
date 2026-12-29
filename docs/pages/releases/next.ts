@@ -10,4 +10,5 @@ export const release: Release = {
     ["taste", "Yalda is new: a woven cloth with tassels, pomegranates and candlelight."],
     ["taste", "Orange is new: fresh juice along your cards and falling slices."],
   ],
+  fixed: [["tailwind", "A gallery, a toast or a tour opened by a script has its full look with Tailwind."]],
 };
