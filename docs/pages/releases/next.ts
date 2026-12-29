@@ -22,6 +22,7 @@ export const release: Release = {
     ["composer", "In pure glass the composer is a pane of clear glass."],
     ["code-entry", "In pure glass the boxes for a code are clear panes."],
     ["display-text", "Glass letters stay glass in pure glass with `data-glass-legible`."],
+    ["display-text", "Glass letters have no drawn rim: no more lines inside 4, K and f in variable fonts."],
     ["toast", "`--ab-toast-room` keeps toasts clear of a dock or a bar at the bottom."],
     ["icon-grid", "`data-icon-takes` makes an icon take files without being a folder, as a bin does."],
     ["icon-grid", "On a desktop a long name goes on in a second line."],

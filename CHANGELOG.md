@@ -26,6 +26,9 @@
 
 ### Changed
 
+- Glass letters of `display-text` have no drawn rim any more, and a brighter light from above instead. The rim followed
+  every outline of a letter, so variable fonts such as Inter showed lines inside 4, K and f, and single colored dots over
+  white. `--ab-display-text-rim-width` turns it back on for a font whose outlines don't overlap.
 - Pure glass (`data-material="clear"`) is clear by default: reading over the photo is up to the designer, and the shade
   behind words and icons comes with `data-glass-legible`. Colored buttons are tinted glass, soft ones and the composer
   clear glass, and the boxes of a code entry clear panes.

@@ -1,5 +1,6 @@
 /* Display text, glass: the letters are made of frosted glass. The page behind shows through them, blurred, brighter, and more
-   colorful, under a light from above in the tint of its color (white without one), with a rim of light along the edges.
+   colorful, under a light from above in the tint of its color (white without one). The edges come from the glass alone:
+   a drawn rim (--ab-display-text-rim-width) is only for a font whose outlines don't overlap.
    It needs no script and works over anything: a picture, a background scene, or the page itself. The backdrop is cut to
    the shape of the letters with `-webkit-mask-clip: text` (Chrome, Edge, Safari). Where that is missing (Firefox), the
    letters brighten what is behind them instead, which needs no blur. With reduced transparency, more contrast, or forced
@@ -26,13 +27,13 @@
     .display-text {
       --ab-private-display-text-glass: var(--ab-private-display-text-on) transparent;
       --ab-private-display-text-filter: var(--ab-private-display-text-on) blur(var(--ab-display-text-blur))
-        brightness(1.2) saturate(1.5);
+        brightness(1.3) saturate(1.6);
 
       background-image: var(--ab-private-display-text-on)
         linear-gradient(
           175deg,
-          color-mix(in oklab, var(--ab-private-display-text-tint) 40%, transparent),
-          color-mix(in oklab, var(--ab-private-display-text-tint) 10%, transparent) 60%
+          color-mix(in oklab, var(--ab-private-display-text-tint) 55%, transparent),
+          color-mix(in oklab, var(--ab-private-display-text-tint) 12%, transparent) 60%
         );
       -webkit-backdrop-filter: var(--ab-private-display-text-filter, none);
       backdrop-filter: var(--ab-private-display-text-filter, none);

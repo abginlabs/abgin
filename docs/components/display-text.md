@@ -1,8 +1,8 @@
 # Display text
 
 Display text is large text, like the clock on a phone's lock screen. In the glass appearance its letters turn into
-glass: the wallpaper or the page behind shows through them, softly blurred and a little brighter, with a rim of light
-along their edges. Use it for one big thing on a screen: a clock, a number on a dashboard, or a hero heading over a
+glass: the wallpaper or the page behind shows through them, softly blurred and a little brighter, under a light from
+above. Use it for one big thing on a screen: a clock, a number on a dashboard, or a hero heading over a
 picture.
 
 **Any screen.**
@@ -59,7 +59,7 @@ Without a color class the glass is clear, with a white light from above. Add a s
 | `--ab-display-text-tracking` | -0.03em | Space between letters. |
 | `--ab-display-text-color` | text color | The tint in Glass and the text color in Standard. The color classes set it. |
 | `--ab-display-text-blur` | 0.05em | How much the page behind the letters is blurred. `0` makes them clear. |
-| `--ab-display-text-rim`, `--ab-display-text-rim-width` | white at 60%, 0.016em | The rim of light along the edges. |
+| `--ab-display-text-rim`, `--ab-display-text-rim-width` | white at 60%, 0 | A drawn rim of light along the edges, off by default. Turn it on (0.016em) only with a font whose outlines don't overlap: most variable fonts, Inter among them, keep overlapping outlines in letters such as 4, K and f, and the rim draws them as lines inside the letters. |
 
 ## Style slots
 
@@ -91,7 +91,7 @@ The text follows the reading direction like any other text. The light always com
 ## Standard and glass
 
 In Standard it is solid text in its color. With `data-style="glass"`, the letters are cut out of the page behind
-them, blurred, brightened, and tinted, with a rim of light. This works in Chrome, Edge, and Safari over anything behind
+them, blurred, brightened, and tinted. This works in Chrome, Edge, and Safari over anything behind
 the text. Firefox cannot cut a backdrop to the shape of letters yet, so there the letters brighten what is behind them
 instead, without the blur.
 

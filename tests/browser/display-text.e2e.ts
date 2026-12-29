@@ -70,7 +70,8 @@ test("solid text in Standard, glass letters in Glass, and real text in both", as
 
   await open(page, SHEETS, scene("glass"));
   const glass = await look(page);
-  expect(Number.parseFloat(glass.stroke)).toBeGreaterThan(0);
+  // No drawn rim by default: a stroke draws the overlapping outlines inside the letters of a variable font.
+  expect(Number.parseFloat(glass.stroke || "0")).toBe(0);
   if (await cuts(page)) {
     expect(glass.color).toBe("rgba(0, 0, 0, 0)");
     expect(glass.backdrop).toContain("blur(");

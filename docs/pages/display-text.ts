@@ -3,7 +3,7 @@ import { classesOf, colors, each, type Page, sizes } from "./kit/page.ts";
 const clock = (names: string) => `<time class="display-text ${names}" datetime="09:41">9:41</time>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Display text",
   lead: "One very big thing on a screen. In Glass its letters are made of glass.",
   tile: {
@@ -54,7 +54,10 @@ export const page: Page = {
         ["--ab-display-text-color", "A color of your own"],
         ["--ab-display-text-blur", "How soft the picture behind the letters gets"],
         ["--ab-display-text-rim", "The light along the edges"],
-        ["--ab-display-text-rim-width", "How wide that light is"],
+        [
+          "--ab-display-text-rim-width",
+          "How wide that light is. Off by default: variable fonts show lines in some letters",
+        ],
       ],
     },
     {

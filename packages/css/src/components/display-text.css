@@ -11,8 +11,11 @@
     --ab-display-text-tracking: -0.03em;
     /* The glass letters (glass/display-text.css). */
     --ab-display-text-blur: 0.05em;
+    /* The drawn rim is off: a stroke follows every outline of a letter, and most variable fonts keep outlines that
+       overlap (4, K, f in Inter), so it drew lines inside the letters. Set a width, such as 0.016em, for a font whose
+       outlines don't overlap. */
     --ab-display-text-rim: color-mix(in oklab, oklch(100% 0 0) 60%, transparent);
-    --ab-display-text-rim-width: 0.016em;
+    --ab-display-text-rim-width: 0;
 
     /* A color class: deep enough to read at this size (3:1), for a light amber or gray too. */
     --ab-private-display-text-solid: color-mix(
