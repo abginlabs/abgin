@@ -93,6 +93,8 @@
 
 ### Fixed
 
+- The track of a `segmented` in a colored widget is a thin veil of the ink, so it is seen on a gradient, a picture or
+  glass too, and in dark Jelly its words can be read on a light color.
 - With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.
 - An `input-format` in a `field-validate` keeps the words of your own `field-error`; it used to write its own over them.
 - A card's expiry in a month that has passed is refused, also when it is this year.

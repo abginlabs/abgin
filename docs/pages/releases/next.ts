@@ -53,6 +53,7 @@ export const release: Release = {
     ["button", "A plain Glass button can be seen on a white page."],
   ],
   fixed: [
+    ["segmented", "On a colored widget its track is seen, also over a picture or glass."],
     ["tailwind", "Abgin's font stays on the page, also after Tailwind's reset."],
     ["tailwind", "A gallery, a toast or a tour opened by a script has its full look with Tailwind."],
     ["tailwind", "A page with a style, such as Jelly, has about a third less CSS."],

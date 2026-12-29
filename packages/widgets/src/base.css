@@ -429,6 +429,10 @@
       --ab-badge-depth: none !important;
       --ab-badge-ink-shadow: none !important;
     }
+    /* The track of a segmented control is a thin veil of the ink, so it is seen on a gradient, a picture or glass too. */
+    .widget[data-theme="tint"] .segmented {
+      --ab-segmented-bg: color-mix(in oklab, var(--ab-private-widget-ink) 12%, transparent);
+    }
     .widget[data-theme="tint"] .avatar {
       --ab-avatar-fill: var(--ab-widget-plate) !important;
       --ab-avatar-ink: var(--ab-private-widget-ink) !important;

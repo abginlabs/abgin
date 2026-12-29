@@ -1383,8 +1383,8 @@
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",
-      "budget": 2500,
-      "accepted": 2403
+      "budget": 2550,
+      "accepted": 2507
     },
     "css-widgets-number": {
       "what": "Widgets: what one widget that only shows adds to the parent: number",
