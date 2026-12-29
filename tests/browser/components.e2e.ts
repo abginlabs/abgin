@@ -1019,6 +1019,25 @@ test.describe("native behavior", () => {
     await expect(items.nth(1)).not.toHaveAttribute("open", "");
   });
 
+  test("accordion: a row is round only where the panel is", async ({ page }) => {
+    const row = (open = ""): string => `<details class="accordion-item"${open}><summary>x</summary><p>y</p></details>`;
+    await open(page, [CSS.all], `<div class="accordion">${row(" open")}${row()}${row()}</div>`);
+    const corners = (): Promise<string[]> =>
+      page.locator("summary").evaluateAll((rows) =>
+        rows.map((el) => {
+          const s = getComputedStyle(el);
+          return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]
+            .map((r) => (parseFloat(r) > 0 ? "round" : "square"))
+            .join(" ");
+        }),
+      );
+    const square = "square square square square";
+    expect(await corners()).toEqual(["round round square square", square, "square square round round"]);
+    // Open, the last row has its answer below it.
+    await page.locator("summary").last().click();
+    expect((await corners())[2]).toBe(square);
+  });
+
   test("table: rows and headers stay a table for assistive technology, and the region scrolls with the keyboard", async ({
     page,
   }) => {

@@ -37,14 +37,24 @@
 
     padding-inline: var(--ab-accordion-padding-inline)
       calc(var(--ab-accordion-padding-inline) - var(--ab-private-accordion-chevron-room));
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
     --ab-private-accordion-inner-radius: max(0px, calc(var(--ab-accordion-radius) - var(--ab-border-width)));
 
     border-radius: var(--ab-private-accordion-inner-radius);
-    font-weight: var(--ab-weight-semibold);
-    line-height: var(--ab-leading-tight);
     overflow-wrap: anywhere;
     list-style: none;
     cursor: pointer;
+  }
+  /* A row is round only where the panel is: the first at its top, the last at its bottom, and that only while closed,
+     since open its answer lies there. Set on the row itself: a summary inherits from a slot, not from its details. */
+  .accordion-item:where(:not(:first-child)) > :where(summary) {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  .accordion-item:where([open], :not(:last-child)) > :where(summary) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
   .accordion-item > :where(summary)::-webkit-details-marker {
     display: none;

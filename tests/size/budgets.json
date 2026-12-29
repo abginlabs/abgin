@@ -14,7 +14,7 @@
     "css-accordion": {
       "what": "One component's CSS: accordion (increment)",
       "budget": 850,
-      "accepted": 573
+      "accepted": 784
     },
     "css-alert": {
       "what": "One component's CSS: alert (increment)",
@@ -923,8 +923,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 25750,
-      "accepted": 25677
+      "budget": 25850,
+      "accepted": 25771
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -978,8 +978,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 26950,
-      "accepted": 26907
+      "budget": 27050,
+      "accepted": 26942
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",

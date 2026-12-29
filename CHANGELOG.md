@@ -46,6 +46,10 @@
 - `@abgin/tailwind` writes the shared rules of a style (`languages`) once, not for every component: a page in Jelly has
   about a third less CSS. A radio without a checkbox and the titles in Skeuo have their full look on such a page too.
 - The menu of a floating navbar on a phone is as wide as the bar.
+- A row of an accordion, pointed at or focused, is round only where the panel is: the first at its top, the last at its
+  bottom while it is closed, and the rows between not at all.
+- No more cyan line at round corners in Jelly in Chromium: a theme file keeps its page colors (`base-100` to `base-300`)
+  inside sRGB, and a soft alert in a bright color, such as Tailwind's oranges, is painted another way with the same look.
 - Tailwind's reset no longer takes Abgin's font away: `font-sans` and `font-mono` are the fonts of Abgin and of your theme.
 - `list-plain` keeps the padding and the lines of its rows, and the items of a sidebar have their round corners. Both
   read a length from a plain `0`, which the browser threw away.

@@ -1,15 +1,17 @@
 /* Alert, Jelly: a tinted panel of its color, jelly, with its icon on a tile of the color. The outline look is a white
-   slab with a faint ring of the color. */
+   slab with a faint ring of the color. The tint is painted as a face, not as the fill: Chromium leaves a cyan line at
+   round corners where a half clear fill is brighter than the screen can show, as a tint of a bright orange is. */
 
 @layer abgin.design {
   [data-style="jelly"] .alert {
-    --ab-alert-bg: var(--jl-tint, var(--jl-slab));
+    --ab-alert-bg: transparent;
+    --ab-alert-face: linear-gradient(var(--jl-tint, var(--jl-slab)) 0 0);
     --ab-alert-fg: var(--jl-ink);
     --ab-alert-border: transparent;
     --ab-alert-depth: var(--jl-still-sm);
   }
   [data-style="jelly"] .alert-outline {
-    --ab-alert-bg: var(--jl-slab);
+    --ab-alert-face: linear-gradient(var(--jl-slab) 0 0);
     --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 30%, transparent);
   }
   [data-style="jelly"] .alert > .icon:first-child {

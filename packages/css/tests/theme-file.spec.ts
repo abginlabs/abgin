@@ -636,6 +636,25 @@ describe("colors in and out as oklch(), hex or rgb()", () => {
     expect(writeCssColors(css, "rgb").css).toContain("--ab-color-secondary: rgb(10 132 255);");
   });
 
+  it("keeps the page colors inside sRGB, and leaves a wide brand color as it is", () => {
+    const css = themeFileCss(
+      {
+        name: "berry",
+        light: {
+          "base-100": "oklch(98.2% 0.02 12)",
+          "base-200": "oklch(95% 0.034 12)",
+          primary: "oklch(70% 0.35 145)",
+        },
+      },
+      data,
+    );
+    for (const key of ["base-100", "base-200", "base-300"]) {
+      const color = readColor(new RegExp(`--ab-color-${key}: ([^;]+);`).exec(css)?.[1] ?? "");
+      expect(color && inGamut(color), key).toBe(true);
+    }
+    expect(css).toContain("--ab-color-primary: oklch(70% 0.35 145);");
+  });
+
   it("writes a theme file's CSS, and the file itself, in a form", () => {
     const file: ThemeFile = { name: "ocean", light: { primary: "#0a84ff", accent: "oklch(70% 0.35 145)" } };
     const written = writeThemeFile(file, data, { format: "hex" });

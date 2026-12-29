@@ -9,6 +9,7 @@ import {
   contrast,
   fitGamut,
   formatOklch,
+  inGamut,
   mixOklab,
   oklchToSrgb,
   parseColor,
@@ -489,7 +490,9 @@ function modeValues(
     const value = own?.[key];
     const color = value === undefined ? null : parseColor(value);
     if (color) {
-      asked[key] = color;
+      // The pale colors of the page lie half clear over each other in some styles. One brighter than an ordinary screen
+      // can show leaves a cyan line at round corners in Chromium, so they stay inside sRGB, as the ones made below do.
+      asked[key] = key.startsWith("base-") && key !== "base-content" && !inGamut(color) ? fitGamut(color) : color;
       given.add(key);
     }
   }

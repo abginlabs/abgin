@@ -165,7 +165,8 @@ you give, so a brand color can go in as your brand guide writes it.
 The CSS comes out in `oklch()`, unless you ask for another form: `--format hex` or `--format rgb` on the command, or
 `format: "hex"` for `themeFileCss`. Hex and `rgb()` show only the colors of an ordinary screen (sRGB): a color past them
 keeps its lightness and hue and loses a little of its strength, and the command says which. Values the browser works out
-from other colors, such as `color-mix()`, stay as they are. In code, `writeThemeFile` gives the CSS with those notes,
+from other colors, such as `color-mix()`, stay as they are. The three page colors (`base-100`, `base-200`, `base-300`)
+are kept inside sRGB in every form: so pale, more strength can't be seen, and it can draw a cyan line at round corners. In code, `writeThemeFile` gives the CSS with those notes,
 and `themeFileIn` gives the theme file itself in a form.
 
 ```sh
