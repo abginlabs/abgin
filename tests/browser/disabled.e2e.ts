@@ -78,6 +78,11 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "menubar",
+    html: '<div class="menubar" role="menubar"><button type="button" class="btn btn-ghost" role="menuitem" id="p" {off}>x</button></div>',
+    off: "disabled",
+  },
+  {
     component: "window-bar",
     html: '<header class="window-bar"><h2 class="window-bar-title">x</h2><div class="window-bar-buttons"><button type="button" class="btn btn-circle window-bar-close" id="p" aria-label="x" {off}></button></div></header>',
     off: "disabled",

@@ -1,0 +1,34 @@
+/* Menu bar: the menus of an application in a row, <div class="menubar" role="menubar" aria-label="Notes"> of buttons
+   (btn btn-ghost, role="menuitem"), each with the menu it opens after it (dropdown.css, menu.css). @abgin/ui/menubar
+   makes it one Tab stop, and while a menu is open the pointer and the arrow keys go on to the next one.
+   It has no surface of its own: it stands in a window, a header or a toolbar (<div class="toolbar menubar">). */
+
+@layer abgin.components {
+  .menubar {
+    --ab-menubar-height: var(--ab-control-height-md);
+    --ab-menubar-padding: var(--ab-control-padding-md);
+    --ab-menubar-font-size: var(--ab-control-text-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    padding: var(--ab-gap-tight);
+    font-size: var(--ab-menubar-font-size);
+  }
+  /* The bar is as tall as a control of its size, and the first name begins where the text of the window does. */
+  .menubar > [role="menuitem"] {
+    --ab-btn-height: calc(var(--ab-menubar-height) - var(--ab-gap-tight) * 2);
+    --ab-btn-padding: calc(var(--ab-menubar-padding) - var(--ab-gap-tight));
+  }
+  /* The one whose menu is open. */
+  .menubar > [aria-expanded="true"] {
+    --ab-btn-bg: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  /* From one menu to the next there is nothing to wait for. */
+  .menubar:where([data-menubar-moving]) > [popover],
+  .menubar:where([data-menubar-moving]) > [popover] li {
+    transition: none;
+  }
+
+  /* @sizes */
+}

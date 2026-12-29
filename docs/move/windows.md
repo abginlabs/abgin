@@ -226,6 +226,8 @@ there opens filled.
 | `data-move-zone` | Attribute, window, set by Move | Its [zone](#opening-and-closing): a name, or four numbers |
 | `moveSnapLayouts` | Behavior, `@abgin/move/snap-layouts` | The layouts at the maximize button. It mounts `moveWindows` too |
 | `SNAP_LAYOUTS` | Constant, `@abgin/move/snap-layouts` | The layouts it offers, as `data-move-layouts` writes them |
+| `data-move-dock` | Attribute, area | The `id` of your own dock |
+| `data-move-dock="none"` | Attribute, window | No dock lists it, such as the second window of an app that has its icon already. Your page brings it back with `openWindow()` |
 | `data-move-layouts` | Attribute, area | Your own layouts: zones with spaces, a comma after each layout |
 | `data-move-minimized` | Attribute, window, set by Move | It is in the dock |
 | `data-move-active` | Attribute, window, set by Move | It is the active one |

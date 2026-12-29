@@ -128,6 +128,10 @@
       "types": "./dist/sidebar-parts.d.ts",
       "default": "./dist/sidebar-parts.js"
     },
+    "./theme-behind": {
+      "types": "./dist/theme-behind.d.ts",
+      "default": "./dist/theme-behind.js"
+    },
     "./theme-switch": {
       "types": "./dist/theme-switch.d.ts",
       "default": "./dist/theme-switch.js"
@@ -199,6 +203,10 @@
     "./knob-menu": {
       "types": "./dist/knob-menu.d.ts",
       "default": "./dist/knob-menu.js"
+    },
+    "./menubar": {
+      "types": "./dist/menubar.d.ts",
+      "default": "./dist/menubar.js"
     },
     "./meter": {
       "types": "./dist/meter.d.ts",

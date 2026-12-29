@@ -49,12 +49,14 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "knob-menu": ["knob-menu", async () => (await import("./knob-menu.ts")).knobMenu],
   loader: ["loader", async () => (await import("./loader.ts")).loader],
   meter: ["meter-circle", async () => (await import("./meter.ts")).meter],
+  menubar: ["menubar", async () => (await import("./menubar.ts")).menubar],
   "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],
   picker: ["picker", async () => (await import("./picker.ts")).picker],
   stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],
   swipe: ["swipe", async () => (await import("./swipe.ts")).swipe],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
+  "theme-behind": ["[data-theme-behind]", async () => (await import("./theme-behind.ts")).themeBehind],
   "theme-switch": ["[data-theme-switch]", async () => (await import("./theme-switch.ts")).themeSwitch],
   "to-top": ["to-top", async () => (await import("./to-top.ts")).toTop],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
@@ -195,9 +197,16 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     attributes: true,
     attributeFilter: [
       "class",
-      ...["busy-on-submit", "glass-tint", "hold", "press-twice", "smooth-scroll", "theme-switch", "window-bar"].map(
-        (name) => `data-${prefix}${name}`,
-      ),
+      ...[
+        "busy-on-submit",
+        "glass-tint",
+        "hold",
+        "press-twice",
+        "smooth-scroll",
+        "theme-behind",
+        "theme-switch",
+        "window-bar",
+      ].map((name) => `data-${prefix}${name}`),
     ],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.

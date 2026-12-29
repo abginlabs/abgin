@@ -62,6 +62,14 @@ test("its bar gets the three buttons, named for the window, and keeps the button
   expect(errors).toEqual([]);
 });
 
+test("a window with data-move-dock none has no icon in the dock", async ({ page }) => {
+  const second = WINDOW("mail", "Mail", 420, 60).replace("data-move=", 'data-move-dock="none" data-move=');
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60) + second), OPTIONS);
+  const dock = page.getByRole("toolbar", { name: "Windows" });
+  await expect(dock.getByRole("button", { name: "Notes" })).toBeVisible();
+  await expect(dock.getByRole("button")).toHaveCount(1);
+});
+
 test("maximize and restore by the button, a double click and the keys, and undo names each step", async ({ page }) => {
   await desk(page, DESK(WINDOW("notes", "Notes", 100, 60)), OPTIONS);
   await win(page).getByRole("button", { name: "Maximize Notes" }).click();

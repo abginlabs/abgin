@@ -30,7 +30,7 @@ export const dropdown: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
       if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       const trigger = (event.target as Element | null)?.closest<HTMLElement>("[popovertarget]") ?? null;
-      if (!trigger || trigger.matches('[role^="menuitem"], :disabled, [aria-disabled="true"]')) return;
+      if (!trigger || trigger.matches('[role="menu"] *, :disabled, [aria-disabled="true"]')) return;
       const menu = targetOf(trigger);
       if (menu?.getAttribute("role") !== "menu") return;
       event.preventDefault();

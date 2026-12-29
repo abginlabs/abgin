@@ -243,7 +243,7 @@
     },
     "icon-grid": {
       "since": "next",
-      "hash": "5990ab0321e0e736",
+      "hash": "31718a9c07716f02",
       "first": "0.8.0"
     },
     "icons": {
@@ -316,6 +316,11 @@
       "hash": "eaea433ab1f4e5ee",
       "first": "0.4.0"
     },
+    "menubar": {
+      "since": "next",
+      "hash": "152e9b644b1139a9",
+      "first": "next"
+    },
     "meter": {
       "since": "0.8.0",
       "hash": "ec504a5627f6ae6c",
@@ -368,7 +373,7 @@
     },
     "move-windows": {
       "since": "next",
-      "hash": "7fd65f6d2a376bd6",
+      "hash": "34af5ae60cbceead",
       "first": "0.5.0"
     },
     "navbar": {
@@ -652,8 +657,8 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "0.8.0",
-      "hash": "9b220fe565319d6d",
+      "since": "next",
+      "hash": "e68dd8c4fe9ef392",
       "first": "0.4.0"
     },
     "tile": {

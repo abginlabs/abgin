@@ -219,6 +219,19 @@
     );
   }
 
+  /* The room that answers doesn't shrink with it: a press near the edge would end beside the button and do nothing. It
+     lies under the label, so what the pointer is on stays the same. A button that draws with this pseudo-element, which
+     most without a label do, keeps its drawing. */
+  :where(.btn:active) {
+    position: relative;
+  }
+  .btn:where(:active:not(:empty, [aria-busy="true"], [class~="btn-hold"], [class~="btn-copy"]))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -15% -2%;
+  }
+
   /* A pressed toggle is chosen, as a chosen tile is: a wash and a ring of the button's color, primary when it has none
      (COMPONENT_STANDARD.md section 2.5). The ring is a pseudo-element, so it is visible over a glass layer, too. */
   .btn:where([aria-pressed="true"]) {

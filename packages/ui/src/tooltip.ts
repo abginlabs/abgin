@@ -256,6 +256,7 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
       : timeOf(tip, `data-${prefix}delay`, "--ab-tooltip-delay", delay);
   };
 
+  const within = (trigger: HTMLElement, to: EventTarget | null): boolean => to instanceof Node && trigger.contains(to);
   scope.listen(root, "pointerover", (e) => {
     const event = e as PointerEvent;
     if (event.pointerType === "touch") return;
@@ -266,6 +267,8 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
     const found = find(event.target);
     if (!found) return;
     if (shown?.trigger === found.trigger) cancel();
+    // From one part of the control to another: after a press it stays away until the pointer comes back.
+    else if (within(found.trigger, event.relatedTarget)) return;
     else
       later(wait(found.tip), () => {
         show(found.tip, found.trigger);
@@ -277,6 +280,7 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
     const to = event.relatedTarget;
     if (shown && to instanceof Node && (shown.tip.contains(to) || shown.trigger.contains(to))) return;
     const leaving = find(event.target);
+    if (leaving && within(leaving.trigger, to)) return;
     if (!leaving && !(shown && event.target instanceof Node && shown.tip.contains(event.target))) return;
     // Focus keeps it.
     if (shown?.trigger.matches(":focus-visible")) cancel();
@@ -301,7 +305,8 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
     },
     true,
   );
-  // Escape hides the tooltip, and nothing else with it.
+  // Escape hides a description, and nothing else with it. The name of an icon button is no step of its own: it goes, and
+  // the dialog or the menu around the button closes at the same press.
   scope.listen(
     root,
     "keydown",
@@ -310,8 +315,10 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
       if (event.key !== "Escape") return;
       cancel();
       if (!shown) return;
-      event.preventDefault();
-      event.stopPropagation();
+      if (shown.tip !== nameOnly) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
       hide();
     },
     true,

@@ -4,6 +4,14 @@
 
 ### Added
 
+- `menubar`: the menus of an app in a row, such as File, Edit and View, with `@abgin/ui/menubar`. One Tab stop, arrow keys
+  and letters, and while a menu is open the pointer goes on to the next one. Checked items, submenus and names of keys are
+  those of every menu. Load `@abgin/css/components/menubar.css` with it.
+- `data-theme-behind` with `@abgin/ui/theme-behind`: words on a photo, a video or a colored section get the light or the
+  dark theme by the piece that lies behind them. It follows scrolling, a new photo and a video.
+- `data-icon-grid="look"`: Space on an icon sends `abgin:icon-look`, for a quick look at a file. Shift with Space picks the
+  icon up.
+- `data-move-dock="none"` on a window: no dock lists it, such as the second window of an app.
 - `@abgin/move/snap-layouts`: rest on the maximize button of a window, hold it with a finger or press Arrow down on it, and
   choose from six layouts: halves, two thirds and one, thirds, a half with two quarters, four quarters and a wide middle.
   The next part then shows the other windows as small pictures. `data-move-layouts` on the area names your own layouts.
@@ -36,6 +44,11 @@
 ### Fixed
 
 - Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
+- A press at the very edge of a button counts. The button shrinks under the press, so on a wide one the finger or the
+  pointer let go beside it and nothing happened. Tiles and chips too, and in Firefox the beads of a window bar.
+- A widget with `data-span` stands in its own cell on a desktop (`icon-grid-columns`), and icons keep clear of all its cells.
+- Escape closes a dialog or a menu at the first press while the name of an icon button shows. A `tooltip` that describes
+  something still goes first.
 - A maximized window that fills the whole area has no round corners, where the page behind it showed.
 - A window that comes back from the dock or to the front from it has the focus where people were in it, not on its frame.
 - The icon Move adds to your own dock is an app icon there when the others are, in the same size.

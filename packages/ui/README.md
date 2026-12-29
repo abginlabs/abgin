@@ -13,6 +13,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/tabs` | Tab keyboard navigation, selection, the indicator, `select(tab)`, and `abgin:select` events | a `tabs` element |
 | `@abgin/ui/toolbar` | One Tab stop for a toolbar | a `toolbar` element |
 | `@abgin/ui/dropdown` | Menu buttons, menus, submenus, and panels | the document, once |
+| `@abgin/ui/menubar` | One Tab stop for a [menu bar](../../docs/components/menubar.md), and the way from one open menu to the next with the pointer and the arrow keys. Its menus need `@abgin/ui/dropdown` | a `menubar` element |
 | `@abgin/ui/popover` | `aria-expanded` synchronization, fallback positioning, and cleanup when an opener or popover is removed | the document, once |
 | `@abgin/ui/tooltip` | Tooltips with configurable `delay` and `linger` in `tooltips(root, scope, options)` | the document, once |
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
@@ -25,7 +26,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/dock` | Grows the icon under the pointer or the focus and the ones beside it, makes the icons smaller where there is little room, and sends `abgin:dock` when one is pressed | a `dock` toolbar |
 | `@abgin/ui/loader` | Opens the [page loader](../../docs/components/loader.md) when the page, its fonts and its pictures are there. `loaderWait(promise)` lets it wait for more, `loaderClose(element)` and `loaderOpen(element)` cover the page while an app changes it, and it sends `abgin:loader` | a `loader`, first in the body |
 | `@abgin/ui/gallery` | Opens the photos of a [gallery](../../docs/components/gallery.md) large, to swipe, zoom and pull away, and sends `abgin:gallery`. `openGallery(gallery or photos, options)` opens it from your own code, and `closeGallery()` closes it | a `gallery` element |
-| `@abgin/ui/icon-grid` | Lets people move [the icons of a home screen or a desktop](../../docs/components/icon-grid.md), make folders of apps, put files into folders and take icons away, and sends `abgin:icon-grid`. `arrangeIcons(grid, on)` starts and ends arranging, `joinIcons(item, target)` puts an icon into a folder, and `removeIcon(item)` takes one away | an `icon-grid` with `data-icon-grid` |
+| `@abgin/ui/icon-grid` | Lets people move [the icons of a home screen or a desktop](../../docs/components/icon-grid.md), make folders of apps, put files into folders and take icons away, and sends `abgin:icon-grid`, or `abgin:icon-look` when Space asks for a quick look. `arrangeIcons(grid, on)` starts and ends arranging, `joinIcons(item, target)` puts an icon into a folder, and `removeIcon(item)` takes one away | an `icon-grid` with `data-icon-grid` |
 | `@abgin/ui/sortable` | Lets people [sort](../../docs/components/sortable.md) the items of a list, a board, a grid or a table by dragging, by keys or by taps, and sends `abgin:sort`. `sortTo(item, index, list)` moves one, and `reorder(array, from, to)` gives the new order of an array | a `sortable` element |
 | `@abgin/ui/composer` | Sends a [composer](../../docs/components/composer.md) with Enter, lists chosen, pasted and dropped files as chips, and turns its round button to stop while the form has `aria-busy="true"`, with `abgin:stop` | a `composer` form |
 | `@abgin/ui/sidebar-parts` | Marks the part of the page that is being read in a [sidebar](../../docs/components/sidebar.md#the-parts-of-a-page) | a `sidebar-parts` list |
@@ -34,6 +35,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/to-top` | Says when a [back to top](../../docs/components/to-top.md) button comes and goes, and moves a box that scrolls without the page around it | a `to-top` |
 | `@abgin/ui/smooth-scroll` | Makes one movement of the steps of a mouse wheel, with [five ways to stop](../../docs/SMOOTH_SCROLL.md), and `smoothScrollTo(id)` | `<html>` or a box that scrolls, with `data-smooth-scroll` |
 | `@abgin/ui/glass-tint` | Tints all the glass in a part of the page with that part's own color or the main color of its picture ([data-glass-tint](../css/README.md)) | an element with `data-glass-tint="auto"` |
+| `@abgin/ui/theme-behind` | Dark or white words by [the photo, the video or the color behind them](../../docs/THEMES.md#words-on-a-photo) | an element with `data-theme-behind` |
 | `@abgin/ui/window-bar` | Gives the [window bars](../../docs/components/window-bar.md) in a part of the page the layout of the visitor's computer: beads on a Mac, flat keys on Windows | an element with `data-window-bar="auto"` |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 

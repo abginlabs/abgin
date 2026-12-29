@@ -112,6 +112,10 @@
           "anchor": "to-top",
           "interaction": "enhanced"
         },
+        "menubar": {
+          "anchor": "menubar",
+          "interaction": "enhanced"
+        },
         "toolbar": {
           "anchor": "toolbar",
           "interaction": "enhanced"

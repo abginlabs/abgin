@@ -308,8 +308,8 @@
     },
     "js-icon-grid": {
       "what": "One behavior with its runtime: icon-grid",
-      "budget": 10050,
-      "accepted": 9950
+      "budget": 10400,
+      "accepted": 10301
     },
     "css-sortable": {
       "what": "Optional component CSS: sortable (increment)",
@@ -543,8 +543,8 @@
     },
     "css-icon-grid": {
       "what": "Optional component CSS: icon-grid (increment)",
-      "budget": 1400,
-      "accepted": 1320
+      "budget": 1500,
+      "accepted": 1429
     },
     "css-mockup": {
       "what": "Optional component CSS: mockup (increment)",
@@ -953,13 +953,13 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 14650,
-      "accepted": 14620
+      "budget": 14750,
+      "accepted": 14670
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
-      "budget": 9500,
-      "accepted": 9450
+      "budget": 9600,
+      "accepted": 9531
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
@@ -968,8 +968,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 26650,
-      "accepted": 26641
+      "budget": 26750,
+      "accepted": 26682
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -1073,8 +1073,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 32000,
-      "accepted": 31923
+      "budget": 32100,
+      "accepted": 32016
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -1103,8 +1103,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 27850,
-      "accepted": 27812
+      "budget": 27950,
+      "accepted": 27853
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1163,8 +1163,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 77550,
-      "accepted": 77320
+      "budget": 79300,
+      "accepted": 79181
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1218,8 +1218,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4700,
-      "accepted": 4672
+      "budget": 4800,
+      "accepted": 4725
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1228,8 +1228,8 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 26750,
-      "accepted": 26726
+      "budget": 26850,
+      "accepted": 26776
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
@@ -1348,8 +1348,8 @@
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
-      "budget": 1800,
-      "accepted": 1765
+      "budget": 1900,
+      "accepted": 1822
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
@@ -1363,8 +1363,8 @@
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 38450,
-      "accepted": 38377
+      "budget": 38600,
+      "accepted": 38525
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
@@ -1545,6 +1545,21 @@
       "what": "One behavior with its runtime: window-bar",
       "budget": 1450,
       "accepted": 1407
+    },
+    "css-menubar": {
+      "what": "Optional component CSS: menubar (increment)",
+      "budget": 250,
+      "accepted": 221
+    },
+    "js-menubar": {
+      "what": "One behavior with its runtime: menubar",
+      "budget": 3450,
+      "accepted": 3386
+    },
+    "js-theme-behind": {
+      "what": "One behavior with its runtime: theme-behind",
+      "budget": 3450,
+      "accepted": 3360
     }
   }
 }

@@ -69,7 +69,8 @@ setMoveWords(document, {
 
 The windows have a dock of their own. To use yours, put an [app dock](../../docs/components/dock.md) in the area and name
 it there: `data-move-dock="apps"`. An icon stands for the window whose `data-move` is its `value`. Its marks follow the
-window, a press shows, raises or minimizes it, and a window without an icon gets one while it is open.
+window, a press shows, raises or minimizes it, and a window without an icon gets one while it is open, unless it
+has `data-move-dock="none"`.
 
 The top of a window is the [window bar](../../docs/components/window-bar.md) of `@abgin/css`, so load
 `@abgin/css/components/window-bar.css` too. It has a layout as on a Mac and one as on Windows, and Move adds the buttons,

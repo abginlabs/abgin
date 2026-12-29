@@ -72,6 +72,9 @@ with `data-span`, and small icons fill the holes.
 
 The icon, the widget or the [card](card.md) comes first in its `<li>`.
 
+On a desktop a widget has a cell of its own too, the one where it starts. Icons and other widgets stay clear of all the
+cells it covers.
+
 ## A desktop
 
 It fills the height of its place. Icons follow each other from top to bottom, or stand in a cell of their own, counted
@@ -136,6 +139,7 @@ and your app has it from the event.
 |---|---|
 | `data-icon-grid` | People may move what is in it |
 | `data-icon-grid="choose"` | A desktop or a file window: the first press chooses, a double press opens. A box or Ctrl chooses several, and they move together. Use buttons here, not links |
+| `data-icon-grid="look"` | Space asks for a [quick look](#a-quick-look), and Shift with Space picks an icon up |
 | `data-icon-grid="flat"` | Apps make no folders. `"choose flat"` is both |
 | `data-grid-group="files"` | Grids with the same name, or inside one element with a name, give each other icons. Pages, and a folder with its grid, do so by themselves |
 | `data-icon-limit="24"` | It takes no more than this many from another grid |
@@ -145,6 +149,21 @@ and your app has it from the event.
 | `data-label-folder` | The name of a new folder. "Folder" without it |
 
 On an item, `data-icon-id` is the name your app knows it by.
+
+### A quick look
+
+On a computer, Space shows what is in a file. Say `look`, and the grid sends `abgin:icon-look` from the item and leaves
+the rest to you:
+
+```html
+<ul class="icon-grid icon-grid-columns" data-icon-grid="choose look">…</ul>
+```
+
+```js
+grid.addEventListener("abgin:icon-look", (event) => show(event.detail.id));
+```
+
+`event.detail` has the `id` of the item, from `data-icon-id`, and the `item`. Shift with Space picks the icon up then.
 
 ### Arranging
 
@@ -210,7 +229,7 @@ A grid that people may change is one Tab stop.
 |---|---|
 | Arrow keys, Home, End | Go from icon to icon, and on to the next page |
 | Enter | Opens the icon |
-| Space | Picks it up, and puts it down |
+| Space | Picks it up, and puts it down. With `data-icon-grid="look"`, Shift and Space pick it up |
 | Arrow keys, with an icon picked up | Move it |
 | Shift and an arrow key, with an icon picked up | Puts it together with the icon on that side |
 | Escape | Puts it back, also during a drag. Then it ends arranging |

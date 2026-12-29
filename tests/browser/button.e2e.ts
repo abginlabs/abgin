@@ -179,3 +179,23 @@ test.describe("hover", () => {
     await keepsHue(page, COLORS);
   });
 });
+
+test("a press at the very edge of a wide button counts, though the button shrinks under it", async ({ page }) => {
+  await open(
+    page,
+    [CSS.standard],
+    `<button type="button" class="btn" style="inline-size: 400px; margin: 40px">Save</button>`,
+  );
+  const button = page.locator(".btn");
+  await button.evaluate((el) => {
+    el.addEventListener("click", () => {
+      el.dataset["pressed"] = "";
+    });
+  });
+  const box = (await button.boundingBox())!;
+  await page.mouse.move(box.x + 1.5, box.y + box.height / 2);
+  await page.mouse.down();
+  await expect.poll(async () => (await button.boundingBox())!.width).toBeLessThan(396);
+  await page.mouse.up();
+  await expect(button).toHaveAttribute("data-pressed");
+});

@@ -3062,6 +3062,29 @@ ul[aria-label="Team"] li > span {
       },
     },
   },
+  menubar: {
+    height: 280,
+    hint: "Open a menu and move the pointer along the bar, or use the arrow keys.",
+    html: `<div class="menubar" role="menubar" aria-label="Notes">
+  <button type="button" class="btn btn-ghost" role="menuitem" popovertarget="file-menu" aria-haspopup="menu">File</button>
+  <ul class="dropdown-menu menu" popover id="file-menu" role="menu" aria-label="File">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">New note <kbd class="kbd">Ctrl N</kbd></button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Print <kbd class="kbd">Ctrl P</kbd></button></li>
+    <li role="separator"></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Close</button></li>
+  </ul>
+  <button type="button" class="btn btn-ghost" role="menuitem" popovertarget="edit-menu" aria-haspopup="menu">Edit</button>
+  <ul class="dropdown-menu menu" popover id="edit-menu" role="menu" aria-label="Edit">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Undo <kbd class="kbd">Ctrl Z</kbd></button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Redo <kbd class="kbd">Ctrl Y</kbd></button></li>
+  </ul>
+  <button type="button" class="btn btn-ghost" role="menuitem" popovertarget="view-menu" aria-haspopup="menu">View</button>
+  <ul class="dropdown-menu menu" popover id="view-menu" role="menu" aria-label="View">
+    <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Side bar</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Zoom in</button></li>
+  </ul>
+</div>`,
+  },
   toolbar: {
     html: `<div class="toolbar" role="toolbar" aria-label="Formatting">
   <div role="group" aria-label="Style">

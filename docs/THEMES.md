@@ -139,6 +139,36 @@ The light and dark switch (`@abgin/ui/theme-switch`) and the look switcher keep 
 - **`"default": true`** makes the theme the page's theme without any `data-theme`, in place of the built-in light
   and dark. `light`, `dark`, and `auto` then show its modes.
 
+## Words on a photo
+
+Over a photo, white words read well in one place and badly in the next. `data-theme-behind` looks at the piece of the
+photo under the words and gives them the light or the dark theme there: dark words on a light photo, white ones on a
+dark photo. Lines, icons and glass follow.
+
+```html
+<img src="/lake.jpg" alt="" />
+<header class="navbar navbar-fixed" data-theme-behind>…</header>
+```
+
+```js
+import { themeBehind } from "@abgin/ui/theme-behind";
+
+themeBehind.mount(document.querySelector("[data-theme-behind]"));
+```
+
+`@abgin/ui/auto` does it for you. It looks again when the page scrolls, when the photo or the size of the part changes,
+and every second while a video plays.
+
+- **What it takes:** the part's own background photo, or the first photo, video or full color below its middle. So a bar
+  that stays in place changes its words over a dark section too.
+- **Name the photo** when something lies between them: `data-theme-behind="wall"` takes the one with that id.
+- **Put it on each piece that stands by itself,** such as the title and the bar below it. One attribute gives everything
+  in it the same words.
+- **The family stays.** In `ocean` it writes `ocean-light` or `ocean-dark`. A theme with one mode is left alone.
+- **A photo from another site** has to allow that it is read (CORS). Otherwise nothing changes.
+- A shade you draw between the photo and the words isn't counted, and a very busy photo stays hard to read with any
+  words. Choose a calm piece.
+
 ## What a theme file holds
 
 Only `name` is needed, and then `extends`, `light.primary`, or `dark.primary`. Anything you leave out keeps the built-in

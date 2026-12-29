@@ -1058,6 +1058,10 @@
           "types": "./dist/menu.d.ts",
           "default": "./dist/menu.js"
         },
+        "./menubar": {
+          "types": "./dist/menubar.d.ts",
+          "default": "./dist/menubar.js"
+        },
         "./meter": {
           "types": "./dist/meter.d.ts",
           "default": "./dist/meter.js"
@@ -1150,6 +1154,10 @@
         "./tabs": {
           "types": "./dist/tabs.d.ts",
           "default": "./dist/tabs.js"
+        },
+        "./theme-behind": {
+          "types": "./dist/theme-behind.d.ts",
+          "default": "./dist/theme-behind.js"
         },
         "./theme-switch": {
           "types": "./dist/theme-switch.d.ts",
@@ -1386,7 +1394,9 @@
         ],
         "./icon-grid": [
           "ICON_GRID_EVENT",
+          "ICON_LOOK_EVENT",
           "IconGridDetail",
+          "IconLookDetail",
           "arrangeIcons",
           "iconGrid",
           "joinIcons",
@@ -1440,6 +1450,9 @@
           "MenuOptions",
           "menuNavigation",
           "typeaheadIndex"
+        ],
+        "./menubar": [
+          "menubar"
         ],
         "./meter": [
           "METER_PROPERTY",
@@ -1571,6 +1584,14 @@
           "TabSelectDetail",
           "select",
           "tabs"
+        ],
+        "./theme-behind": [
+          "Light",
+          "drawnBox",
+          "lightOf",
+          "lightUnder",
+          "themeBehind",
+          "wantsWhite"
         ],
         "./theme-switch": [
           "THEME_CHOICE_ATTRIBUTE",
@@ -2575,6 +2596,14 @@
       "menu-warning",
       "menu-xl",
       "menu-xs"
+    ],
+    "menubar": [
+      "menubar",
+      "menubar-lg",
+      "menubar-md",
+      "menubar-sm",
+      "menubar-xl",
+      "menubar-xs"
     ],
     "meter": [
       "meter",
@@ -4252,6 +4281,9 @@
     "--ab-menu-inset",
     "--ab-menu-padding",
     "--ab-menu-radius",
+    "--ab-menubar-font-size",
+    "--ab-menubar-height",
+    "--ab-menubar-padding",
     "--ab-meter-circle-depth",
     "--ab-meter-color",
     "--ab-meter-depth",

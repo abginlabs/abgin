@@ -2202,6 +2202,14 @@ Deviations from D-33 and their reasons:
 - **Shift and an arrow key do what dropping on an icon does.** Two taps move an icon while people arrange. WCAG 2.5.7 asks
   for a way without dragging.
 
+### D-138 Words follow the photo behind them, by a theme (Accepted, 2026-12-29)
+
+- **`data-theme-behind` writes a theme, not a color.** Words, icons, lines and glass then agree, in every style and in
+  people's own themes. A color for the letters alone would leave a dark icon or a light line behind.
+- **Only the piece under the words counts.** The mean of a whole photo says nothing about its corner.
+- **It adds no shade.** A readable place is the choice of the designer; this chooses the better of two.
+- **Opt-in, and a script of its own.** A page without photos loads nothing. CSS's `contrast-color()` can't see a photo.
+
 ### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
 
 - **It joins parts, it draws none.** The field, the buttons, the chips of the files and the swap in the round button are

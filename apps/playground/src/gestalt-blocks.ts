@@ -542,6 +542,23 @@ const HINTS = `<div class="stack">
   ${field("note", "Note", "Ring twice", "For the driver.")}
 </div>`;
 
+const MENU_BAR = `<div class="menubar" role="menubar" aria-label="Notes">
+  <button type="button" class="btn btn-ghost" role="menuitem" aria-haspopup="menu" popovertarget="bar-file">File</button>
+  <ul class="dropdown-menu menu" popover id="bar-file" role="menu" aria-label="File">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">New note</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Print</button></li>
+  </ul>
+  <button type="button" class="btn btn-ghost" role="menuitem" aria-haspopup="menu" popovertarget="bar-edit">Edit</button>
+  <ul class="dropdown-menu menu" popover id="bar-edit" role="menu" aria-label="Edit">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Undo</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Redo</button></li>
+  </ul>
+  <button type="button" class="btn btn-ghost" role="menuitem" aria-haspopup="menu" popovertarget="bar-view">View</button>
+  <ul class="dropdown-menu menu" popover id="bar-view" role="menu" aria-label="View">
+    <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Side bar</button></li>
+  </ul>
+</div>`;
+
 const TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Formatting">
   <div role="group" aria-label="Style">
     <button type="button" class="btn btn-ghost btn-square" aria-pressed="true" aria-label="Bold"><b>B</b></button>
@@ -1173,6 +1190,7 @@ export const BLOCKS: readonly Block[] = [
     look: "The toolbars read as buttons without any borders, and a swap shows one icon at a time in the same place. The circles read whole where they overlap.",
     parts: [
       ["Ghost buttons in a toolbar", TOOLBAR],
+      ["Menus of an app in a row", MENU_BAR],
       ["Apps in a dock, and the trash behind a line", DOCK],
       ["Swaps in a toolbar", SWAPS],
       ["Circles that overlap", AVATARS],

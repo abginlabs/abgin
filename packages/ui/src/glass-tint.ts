@@ -9,14 +9,13 @@
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { backgroundOf, pixelsOf, readyPicture, toLinear, type Picture } from "./picture.ts";
 
 type Rgb = readonly [number, number, number];
 
 const PROPERTY = "--ab-glass-tint-color";
 /** The picture is read this small: its color needs no more. */
 const SIDE = 16;
-
-const toLinear = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 
 type Lab = readonly [number, number, number];
 
@@ -88,18 +87,8 @@ export function colorOf(data: ArrayLike<number>): string | null {
 
 /** Draws a color or a picture small and reads its color. */
 function read(doc: Document, draw: (context: CanvasRenderingContext2D) => void): string | null {
-  const canvas = doc.createElement("canvas");
-  canvas.width = SIDE;
-  canvas.height = SIDE;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) return null;
-  try {
-    draw(context);
-    return colorOf(context.getImageData(0, 0, SIDE, SIDE).data);
-  } catch {
-    // A picture from another site that may not be read.
-    return null;
-  }
+  const pixels = pixelsOf(doc, SIDE, draw);
+  return pixels && colorOf(pixels);
 }
 
 /** The part's own background color, when it has one that can be seen. */
@@ -111,36 +100,17 @@ function ownColor(element: HTMLElement): string | null {
   });
 }
 
-/** The address of the part's background picture, or of the first picture in it. */
-function pictureOf(element: HTMLElement): HTMLImageElement | HTMLVideoElement | string | null {
-  const url = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(element).backgroundImage)?.[1];
-  if (url) return url;
-  return element.querySelector<HTMLImageElement | HTMLVideoElement>("img, video");
-}
-
+/** The color of the part's background picture, or of the first picture in it. */
 async function picture(element: HTMLElement, signal: AbortSignal): Promise<string | null> {
   const doc = element.ownerDocument;
-  const found = pictureOf(element);
-  if (!found) return null;
-  let source: HTMLImageElement | HTMLVideoElement;
-  if (typeof found === "string") {
-    source = new (doc.defaultView ?? window).Image();
-    source.crossOrigin = "anonymous";
-    source.src = found;
-  } else source = found;
-  if (source instanceof HTMLImageElement) {
-    if (!source.complete)
-      await new Promise((done) => {
-        // A picture that fails ends the wait too, with no width.
-        source.addEventListener("load", done, { once: true, signal });
-        source.addEventListener("error", done, { once: true, signal });
-      });
-    if (!source.naturalWidth) return null;
-  } else if (source.readyState < 2) return null;
-  if (signal.aborted) return null;
-  return read(doc, (context) => {
-    context.drawImage(source, 0, 0, SIDE, SIDE);
-  });
+  const found = backgroundOf(element) ?? element.querySelector<Picture>("img, video");
+  const source = found && (await readyPicture(found, doc, signal));
+  return (
+    source &&
+    read(doc, (context) => {
+      context.drawImage(source, 0, 0, SIDE, SIDE);
+    })
+  );
 }
 
 /** Mount it on each `[data-glass-tint="auto"]`, or let `@abgin/ui/auto` do it. */
@@ -165,7 +135,7 @@ export const glassTint: Behavior = /* @__PURE__ */ defineBehavior({
     let seen = "";
     const changed = (): void => {
       const style = getComputedStyle(element);
-      const first = element.querySelector<HTMLImageElement | HTMLVideoElement>("img, video");
+      const first = element.querySelector<Picture>("img, video");
       const now = `${style.backgroundColor} ${style.backgroundImage} ${first?.currentSrc ?? first?.getAttribute("src") ?? ""}`;
       if (now === seen) return;
       seen = now;

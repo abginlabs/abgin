@@ -2,8 +2,14 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Snap layouts for windows, and repairs found while building nine whole apps with Abgin.",
+  lead: "Snap layouts, a menu bar, words that suit any photo, and what ten whole apps taught us.",
   improved: [
+    ["button", "A press at the very edge of a wide button counts, as on tiles, chips and window buttons."],
+    ["themes", "`data-theme-behind` gives words on a photo dark or white letters by themselves."],
+    ["icon-grid", "Widgets have a place of their own on a desktop, and icons stay clear of them."],
+    ["icon-grid", "Space can show what is in a file, with `look` in `data-icon-grid`."],
+    ["move-windows", '`data-move-dock="none"` keeps a window out of the dock.'],
+    ["tooltip", "One Escape closes a dialog, also while the name of an icon button shows."],
     ["move-windows", "Rest on a maximize button and choose from six layouts, then what goes beside."],
     ["move-windows", "Windows keep the share you pulled when the browser changes its size."],
     ["move-windows", "All windows at a pulled edge follow, also two short ones beside a tall one."],
@@ -34,5 +40,5 @@ export const release: Release = {
     ["widgets", "A colored widget has the fonts and corners of your theme file too."],
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
-  quiet: "move",
+  quiet: "chip dropdown menu move tile window-bar",
 };

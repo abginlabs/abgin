@@ -190,7 +190,10 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
     {
       title: "For the grid",
       settings: [
-        ["data-icon-grid", "People may move what is in it. `choose`: a press chooses. `flat`: no folders"],
+        [
+          "data-icon-grid",
+          "People may move what is in it. `choose`: a press chooses. `look`: Space shows a file. `flat`: no folders",
+        ],
         ["data-grid-group", "Grids with the same name give each other icons. Pages do so by themselves"],
         ["data-icon-limit", "How many it takes at most"],
         ["data-arranging", "The icons rest loosely and show their remove buttons"],
@@ -205,8 +208,19 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
       title: "For an item",
       settings: [
         ["data-icon-id", "Its id, which the event tells"],
-        ["data-span", "How many columns and rows a widget takes"],
+        ["data-span", "How many columns and rows a widget takes, also on a desktop"],
       ],
+    },
+    {
+      title: "A quick look",
+      text: "With `look`, Space on an icon tells your app to show the file. Shift and Space pick the icon up.",
+      code: `<ul class="icon-grid icon-grid-columns" data-icon-grid="choose [[look]]">…</ul>
+
+<script>
+  document.querySelector(".icon-grid").addEventListener("[[abgin:icon-look]]", (event) => {
+    console.log("Show", event.detail.id);
+  });
+</script>`,
     },
     {
       title: "Folders",

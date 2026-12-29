@@ -143,6 +143,10 @@
     position: absolute;
     inset: var(--ab-private-window-bar-reach);
   }
+  /* It doesn't shrink with a pressed button: the hand would let go beside it. */
+  .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close):where(:active)::before {
+    inset: calc(var(--ab-private-window-bar-reach) - var(--ab-space) * 0.5);
+  }
   .window-bar-buttons > :is(.window-bar-minimize, .window-bar-maximize, .window-bar-close)::after {
     content: "";
     display: block;

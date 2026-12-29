@@ -145,3 +145,46 @@ test("an app that cancels the event finds its own order and draws the new one", 
   expect(await order(page, "home"), "nothing is changed without the app").toBe("a b c");
   expect(await told(page)).toEqual(["abc", ["move", "a", "home", "home", 2, ""]]);
 });
+
+test("on a desktop a widget has a cell and keeps icons out of all its cells, and Space asks for a look", async ({
+  page,
+}) => {
+  const at = (x: number, y: number): string => `--ab-icon-grid-x: ${String(x)}; --ab-icon-grid-y: ${String(y)}`;
+  await show(
+    page,
+    `<div style="block-size: 420px"><ul class="icon-grid icon-grid-columns" id="desk" data-icon-grid="choose look" aria-label="Desktop">
+       <li data-icon-id="clock" data-span="2 2" style="${at(2, 1)}"><div class="card" style="block-size: 100%">Clock</div></li>${icon("one", "", at(1, 1))}</ul></div>`,
+  );
+  const box = async (id: string) => (await page.locator(`[data-icon-id="${id}"]`).boundingBox())!;
+  const [clock, one] = [await box("clock"), await box("one")];
+  expect(clock.width, "two columns wide").toBeGreaterThan(one.width * 1.9);
+  expect(clock.x).toBeGreaterThan(one.x + one.width - 1);
+  await page.evaluate(() => {
+    const looks: string[] = [];
+    Object.assign(window, { looks });
+    document.addEventListener("abgin:icon-look", (event) => {
+      looks.push((event as CustomEvent<{ id: string }>).detail.id);
+    });
+  });
+  await page.locator('[data-icon-id="one"] > .app-icon').focus();
+  await page.keyboard.press("Space");
+  expect(await page.evaluate(() => (window as unknown as { looks: string[] }).looks)).toEqual(["one"]);
+  await expect(page.locator("[data-icon-lifted]")).toHaveCount(0);
+
+  // Dropped on the lower right cell of the widget: it goes to a free cell beside it.
+  const from = (await face(page, "one").boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(clock.x + clock.width * 0.75, clock.y + clock.height * 0.75, { steps: 8 });
+  await page.waitForTimeout(300);
+  await page.mouse.up();
+  await expect(page.locator(".icon-grid-hand, [data-icon-lifted]")).toHaveCount(0);
+  const [there, still] = [await box("one"), await box("clock")];
+  expect(still.x).toBeCloseTo(clock.x, 0);
+  const apart =
+    there.x + there.width <= still.x + 1 ||
+    there.x >= still.x + still.width - 1 ||
+    there.y + there.height <= still.y + 1 ||
+    there.y >= still.y + still.height - 1;
+  expect(apart, "the icon and the widget don't cover each other").toBe(true);
+});

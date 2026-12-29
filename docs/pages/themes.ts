@@ -1,12 +1,12 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Customize",
   route: "/docs/styling/themes/",
   source: "docs/THEMES.md",
   lead: "Start with one color. Abgin works out the rest, light and dark, so that every word can be read.",
-  sheets: ["badge"],
+  sheets: ["badge", "toolbar", "background"],
   samples: [
     {
       title: "Your own theme",
@@ -100,6 +100,31 @@ export const page: Page = {
 <button class="btn btn-primary [[wide]]">Order</button>`,
       live: `<button class="btn btn-primary" style="letter-spacing: 0.2em">Order</button>`,
     },
+    {
+      title: "Words on a photo",
+      note: "White on a dark photo, dark on a light one, by the piece of the photo under the words.",
+      wide: true,
+      code: `<div class="background">
+  <img class="background-media" src="/waves.jpg" alt="" data-backdrop-source />
+  <div class="background-content" style="padding: var(--ab-gap-section)">
+    <h3 [[data-theme-behind]]>The coast in March</h3>
+    <div class="toolbar" role="toolbar" aria-label="Photo" data-material="clear" [[data-theme-behind]]>
+      <button class="btn btn-ghost">Share</button>
+      <button class="btn btn-ghost">Edit</button>
+    </div>
+  </div>
+</div>
+<div class="background">
+  <img class="background-media" src="/field.jpg" alt="" data-backdrop-source />
+  <div class="background-content" style="padding: var(--ab-gap-section)">
+    <h3 data-theme-behind>Lupines in June</h3>
+    <div class="toolbar" role="toolbar" aria-label="Second photo" data-material="clear" data-theme-behind>
+      <button class="btn btn-ghost">Share</button>
+      <button class="btn btn-ghost">Edit</button>
+    </div>
+  </div>
+</div>`,
+    },
   ],
   settings: [
     ["name", "What data-theme says. The only thing a theme must have, with a color or extends."],
@@ -129,6 +154,16 @@ export const page: Page = {
         "In the dark, a dark color gets lighter.",
         "A colored link on the page gets darker until it can be read.",
         "The focus ring takes the color of your theme. With a red one it is nearly gray, since red means a mistake.",
+      ],
+    },
+    {
+      title: "Dark or white words by what is behind",
+      text: "It works over photos, videos and colored sections, also for a bar that stays while the page scrolls. `autoInit` finds it.",
+      code: `import { themeBehind } from "@abgin/ui/theme-behind";
+
+themeBehind.mount(document.querySelector("[[[data-theme-behind]]]"));`,
+      settings: [
+        ["data-theme-behind", "On the part. Empty: what lies behind its middle. An id: the photo with this id"],
       ],
     },
     {

@@ -651,12 +651,15 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       ) ??
       null;
 
+    /** The windows a dock lists: all but those with data-move-dock="none", which the page brings back itself. */
+    const listed = (): HTMLElement[] => windows().filter((win) => win.dataset["moveDock"] !== "none");
+
     /** Marks the open windows and the one in front on the page's dock. */
     function updatePageDock(page: HTMLElement): void {
       const list = windows();
       for (const win of list) {
         const name = win.dataset["move"] ?? "";
-        if (pageItems().some((b) => b.value === name)) continue;
+        if (win.dataset["moveDock"] === "none" || pageItems().some((b) => b.value === name)) continue;
         const b = doc.createElement("button");
         b.type = "button";
         b.value = name;
@@ -718,7 +721,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       // windows first. One that holds the focus stays where it is.
       if (dock.parentElement !== area || (area.lastElementChild !== dock && !dock.contains(doc.activeElement)))
         area.append(dock);
-      const list = windows();
+      const list = listed();
       const had = new Map(
         [...dock.querySelectorAll<HTMLButtonElement>("button")].map((b) => [b.dataset["moveFor"], b]),
       );

@@ -7,7 +7,8 @@
 // the change, or, when the event is canceled, the app does. So the script and a framework never pull at the same element.
 //
 // Grids give each other icons when they are pages of one `icon-grid-pages`, a folder and the grid it stands in, or stand
-// in the same `data-grid-group`. Every icon is reached with the arrow keys; Space picks one up and puts it down.
+// in the same `data-grid-group`. Every icon is reached with the arrow keys; Space picks one up and puts it down. Where
+// Space shows what is in a file (`data-icon-grid="look"`), Shift and Space pick it up.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
@@ -35,6 +36,15 @@ export interface IconGridDetail {
   readonly cells: readonly (readonly [x: number, y: number])[];
   /** The item with the app or the folder they were dropped on. */
   readonly target: HTMLElement | null;
+}
+
+/** With `data-icon-grid="look"`, Space on an icon asks for a quick look at it, and Shift and Space pick it up. */
+export const ICON_LOOK_EVENT = "abgin:icon-look";
+
+export interface IconLookDetail {
+  /** `data-icon-id` of the item, or an empty text. */
+  readonly id: string;
+  readonly item: HTMLElement;
 }
 
 /** How far a press moves before it is a drag, and how long a finger, or a mouse that holds still, rests. */
@@ -78,6 +88,8 @@ interface Trip {
   readonly pointer: number | null;
   readonly scrolls: readonly Element[];
   readonly grab: readonly [number, number];
+  /** On a desktop: how many columns and rows past the start of a widget the hand holds it. */
+  readonly hold: Cell;
   x: number;
   y: number;
   panel: HTMLElement | null;
@@ -197,9 +209,11 @@ function folderOf(grid: HTMLElement): HTMLElement | null {
 
 // A desktop: its cells, and which of them are free.
 
-interface Cells {
+interface Room {
   readonly nx: number;
   readonly ny: number;
+}
+interface Cells extends Room {
   readonly at: (x: number, y: number) => Cell;
 }
 function cellsOf(grid: HTMLElement): Cells {
@@ -235,13 +249,24 @@ function putAt(item: HTMLElement, cell: Cell | null): void {
     else item.style.removeProperty(`--ab-icon-grid-${axis}`);
   if (item.getAttribute("style") === "") item.removeAttribute("style");
 }
-/** The free cell nearest to this one. */
-function nearest({ nx, ny }: Cells, [x, y]: Cell, taken: ReadonlySet<string>): Cell {
-  let [best, least]: [Cell, number] = [[nx, ny], Number.POSITIVE_INFINITY];
-  for (let i = 1; i <= nx; i++)
-    for (let j = 1; j <= ny; j++) {
+/** How many columns and rows an item takes: a widget more than one, and never more than there are. */
+function spanOf(item: Element, { nx, ny }: Room = { nx: Infinity, ny: Infinity }): Cell {
+  const [across = 1, down = 1] = (item.getAttribute("data-span") ?? "").split(" ").map((n) => Number.parseInt(n) || 1);
+  return [Math.min(across, nx), Math.min(down, ny)];
+}
+/** All the cells an item covers that starts in this one. */
+const under = ([x, y]: Cell, [across, down]: Cell): string[] =>
+  Array.from({ length: across * down }, (_, i) => `${x + (i % across)},${y + Math.floor(i / across)}`);
+const isIn = ({ nx, ny }: Room, [x, y]: Cell, [across, down]: Cell): boolean =>
+  x > 0 && y > 0 && x + across - 1 <= nx && y + down - 1 <= ny;
+/** The place nearest to this cell where all of an item is free. */
+function nearest(room: Room, [x, y]: Cell, taken: ReadonlySet<string>, span: Cell): Cell {
+  const last: Cell = [room.nx - span[0] + 1, room.ny - span[1] + 1];
+  let [best, least]: [Cell, number] = [last, Number.POSITIVE_INFINITY];
+  for (let i = 1; i <= last[0]; i++)
+    for (let j = 1; j <= last[1]; j++) {
       const far = (i - x) ** 2 + (j - y) ** 2;
-      if (far < least && !taken.has(`${i},${j}`)) [best, least] = [[i, j], far];
+      if (far < least && !under([i, j], span).some((cell) => taken.has(cell))) [best, least] = [[i, j], far];
     }
   return best;
 }
@@ -257,17 +282,21 @@ function fit(grid: HTMLElement): void {
     if (known) wishes.set(item, known);
     (known ? order : later).push(item);
   }
-  let next = 0;
   for (const item of [...order, ...later]) {
+    const span = spanOf(item, cells);
     let wish = wishes.get(item);
     if (!wish) {
-      // One with no cell takes the first free one, from top to bottom.
-      while (taken.has(`${Math.floor(next / cells.ny) + 1},${(next % cells.ny) + 1}`)) next++;
-      wish = [Math.floor(next / cells.ny) + 1, (next % cells.ny) + 1];
+      // One with no cell takes the first free one, from top to bottom, also past the end.
+      const first = (n: number): Cell => [Math.floor(n / cells.ny) + 1, (n % cells.ny) + 1];
+      const free = (cell: Cell): boolean =>
+        isIn({ nx: Infinity, ny: cells.ny }, cell, span) && !under(cell, span).some((each) => taken.has(each));
+      let next = 0;
+      while (!free(first(next))) next++;
+      wish = first(next);
       wishes.set(item, wish);
     }
-    const cell = nearest(cells, wish, taken);
-    taken.add(cell.join());
+    const cell = nearest(cells, wish, taken, span);
+    for (const each of under(cell, span)) taken.add(each);
     if (cellOf(item)?.join() !== cell.join()) putAt(item, cell);
   }
 }
@@ -275,7 +304,7 @@ const takenIn = (grid: HTMLElement, except: readonly HTMLElement[]): Set<string>
   new Set(
     itemsOf(grid)
       .filter((item) => !except.includes(item))
-      .map((item) => cellOf(item)?.join() ?? ""),
+      .flatMap((item) => under(cellOf(item) ?? [0, 0], spanOf(item))),
   );
 
 // What is on its way.
@@ -357,6 +386,10 @@ function pick(item: HTMLElement, at: { id: number; x: number; y: number } | null
     (has(room, "icon-grid-pages") ? room : (gridOf(room) ?? from)).after(hand);
     hand.showPopover();
   }
+  const cell = cellOf(item);
+  const [cx, cy] = at && cell && isFree(from) ? cellsOf(from).at(at.x, at.y) : [1, 1];
+  const [across, down] = spanOf(item);
+  const hold = (past: number, most: number): number => Math.max(0, Math.min(most - 1, past));
   const t: Trip = {
     item,
     all,
@@ -371,6 +404,7 @@ function pick(item: HTMLElement, at: { id: number; x: number; y: number } | null
     pointer: at?.id ?? null,
     scrolls: scrollersOf(from).filter((box) => !has(box, "icon-grid-pages")),
     grab: at ? [at.x - r.left, at.y - r.top] : [0, 0],
+    hold: [hold(cx - (cell?.[0] ?? cx), across), hold(cy - (cell?.[1] ?? cy), down)],
     x: at?.x ?? 0,
     y: at?.y ?? 0,
     panel: item.closest<HTMLElement>("[popover]"),
@@ -464,7 +498,8 @@ function follow(t: Trip): void {
   if (isFree(grid)) {
     rest(t, null);
     const cells = cellsOf(grid);
-    const cell = nearest(cells, cells.at(x, y), takenIn(grid, all));
+    const [cx, cy] = cells.at(x, y);
+    const cell = nearest(cells, [cx - t.hold[0], cy - t.hold[1]], takenIn(grid, all), spanOf(item, cells));
     if (home !== grid) put(grid, item, null);
     if (cellOf(item)?.join() !== cell.join()) putAt(item, cell);
     return;
@@ -694,9 +729,10 @@ function block(t: Trip, grid: HTMLElement): Cell[] {
   const dx = into(first[0], x, was.map(([cx]) => cx), cells.nx); // prettier-ignore
   const dy = into(first[1], y, was.map(([, cy]) => cy), cells.ny); // prettier-ignore
   const taken = takenIn(grid, t.all);
-  return was.map(([cx, cy]) => {
-    const cell = nearest(cells, [cx + dx, cy + dy], taken);
-    taken.add(cell.join());
+  return was.map(([cx, cy], i) => {
+    const span = spanOf(t.all[i] ?? t.item, cells);
+    const cell = nearest(cells, [cx + dx, cy + dy], taken, span);
+    for (const each of under(cell, span)) taken.add(each);
     return cell;
   });
 }
@@ -1119,7 +1155,7 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
         if (isFree(to)) {
           if (home !== to) put(to, t.item, null);
           const cells = cellsOf(to);
-          putAt(t.item, nearest(cells, cellOf(other) ?? [1, 1], takenIn(to, t.all)));
+          putAt(t.item, nearest(cells, cellOf(other) ?? [1, 1], takenIn(to, t.all), spanOf(t.item, cells)));
         } else {
           putAt(t.item, null);
           put(to, t.item, after ? other.nextElementSibling : other);
@@ -1163,7 +1199,15 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
         if (e.key === " " || (t && e.key === "Enter")) {
           stop();
           if (t) drop(t, announcer);
-          else if (!trip) lift(item);
+          else if (says(grid, "look") && !e.shiftKey && !isArranging(grid)) {
+            if (!e.repeat)
+              item.dispatchEvent(
+                new CustomEvent<IconLookDetail>(ICON_LOOK_EVENT, {
+                  bubbles: true,
+                  detail: { id: item.getAttribute("data-icon-id") ?? "", item },
+                }),
+              );
+          } else if (!trip) lift(item);
           return;
         }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1208,12 +1252,13 @@ export const iconGrid: Behavior = /* @__PURE__ */ defineBehavior({
           const cells = cellsOf(now);
           const [x, y] = cellOf(item) ?? [1, 1];
           const to: Cell = [x + dx * (directionOf(now) === "rtl" ? -1 : 1), y + dy];
-          if (to[0] < 1 || to[1] < 1 || to[0] > cells.nx || to[1] > cells.ny) return;
           // Over one that stands there it goes on to the next free cell on that side.
           const taken = takenIn(now, t.all);
+          const span = spanOf(item, cells);
           let [cx, cy] = to;
-          while (taken.has(`${cx},${cy}`)) [cx, cy] = [cx + to[0] - x, cy + to[1] - y];
-          if (cx < 1 || cy < 1 || cx > cells.nx || cy > cells.ny) return;
+          while (isIn(cells, [cx, cy], span) && under([cx, cy], span).some((cell) => taken.has(cell)))
+            [cx, cy] = [cx + to[0] - x, cy + to[1] - y];
+          if (!isIn(cells, [cx, cy], span)) return;
           glide([now], () => {
             putAt(item, [cx, cy]);
           });

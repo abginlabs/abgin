@@ -190,6 +190,14 @@
     transform: var(--ab-tile-transform, scale(calc(1 - 0.03 * var(--ab-motion-scale))));
   }
 
+  /* The room that answers doesn't shrink with it, so a press near the edge counts (button.css). */
+  .tile:where(a, button, label):where(:active)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -15% -2%;
+  }
+
   .tile:where(:focus-visible, :has(> input:focus-visible)) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);

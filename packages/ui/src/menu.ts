@@ -11,6 +11,8 @@ export const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="
 const TYPE_PAUSE = 500;
 
 export interface MenuOptions {
+  /** A menu bar lies: its arrow keys go to the side (default `vertical`). */
+  readonly orientation?: "horizontal" | "vertical";
   /** Leaves the menu: Tab, or an item was used. `all`: the menus it belongs to, too. */
   readonly onLeave?: (all: boolean) => void;
   /** Opens the submenu of an item; returns whether there is one. */
@@ -45,7 +47,8 @@ export interface Menu {
 export function menuNavigation(menu: HTMLElement, scope: Scope, options: MenuOptions = {}): Menu {
   // Items of a submenu are its own.
   const owns = (item: HTMLElement): boolean => item.closest('[role="menu"], [role="menubar"]') === menu;
-  const roving = rovingFocus(menu, scope, { items: MENU_ITEMS, orientation: "vertical", owns });
+  const { orientation = "vertical" } = options;
+  const roving = rovingFocus(menu, scope, { items: MENU_ITEMS, orientation, owns });
   const items = (): HTMLElement[] =>
     [...menu.querySelectorAll<HTMLElement>(MENU_ITEMS)].filter((i) => owns(i) && i.getClientRects().length > 0);
   const itemOf = (event: Event): HTMLElement | null => {

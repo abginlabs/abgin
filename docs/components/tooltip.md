@@ -56,7 +56,8 @@ page loads is simply there, without its opening motion.
 ## Keyboard
 
 Keyboard focus on the control shows its tooltip. Escape dismisses the tooltip first, leaving any enclosing dialog open.
-Focus stays on the control.
+Focus stays on the control. The name of a button with only an icon is no step of its own: the same Escape closes the
+dialog or the menu around it too.
 
 ## Customize it
 

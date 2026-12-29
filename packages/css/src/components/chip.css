@@ -101,6 +101,10 @@
     inset-block: var(--ab-private-chip-reach);
     inset-inline: 0;
   }
+  /* It doesn't shrink with a pressed chip, so a press near the edge counts (button.css). */
+  .chip:where(:active)::before {
+    inset-inline: -2%;
+  }
   .chip:where(button, a, label) {
     cursor: pointer;
   }

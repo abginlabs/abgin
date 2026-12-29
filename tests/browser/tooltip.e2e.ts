@@ -248,3 +248,19 @@ test("no axe violations with tooltips shown", async ({ page }) => {
   const result = await new AxeBuilder({ page }).include("main").analyze();
   expect(result.violations.map((v) => v.id)).toEqual([]);
 });
+
+test("the name of an icon button is no step of its own: one Escape closes the dialog around it", async ({ page }) => {
+  await overlayPage(
+    page,
+    [CSS.all],
+    `<dialog class="modal" id="m" aria-label="Notes"><div class="modal-box"><button type="button" class="btn btn-square" aria-label="Pin the note"></button></div></dialog>`,
+  );
+  await mountRoot(page, "tooltip");
+  await page.locator("#m").evaluate((el) => {
+    (el as HTMLDialogElement).showModal();
+  });
+  await page.getByRole("button", { name: "Pin the note" }).hover();
+  await expect(page.locator(".tooltip:popover-open")).toHaveText("Pin the note");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#m")).toBeHidden();
+});
