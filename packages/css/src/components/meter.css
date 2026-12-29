@@ -4,6 +4,7 @@
      closer stripes in the poor one, so the color is never the only sign.
    - A ring: add meter-circle, on a <meter>, or on a <progress> for a task under way, like the ring of a download on
      iPhone. A <progress> without a value spins.
+   - Upright: meter-vertical, for a level; --ab-meter-length says how tall.
    The ring needs the value as a number in CSS. Chromium reads it from the attributes; @abgin/ui/meter passes it on in
    the other browsers, as --ab-meter-value from 0 to 1, which you can also set yourself. */
 
@@ -72,6 +73,14 @@
     overflow: hidden;
     vertical-align: middle;
     box-shadow: var(--ab-meter-depth, revert-layer);
+  }
+
+  /* Upright, as a level meter on a mixing desk: it fills from the bottom whatever the page's direction. */
+  .meter-vertical {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    display: inline-block;
+    inline-size: var(--ab-meter-length, calc(var(--ab-space) * 24));
   }
 
   /* The bar. Chromium draws its own in the middle half of the meter; it gets all of it here. */

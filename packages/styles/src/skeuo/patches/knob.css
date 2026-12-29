@@ -27,8 +27,9 @@
     [data-style="skeuo"] .knob::before {
       background: conic-gradient(
         from 225deg,
+        var(--ab-knob-track) var(--ab-private-knob-from),
         color-mix(in oklab, var(--ab-knob-fill) 55%, var(--ab-knob-track)) 0,
-        var(--ab-knob-fill) calc(270deg * var(--ab-knob-value, 0)),
+        var(--ab-knob-fill) var(--ab-private-knob-to),
         var(--ab-knob-track) 0 270deg,
         transparent 0
       );

@@ -106,6 +106,9 @@ export interface StyleOverrides extends ThemeDials {
   readonly dark?: ModeColors;
 }
 
+/** A main color for a part of a page: the same in both modes (the other mode lifts or deepens it), or one for each. */
+export type PrimaryColor = string | { readonly light?: string; readonly dark?: string };
+
 export interface ThemeFile extends ThemeDials {
   readonly $schema?: string;
   readonly name: string;
@@ -123,6 +126,11 @@ export interface ThemeFile extends ThemeDials {
   readonly scheme?: "auto" | Mode;
   readonly light?: ModeColors | false;
   readonly dark?: ModeColors | false;
+  /**
+   * Other main colors for parts of a page, by name: `data-primary="cherry"` on a card or a section wears the one called
+   * cherry. One color for both modes, or one for each.
+   */
+  readonly primaries?: Readonly<Record<string, PrimaryColor>>;
   readonly styles?: Partial<Record<StyleName, StyleOverrides>>;
 }
 
@@ -186,6 +194,7 @@ const TOP = new Set([
   "scheme",
   "light",
   "dark",
+  "primaries",
   "styles",
   ...DIALS,
 ]);
@@ -263,6 +272,27 @@ export function checkThemeFile(input: unknown): { file: ThemeFile | null; proble
   const primary = (mode: Mode): boolean => isObject(input[mode]) && input[mode]["primary"] !== undefined;
   if (input["extends"] === undefined && !primary("light") && !primary("dark"))
     add("light", "needs a primary color, or the file names a theme it extends: a theme starts from one of the two");
+
+  const primaries = input["primaries"];
+  if (primaries !== undefined && !isObject(primaries))
+    add("primaries", 'is an object of main colors by name, such as { "cherry": "oklch(52% 0.2 18)" }');
+  else
+    for (const [key, value] of Object.entries(primaries ?? {})) {
+      const at = `primaries.${key}`;
+      if (!NAME.test(key)) add(at, 'is not a name: lowercase letters, digits and -, such as "cherry"');
+      if (!isObject(value)) {
+        const problem = colorProblem(value);
+        if (problem) add(at, problem);
+        continue;
+      }
+      if (!Object.keys(value).length) add(at, "is a color, or one for light and one for dark");
+      for (const [mode, color] of Object.entries(value)) {
+        const problem = (MODES as readonly string[]).includes(mode)
+          ? colorProblem(color)
+          : "is not a mode: light, dark";
+        if (problem) add(`${at}.${mode}`, problem);
+      }
+    }
 
   checkDials(input, "", add);
   if (input["styles"] !== undefined) {
@@ -426,7 +456,7 @@ export function flatten(
   const merge = <T extends object>(a: T | false | undefined, b: T | false | undefined): T | false | undefined =>
     b === false || b === undefined ? (b ?? a) : a === false || a === undefined ? b : { ...a, ...b };
   const out: Record<string, unknown> = { ...under, ...file, extends: undefined };
-  for (const key of ["light", "dark", "radius", "size", "border", "font", "motion", "glass"] as const)
+  for (const key of ["light", "dark", "radius", "size", "border", "font", "motion", "glass", "primaries"] as const)
     out[key] = merge(under[key] as object | false | undefined, file[key] as object | false | undefined);
   const styles: Record<string, StyleOverrides> = { ...(under.styles ?? {}) };
   for (const [style, overrides] of Object.entries(file.styles ?? {}))
@@ -544,7 +574,7 @@ function modeValues(
   const primary = asked.primary;
   if (primary && formatOklch(primary) !== formatOklch(builtIn("--ab-color-primary"))) {
     const halo = builtIn("--ab-focus-halo");
-    tokens["--ab-color-focus"] = formatOklch(focusFor(primary, halo, mode));
+    tokens["--ab-color-focus"] = formatOklch(focusFor(primary, halo, mode, asked.error ?? builtIn("--ab-color-error")));
   }
   for (const [key, color] of Object.entries(asked) as [ColorKey, Oklch][]) {
     const hue = Number.isFinite(color.h) ? ((color.h % 360) + 360) % 360 : 0;
@@ -785,6 +815,14 @@ export function themeFileIn(file: ThemeFile, format: ColorFormat): { file: Theme
   const out: Record<string, unknown> = { ...file, light: colors(file.light, "light"), dark: colors(file.dark, "dark") };
   if (file.light === undefined) delete out["light"];
   if (file.dark === undefined) delete out["dark"];
+  if (file.primaries)
+    out["primaries"] = Object.fromEntries(
+      Object.entries(file.primaries).map(([name, value]) => {
+        const at = `primaries.${name}`;
+        if (typeof value !== "string") return [name, colors(value as ModeColors, at)];
+        return [name, (colors({ primary: value }, at) as ModeColors).primary];
+      }),
+    );
   if (file.styles) {
     const styles: Record<string, StyleOverrides> = {};
     for (const [style, overrides] of Object.entries(file.styles) as [StyleName, StyleOverrides][]) {
@@ -847,6 +885,8 @@ function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOp
         .map(([key]) => key)
         .filter((key) => key.startsWith("--ab-private-shading-") || key.startsWith("--ab-private-theme-")),
     ),
+    // Set by a main color of its own (`primaries`) around the theme.
+    ...(flat.primaries ? ["--ab-private-shading-primary"] : []),
   ];
   // The theme's own dials leave out what is built in anyway, so a file that writes every dial out makes the same CSS
   // as one that leaves them; a style's own keep every value, to undo the theme's.
@@ -955,6 +995,7 @@ function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOp
         "  }",
       );
   }
+  for (const [name, entries] of primaryValues(theme, data)) out.push(...rule([`[data-primary="${name}"]`], entries));
   const label = flat.label ?? flat.name;
   const how = flat.default
     ? "the page's theme, in place of the built-in light and dark ones"
@@ -964,6 +1005,59 @@ function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOp
 ${out.join("\n")}
 }
 `;
+}
+
+/** What follows from the main color: the text on it, the focus, how it reads as text, and how much shine it takes. */
+const FROM_PRIMARY =
+  /^--ab-(?:color-(?:primary(?:-content)?|focus)|private-(?:floor-primary|shading-primary|ink-primary-glass|\w+-ink-primary))$/;
+
+/**
+ * The rules of `primaries`: for each name, what the main color decides, worked out and checked on this theme's page as
+ * the theme's own main color is. Both modes in one rule, so it follows the mode of the place it is in.
+ */
+function primaryValues(theme: ResolvedTheme, data: TokenData): [string, [string, string][]][] {
+  const { file, modes } = theme;
+  const rules = themeRules(data);
+  const target = 4.5 / (1 - GRAIN_TAKES * (file.noise ?? 0));
+  return Object.entries(file.primaries ?? {}).map(([name, given]) => {
+    const values: Partial<Record<Mode, Map<string, string>>> = {};
+    for (const mode of MODES) {
+      const base = modes[mode];
+      const other = mode === "light" ? "dark" : "light";
+      const own = parseColor(typeof given === "string" ? given : (given[mode] ?? ""));
+      const from = own ?? parseColor(typeof given === "string" ? "" : (given[other] ?? ""));
+      if (!base || !from) continue;
+      // A single color is the light one, so a theme with a dark mode only takes it as it is.
+      const fill = own && (typeof given !== "string" || mode === "light" || !modes.light) ? own : across(from, mode);
+      const halo = parseColor(base.tokens["--ab-focus-halo"] ?? "") ?? fill;
+      const tokens = {
+        ...base.tokens,
+        "--ab-color-primary": formatOklch(fill),
+        "--ab-color-primary-content": formatOklch(contentFor(fill, mode)),
+        "--ab-color-focus": formatOklch(focusFor(fill, halo, mode, base.colors.error)),
+      };
+      const scheme = resolveScheme(mode, tokens, rules, {}, ["primary"], target);
+      const picked = new Map([...scheme.values].filter(([key]) => FROM_PRIMARY.test(key)));
+      picked.set("--ab-private-ink-primary", scheme.values.get("--ab-private-ink-primary") ?? "0%");
+      values[mode] = picked;
+    }
+    const both = (key: string): string => {
+      const usual = key.includes("-shading-") ? "1" : "";
+      const [light, dark] = MODES.map((mode) => values[mode] && (values[mode].get(key) ?? usual));
+      if (light === undefined || dark === undefined || light === dark) return light ?? dark ?? usual;
+      if (key.includes("-color-")) return `light-dark(${light}, ${dark})`;
+      const unit = light.endsWith("%") ? "%" : "";
+      const step = Number((Number.parseFloat(dark) - Number.parseFloat(light)).toFixed(4));
+      return `calc(${light} + ${String(step)}${unit} * var(--ab-private-dark))`;
+    };
+    const keys = [...new Set(Object.values(values).flatMap((map) => [...map.keys()]))];
+    const entries = keys.map((key): [string, string] => [key, both(key)]);
+    const kept = entries.flatMap(([key, value]): [string, string][] => {
+      const copy = keptName(key);
+      return copy ? [[copy, value]] : [];
+    });
+    return [name, [...entries, ["--ab-focus-color", "var(--ab-color-focus)"], ...kept]];
+  });
 }
 
 /** Slots as the data of field-looks.ts writes them, as declarations. */

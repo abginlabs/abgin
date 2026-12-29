@@ -35,6 +35,11 @@
     block-size: var(--ab-range-fill-size);
     --ab-range-progress-depth: 0 0 6px color-mix(in oklab, var(--sk-tone) 80%, transparent);
   }
+  /* From the middle, this part covers the start of the line, so it is as high as the groove. */
+  [data-style="skeuo"] .range-center::-moz-range-progress {
+    block-size: var(--ab-range-track-size);
+    --ab-range-track-depth: var(--sk-sink-sm);
+  }
 
   /* The track paints the line of light with its glow, which reaches a little over the edges of the groove. */
   @supports (timeline-scope: --a) {
@@ -48,6 +53,25 @@
     }
     [data-style="skeuo"] .range-vertical::-webkit-slider-runnable-track {
       border-image-outset: 0 var(--sk-glow);
+    }
+    /* From the middle, the same line of light with its glow to both sides, square at its zero. */
+    [data-style="skeuo"] .range-center::-webkit-slider-runnable-track {
+      --sk-halo: color-mix(in oklab, var(--sk-tone) 14%, transparent);
+      --sk-near: color-mix(in oklab, var(--sk-tone) 50%, transparent);
+
+      --ab-range-center-face: linear-gradient(
+        var(--sk-line, 0deg),
+        transparent,
+        var(--sk-halo) 25%,
+        var(--sk-near) 42%,
+        var(--sk-tone) 43.5% 56.5%,
+        var(--sk-near) 58%,
+        var(--sk-halo) 75%,
+        transparent
+      );
+    }
+    [data-style="skeuo"] .range-vertical::-webkit-slider-runnable-track {
+      --sk-line: 90deg;
     }
   }
 
@@ -129,6 +153,8 @@
   /* Two handles: the band is the thin line of light in the groove, and ends at the middles of the caps. */
   [data-style="skeuo"] .range-pair {
     --ab-range-band-size: max(2px, calc(max(4px, calc(var(--ab-range-size) * 0.3)) * 0.4));
+  }
+  [data-style="skeuo"] :is(.range-pair, .range-center) {
     --ab-private-range-room: calc(var(--ab-range-size) * 0.36);
   }
 }

@@ -8,7 +8,7 @@
    - data-running: its app is open, a dot under the label. aria-current="true": it is the one in front, a line there.
      aria-busy="true": it is starting, and a ring turns around its icon.
    - dock-tips: no labels in the bar; the one under the pointer has its label above it.
-   - dock-fixed: it floats at the bottom of the screen.
+   - dock-fixed: it floats at the bottom of the screen, and slides away while it is inert.
    Without a script the icon under the pointer grows by itself. @abgin/ui/dock makes one wave of it that follows the
    pointer and the keyboard. */
 
@@ -51,6 +51,11 @@
     inset-inline: 0;
     max-inline-size: calc(100% - var(--ab-gap-related) * 2);
     margin-inline: auto;
+    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  /* A page covers it: inert takes it from the keyboard and the pointer, and it slides out below the screen. */
+  .dock-fixed:where([inert]) {
+    translate: 0 calc(100% + max(var(--ab-gap-group), env(safe-area-inset-bottom)) * 2);
   }
 
   /* An icon: a square button that grows upward. What it grows by is taken off above it, so the bar keeps its height. */
@@ -95,7 +100,7 @@
     inset-inline: calc(var(--ab-toolbar-gap) * -0.5);
     overflow: hidden;
     color: var(--ab-color-base-content);
-    font-family: var(--ab-font-sans);
+    font-family: var(--ab-theme-font-text, var(--ab-font-sans));
     font-size: var(--ab-dock-label-size);
     font-weight: var(--ab-weight-medium);
     line-height: var(--ab-private-dock-line);

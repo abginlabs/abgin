@@ -134,7 +134,8 @@
     border-radius: var(--ab-sidebar-item-radius);
     background-color: var(--ab-sidebar-item-bg);
     color: inherit;
-    font: var(--ab-weight-medium) var(--ab-sidebar-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-sidebar-font-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     text-align: start;
     text-decoration: none;
     cursor: pointer;

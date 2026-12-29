@@ -112,7 +112,8 @@
     display: grid;
     place-items: center;
     color: var(--ab-toggle-mark);
-    font: var(--ab-weight-bold) calc(var(--ab-private-toggle-knob) * 0.6) / 1 var(--ab-font-sans);
+    font: var(--ab-weight-bold) calc(var(--ab-private-toggle-knob) * 0.6) / 1
+      var(--ab-theme-font-text, var(--ab-font-sans));
     overflow: hidden;
     background-image: var(--ab-toggle-icons-before-face, var(--ab-toggle-before-face, revert-layer));
     text-shadow: var(--ab-toggle-icons-before-ink-shadow, revert-layer);

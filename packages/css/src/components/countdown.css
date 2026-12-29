@@ -56,7 +56,8 @@
     background-color: var(--ab-countdown-fill, var(--ab-surface-container-fill, var(--ab-color-base-100)));
     box-shadow: var(--ab-countdown-depth, var(--ab-surface-container-shadow, none));
     color: var(--ab-color-base-content);
-    font: var(--ab-weight-semibold) var(--ab-countdown-size) / var(--ab-private-countdown-line) var(--ab-font-sans);
+    font: var(--ab-weight-semibold) var(--ab-countdown-size) / var(--ab-private-countdown-line)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     font-variant-numeric: tabular-nums;
     direction: ltr;
   }

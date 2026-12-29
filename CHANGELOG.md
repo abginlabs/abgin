@@ -24,6 +24,19 @@
   over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on
   cream by day and on a deep green by night.
+- `primaries` in a theme file: more main colors, each with a name, and `data-primary="cherry"` on a card or a section puts
+  one on. Its buttons, links, fields and focus rings follow, checked for every style in light and dark. A color takes
+  about 1 KB, where a whole theme for it took 15.
+- `range-center` and `knob-center`, for values with their zero in the middle, such as balance, tone and tempo: the filled
+  part runs from there to either side. `--ab-range-zero` and `--ab-knob-zero` put the zero elsewhere. `range-plain` has no
+  filled part, for a crossfader.
+- `--ab-range-length`: how long a vertical range is.
+- `meter-vertical`: a meter that stands up and fills from the bottom, `--ab-meter-length` tall. In Skeuo it is a column of
+  lamps.
+- `mockup-fit` keeps the whole device within the height of the window, and `--ab-mockup-camera` tells the content of a
+  `mockup-full` how much room the camera takes.
+- A `dock-fixed` slides out of the screen while it is `inert`, for a page that covers it. The documentation shows a dock
+  of links as the menu of an app.
 - `card-stretch` on the link in a card's title makes the whole card that link. Other buttons in the card still work.
 - `navbar-fixed`: the bar lies over the page, so a picture can start behind it, and a jump to a heading stops below it.
 - `type-display-1`, `type-display-2` and `type-display-3`, for a headline at the top of a page: 72, 56 and 44 pixels on a
@@ -45,6 +58,10 @@
 
 - `@abgin/tailwind` writes the shared rules of a style (`languages`) once, not for every component: a page in Jelly has
   about a third less CSS. A radio without a checkbox and the titles in Skeuo have their full look on such a page too.
+- The text font of a theme file reaches buttons, tiles, segmented controls, tabs, menus and everything else with words.
+  They still had the font of the style.
+- In a theme with a red main color the focus ring is nearly gray, so a field you type in no longer looks like one with a
+  mistake.
 - The menu of a floating navbar on a phone is as wide as the bar.
 - A row of an accordion, pointed at or focused, is round only where the panel is: the first at its top, the last at its
   bottom while it is closed, and the rows between not at all.

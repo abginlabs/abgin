@@ -6,7 +6,7 @@ const storage = (id: string, value: string, text: string) => `<div class="stack 
 </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Meter",
   lead: "Shows how much of something there is, such as the space left on a phone.",
   tile: {
@@ -50,6 +50,13 @@ export const page: Page = {
       ].join("\n"),
     },
     {
+      title: "Upright",
+      note: "It fills from the bottom, as the level of a sound. `--ab-meter-length` says how tall it is.",
+      code: `<meter class="meter [[meter-vertical]]" value="0.4" low="0.7" high="0.9" optimum="0.2" aria-label="Voice"></meter>
+<meter class="meter [[meter-vertical]]" value="0.8" low="0.7" high="0.9" optimum="0.2" aria-label="Guitar"></meter>
+<meter class="meter [[meter-vertical]]" value="0.95" low="0.7" high="0.9" optimum="0.2" aria-label="Drums"></meter>`,
+    },
+    {
       title: "As a ring",
       note: "With a progress element that has no value, a part of the ring goes round.",
       code: `<meter class="meter [[meter-circle]]" value="0.72" aria-label="Steps, 72%"></meter>
@@ -60,7 +67,7 @@ export const page: Page = {
   ],
   classes: [
     ["Color", classesOf("meter", colors)],
-    ["Shape", "meter-circle"],
+    ["Shape", "meter-circle meter-vertical"],
     ["Size", classesOf("meter", sizes)],
   ],
   rows: [
@@ -83,6 +90,7 @@ for (const ring of document.querySelectorAll(".meter-circle")) meter.mount(ring)
         ["--ab-meter-poor", "A poor value"],
         ["--ab-meter-track", "The empty part"],
         ["--ab-meter-size", "How thick the bar is"],
+        ["--ab-meter-length", "How tall an upright one is"],
         ["--ab-meter-radius", "The corners of the bar"],
         ["--ab-meter-ring", "How big the ring is"],
         ["--ab-meter-thickness", "How thick the band of the ring is"],

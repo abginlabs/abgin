@@ -51,7 +51,8 @@
       var(--ab-field-ink-on, var(--ab-color-base-content)) calc(var(--ab-private-field-on) * 100%),
       var(--ab-color-base-content)
     );
-    font: var(--ab-weight-medium) var(--ab-stepper-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-stepper-font-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     vertical-align: middle;
     gap: var(--ab-stepper-gap, revert-layer);
   }

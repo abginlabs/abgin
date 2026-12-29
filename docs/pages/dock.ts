@@ -15,7 +15,7 @@ const music = app("Music", "secondary", "music");
 const settings = app("Settings", "neutral", "settings");
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Dock",
   lead: "Your apps in one bar, one click away.",
   tile: {
@@ -110,6 +110,14 @@ import { toolbar } from "@abgin/ui/toolbar";
 const apps = document.querySelector(".dock");
 toolbar.mount(apps);
 dock.mount(apps);`,
+    },
+    {
+      title: "As the menu of an app",
+      text: "Links in a `<nav>`, and `aria-current` on the page people are on. Set `inert` on the dock while something covers the screen, and it slides away.",
+      code: `<nav class="toolbar dock dock-fixed" aria-label="Main">
+  <a class="btn btn-info dock-item" href="/books" [[aria-current="page"]]>…<span class="dock-label">Books</span></a>
+  <a class="btn btn-success dock-item" href="/games">…<span class="dock-label">Games</span></a>
+</nav>`,
     },
     {
       title: "With windows from Move",

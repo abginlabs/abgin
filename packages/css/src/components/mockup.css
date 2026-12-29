@@ -9,7 +9,8 @@
      mockup-laptop, mockup-window, mockup-browser. A window and a browser are as tall as what is in them; with
      mockup-desktop the page in them is 1280 by 800 and shrinks too.
    - Settings: mockup-landscape turns it on its side, mockup-bare takes the frame away, mockup-full lets the content run
-     under the camera, mockup-silver is a light frame, mockup-material one of the page's style.
+     under the camera, mockup-silver is a light frame, mockup-material one of the page's style. mockup-fit keeps the
+     whole device within the height of the window.
    - mockup-status, after the screen: the time and the signs. mockup-bar, before the screen of a window or a browser:
      its buttons, with a mockup-title or a mockup-address in it. mockup-signs puts other buttons at its end. */
 
@@ -31,6 +32,8 @@
     --ab-mockup-rim: 6;
     --ab-mockup-body: oklch(36% 0.012 255);
     --ab-mockup-glass: oklch(12% 0.005 255);
+    /* How far the camera reaches into what is in the screen: nothing, unless the content runs under it. */
+    --ab-mockup-camera: 0px;
     /* What shows around the camera: the color of the page inside. */
     --ab-mockup-page: var(--ab-color-base-100);
     --ab-mockup-shadow: 0 1px 2px oklch(20% 0.02 255 / 0.2), 0 1.5rem 3rem -1rem oklch(20% 0.02 255 / 0.35);
@@ -273,6 +276,18 @@
     box-shadow: var(--ab-mockup-shadow);
   }
 
+  /* Never taller than the window, less the room kept free over and under it. A window or a browser is as tall as what is
+     in it. */
+  .mockup-fit {
+    --ab-mockup-room: calc(var(--ab-gap-page) * 2);
+
+    inline-size: min(
+      var(--ab-mockup-size, 100%),
+      (100svh - var(--ab-mockup-room)) * var(--ab-private-mockup-all) /
+        (var(--ab-private-mockup-h) + var(--ab-private-mockup-frame) * 2 + var(--ab-private-mockup-foot))
+    );
+  }
+
   .mockup-silver {
     --ab-mockup-body: oklch(76% 0.008 255);
   }
@@ -302,6 +317,12 @@
   .mockup-bare:not(:has(> .mockup-status)),
   .mockup-full {
     --ab-private-mockup-top: 0;
+  }
+  .mockup-phone.mockup-full:not(.mockup-bare) {
+    --ab-mockup-camera: 48px;
+  }
+  .mockup-hole.mockup-full:not(.mockup-bare) {
+    --ab-mockup-camera: 38px;
   }
   .mockup-bare::after {
     content: none;

@@ -49,7 +49,8 @@
     corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-segmented-bg);
     box-shadow: var(--ab-segmented-shadow);
-    font: var(--ab-weight-medium) var(--ab-segmented-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-segmented-font-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     vertical-align: middle;
   }
   .segmented-block {

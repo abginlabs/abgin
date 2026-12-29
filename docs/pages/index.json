@@ -167,8 +167,8 @@
       "first": "0.4.0"
     },
     "dock": {
-      "since": "0.7.0",
-      "hash": "34f8d45c8c865895",
+      "since": "next",
+      "hash": "cd387d9b356cc1b0",
       "first": "0.7.0"
     },
     "drawer": {
@@ -272,8 +272,8 @@
       "first": "0.4.0"
     },
     "knob": {
-      "since": "0.7.0",
-      "hash": "4e8aecca9d26992a",
+      "since": "next",
+      "hash": "40013b9218065aee",
       "first": "0.4.0"
     },
     "link": {
@@ -282,8 +282,8 @@
       "first": "0.4.0"
     },
     "list": {
-      "since": "0.7.0",
-      "hash": "15390bb10f5a088e",
+      "since": "next",
+      "hash": "2ebb1c6d0a1df454",
       "first": "0.4.0"
     },
     "loader": {
@@ -302,13 +302,13 @@
       "first": "0.4.0"
     },
     "meter": {
-      "since": "0.4.0",
-      "hash": "342ed6368b0e01c3",
+      "since": "next",
+      "hash": "e8f8b78c1d9ff1a2",
       "first": "0.4.0"
     },
     "mockup": {
-      "since": "0.7.0",
-      "hash": "b82debb5cd01f6a5",
+      "since": "next",
+      "hash": "4f2adcdc3c8416ac",
       "first": "0.7.0"
     },
     "modal": {
@@ -402,8 +402,8 @@
       "first": "0.4.0"
     },
     "range": {
-      "since": "0.4.0",
-      "hash": "662b69844d51a666",
+      "since": "next",
+      "hash": "da9b2277e2e53dff",
       "first": "0.4.0"
     },
     "rating": {
@@ -638,7 +638,7 @@
     },
     "themes": {
       "since": "next",
-      "hash": "eaa75495841312a6",
+      "hash": "9b220fe565319d6d",
       "first": "0.4.0"
     },
     "tile": {

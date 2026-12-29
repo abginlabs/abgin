@@ -32,6 +32,7 @@ Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaSc
 | `meter-primary`, `meter-secondary`, `meter-accent`, `meter-neutral`, `meter-info`, `meter-success`, `meter-warning`, `meter-error` | The color of a good value; `primary` is the default |
 | `meter-xs`, `meter-sm`, `meter-md`, `meter-lg`, `meter-xl` | Size: how thick the bar is, or how big the ring; `md` is the default, an 8 px bar or a 40 px ring |
 | `meter-circle` | A ring that fills clockwise from the top, with round ends |
+| `meter-vertical` | A bar that stands up and fills from the bottom, such as the level of a sound. `--ab-meter-length` says how tall |
 
 ## Good, fair, and poor
 
@@ -78,6 +79,7 @@ With reduced motion the value jumps, and the loading ring holds still.
 | `--ab-meter-poor` | error | The color of a poor value |
 | `--ab-meter-track` | the text color at 16% | The empty part |
 | `--ab-meter-size` | `0.5rem` | How thick the bar is |
+| `--ab-meter-length` | `6rem`, 24 steps of the space | How tall a vertical meter is |
 | `--ab-meter-radius` | `--ab-radius-pill` | The corners of the bar |
 | `--ab-meter-ring` | `2.5rem` | How big the ring is |
 | `--ab-meter-thickness` | 14% of the ring | How thick the band of the ring is |

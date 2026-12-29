@@ -26,7 +26,8 @@
     padding: calc(var(--ab-space) * 10) calc(var(--ab-space) * 4);
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
     text-shadow: var(--ab-text-halo, none);
-    font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
+    font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     text-align: center;
     transition: opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }

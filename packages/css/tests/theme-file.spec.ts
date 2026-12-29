@@ -56,6 +56,12 @@ const exact = (hex: string): string => {
   return formatOklch(color);
 };
 
+const rgbOf = (color: string): readonly [number, number, number] => {
+  const parsed = readColor(color);
+  if (!parsed) throw new Error(`no color: ${color}`);
+  return oklchToSrgb(parsed).rgb;
+};
+
 const problemsOf = (input: unknown): string[] => checkThemeFile(input).problems.map((p) => `${p.path}: ${p.message}`);
 
 describe("the theme file and its schema", () => {
@@ -73,6 +79,7 @@ describe("the theme file and its schema", () => {
         "scheme",
         "light",
         "dark",
+        "primaries",
         "styles",
         "radius",
         "size",
@@ -653,6 +660,41 @@ describe("colors in and out as oklch(), hex or rgb()", () => {
       expect(color && inGamut(color), key).toBe(true);
     }
     expect(css).toContain("--ab-color-primary: oklch(70% 0.35 145);");
+  });
+
+  it("gives a part of the page another main color, checked in both modes, and says when a name or a color is wrong", () => {
+    const file: ThemeFile = {
+      name: "shop",
+      light: { primary: "oklch(50% 0.2 260)" },
+      primaries: { amber: "#f5b301", moss: { light: "oklch(48% 0.12 140)", dark: "oklch(80% 0.17 135)" } },
+    };
+    const css = themeFileCss(file, data);
+    const amber = block(css, '[data-primary="amber"]');
+    const sides = (value = ""): string[] => value.match(/oklch\([^)]*\)/g) ?? [];
+    const [fill] = sides(amber.get("--ab-color-primary"));
+    const texts = sides(amber.get("--ab-color-primary-content"));
+    expect(texts).toHaveLength(2);
+    for (const text of texts)
+      expect(contrast(rgbOf(text), rgbOf(fill ?? "")), `${text} on ${fill ?? ""}`).toBeGreaterThanOrEqual(4.5);
+    expect(block(css, '[data-primary="moss"]').get("--ab-color-primary")).toBe(
+      "light-dark(oklch(48% 0.12 140), oklch(80% 0.17 135))",
+    );
+    // As text it takes as much of the ink as a theme with this main color does.
+    const whole = resolveThemeFile({ name: "amber", light: { primary: "#f5b301" } }, data).modes.light;
+    expect(amber.get("--ab-private-ink-primary")).toContain(whole?.values.get("--ab-private-ink-primary") ?? "none");
+    expect(problemsOf({ ...file, primaries: { Amber: "red" } })).toHaveLength(2);
+    expect(problemsOf({ ...file, primaries: { amber: { night: "#f5b301" } } })[0]).toContain("primaries.amber.night");
+  });
+
+  it("keeps the focus ring apart from the red of a mistake when the main color is red", () => {
+    const focus = (primary: string): number =>
+      readColor(
+        block(themeFileCss({ name: "a", light: { primary } }, data), '[data-theme="a-light"]').get(
+          "--ab-color-focus",
+        ) ?? "",
+      )?.c ?? 1;
+    expect(focus("oklch(57% 0.195 29)")).toBeLessThan(0.02);
+    expect(focus("oklch(57% 0.195 60)")).toBeGreaterThan(0.05);
   });
 
   it("writes a theme file's CSS, and the file itself, in a form", () => {

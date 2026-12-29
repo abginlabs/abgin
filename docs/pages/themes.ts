@@ -76,6 +76,16 @@ export const page: Page = {
       more: ["See all themes", "/docs/styling/styles/"],
     },
     {
+      title: "Another color for one part",
+      note: "Name more main colors in your theme. A card or a section puts one on, with everything in it.",
+      codeOnly: true,
+      code: `"[[primaries]]": {
+  "cherry": "oklch(52% 0.2 18)",
+  "moss": "oklch(48% 0.12 140)"
+}`,
+      next: [`<section class="card" [[data-primary="cherry"]]>…</section>`],
+    },
+    {
       title: "One component",
       note: "Every component has settings of its own. Its page lists them.",
       code: `<button class="btn btn-primary" [[style="--ab-btn-radius: 0"]]>Square</button>
@@ -108,6 +118,7 @@ export const page: Page = {
     ["motion.speed", "How fast things move, from 0.8 to 2."],
     ["glass.opacity, glass.blur", "How thick the glass is."],
     ["field", "The kind of all text fields, such as underline."],
+    ["primaries", "More main colors by name, for data-primary on a part of the page."],
     ["styles", "Other values for one style only."],
   ],
   rows: [
@@ -117,7 +128,7 @@ export const page: Page = {
         "Words on a color get dark or white letters, whichever can be read.",
         "In the dark, a dark color gets lighter.",
         "A colored link on the page gets darker until it can be read.",
-        "The focus ring takes the color of your theme.",
+        "The focus ring takes the color of your theme. With a red one it is nearly gray, since red means a mistake.",
       ],
     },
     {

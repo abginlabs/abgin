@@ -713,8 +713,8 @@
     },
     "css-range": {
       "what": "One component's CSS: range (increment)",
-      "budget": 1800,
-      "accepted": 1778
+      "budget": 2100,
+      "accepted": 2037
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
@@ -768,8 +768,8 @@
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
-      "budget": 2050,
-      "accepted": 2009
+      "budget": 2100,
+      "accepted": 2061
     },
     "css-pack": {
       "what": "A CSS-only design pack (the Legible test pack)",
@@ -908,8 +908,8 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 14050,
-      "accepted": 13997
+      "budget": 14300,
+      "accepted": 14262
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
@@ -923,8 +923,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 25850,
-      "accepted": 25771
+      "budget": 26100,
+      "accepted": 26036
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -948,8 +948,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 29500,
-      "accepted": 29425
+      "budget": 29800,
+      "accepted": 29715
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -978,8 +978,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 27050,
-      "accepted": 26942
+      "budget": 27300,
+      "accepted": 27207
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1103,13 +1103,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 25850,
-      "accepted": 25795
+      "budget": 26200,
+      "accepted": 26115
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 29600,
-      "accepted": 29475
+      "budget": 29800,
+      "accepted": 29730
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1133,8 +1133,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13700,
-      "accepted": 13626
+      "budget": 13850,
+      "accepted": 13802
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1188,8 +1188,8 @@
     },
     "style-skeuo-core": {
       "what": "Style: Skeuo, the core every page of it loads",
-      "budget": 5250,
-      "accepted": 5175
+      "budget": 5300,
+      "accepted": 5253
     },
     "style-skeuo-fixed-core": {
       "what": "Style: Skeuo, the core of its fixed build",
@@ -1228,8 +1228,8 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 29150,
-      "accepted": 29045
+      "budget": 29400,
+      "accepted": 29340
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",

@@ -10,7 +10,8 @@
   [data-style="clay"] .range::-webkit-slider-runnable-track {
     --ab-range-track-depth: var(--cl-sink-sm);
   }
-  [data-style="clay"] .range::-moz-range-track {
+  [data-style="clay"] .range::-moz-range-track,
+  [data-style="clay"] .range-center::-moz-range-progress {
     --ab-range-track-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .range::-webkit-slider-thumb {

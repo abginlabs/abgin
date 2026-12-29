@@ -53,7 +53,8 @@
     color: var(--ab-color-base-content);
     text-shadow: var(--ab-pagination-item-ink-shadow, var(--ab-text-halo, none));
     translate: var(--ab-pagination-item-translate, none);
-    font: var(--ab-weight-medium) var(--ab-pagination-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-pagination-font-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     font-variant-numeric: tabular-nums;
     text-decoration: none;
   }

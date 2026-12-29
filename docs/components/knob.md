@@ -43,6 +43,15 @@ Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript
 | `knob-label` | Optional: a short name under the knob |
 | `knob-primary`, `knob-secondary`, `knob-accent`, `knob-neutral`, `knob-info`, `knob-success`, `knob-warning`, `knob-error` | The color of the arc and the needle; primary by default |
 | `knob-xs`, `knob-sm`, `knob-md`, `knob-lg`, `knob-xl` | Size: 2.75rem, 3.25rem, 4.5rem (the default), 6.5rem and 9rem across. The smallest is still a 44 px target |
+| `knob-center` | The zero is at the top, and the arc runs from there to either side, for balance, tone or a filter |
+
+`--ab-knob-zero` puts the zero elsewhere, from `0` at the start to `1` at the end:
+
+```html
+<div class="knob knob-center" style="--ab-knob-value: 0.7">
+  <input class="knob-input" type="range" min="-10" max="10" value="4" aria-label="Balance" />
+</div>
+```
 
 ## How it moves
 
@@ -80,6 +89,7 @@ A drag fires `input` as it goes and one `change` when you let go, as a slider do
 | `--ab-knob-cap`, `--ab-knob-cap-shadow` | the surface and the first elevation | The cap you turn |
 | `--ab-knob-needle`, `--ab-knob-needle-width` | the text color of the knob | The needle on the cap, and its width |
 | `--ab-knob-needle-from`, `--ab-knob-needle-length` | 12% and 26% of the cap | Where the needle starts from the centre, and how long it is |
+| `--ab-knob-zero` | `0`, and `0.5` with `knob-center` | Where the arc starts, 0 to 1 |
 | `--ab-knob-value` | set by the script | How far it is turned, 0 to 1. Set it in your HTML, so it is right before the script has loaded |
 
 The script sets `--ab-knob-value` and `data-abgin-knob` on the wrapper. Design languages draw their own dial

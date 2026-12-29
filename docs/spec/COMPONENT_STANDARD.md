@@ -222,6 +222,7 @@ grouping check page of the playground (`gestalt.html#similarity`) shows all of t
 | Attribute | Values | Scope |
 |---|---|---|
 | `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
+| `data-primary` | a name from `primaries` in a [theme file](../THEMES.md#another-main-color-for-one-part) | Element and descendants: another main color |
 | `data-style` | `standard`, `glass`, `neumorphism`, `clay`, `jelly`, `skeuo`, or the name of a loaded style | Element and descendants |
 | `data-shape` | `square`, `soft`, `regular`, `round` | Element and descendants: scales the radii |
 | `data-density` | `compact`, `regular`, `roomy` | Element and descendants: control heights, padding, and spacing |

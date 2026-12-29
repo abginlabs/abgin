@@ -65,7 +65,7 @@
     );
     color: var(--ab-tile-fg);
     font: var(--ab-weight-semibold) var(--ab-tile-font-size, var(--ab-text-sm)) / var(--ab-leading-tight)
-      var(--ab-font-sans);
+      var(--ab-theme-font-text, var(--ab-font-sans));
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;

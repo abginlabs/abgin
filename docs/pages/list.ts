@@ -30,7 +30,7 @@ const choice = (title: string, checked = "") => `    <li>
     </li>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Grouped list",
   lead: "Rows in one rounded box, as in the settings of a phone.",
   tile: {
@@ -153,7 +153,7 @@ ${place("sent", "Sent")}
         ["--ab-list-pressed", "The fill of a pressed row"],
         ["--ab-list-leading-bg", "The color behind an icon"],
         ["--ab-list-leading-color", "The color of the icon"],
-        ["--ab-list-leading-size", "The size of the icon’s square"],
+        ["--ab-list-leading-size", "The size of the icon’s square, or of a picture in it"],
         ["--ab-list-leading-radius", "The corners of that square"],
         ["--ab-list-font-size", "The size of the text"],
       ],

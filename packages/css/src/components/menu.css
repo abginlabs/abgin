@@ -85,7 +85,8 @@
     border-radius: var(--ab-private-menu-inner-radius);
     background-color: var(--ab-private-item);
     color: inherit;
-    font: var(--ab-weight-regular) var(--ab-menu-font-size) / var(--ab-leading-normal) var(--ab-font-sans);
+    font: var(--ab-weight-regular) var(--ab-menu-font-size) / var(--ab-leading-normal)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     text-align: start;
     text-decoration: none;
     overflow-wrap: anywhere;

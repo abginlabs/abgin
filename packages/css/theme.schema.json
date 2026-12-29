@@ -105,6 +105,33 @@
     "field": {
       "$ref": "#/$defs/field"
     },
+    "primaries": {
+      "type": "object",
+      "description": "Other main colors for parts of a page, by name: data-primary=\"cherry\" on a card or a section wears the one called cherry.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/color"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "light": {
+                "$ref": "#/$defs/color"
+              },
+              "dark": {
+                "$ref": "#/$defs/color"
+              }
+            }
+          }
+        ]
+      }
+    },
     "styles": {
       "type": "object",
       "additionalProperties": false,

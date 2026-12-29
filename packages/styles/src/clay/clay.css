@@ -206,7 +206,7 @@
   /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
      mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
   [data-style="clay"],
-  [data-style="clay"] :is([data-theme], [data-material], [data-shape]) {
+  [data-style="clay"] :is([data-theme], [data-material], [data-shape], [data-primary]) {
     /* The share of ink in each color as text: a third, and in dark three quarters, so it reads on the lit clay too. A
        theme with a bright color (Sabzeh's lime, say) asks more for it, and gets it.
        Said again where a material starts (data-material on a bar, say): there Glass sets its

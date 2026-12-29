@@ -23,11 +23,36 @@ Element: `<input type="range">`. JavaScript: none.
 | `range` | Base class |
 | `range-primary`, `range-secondary`, `range-accent`, `range-neutral`, `range-info`, `range-success`, `range-warning`, `range-error` | Semantic color |
 | `range-xs`, `range-sm`, `range-md`, `range-lg`, `range-xl` | Size; `md` is the default |
-| `range-vertical` | Stands up, its start at the bottom, as a fader; 10rem long unless you give it a height |
+| `range-vertical` | Stands up, its start at the bottom, as a fader; 10rem long, or as long as `--ab-range-length` or its height says |
+| `range-center` | Fills from the middle to the handle, to either side, for balance, tone or tempo. See [from the middle](#from-the-middle) |
+| `range-plain` | No filled part, for a value that is only a place, such as a crossfader |
 | `range-pair` | On a `<div>` around two ranges: a lowest and a highest value on one track. See [from and to](#from-and-to) |
 | `range-bubble` | The value over a handle of a pair. The script writes it; you don't add it |
 
 The default color is primary.
+
+## From the middle
+
+Some values have their zero in the middle: balance, tone, tempo, a correction of a photo. `range-center` fills from
+there to the handle, whichever side it is on, and the empty track at the zero says "nothing changed":
+
+```html
+<input class="range range-center" type="range" min="-12" max="12" value="4" aria-label="Treble" />
+```
+
+`--ab-range-zero` puts the zero elsewhere, from `0` at the start to `1` at the end. For a scale from -10 to 40, it is a
+fifth of the way: `style="--ab-range-zero: 0.2"`.
+
+A crossfader goes from one thing to another and has no amount. `range-plain` leaves the filled part out.
+
+## Upright
+
+`range-vertical` stands the range up. `--ab-range-length` says how long it is; a `height` does the same. The range is
+turned by its writing mode, so `block-size` is how wide it is, and `inline-size` how long.
+
+```html
+<input class="range range-vertical" type="range" aria-label="Volume" style="--ab-range-length: 14rem" />
+```
 
 ## From and to
 
@@ -72,6 +97,8 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-fill` | the color | The filled part of the track |
 | `--ab-range-track` | a soft gray from the text color | The empty part of the track |
 | `--ab-range-track-size` | 30% of the thumb | How thick the track is |
+| `--ab-range-length` | `10rem` | How long a vertical range is |
+| `--ab-range-zero` | `0.5` | Where a `range-center` fills from, `0` at the start and `1` at the end |
 | `--ab-range-fill-size` | as thick as the track | How thick the filled part is |
 | `--ab-range-thumb` | base 100 | The fill of the thumb |
 | `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
@@ -92,6 +119,7 @@ such as Clay or Skeuo sets them to draw its own.
 | `--ab-range-progress-depth`, `--ab-range-progress-face` | Unset | The progress: its shadow and painted face |
 | `--ab-range-thumb-depth`, `--ab-range-thumb-face`, `--ab-range-thumb-fill`, `--ab-range-thumb-filter`, `--ab-range-thumb-inline-size`, `--ab-range-thumb-radius`, `--ab-range-thumb-scale` | Unset | The thumb: its shadow, painted face, fill color, filter, width, corners and scale |
 | `--ab-range-track-depth` | Unset | The track: its shadow |
+| `--ab-range-center-face` | A bar in the filled color | The part that `range-center` fills: its picture |
 
 ## Do and don't
 
@@ -129,6 +157,6 @@ Variants, shapes, and tick marks.
 
 Firefox has a part of its own for the filled part. In Chrome and Edge 116 and Safari 26, and later ones, the track draws
 it: a view timeline tells the track where the thumb is, with no script. An older Chrome or Safari lets the thumb draw it.
-There the start of the fill is square, and a style's soft shadow around the thumb is cut at the edges of the range. A
+There the start of the fill is square, a `range-center` has no filled part, and a style's soft shadow around the thumb is cut at the edges of the range. A
 vertical range needs a browser with vertical form controls (Chrome 124, Safari 17.4, Firefox 120); an older one shows it
 lying down.

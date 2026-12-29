@@ -62,7 +62,8 @@
     /* The wheels reach past the picker, above and below; what shows there and what you can touch stops at its edge. */
     overflow: clip;
     color: var(--ab-color-base-content);
-    font: var(--ab-weight-regular) var(--ab-picker-text) / var(--ab-picker-row) var(--ab-font-sans);
+    font: var(--ab-weight-regular) var(--ab-picker-text) / var(--ab-picker-row)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     font-variant-numeric: tabular-nums;
     user-select: none;
     box-shadow: var(--ab-picker-depth, revert-layer);

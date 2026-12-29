@@ -105,7 +105,7 @@
         backdrop-filter: var(--ab-surface-overlay-backdrop,);
         color: var(--ab-color-base-content);
         font: var(--ab-weight-regular) var(--ab-select-font-size, var(--ab-control-text-md)) / var(--ab-leading-normal)
-          var(--ab-font-sans);
+          var(--ab-theme-font-text, var(--ab-font-sans));
         letter-spacing: normal;
         overscroll-behavior: contain;
         scroll-padding-block: var(--ab-select-inset);

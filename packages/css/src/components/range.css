@@ -1,6 +1,7 @@
 /* Range: <input class="range" type="range">. Keyboard, values, and direction are the browser's. Firefox has a part of its
    own for the filled part. Elsewhere the track draws it, up to where a view timeline says the thumb is, and in a browser
-   without those the thumb draws it. `range-vertical` stands it up, its start at the bottom. */
+   without those the thumb draws it. `range-vertical` stands it up, its start at the bottom, `--ab-range-length` long.
+   `range-center` fills from the middle, or from where `--ab-range-zero` says. `range-plain` has no filled part. */
 
 @layer abgin.components {
   .range {
@@ -112,18 +113,23 @@
   }
 
   /* Vertical: it stands up, as a fader on a mixing desk, with its start at the bottom whatever the page's direction. The
-     browser turns it with the writing mode, and the arrow keys and the values turn with it; its length is 10rem, or the
-     height you give it. The part the thumb draws runs down from the thumb instead. */
+     browser turns it with the writing mode, and the arrow keys and the values turn with it; --ab-range-length, or its
+     height, says how long it is. The part the thumb draws runs down from the thumb instead. */
   .range-vertical {
     writing-mode: vertical-lr;
     direction: rtl;
-    --ab-private-range-length: 10rem;
-    inline-size: var(--ab-private-range-length);
+    inline-size: var(--ab-range-length, calc(var(--ab-space) * 40));
     vertical-align: middle;
   }
   .range-vertical::-webkit-slider-thumb {
     border-image: linear-gradient(0deg, var(--ab-range-fill) 50%, transparent 0) 1 0 / 100vw
       calc(50% - var(--ab-range-fill-size, var(--ab-range-track-size)) / 2) / 100vw 0;
+  }
+
+  /* The thumb knows only where it is itself, so with this old way these two have no filled part. */
+  .range-center::-webkit-slider-thumb,
+  .range-plain::-webkit-slider-thumb {
+    border-image-source: none;
   }
 
   /* Only this old way cuts the range at its box: the part the thumb draws is as long as the window. */
@@ -215,6 +221,33 @@
       border-image-slice: 0 0 98% fill;
       border-image-width: var(--ab-private-range-rest) var(--ab-private-range-side) var(--ab-private-range-cap);
     }
+    /* From the middle: a bar between there and the thumb, whichever comes first. */
+    .range-center::-webkit-slider-runnable-track {
+      --ab-private-range-mid: calc(
+        var(--ab-private-range-way) + var(--ab-private-range-turned) * (100% - 2 * var(--ab-private-range-way))
+      );
+      --ab-private-range-low: min(var(--ab-private-range-from), var(--ab-private-range-mid) + var(--ab-range-size) / 2);
+      --ab-private-range-rest: calc(
+        100% - max(var(--ab-private-range-from), var(--ab-private-range-mid) - var(--ab-range-size) / 2)
+      );
+
+      border-image-source: var(--ab-range-center-face, linear-gradient(var(--ab-range-fill) 0 0));
+      border-image-slice: 0 fill;
+      border-image-width: var(--ab-private-range-side) var(--ab-private-range-rest) var(--ab-private-range-side)
+        var(--ab-private-range-low);
+    }
+    @container style(--ab-direction-sign: -1) {
+      .range-center::-webkit-slider-runnable-track {
+        border-image-width: var(--ab-private-range-side) var(--ab-private-range-low) var(--ab-private-range-side)
+          var(--ab-private-range-rest);
+      }
+    }
+    .range-center.range-vertical::-webkit-slider-runnable-track {
+      border-image-width: var(--ab-private-range-rest) var(--ab-private-range-side) var(--ab-private-range-low);
+    }
+    .range-plain::-webkit-slider-runnable-track {
+      border-image-source: none;
+    }
     /* A mouse presses the range in its own box, not in the room round it. A finger slides on the inner box. */
     @media not (any-pointer: coarse) {
       .range::-webkit-slider-container {
@@ -248,6 +281,62 @@
     from {
       --ab-private-range-turned: 1;
     }
+  }
+
+  /* Values with their zero in the middle, such as balance or pitch: the filled part runs from there to the thumb, to
+     either side. --ab-range-zero puts it elsewhere, from 0 at the start to 1 at the end. */
+  .range-center {
+    --ab-range-zero: 0.5;
+    --ab-private-range-room: calc(var(--ab-range-size) * 0.5);
+    --ab-private-range-from: calc(
+      var(--ab-private-range-room) + var(--ab-range-zero) * (100% - var(--ab-private-range-room) * 2)
+    );
+  }
+  /* Firefox's own filled part always runs from the start to the thumb. So the track is filled from the start to the zero,
+     and this part looks like the empty track up to there and is filled after it: what is left is right on both sides. */
+  @supports selector(::-moz-range-thumb) {
+    .range-center {
+      --ab-private-range-angle: calc(90deg * var(--ab-direction-sign));
+      --ab-private-range-side: calc(50% - var(--ab-range-fill-size, var(--ab-range-track-size)) / 2);
+
+      container-type: inline-size;
+    }
+    .range-center.range-vertical {
+      --ab-private-range-angle: 0deg;
+    }
+    /* Border images, as they lie over the shadow inside the groove. */
+    .range-center::-moz-range-track {
+      border-image: linear-gradient(
+          var(--ab-private-range-angle),
+          transparent var(--ab-private-range-room),
+          var(--ab-range-fill) 0 var(--ab-private-range-from),
+          transparent 0
+        )
+        0 fill / var(--ab-private-range-side) 0;
+    }
+    .range-center::-moz-range-progress {
+      --ab-private-range-from: calc(
+        var(--ab-private-range-room) + var(--ab-range-zero) * (100cqi - var(--ab-private-range-room) * 2)
+      );
+
+      border-image: linear-gradient(
+          var(--ab-private-range-angle),
+          transparent var(--ab-private-range-from),
+          var(--ab-range-fill) 0
+        )
+        0 fill / var(--ab-private-range-side) 0;
+      background: linear-gradient(var(--ab-range-track) 0 0) var(--ab-color-base-100);
+      box-shadow: var(--ab-range-track-depth, none);
+    }
+    .range-center.range-vertical::-moz-range-track,
+    .range-center.range-vertical::-moz-range-progress {
+      border-image-width: 0 var(--ab-private-range-side);
+    }
+  }
+  /* A value that is only a place, such as a crossfader: no filled part. */
+  .range-plain::-moz-range-progress {
+    background: none;
+    box-shadow: none;
   }
 
   /* A pair: two ranges on one track for a lowest and a highest value, such as a price from and to. Each is an ordinary
@@ -340,7 +429,8 @@
     );
     translate: calc(-50% * var(--ab-direction-sign)) 0;
     color: var(--ab-color-base-content);
-    font: var(--ab-weight-medium) var(--ab-type-footnote-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-type-footnote-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     pointer-events: none;

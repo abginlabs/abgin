@@ -9,7 +9,8 @@
   [data-style="neumorphism"] .range::-webkit-slider-runnable-track {
     --ab-range-track-depth: var(--nm-sink-xs);
   }
-  [data-style="neumorphism"] .range::-moz-range-track {
+  [data-style="neumorphism"] .range::-moz-range-track,
+  [data-style="neumorphism"] .range-center::-moz-range-progress {
     --ab-range-track-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .range::-webkit-slider-thumb {

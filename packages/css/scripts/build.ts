@@ -638,7 +638,7 @@ ${surfaceShapeRules(surfaceBoundaries)}
 }
 
 @layer abgin.design {
-${glassTextRules("[data-theme], [data-style], [data-transparency]")}
+${glassTextRules("[data-theme], [data-style], [data-transparency], [data-primary]")}
   /* The type (DESIGN_TOKENS.md, "The type of each style"): letters over a blurred, moving background lose their thin
      parts, so running text goes one step heavier (medium) and titles open a little to keep their shape through the blur. In
      this layer, so it holds in a Glass region inside another style too. */

@@ -21,7 +21,8 @@
       ),
       conic-gradient(
         from 225deg,
-        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0)),
+        var(--ab-knob-track) var(--ab-private-knob-from),
+        var(--ab-knob-fill) 0 var(--ab-private-knob-to),
         var(--ab-knob-track) 0 270deg,
         transparent 0
       );

@@ -211,7 +211,7 @@
      and gets it. Said again where a material starts (data-material on a bar, say):
      there Glass sets its own, and in this style they stay the style's. */
   [data-style="skeuo"],
-  [data-style="skeuo"] :is([data-theme], [data-material], [data-shape]) {
+  [data-style="skeuo"] :is([data-theme], [data-material], [data-shape], [data-primary]) {
     --ab-private-ink-primary: max(calc(30% + 30% * var(--ab-private-dark)), var(--ab-private-theme-ink-primary, 0%));
     --ab-private-ink-secondary: max(
       calc(45% + 15% * var(--ab-private-dark)),

@@ -299,6 +299,16 @@ describe("the component registry (D-88)", () => {
     }
   });
 
+  it("writes every word in the text font of the theme", () => {
+    const folder = new URL("../src/components/", import.meta.url);
+    const bare = readdirSync(folder)
+      .filter((file) => file.endsWith(".css"))
+      .filter((file) =>
+        /(?<!--ab-theme-font-text,\s*)var\(--ab-font-sans\)/.test(readFileSync(new URL(file, folder), "utf8")),
+      );
+    expect(bare, "write var(--ab-theme-font-text, var(--ab-font-sans))").toEqual([]);
+  });
+
   it("has one class for both designs", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);

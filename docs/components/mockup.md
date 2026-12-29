@@ -37,6 +37,7 @@ Element: a `<div>` around the content, or around an `<iframe>`. JavaScript: none
 | `mockup-landscape` | A phone or a tablet on its side |
 | `mockup-bare` | The screen alone, with no frame |
 | `mockup-full` | On a phone: the content goes under the camera, such as a photo |
+| `mockup-fit` | The whole device is never taller than the window. `--ab-mockup-room` is what stays free over and under it |
 | `mockup-desktop` | On a window or a browser: the page inside is 1280 by 800 and is drawn smaller |
 | `mockup-silver` | A silver frame |
 | `mockup-material` | A frame of the page's style: clay in Clay, glass in Glass |
@@ -66,6 +67,34 @@ For another device, write its size as two numbers:
 A phone keeps the strip beside its camera free, as a browser does. The strip has the color of `--ab-mockup-page`: give
 it the color of the page inside.
 
+### Room for the camera
+
+With `mockup-full` the content runs under the camera. `--ab-mockup-camera` is how far the camera comes down, in pixels
+of the page inside: 48 on a phone, 38 with `mockup-hole`, and 0 wherever nothing covers the content. On its side it is
+the same distance from the start. Content in a `<div>` reads it from CSS:
+
+```css
+.my-title { padding-block-start: var(--ab-mockup-camera, 0px); }
+```
+
+A page in an `<iframe>` can't see it, because CSS stops at the frame. Where both pages are yours, hand it over:
+
+```js
+const frame = document.querySelector("iframe.mockup-screen");
+const hand = () => {
+  const room = getComputedStyle(frame).getPropertyValue("--ab-mockup-camera");
+  frame.contentDocument?.documentElement.style.setProperty("--ab-mockup-camera", room);
+};
+frame.addEventListener("load", hand);
+hand();
+```
+
+One line in that page then fits a real phone, which tells the room by itself, and the drawn one:
+
+```css
+header { padding-block-start: max(env(safe-area-inset-top), var(--ab-mockup-camera, 0px)); }
+```
+
 ## What to put in it
 
 - **An `<iframe>`** has a window of its own. Media queries in that page see the width of the device.
@@ -89,6 +118,8 @@ Nothing moves by itself, so there is nothing to turn off for people who ask for 
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-mockup-size` | as wide as its place | How wide it is, such as `16rem` or `50%` |
+| `--ab-mockup-room` | twice `--ab-gap-page` | With `mockup-fit`: how much of the window stays free |
+| `--ab-mockup-camera` | set by the phone | Read it, don't set it: with `mockup-full`, how far the camera comes down |
 | `--ab-mockup-width`, `--ab-mockup-height` | see the table above | The screen, in its own pixels. Numbers without a unit |
 | `--ab-mockup-page` | `--ab-color-base-100` | The color around the camera and behind the content |
 | `--ab-mockup-body` | a dark gray | The frame |

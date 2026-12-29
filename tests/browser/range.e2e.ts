@@ -55,11 +55,38 @@ for (const dir of ["ltr", "rtl"])
     expect(errors).toEqual([]);
   });
 
-test("a height of its own sets its length", async ({ page }) => {
+test("a height of its own sets its length, and so does --ab-range-length", async ({ page }) => {
   // Standing up, its height is its length (its inline size).
-  await open(page, SHEETS, FADER("ltr", 'style="height: 240px"'));
-  expect((await page.locator("#r").boundingBox())?.height).toBeCloseTo(240, 0);
+  for (const style of ["height: 240px", "--ab-range-length: 240px"]) {
+    await open(page, SHEETS, FADER("ltr", `style="${style}"`));
+    expect((await page.locator("#r").boundingBox())?.height, style).toBeCloseTo(240, 0);
+  }
 });
+
+for (const style of ["standard", "skeuo"])
+  test(`from the middle it is filled only between its zero and the thumb, on both sides, ${style}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const sheets = [
+      "/packages/css/dist/standard.css",
+      `/packages/styles/dist/${style === "skeuo" ? "skeuo" : "glass"}.css`,
+    ];
+    const range = (id: string, value: number): string =>
+      `<div><input class="range range-vertical range-center" type="range" value="${String(value)}" aria-label="Tone" id="${id}"></div>`;
+    await open(
+      page,
+      sheets,
+      `<div data-style="${style}" style="display:flex; gap:24px">${range("up", 90)}${range("down", 10)}</div>`,
+    );
+    const at = { up: await Promise.all([0.35, 0.65].map((y) => colorAt(page, y, "#up"))), down: [] as number[][] };
+    at.down = await Promise.all([0.35, 0.65].map((y) => colorAt(page, y, "#down")));
+    const [upFilled, upEmpty] = at.up as [number[], number[]];
+    const [downEmpty, downFilled] = at.down as [number[], number[]];
+    expect(distance(upFilled, downFilled), `filled: ${upFilled.join(",")} ${downFilled.join(",")}`).toBeLessThan(25);
+    expect(distance(upEmpty, downEmpty), `empty: ${upEmpty.join(",")} ${downEmpty.join(",")}`).toBeLessThan(25);
+    expect(distance(upFilled, upEmpty)).toBeGreaterThan(90);
+  });
 
 test("the fill runs from the bottom up to the thumb, in the color of the range", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

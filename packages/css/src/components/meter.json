@@ -7,7 +7,8 @@
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "shape": ["circle"]
+    "shape": ["circle"],
+    "own": ["vertical"]
   },
   "defaults": { "color": "primary" },
   "color": ["ink"],

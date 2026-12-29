@@ -110,7 +110,8 @@
       )
     );
     text-shadow: var(--ab-tab-ink-shadow, var(--ab-text-halo, none));
-    font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
     white-space: nowrap;
     cursor: pointer;
     transition: var(

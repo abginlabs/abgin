@@ -454,9 +454,17 @@ function solid(picked: Oklch, scheme: "light" | "dark"): { fill: Oklch; content:
   return { fill, content: text };
 }
 
-/** The focus ring in the brand's hue: dark in light, light in dark, and 9:1 against its halo. */
-export function focusFor(primary: Oklch, halo: Oklch, scheme: "light" | "dark"): Oklch {
-  let focus = fitGamut({ l: scheme === "light" ? 0.4 : 0.78, c: Math.min(primary.c, 0.185), h: primary.h, alpha: 1 });
+/** How near a brand's hue may come to the color of errors, in degrees, before the focus ring turns quiet. */
+const LIKE_ERROR = 20;
+
+/**
+ * The focus ring in the brand's hue: dark in light, light in dark, and 9:1 against its halo. A field draws its line with
+ * it, and one with a mistake draws a red line. So a brand that is as red as that gets a ring that is nearly gray.
+ */
+export function focusFor(primary: Oklch, halo: Oklch, scheme: "light" | "dark", error?: Oklch): Oklch {
+  const apart = error ? Math.abs(((((primary.h - error.h) % 360) + 540) % 360) - 180) : 180;
+  const most = apart < LIKE_ERROR ? 0.012 : 0.185;
+  let focus = fitGamut({ l: scheme === "light" ? 0.4 : 0.78, c: Math.min(primary.c, most), h: primary.h, alpha: 1 });
   for (let step = 0; step < 100 && contrast(toRgb(focus), toRgb(halo)) < 9; step++)
     focus = fitGamut({ ...focus, l: focus.l + (scheme === "light" ? -0.005 : 0.005) });
   return focus;
@@ -525,7 +533,9 @@ function scheme(choices: Required<ThemeChoices>, data: TokenData, name: "light" 
   if (primary) {
     const halo = parseColor(tokens["--ab-focus-halo"] ?? "") ?? { l: name === "light" ? 1 : 0.1, c: 0, h: 0, alpha: 1 };
     const fill = parseColor(tokens["--ab-color-primary"] ?? "") ?? primary;
-    tokens["--ab-color-focus"] = formatOklch(focusFor(fill, halo, name));
+    tokens["--ab-color-focus"] = formatOklch(
+      focusFor(fill, halo, name, parseColor(tokens["--ab-color-error"] ?? "") ?? undefined),
+    );
   }
   return resolveScheme(name, tokens, themeRules(data), {}, changedRoles(tokens, data.themes[name].tokens));
 }

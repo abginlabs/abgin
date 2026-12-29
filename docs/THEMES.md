@@ -152,6 +152,7 @@ value or is worked out from what you give.
 | `scheme` | `auto`, `light`, `dark` | What the bare name shows |
 | `default` | `true`, `false` | The page's theme in place of the built-in ones |
 | `light`, `dark` | colors, or `false` | The colors of each mode, or `false` for a theme without that mode |
+| `primaries` | colors by name | Other main colors for parts of a page ([below](#another-main-color-for-one-part)) |
 | `version` | `1` | The version of the format. Optional |
 | `native` | text | The name in its own language and script, such as `صدف`. Optional |
 | `description` | text | What the theme is, in a sentence, for a page that lists themes. Optional |
@@ -222,6 +223,30 @@ Lengths take `rem`, `px`, or `0`. The floors keep each style itself: Clay and Je
 Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part of a theme: the page sets it with
 `data-quality`.
 
+### Another main color for one part
+
+`primaries` gives your theme more main colors, each with a name. `data-primary` on a card, a section or any other
+element puts one on: its buttons, links, chosen things, fields and focus rings take it, and the rest of the page keeps
+yours.
+
+```json
+"primaries": {
+  "cherry": "oklch(52% 0.2 18)",
+  "moss": { "light": "oklch(48% 0.12 140)", "dark": "oklch(80% 0.17 135)" }
+}
+```
+
+```html
+<section class="card" data-primary="cherry">…</section>
+```
+
+One color is the light one, and Abgin lifts it for the dark. Every color goes through the same checks as your main one:
+the words on it, and the color as text, read in every style, in light and dark. Each adds about 1 KB to the
+stylesheet, a tenth of that once it is compressed, where a whole theme for one color takes 15 KB.
+
+Put it on something inside the page. On the same element as `data-style`, the style's own color wins. A `data-theme`
+inside the part starts over with the color of that theme.
+
 ### One style differently
 
 `styles` holds what one style wears in place of the theme's own values: `standard`, `glass`, `neumorphism`, `clay`,
@@ -241,7 +266,8 @@ Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part 
   color gets just a little deeper.
 - **In dark, a dark color gets lighter**, so it stands out on the dark page. Navy becomes a soft blue; colors that are
   already light stay as they are.
-- **The focus ring takes the hue of your primary** and keeps 9:1 against its halo, so it shows next to any color.
+- **The focus ring takes the hue of your primary** and keeps 9:1 against its halo, so it shows next to any
+  color. With a red primary it is nearly gray, because a field with a mistake has a red line.
 - **Colored text, such as links, mixes in some of the text color** where it needs to, so it reads on every background
   and on glass. The more your color needs, the more it gets; on a white page, a yellow link turns olive.
 - **Glass gets its own floors.** The fill behind labels on glass is as opaque as your colors need, in every material,

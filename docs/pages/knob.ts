@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Knob",
   lead: "A dial to turn, as on a mixing desk.",
   tile: {
@@ -49,6 +49,16 @@ export const page: Page = {
 </div>`,
     },
     {
+      title: "From the middle",
+      note: "The zero is at the top, for balance, tone or a filter.",
+      code: `<div class="knob [[knob-center]]" style="--ab-knob-value: 0.7">
+  <input class="knob-input" type="range" min="-10" max="10" value="4" aria-label="Balance" />
+</div>
+<div class="knob [[knob-center]]" style="--ab-knob-value: 0.2">
+  <input class="knob-input" type="range" min="-10" max="10" value="-6" aria-label="Tone" />
+</div>`,
+    },
+    {
       title: "Smallest and largest number",
       note: "`--ab-knob-value` is the part of the way from min to max: 5.5 of 12 here.",
       code: `<div class="knob" style="--ab-knob-value: 0.458">
@@ -61,6 +71,7 @@ export const page: Page = {
   classes: [
     ["Color", classesOf("knob", colors)],
     ["Size", classesOf("knob", sizes)],
+    ["Arc", "knob-center"],
     ["Inside", "knob-value knob-label"],
   ],
   rows: [
@@ -68,6 +79,7 @@ export const page: Page = {
       title: "Customize",
       settings: [
         ["--ab-knob-value", "Where it points before the script has loaded, 0 to 1"],
+        ["--ab-knob-zero", "Where the arc starts, 0 to 1"],
         ["--ab-knob-color", "The arc and the needle"],
         ["--ab-knob-size", "The size of the dial"],
         ["--ab-knob-arc", "How wide the arc is"],

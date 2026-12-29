@@ -49,7 +49,7 @@ Element: `<div role="toolbar">` with the class [`toolbar`](toolbar.md), of [butt
 | `dock-item` | An app, on a `btn`. A color such as `btn-info` gives the icon its material; `btn-ghost` has none, for a picture that brings its own |
 | `dock-label` | The name of the app, inside its button |
 | `dock-tips` | No names in the bar. The icon under the pointer or with the focus has its name above it |
-| `dock-fixed` | The bar floats at the bottom of the screen |
+| `dock-fixed` | The bar floats at the bottom of the screen, and slides out of it while it is `inert` |
 | `dock-xs` `dock-sm` `dock-md` `dock-lg` `dock-xl` | How large the icons are: 32, 40, 48, 56 and 64 px |
 
 The icon is an `<svg>` or an `<img>`. A `role="separator"` parts the apps from other things, such as the trash.
@@ -96,6 +96,25 @@ Put the dock in an area with [windows](../../packages/move/README.md), and give 
 and a press on the one in front minimizes it, into its icon. A window that has no icon gets one while it is open. What
 is left for you is to open an app that isn't running, with `openWindow()`.
 
+## As the menu of an app
+
+With links instead of buttons a dock is the main menu of an app, on a page that is all pictures or play. Use a `<nav>`
+without the role, and `aria-current="page"` on the place people are in:
+
+```html
+<nav class="toolbar dock dock-fixed" aria-label="Main">
+  <a class="btn btn-info dock-item" href="/books" aria-current="page">
+    <svg …></svg><span class="dock-label">Books</span>
+  </a>
+  <a class="btn btn-success dock-item" href="/games">
+    <svg …></svg><span class="dock-label">Games</span>
+  </a>
+</nav>
+```
+
+When a page or a player covers the whole screen, set `inert` on the dock. It slides away, and neither the keyboard nor
+a screen reader finds it. Take `inert` off and it comes back.
+
 ## How it moves
 
 | Moment | What you see |
@@ -104,6 +123,7 @@ is left for you is to open an app that isn't running, with `openWindow()`.
 | It moves along the bar | The wave follows it at once. What is under the pointer stays under it |
 | The arrow keys, Home and End | The wave goes from icon to icon |
 | The pointer or the focus leaves | Every icon goes back to its size |
+| A `dock-fixed` becomes `inert` | It slides out below the screen, and back in after |
 | A finger | Nothing grows, since a finger covers what it presses |
 
 The bar gets wider with its icons and keeps its height, so nothing on the page moves. With reduced motion nothing grows.

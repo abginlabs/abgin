@@ -33,7 +33,7 @@ const phone = (names: string) => `<div class="mockup mockup-phone ${names}" styl
 </div>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Mockup",
   lead: "A phone, a tablet, a laptop, a window or a browser around anything you want to show.",
   tile: {
@@ -183,7 +183,7 @@ export const page: Page = {
   classes: [
     ["Device", "mockup-phone mockup-tablet mockup-laptop mockup-window mockup-browser"],
     ["Kind", "mockup-hole mockup-long mockup-signs"],
-    ["Settings", "mockup-landscape mockup-bare mockup-full mockup-desktop"],
+    ["Settings", "mockup-landscape mockup-bare mockup-full mockup-fit mockup-desktop"],
     ["Frame", "mockup-silver mockup-material"],
     ["Inside", "mockup-screen mockup-status mockup-bar mockup-title mockup-address"],
   ],
@@ -194,6 +194,7 @@ export const page: Page = {
         ["--ab-mockup-size", "How wide it is, such as 16rem. Without it, as wide as its place, up to the real size"],
         ["--ab-mockup-width", "The width of the screen in its own pixels, a number"],
         ["--ab-mockup-height", "Its height, a number"],
+        ["--ab-mockup-room", "How much of the window mockup-fit leaves free"],
         ["--ab-mockup-page", "The color around the camera. Give it the color of the page inside"],
         ["--ab-mockup-body", "The color of the frame"],
         ["--ab-mockup-glass", "The dark edge around the screen, and the camera"],
@@ -202,6 +203,18 @@ export const page: Page = {
         ["--ab-mockup-corner", "How round the screen is"],
         ["--ab-mockup-shadow", "The shadow under it"],
       ],
+    },
+    {
+      title: "Never taller than the window",
+      text: "`mockup-fit` makes the device smaller until all of it is in sight.",
+      code: `<div class="mockup mockup-phone [[mockup-fit]]">…</div>`,
+    },
+    {
+      title: "Room for the camera",
+      text: "With `mockup-full` the content runs under the camera: 48 pixels on a phone, 38 with the small one. A page in an `<iframe>` can’t see that by itself. Is it yours too? Then hand it over.",
+      code: `const frame = document.querySelector("iframe.mockup-screen");
+const room = getComputedStyle(frame).getPropertyValue("[[--ab-mockup-camera]]");
+frame.contentDocument.documentElement.style.setProperty("[[--ab-mockup-camera]]", room);`,
     },
     {
       title: "The size of each screen",

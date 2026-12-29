@@ -14,7 +14,8 @@
   [data-style="jelly"] .range::-webkit-slider-runnable-track {
     --ab-range-track-depth: var(--jl-sink-sm);
   }
-  [data-style="jelly"] .range::-moz-range-track {
+  [data-style="jelly"] .range::-moz-range-track,
+  [data-style="jelly"] .range-center::-moz-range-progress {
     --ab-range-track-depth: var(--jl-sink-sm);
   }
   [data-style="jelly"] .range::-moz-range-progress {

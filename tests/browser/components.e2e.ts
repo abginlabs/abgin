@@ -334,7 +334,23 @@ test.describe("modifiers", () => {
     // The box is the look of a field without a class.
     const defaults = [...required.map((c) => `${c.base}-${c.defaults.color ?? ""}`), "toast-neutral", "field-box"];
     expect(modifiers).toBeGreaterThan(150);
-    expect(unchanged.filter((name) => !defaults.includes(name))).toEqual([]);
+    // The parts of a range cannot be computed, so what looks the same up to here is compared as a picture.
+    const picture = async (c: Published, word: string): Promise<string> => {
+      await page.evaluate(
+        (html) => {
+          document.body.innerHTML = `<div style="inline-size: 20rem">${html}</div>`;
+        },
+        markup(c, word),
+      );
+      return (await page.locator("body > div").screenshot({ animations: "disabled" })).toString("base64");
+    };
+    const alike: string[] = [];
+    for (const [c, word] of same) {
+      const name = `${c.base}-${word}`;
+      if (!unchanged.includes(name) || defaults.includes(name)) continue;
+      if ((await picture(c, "")) === (await picture(c, word))) alike.push(name);
+    }
+    expect(alike).toEqual([]);
   });
 
   test("color, size, variant, and shape compose in any order", async ({ page }) => {

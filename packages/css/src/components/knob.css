@@ -34,6 +34,11 @@
     --ab-knob-value: initial;
     /* Invalid without a value, and so is the needle that uses it: then the cap has none. */
     --ab-private-knob-turn: calc(-135deg + 270deg * var(--ab-knob-value));
+    /* The arc runs between the zero, at the start, and the value. */
+    --ab-knob-zero: 0;
+    --ab-private-knob-at: var(--ab-knob-value, var(--ab-knob-zero));
+    --ab-private-knob-from: calc(270deg * min(var(--ab-knob-zero), var(--ab-private-knob-at)));
+    --ab-private-knob-to: calc(270deg * max(var(--ab-knob-zero), var(--ab-private-knob-at)));
 
     display: inline-grid;
     justify-items: center;
@@ -70,6 +75,12 @@
     font-weight: var(--ab-knob-label-weight, revert-layer);
     letter-spacing: var(--ab-knob-label-tracking, revert-layer);
     text-shadow: var(--ab-knob-label-ink-shadow, revert-layer);
+  }
+
+  /* A knob with its zero in the middle, at the top, such as tone or balance: the arc runs from there to either side.
+     --ab-knob-zero puts it elsewhere, from 0 to 1. */
+  .knob-center {
+    --ab-knob-zero: 0.5;
   }
 
   /* @colors */
@@ -112,7 +123,8 @@
       border-radius: var(--ab-radius-pill);
       background: conic-gradient(
         from 225deg,
-        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0)),
+        var(--ab-knob-track) var(--ab-private-knob-from),
+        var(--ab-knob-fill) 0 var(--ab-private-knob-to),
         var(--ab-knob-track) 0 270deg,
         transparent 0
       );
@@ -205,7 +217,8 @@
       .knob::before {
         background: conic-gradient(
           from 225deg,
-          Highlight 0 calc(270deg * var(--ab-knob-value, 0)),
+          GrayText var(--ab-private-knob-from),
+          Highlight 0 var(--ab-private-knob-to),
           GrayText 0 270deg,
           transparent 0
         );

@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Range",
   lead: "A handle to drag along a track, for a rough amount.",
   tile: {
@@ -51,16 +51,33 @@ export const page: Page = {
 </script>`,
     },
     {
+      title: "From the middle",
+      note: "For a value with its zero in the middle, such as balance or tone. `--ab-range-zero` puts the zero elsewhere.",
+      columns: true,
+      code: `<input class="range [[range-center]]" type="range" min="-12" max="12" value="5" aria-label="Treble" />
+<input class="range [[range-center]]" type="range" min="-12" max="12" value="-7" aria-label="Bass" />
+<input class="range [[range-center]]" type="range" min="-10" max="40" value="24" aria-label="Temperature" style="[[--ab-range-zero: 0.2]]" />`,
+    },
+    {
+      title: "Only a place",
+      note: "Nothing is filled, for a way from one thing to another.",
+      columns: true,
+      code: `<input class="range [[range-plain]]" type="range" value="40" aria-label="From the first record to the second" />`,
+    },
+    {
       title: "Vertical",
+      note: "`--ab-range-length` says how long it is.",
       code: `<input class="range [[range-vertical]]" type="range" value="70" aria-label="Bass" />
 <input class="range [[range-vertical]]" type="range" value="45" aria-label="Middle" />
-<input class="range [[range-vertical]]" type="range" value="60" aria-label="Treble" />`,
+<input class="range [[range-vertical]]" type="range" value="60" aria-label="Treble" />
+<input class="range [[range-vertical range-center]]" type="range" min="-8" max="8" value="3" aria-label="Tempo" style="[[--ab-range-length: 14rem]]" />`,
     },
   ],
   classes: [
     ["Color", classesOf("range", colors)],
     ["Size", classesOf("range", sizes)],
     ["Direction", "range-vertical"],
+    ["Filled part", "range-center range-plain"],
     ["From and to", "range-pair range-bubble"],
   ],
   rows: [
@@ -73,6 +90,8 @@ export const page: Page = {
         ["--ab-range-size", "The size of the handle"],
         ["--ab-range-thumb", "The fill of the handle"],
         ["--ab-range-band", "The part between two handles"],
+        ["--ab-range-length", "How long a vertical range is"],
+        ["--ab-range-zero", "Where range-center fills from, 0 at the start and 1 at the end"],
         ["--ab-range-target", "The height that reacts to a finger"],
       ],
     },
