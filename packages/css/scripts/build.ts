@@ -601,9 +601,9 @@ ${presets
       `  ${name === "regular" ? ':root, [data-material="regular"]' : `[data-material="${name}"]`} {\n${presetBlock(model, name)}\n  }`,
   )
   .join("\n")}
-  /* Pure glass (data-material="clear", D-132): the backdrop shows nearly as it is and bends at the rim. Legibility moves
-     from the tint to the words: the floors drop, and a soft shade of the opposite tone lies behind the words, on
-     colored controls too. The rim gets its sheen. A space toggle tells the patches (lens at rest, pills).
+  /* Pure glass (data-material="clear", D-132): the backdrop shows nearly as it is and bends at the rim. The floors drop,
+     and the rim gets its sheen. A space toggle tells the patches (lens at rest, pills). Legibility over the photo is the
+     designer's: data-glass-legible puts a soft shade of the opposite tone behind the words and icons of a part.
      Another built-in preset inside it turns all of this off again; a name that is not a preset keeps the material around
      it. */
   :root, ${presets
@@ -633,21 +633,28 @@ ${[
     return `    --ab-private-clear-floor${suffix}: ${String(floor)};`;
   })
   .join("\n")}
-    --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(pageShade)};
-    /* The same shade behind an icon, which has no text to cast one. */
-    --ab-private-clear-glyph: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearGlyph(pageShade)};
     --ab-private-clear-pill: var(--ab-private-if-glass) var(--ab-private-if-transparent) light-dark(oklch(100% 0 0 / 0.42), oklch(100% 0 0 / 0.15));
     /* A pane of it, for a component that is solid in the other materials: a list, an accordion, a field, an off chip. */
     --ab-private-clear-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
     --ab-private-clear-rim: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.4), oklch(100% 0 0 / 0.16)), var(--ab-private-sheen);
     --ab-private-clear-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-filter);
     /* How much of its color a small colored part keeps (a badge, an on chip): the rest is the glass. */
-    --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) 64%;
+    --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) 55%;
+  }
+  /* Legible pure glass (data-glass-legible, D-132): off by default, so the glass stays clear; on a part, every word in pure
+     glass gets a soft shade of the opposite tone right behind its letters, and an icon the same shade as a drop shadow,
+     and colored controls keep the floors of their color. It keeps 4.5:1 over any backdrop. "off" turns it off again
+     inside. --ab-private-if-airy is its opposite, for what pure glass does only while it is off. */
+  :root, [data-glass-legible="off"] { --ab-private-if-legible: initial; --ab-private-if-airy: ; }
+  [data-glass-legible]:not([data-glass-legible="off"]) { --ab-private-if-legible: ; --ab-private-if-airy: initial; }
+  ${LEGIBLE} {
+    --ab-private-clear-halo: ${legible(clearHalo(pageShade))};
+    --ab-private-clear-glyph: ${legible(clearGlyph(pageShade))};
     --ab-control-ink-shadow: var(--ab-private-clear-halo);
     --ab-item-chosen-ink-shadow: var(--ab-private-clear-halo);
   }
   @supports (color: oklch(from red l c h)) {
-    [data-material="clear"] { --ab-private-clear-halo: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearHalo(oppositeShade)}; --ab-private-clear-glyph: var(--ab-private-if-glass) var(--ab-private-if-transparent) ${clearGlyph(oppositeShade)}; }
+    ${LEGIBLE} { --ab-private-clear-halo: ${legible(clearHalo(oppositeShade))}; --ab-private-clear-glyph: ${legible(clearGlyph(oppositeShade))}; }
   }
   /* Transparency can only be reduced (D-27); reduced transparency and increased contrast use the opaque fill. */
   :root { --ab-private-transparent: 1; --ab-private-if-transparent: ; }
@@ -665,9 +672,13 @@ ${[
   }
 ${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-transparency], [data-glass-tint], ", surfaceBoundaries, largeBoundaries)}
   /* Text that lies on the page itself, over whatever picture is there: a halo in the page's color carries it. On a plain
-     page the halo can't be seen. A surface has its own fill, so its text needs none. */
-  :root, [data-theme], [data-style] {
-    --ab-private-text-halo: var(--ab-private-if-glass) ${textHalo};
+     page the halo can't be seen. A surface has its own fill, so its text needs none. Pure glass leaves it to the designer
+     too (D-132): there it comes only with data-glass-legible. */
+  :root, [data-material] { --ab-private-if-page-halo: ; }
+  [data-material="clear"], [data-material="clear"] [data-glass-legible="off"], [data-material="clear"][data-glass-legible="off"] { --ab-private-if-page-halo: initial; }
+  [data-material="clear"] [data-glass-legible]:not([data-glass-legible="off"]), [data-material="clear"][data-glass-legible]:not([data-glass-legible="off"]) { --ab-private-if-page-halo: ; }
+  :root, [data-theme], [data-style], [data-material], [data-glass-legible] {
+    --ab-private-text-halo: var(--ab-private-if-glass) var(--ab-private-if-page-halo) ${textHalo};
     --ab-text-halo: var(--ab-private-text-halo);
     /* Quiet text can't also be gray there: size and weight keep it quiet. */
     --ab-private-bare-muted: var(--ab-private-if-glass) color-mix(in oklab, var(--ab-color-base-content) 80%, var(--ab-color-muted));
@@ -708,8 +719,9 @@ ${surfaceShapeRules(surfaceBoundaries)}
 
 @layer abgin.design {
 ${glassTextRules("[data-theme], [data-style], [data-transparency], [data-primary]")}
-  /* Pure glass (D-132): every word gets the soft shade, over the shadow its component gives it. In this layer, so it
-     holds over the components' own rules. */
+  /* Legible pure glass (D-132): every word gets the soft shade, over the shadow its component gives it. In this layer, so
+     it holds over the components' own rules. Without data-glass-legible the shade is invalid and the component's own
+     shadow stays. */
   :where([data-material="clear"], [data-material="clear"] *) { text-shadow: var(--ab-private-clear-halo, revert-layer); }
   /* The type (DESIGN_TOKENS.md, "The type of each style"): letters over a blurred, moving background lose their thin
      parts, so running text goes one step heavier (medium) and titles open a little to keep their shape through the blur. In
@@ -732,8 +744,8 @@ ${glassTextRules("[data-theme], [data-style], [data-transparency], [data-primary
   :root [data-abgin-motion~="dragging"] { user-select: none; -webkit-user-select: none; }
 }
 
-/* Pure glass (D-132): an icon gets the same soft shade as the words, as a drop shadow. In the base layer, so an icon's
-   own filter (--ab-icon-filter, a swap's blur) still wins. */
+/* Legible pure glass (D-132): an icon gets the same soft shade as the words, as a drop shadow. In the base layer, so an
+   icon's own filter (--ab-icon-filter, a swap's blur) still wins. */
 @layer abgin.base {
   :where([data-material="clear"]) :where([class~="icon"]) { filter: var(--ab-private-clear-glyph, revert-layer); }
 }
@@ -744,7 +756,12 @@ ${glassSlotRules(manifest(components).surfaces)}`;
 
 /** The halo of text over a picture: tight layers that fill the space around the letters, and a wide one that fades out. */
 const textHalo = [1, 1, 2, 2, 3, 6].map((blur) => `0 0 ${blur}px var(--ab-color-base-100)`).join(", ");
-// Pure glass (D-132): a soft shade behind the words in the page color. It keeps the letters at 4.5:1 over any backdrop
+// Where the shade of legible pure glass is made: in pure glass, and again on a part that turns it on or off inside it.
+const LEGIBLE = '[data-material="clear"], [data-glass-legible]';
+// Only in pure glass, only where it is turned on, and only while there is glass to see through.
+const legible = (shade: string): string =>
+  `var(--ab-private-if-clear) var(--ab-private-if-legible) var(--ab-private-if-glass) var(--ab-private-if-transparent) ${shade}`;
+// Pure glass (D-132): a soft shade behind the words in the page color, where the designer turns it on (data-glass-legible). It keeps the letters at 4.5:1 over any backdrop
 // while the rest of the surface stays clear (measured on real letters: tests/browser/clear-letters.e2e.ts).
 // The shade takes the opposite tone of the words' own color: light behind dark words, dark behind light ones (a colored
 // control's label too). Without relative colors it is the page color.

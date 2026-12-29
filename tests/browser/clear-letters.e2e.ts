@@ -1,5 +1,5 @@
-// Pure glass (D-132): a neutral surface in the `clear` material has no fill floor, so its face alone cannot keep words
-// legible over any backdrop. A soft shade in the page color lies behind the letters instead. These tests measure what a
+// Legible pure glass (D-132): a neutral surface in the `clear` material has no fill floor, so its face alone cannot keep
+// words legible over any backdrop. With data-glass-legible a soft shade lies behind the letters instead. These tests measure what a
 // reader sees: every letter pixel against the pixels drawn right under it (the backdrop through the glass, and the
 // shade), over white, black, stripes, and a bright gradient, without the engine.
 
@@ -113,7 +113,7 @@ function stages(content: (stage: string) => string, themes: readonly string[] = 
     .flatMap((theme) =>
       Object.entries(BACKDROPS).map(
         ([name, background]) =>
-          `<div data-theme="${theme}" data-style="glass" data-material="clear" style="background: ${background}; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: start; inline-size: 340px">${content(`${theme}/${name}`)}</div>`,
+          `<div data-theme="${theme}" data-style="glass" data-material="clear" data-glass-legible style="background: ${background}; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: start; inline-size: 340px">${content(`${theme}/${name}`)}</div>`,
       ),
     )
     .join("")}</div>`;
@@ -253,4 +253,52 @@ test.describe("pure glass: the letters keep 4.5:1", () => {
     for (const r of results) expect(r.samples, r.id).toBeGreaterThan(20);
     expect(failures(results)).toEqual([]);
   });
+});
+
+test("pure glass is clear by default: the shade comes only with data-glass-legible", async ({ page }) => {
+  const part = (attrs: string, id: string): string =>
+    `<div data-style="glass" data-material="clear" ${attrs}><button type="button" class="btn" id="${id}">Save <span class="icon" id="${id}-icon"></span></button><p class="text-halo" id="${id}-page">On the photo</p><button type="button" class="btn btn-primary" id="${id}-primary">Go</button><div data-glass-legible="off"><button type="button" class="btn" id="${id}-off">Save</button></div></div>`;
+  await open(page, [CSS.all], `${still}${part("", "plain")}${part("data-glass-legible", "legible")}`);
+  const look = (id: string) =>
+    page.evaluate((id) => {
+      const el = document.getElementById(id)!;
+      return {
+        text: getComputedStyle(el).textShadow,
+        icon: getComputedStyle(document.getElementById(`${id}-icon`) ?? el).filter,
+      };
+    }, id);
+  const plain = await look("plain");
+  expect(plain.text).toBe("none");
+  expect(plain.icon).toBe("none");
+  const legible = await look("legible");
+  expect(legible.text).not.toBe("none");
+  expect(legible.icon).toContain("drop-shadow");
+  expect((await look("legible-off")).text).toBe("none");
+  // Words that lie on the page itself, with the halo Glass gives them elsewhere.
+  expect((await look("plain-page")).text).toBe("none");
+  expect((await look("legible-page")).text).not.toBe("none");
+  // A colored button is glass tinted with its color; legible, it keeps the floor of its color.
+  const alpha = (id: string) =>
+    page.evaluate((id) => {
+      const probe = document.createElement("canvas").getContext("2d")!;
+      probe.fillStyle = getComputedStyle(document.getElementById(id)!).backgroundColor;
+      probe.fillRect(0, 0, 1, 1);
+      return probe.getImageData(0, 0, 1, 1).data[3]! / 255;
+    }, id);
+  expect(await alpha("plain-primary")).toBeLessThan(0.7);
+  expect(await alpha("legible-primary")).toBeGreaterThan(0.85);
+});
+
+test("legible pure glass leaves the glass letters of display text clear", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all, "/packages/css/dist/components/display-text.css", "/packages/styles/dist/glass/display-text.css"],
+    `${still}<div data-style="glass" data-material="clear" data-glass-legible><h1 class="display-text" id="letters">Hormoz</h1></div>`,
+  );
+  const style = await page.evaluate(() => {
+    const s = getComputedStyle(document.getElementById("letters")!);
+    return { shadow: s.textShadow, filter: s.backdropFilter };
+  });
+  expect(style.filter).not.toBe("none");
+  expect(style.shadow).toBe("none");
 });

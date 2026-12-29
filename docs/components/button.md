@@ -220,6 +220,9 @@ A control surface (role `control`).
 - With less transparency (the system setting, or `data-transparency="reduced"`), the glass turns solid, and an outline
   button gets the page color as its fill, so its text stays readable over a picture. In Standard it stays see-through.
 - Inside a glass surface a button draws no material of its own (no glass on glass); colored ones keep their tint, soft ones a wash.
+- In pure glass (`data-material="clear"`) a colored button is glass tinted with its color, and a soft one clear glass
+  with a trace of it, so the photo comes through. Reading the label over the photo is then yours to judge:
+  `data-glass-legible` gives the buttons of a part the fills that keep 4.5:1, with a shade behind their words.
 - `<input type="submit" class="btn">` keeps the CSS material in every quality, because an input cannot host a layer.
 
 ## Limits

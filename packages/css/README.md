@@ -79,6 +79,13 @@ Import Prose and Background explicitly even when a build script selects componen
   (`brightness(1 - dim)` in the filter). Material tokens (`--ab-material-opacity`, `-blur`, `-saturation`,
   `-brightness`, `-dim`, `-edge-strength`, and the optical tokens) can also be set on a subtree or on the component
   itself. Surfaces redeclare the derived fill and filter (D-75).
+- `data-glass-legible` on any element in pure glass (`data-material="clear"`) puts a soft shade of the opposite tone
+  right behind every word and icon in it, and gives colored buttons the floors of their color, which keeps them at
+  4.5:1 over any photo, and `data-glass-legible="off"` takes
+  it away again inside. It is off by default: pure glass stays clear, and reading over the photo is the designer's call.
+  A visitor who asks for more contrast or less transparency gets the opaque material anyway. Over a photo with strong
+  color, put it on the parts that hold quiet words, such as a widget or a menu that opens from a bar, or give such a
+  menu `data-material="regular"` for frosted glass.
 - `data-glass-tint` on any element tints all the glass in it, as glass takes on the color of its room: a theme color by
   its name (`primary`, `success`, ...), `--ab-glass-tint-color` set by you, or `auto`, where `@abgin/ui/glass-tint`
   takes the part's own color or the main color of its picture. `--ab-glass-tint-strength` (30%) says how much of it

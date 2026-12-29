@@ -129,6 +129,9 @@ The plus stands where a line starts and the round button where it ends, so they 
 A field stays solid in Glass, as every field does, and the round button is glass. In Neumorphism, Clay, Jelly and Skeuo it
 is carved into the page, like their other fields.
 
+In pure glass (`data-material="clear"`) the composer is a pane of clear glass with the sheen at its rim, so the page
+shows through it, blurred. Import `@abgin/styles/glass/composer.css` for it.
+
 ## Unsupported
 
 Sending, answers and their storage are up to your app. For formatted text use an editor.

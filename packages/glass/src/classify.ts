@@ -321,6 +321,9 @@ export function classify(
     scene && cache.background.hasMedia(scene)
       ? { scene, point: () => (backgroundPoint ??= cache.background.point(surface, scene, rect, sources)) }
       : undefined;
+  // With no declared source and no background with media, no sample can find something to draw: the hit tests, the
+  // dearest work of a scroll, are skipped.
+  if (!background && sources.all().length === 0) return { class: "B0", reason: "no-source" };
   // The samples are spread over the part on the screen, so a surface is known as soon as its edge scrolls in.
   const seen = intersect(rect, viewport);
   if (!(seen.width > 0 && seen.height > 0)) return combine([]);

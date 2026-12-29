@@ -2103,13 +2103,17 @@ Deviations from D-33 and their reasons:
 
 - **`data-material="clear"` is pure glass.** The maintainer found that most components in Glass looked like plain ones on a
   photo, with glass only on cards and bars. In pure glass the backdrop shows nearly as it is and bends at the rim (D-131).
-- **Legibility moves from the tint to the words.** The floors of neutral glass drop. Every word gets a soft shade of the
-  opposite tone right behind its letters: light behind dark words, dark behind light ones. It keeps 4.5:1 over any
-  backdrop, plain white and black included, while the rest of the surface stays clear. The maintainer chose this over a
-  milky face and over pure glass that is legible only on photos. Colored controls keep their own floors. A sheet keeps more
+- **Legibility is the designer's.** The floors of neutral glass drop. With `data-glass-legible` on a part, every word gets
+  a soft shade of the opposite tone right behind its letters (light behind dark words, dark behind light ones) and an
+  icon the same shade as a drop shadow. It keeps 4.5:1 over any backdrop, plain white and black included, while the rest
+  of the surface stays clear. It is off by default: the maintainer decided (2026-12-29) that glass has no background of
+  its own, so reading over the photo is the designer's responsibility, and the components keep their clean, premium look.
+  A visitor's own wish for more contrast or less transparency still gives the opaque material. Without it a colored
+  button is glass tinted with its color and a soft one clear glass; with it they keep the floors of their color. A sheet keeps more
   frost under its words, because it holds running text and buttons.
 - **The check measures letters.** A face without words can't show the shade, so for neutral pure glass the face checks give
-  way to `clear-letters.e2e.ts`: every letter pixel against what is drawn right under it, without the engine.
+  way to `clear-letters.e2e.ts`: in legible pure glass, every letter pixel against what is drawn right under it, without
+  the engine.
 - **What is solid in the other materials turns into glass:** a field with no look of its own, a list, an accordion, an off
   chip (a capsule of glass) and the track of a progress bar. An on chip and a badge are glass tinted with their color, a
   knob and a slider's thumb are lenses at rest, and the pill of the tab bar and the segmented control is clear.

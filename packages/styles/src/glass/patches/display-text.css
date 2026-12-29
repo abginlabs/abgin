@@ -15,6 +15,10 @@
     --ab-private-display-text-tint: var(--ab-display-text-color, oklch(100% 0 0));
 
     color: var(--ab-display-text-ink, var(--ab-private-display-text-glass, var(--ab-private-display-text-solid)));
+    /* Glass letters cast no shadow: the backdrop is cut to their shape, so a shade (the one legible pure glass gives
+       every word, D-132) would fill them in. Solid letters keep theirs. */
+    --ab-private-display-text-shadow: var(--ab-private-display-text-on) none;
+    text-shadow: var(--ab-private-display-text-shadow, revert-layer);
     -webkit-text-stroke: var(--ab-private-display-text-on) var(--ab-display-text-rim-width) var(--ab-display-text-rim);
   }
 

@@ -13,9 +13,15 @@
 - `minimizeWindow()` of `@abgin/move/window` sends a window to the dock.
 - `data-icon-takes` on an icon in an icon grid: it takes files as a folder does and keeps its own look, such as a bin.
 - `--ab-toast-room` keeps the lower edge of the screen free of toasts, for a dock or a bar.
+- `data-glass-legible` on a part in pure glass puts a soft shade right behind its words and icons, and gives colored
+  buttons the fills of their color. That keeps them at 4.5:1 on a photo and on a plain white or black page alike.
 
 ### Changed
 
+- Pure glass (`data-material="clear"`) is clear by default: reading over the photo is up to the designer, and the shade
+  behind words and icons comes with `data-glass-legible`. Colored buttons are tinted glass, soft ones and the composer
+  clear glass, and the boxes of a code entry clear panes.
+- The glass engine skips its hit tests where nothing under the glass can be drawn, so pages with much glass scroll faster.
 - Windows of Move that meet share their edge, all of them, also two short ones beside a tall one. Each keeps its share of
   the room when the browser changes its size: two halves pulled to a third and two thirds jumped back to halves. After a
   pull `data-move-zone` holds the share in four numbers.
@@ -29,6 +35,7 @@
 
 ### Fixed
 
+- Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
 - A maximized window that fills the whole area has no round corners, where the page behind it showed.
 - A window that comes back from the dock or to the front from it has the focus where people were in it, not on its frame.
 - The icon Move adds to your own dock is an app icon there when the others are, in the same size.

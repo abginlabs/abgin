@@ -43,6 +43,7 @@ names gain the class prefix when one is configured
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
 | Material preset | `data-material` | `regular`, `clear`, `frosted`, `vivid`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
+| Legible glass | `data-glass-legible` | present, or `off` | absent (off) | A soft shade behind every word and icon in pure glass (D-132) | Anything outside pure glass; the material itself |
 | Glass tint | `data-glass-tint` | `auto`, a semantic color name, or empty with `--ab-glass-tint-color` | none | The tint of every glass material inside (D-134) | Anything in the standard appearance; color roles; layout |
 | Transparency preference | `data-transparency` | `auto`, `reduced` | `auto` | Material opacity (forced opaque when reduced) | Layout, color roles |
 | Motion preference | `data-motion` | `auto`, `reduced` | `auto` | Motion durations and springs | Layout, final states |

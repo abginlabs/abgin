@@ -154,7 +154,7 @@ In both, the bubbles of others take the fill of a region, which stays opaque in 
 take the main color.
 
 In pure glass (`data-material="clear"`) the bubbles of others are panes of clear glass, and your own are glass tinted with
-the main color. A soft shade behind the words keeps them readable on any photo. Import `@abgin/styles/glass/chat.css`
+the main color. With `data-glass-legible` a soft shade behind the words keeps them readable on any photo. Import `@abgin/styles/glass/chat.css`
 for it.
 
 ## Unsupported

@@ -40,13 +40,17 @@
     "why": "In pure glass (D-132) the shade behind the characters of the field.",
     "properties": ["text-shadow"]
   },
+  "composer": {
+    "why": "In pure glass (D-132) the composer is a pane of clear glass: the blur behind it.",
+    "properties": ["backdrop-filter"]
+  },
   "data-table": {
     "why": "In pure glass (D-132) the bar, tools, titles and pinned totals are bands of glass that blur the rows under them, and pinned columns lie on a clear pane.",
     "properties": ["backdrop-filter", "background", "background-color"]
   },
   "display-text": {
-    "why": "Letters cut from the glass, where the browser can clip a background to text.",
-    "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode"]
+    "why": "Letters cut from the glass, where the browser can clip a background to text; a shadow would fill them in.",
+    "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode", "text-shadow"]
   },
   "dock": {
     "why": "In pure glass (D-132) a colored button in the dock is clear glass with a trace of its color, a deep symbol and its soft halo.",

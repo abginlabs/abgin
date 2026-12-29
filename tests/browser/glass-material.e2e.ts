@@ -97,7 +97,7 @@ test("presets: regular, clear, frosted, and a custom preset set the CSS material
     `<div data-theme="${scheme}" data-style="glass">${PRESETS.map((p) =>
       VARIANTS.map(
         (v) =>
-          `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}">Save</button>`,
+          `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${scheme}-${p}-${v || "neutral"}">Save</button>`,
       ).join(""),
     ).join("")}
       <div data-material="clear"><button type="button" class="btn" id="${scheme}-undefined-in-clear" data-material="undefined-name">Save</button></div></div>`;
@@ -206,7 +206,7 @@ test("standard ignores every material setting; glass uses the same markup", asyn
   const markup = (design: string) =>
     `<div data-theme="light" data-style="${design}">
        <button type="button" class="btn" id="plain">A</button>
-       ${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">A</button>`).join("")}
+       ${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}">A</button>`).join("")}
        <button type="button" class="btn" id="tokens" style="--ab-material-opacity: 0.1; --ab-material-blur: 40px; --ab-material-dim: 0.9">A</button>
      </div>`;
   const props = () =>
@@ -238,7 +238,7 @@ test("themes: auto follows the color scheme for every preset", async ({ page }) 
   await open(
     page,
     [CSS.all],
-    `<style>${BRAND}</style><div data-theme="auto" data-style="glass">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`,
+    `<style>${BRAND}</style><div data-theme="auto" data-style="glass">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}-primary">Save</button>`).join("")}</div>`,
   );
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -367,7 +367,7 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
             (p) =>
               VARIANTS.map(
                 (v) =>
-                  `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}" style="width: 120px; height: 48px" aria-label="Save"></button>`,
+                  `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${scheme}-${p}-${v || "neutral"}" style="width: 120px; height: 48px" aria-label="Save"></button>`,
               ).join(""),
           ).join("")}</div>`,
       )
@@ -503,7 +503,7 @@ test("CSS material in the theme files: every preset and color keeps its label at
           (p) =>
             THEME_VARIANTS.map(
               (v) =>
-                `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${name}-${p}-${v || "neutral"}" style="width: 76px; height: 40px" aria-label="Save"></button>`,
+                `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${name}-${p}-${v || "neutral"}" style="width: 76px; height: 40px" aria-label="Save"></button>`,
             ).join(""),
         ).join("")}</div>`,
     ).join("")}</div>`,
@@ -532,7 +532,7 @@ const GPU_STAGES = (body = "") =>
       ${PRESETS.map((p) =>
         VARIANTS.map(
           (v) =>
-            `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}" style="width: 150px; height: 62px">Label</button>`,
+            `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${scheme}-${p}-${v || "neutral"}" style="width: 150px; height: 62px">Label</button>`,
         ).join(""),
       ).join("")}
     </div>
@@ -1180,7 +1180,7 @@ test("preferences for every preset: reduced transparency, increased contrast, an
 }) => {
   const errors = pageErrors(page);
   const markup = (attrs = "") =>
-    `<style>${BRAND}</style><div data-theme="light" data-style="glass" id="region" ${attrs}>${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`;
+    `<style>${BRAND}</style><div data-theme="light" data-style="glass" id="region" ${attrs}>${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}-primary">Save</button>`).join("")}</div>`;
   // Each preference is set before the page loads: Firefox reports a prefers-contrast change made after load in
   // matchMedia but does not apply it to the cascade under Playwright emulation (observed in Phase 05).
   await open(page, [CSS.all], markup('data-transparency="reduced"'));
@@ -1211,7 +1211,7 @@ test("preferences for every preset: reduced transparency, increased contrast, an
     page,
     `<style>${BRAND}</style><div id="stage" style="position: relative; width: 600px; height: 200px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 200px; object-fit: none; object-position: 0 0">
-      <div id="region" data-style="glass" data-theme="light" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
+      <div id="region" data-style="glass" data-theme="light" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}">Save</button>`).join("")}</div></div>`,
   );
   await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -1433,7 +1433,7 @@ test("GPU unavailable: every preset keeps its CSS material without errors", asyn
     page,
     `<style>${BRAND}</style><div id="stage" style="position: relative; width: 600px; height: 200px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 200px">
-      <div data-style="glass" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
+      <div data-style="glass" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${p}">Save</button>`).join("")}</div></div>`,
   );
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -1474,7 +1474,7 @@ test("focus: the ring and halo keep 9:1 and do not change with the preset, in bo
     `<style>${BRAND}</style>${(["light", "dark"] as const)
       .map(
         (scheme) =>
-          `<div data-theme="${scheme}" data-style="glass">${PRESETS.map((p) => `<button type="button" class="btn btn-primary" data-material="${p}" id="${scheme}-${p}">Save</button>`).join("")}</div>`,
+          `<div data-theme="${scheme}" data-style="glass">${PRESETS.map((p) => `<button type="button" class="btn btn-primary" data-material="${p}"${p === "clear" ? " data-glass-legible" : ""} id="${scheme}-${p}">Save</button>`).join("")}</div>`,
       )
       .join("")}`,
   );

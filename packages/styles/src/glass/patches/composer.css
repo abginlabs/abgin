@@ -1,0 +1,19 @@
+/* Composer, glass: in pure glass the composer is a pane of clear glass, as a field is, so the page shows through it,
+   blurred, with the sheen at its rim. Inside another glass surface it has no glass of its own. */
+
+@layer abgin.design {
+  .composer {
+    --ab-private-composer-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
+    --ab-private-composer-filter: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-filter));
+    --ab-composer-bg: var(
+      --ab-private-composer-pane,
+      var(--ab-surface-well-fill, color-mix(in oklab, oklch(100% 0 0) 4%, var(--ab-color-base-100)))
+    );
+    --ab-private-composer-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
+    --ab-composer-shadow: var(
+      --ab-private-composer-rim,
+      0 0.75rem 2.25rem color-mix(in oklab, var(--ab-color-scrim) 18%, transparent)
+    );
+    backdrop-filter: var(--ab-private-composer-filter, revert-layer);
+  }
+}

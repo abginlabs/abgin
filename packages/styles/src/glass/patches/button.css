@@ -31,8 +31,12 @@
         ),
       transparent
     );
+    /* Pure glass (D-132) has no floors: a colored button is glass tinted with its color, as a badge is, and the photo
+       comes through. Reading its label over the photo is the designer's call; data-glass-legible gives the floors back. */
+    --ab-private-btn-clear: var(--ab-private-if-clear) var(--ab-private-if-airy)
+      color-mix(in oklch, var(--ab-btn-color) var(--ab-private-clear-tint), transparent);
     /* Glass fills the control slots (docs/LOOK_CONTRACT.md), so a style's own slots win over them. */
-    --ab-control-fill-color: var(--ab-private-btn-tint);
+    --ab-control-fill-color: var(--ab-private-btn-clear, var(--ab-private-btn-tint));
     --ab-control-fill: var(--ab-private-in-glass, var(--ab-material-control-fill));
     --ab-private-btn-floor: initial; /* each semantic color uses its own floor (below) */
     /* Design fill for GPU tiers: the same tint without the legibility floor; the engine adds tint per pixel
@@ -114,26 +118,32 @@
       var(--ab-private-btn-soft) calc(var(--ab-material-color-opacity) * 100%),
       transparent
     );
+    /* In pure glass a soft button is clear glass with a trace of its color. */
+    --ab-private-btn-soft-clear: var(--ab-private-if-clear) var(--ab-private-if-airy)
+      color-mix(in oklab, var(--ab-private-btn-soft) calc(var(--ab-private-clear-tint) / 2), transparent);
     --ab-control-fill-soft: var(
       --ab-private-btn-wash,
-      color-mix(
-        in oklab,
-        var(--ab-private-btn-soft)
-          calc(
-            (
-                1 - var(--ab-private-gw) *
-                  (
-                    1 -
-                      max(
-                        var(--ab-material-color-opacity),
-                        var(--ab-private-clear-floor-soft, var(--ab-material-legibility-floor-soft)),
-                        var(--ab-private-clear-floor-soft, var(--ab-private-floor-soft))
-                      )
-                  )
-              ) *
-              100%
-          ),
-        transparent
+      var(
+        --ab-private-btn-soft-clear,
+        color-mix(
+          in oklab,
+          var(--ab-private-btn-soft)
+            calc(
+              (
+                  1 - var(--ab-private-gw) *
+                    (
+                      1 -
+                        max(
+                          var(--ab-material-color-opacity),
+                          var(--ab-private-clear-floor-soft, var(--ab-material-legibility-floor-soft)),
+                          var(--ab-private-clear-floor-soft, var(--ab-private-floor-soft))
+                        )
+                    )
+                ) *
+                100%
+            ),
+          transparent
+        )
       )
     );
   }
