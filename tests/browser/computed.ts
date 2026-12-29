@@ -5,7 +5,6 @@ import { pointerAway } from "./helpers.ts";
 
 /** The custom properties the page's style sheets set (browsers do not list them alike in computed styles). */
 export async function customProperties(page: Page): Promise<string[]> {
-  await pointerAway(page);
   return page.evaluate(() => {
     const names = new Set<string>();
     const visit = (rules: CSSRuleList): void => {
@@ -31,6 +30,7 @@ export async function computed(
   prefix: string,
   custom: readonly string[],
 ): Promise<string[]> {
+  await pointerAway(page);
   return page.evaluate(
     ([prefix, custom, selector]) => {
       const out: string[] = [];
