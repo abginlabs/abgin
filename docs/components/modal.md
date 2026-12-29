@@ -192,6 +192,22 @@ form.
 - Every modal needs a visible way out besides Escape.
 - The page behind does not scroll, and gets its scrolling back however the dialog goes.
 
+## Nothing jumps
+
+While a dialog is open the scrollbar of the page is gone. The page keeps its room at the side, and so do Abgin's bars and
+buttons that are fixed to the window: a [navbar](navbar.md), a [dock](dock.md), a [tab bar](tabbar.md), a
+[toolbar](toolbar.md), a [FAB](fab.md), [back to top](to-top.md) and [toasts](toast.md). It is the same for a drawer, a sheet,
+the command palette and the gallery. What you fix to the window yourself can use the same two values:
+
+```css
+.my-bar {
+  position: fixed;
+  inset-inline: var(--ab-scroll-room-start, 0px) var(--ab-scroll-room-end, 0px);
+}
+```
+
+They are there only while a dialog is open and the scrollbar takes room.
+
 ## Responsive
 
 The box fits the viewport and scrolls internally when its content is too tall. Browser tests cover reaching the actions
@@ -209,7 +225,7 @@ share that material, and the scrim is lighter. The viewport-fixed box uses CSS m
 ## Fallbacks
 
 The dialog disappears immediately in browsers without `overlay` transitions. Reduced motion also disables movement.
-Without the optional behavior, scrollbar changes may shift the layout.
+Without the optional behavior the room of the scrollbar stays empty beside the dimmed page.
 
 ## Limits
 

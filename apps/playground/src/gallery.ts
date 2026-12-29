@@ -1019,7 +1019,17 @@ const startCountdowns = (): void => {
     countdown.mount(clock);
   }
 };
+/** The markup of the playground has no pictures of its own: fogged glass gets one here. */
+const givePhotos = (): void => {
+  for (const pane of sections.querySelectorAll(".fog:not(:has(img))")) {
+    const photo = new Image();
+    photo.alt = "";
+    photo.src = "background-assets/wide.png";
+    pane.prepend(photo);
+  }
+};
 const startScripts = (): void => {
+  givePhotos();
   startLooks();
   startCountdowns();
 };

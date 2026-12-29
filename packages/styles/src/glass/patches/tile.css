@@ -16,7 +16,8 @@
       --ab-private-tile-glass,
       var(--ab-tile-color, var(--ab-surface-container-fill, var(--ab-color-base-100)))
     );
-    --ab-private-tile-filter: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-filter));
+    --ab-private-tile-filter: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
     --ab-private-tile-rim: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-rim));
     --ab-tile-shadow: var(--ab-private-tile-rim, 0 0 transparent);
 

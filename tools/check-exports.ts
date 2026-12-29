@@ -45,7 +45,7 @@ interface SourceMap {
 
 const localOnly =
   /(^|\/)(?:\.(?:env|git|github|review|npmrc)(?:[./]|$)|(?:node_modules|experiments|scripts|tests?)(?:\/|$))|\.(?:pem|key|p12|pfx|tsbuildinfo)$|(?:^|\/)tsconfig[^/]*\.json$/i;
-const expectedFile = /^(?:(?:dist|src)\/|(?:package\.json|README\.md|LICENSE)$)/;
+const expectedFile = /^(?:(?:dist|src)\/|(?:package\.json|README\.md|LICENSE|OFL\.txt)$)/;
 /** Files a package ships beside dist/ and src/: the starters of @abgin/create, which are whole apps (D-111). */
 const extraFiles: Readonly<Record<string, RegExp>> = { "@abgin/create": /^templates\// };
 const secret = /(^|\/)(?:\.(?:env|git|npmrc)(?:[./]|$)|node_modules\/)|\.(?:pem|key|p12|pfx)$/i;

@@ -22,4 +22,9 @@
     --ab-table-cell-fill: var(--ab-private-if-clear)
       color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 200%), transparent);
   }
+  :is(.table-scroll, .table:where(:not(.table-scroll > *))):where([data-material="clear"], [data-material="clear"] *)
+    > :where(:not([popover], dialog)) {
+    --ab-private-behind: initial;
+    --ab-private-clear-filter: initial;
+  }
 }

@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 77 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 79 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -110,15 +110,17 @@ is `@abgin/css/components.json`.
 | [Countdown](countdown.md) | `countdown` | `@abgin/css/components/countdown.css`, and `@abgin/ui/countdown` to count |
 | [Data table](data-table.md) | `data-table` | `@abgin/css/components/data-table.css`, and `@abgin/ui/data-table` to sort, choose, search, and page |
 | [Date field](date-field.md) | `date-field` | `@abgin/css/components/date-field.css`, `@abgin/styles/glass/date-field.css`, and `@abgin/ui/date-field` for a calendar or a list of times beside the field |
-| [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/styles/glass/display-text.css` |
+| [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/styles/glass/display-text.css`, and `@abgin/ui/display-text` where the text changes |
 | [Dock](dock.md) | `dock`, with `toolbar` | `@abgin/css/components/dock.css`, `@abgin/ui/toolbar` for the arrow keys, and `@abgin/ui/dock` for the wave |
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Back to top](to-top.md) | `to-top` | `@abgin/css/components/to-top.css`, and `@abgin/ui/to-top`, which lets it come and go |
 | [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [FAB openings](fab-openings.md) | `fab-quarter`, `fab-half`, `fab-row`, `fab-morph` | `@abgin/css/components/fab-openings.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
+| [Fog](fog.md) | `fog` | `@abgin/css/components/fog.css`, and `@abgin/ui/fog`, which draws the glass people wipe |
 | [Footer](footer.md) | `footer` | `@abgin/css/components/footer.css` |
 | [Gallery](gallery.md) | `gallery` | `@abgin/css/components/gallery.css`, and `@abgin/ui/gallery`, which opens the photos |
+| [Handwriting](handwriting.md) | `handwriting` | `@abgin/css/components/handwriting.css`, and `@abgin/ui/handwriting`, which writes it |
 | [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
 | [Image shapes](cutout.md) | `cutout` | `@abgin/css/components/cutout.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |

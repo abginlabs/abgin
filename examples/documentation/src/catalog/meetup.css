@@ -8,6 +8,18 @@
   list-style: none;
 }
 
+/* The window of the hall, fogged from all the tea. */
+.meetup-window {
+  block-size: 20rem;
+  margin-block-end: var(--ab-gap-group);
+  border-radius: var(--ab-radius-container);
+}
+
+.meetup-window > .fog-words {
+  position: absolute;
+  inset: 10% 45% 35% 6%;
+}
+
 .meetup-pictures {
   display: flex;
   flex-wrap: wrap;

@@ -12,3 +12,8 @@
   backdrop-filter: var(--ab-private-NAME-filter, revert-layer);
   text-shadow: var(--ab-private-clear-halo, revert-layer);
 }
+/* What stands in it has only the pane behind it, so it has no filter of its own. */
+.NAME:where([data-material="clear"], [data-material="clear"] *) > :where(:not([popover], dialog)) {
+  --ab-private-behind: initial;
+  --ab-private-clear-filter: initial;
+}

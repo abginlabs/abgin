@@ -926,3 +926,52 @@ test("Escape closes the modal on top, also when a dialog shown in place opened a
   expect(await active(page)).toBe("open");
   expect(errors).toEqual([]);
 });
+
+test("the page and what is fixed to the window stay in place where the scrollbar takes room", async ({
+  playwright,
+  browserName,
+  baseURL,
+}) => {
+  test.skip(browserName !== "chromium", "Only Chromium can be started with scrollbars that take room.");
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+  const page = await browser.newPage({ ...(baseURL ? { baseURL } : {}), viewport: { width: 900, height: 600 } });
+  try {
+    await overlayPage(
+      page,
+      [CSS.all, ...["navbar", "toolbar", "sheet"].map((name) => `/packages/css/dist/components/${name}.css`)],
+      `<main style="block-size: 3000px"><p data-stays>Text</p></main>
+      <nav class="navbar navbar-fixed" data-stays aria-label="Main">A</nav>
+      <div class="toolbar toolbar-fixed" data-stays role="toolbar" aria-label="B"><button class="btn">B</button></div>
+      ${["modal", "drawer", "sheet"].map((name) => `<dialog class="${name}" id="${name}" aria-label="${name}"><button class="btn">x</button></dialog>`).join("")}`,
+    );
+    await mountRoot(page, "modal", "drawer");
+    await page.evaluate(async () => {
+      const { sheet } = await import("@abgin/ui/sheet");
+      sheet.mount(document);
+    });
+    expect(await page.evaluate(() => innerWidth - document.documentElement.clientWidth)).toBeGreaterThan(5);
+    const places = () =>
+      page.locator("[data-stays]").evaluateAll((all) =>
+        all.map((el) => {
+          const { left, width } = el.getBoundingClientRect();
+          return [Math.round(left), Math.round(width)];
+        }),
+      );
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((value) => {
+        document.documentElement.dir = value;
+      }, dir);
+      const before = await places();
+      for (const name of ["modal", "drawer", "sheet"]) {
+        await page.evaluate((id) => {
+          (document.getElementById(id) as HTMLDialogElement).showModal();
+        }, name);
+        expect(await places(), `${name}, ${dir}`).toEqual(before);
+        await page.keyboard.press("Escape");
+        await expect.poll(() => isOpen(page, name)).toBe(false);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});

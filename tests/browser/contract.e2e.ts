@@ -154,6 +154,8 @@ function markup(c: Published, cls: string): string {
       return `<header class="${cls}"><h2 class="window-bar-title probe">x</h2><div class="window-bar-buttons"><button type="button" class="btn btn-circle window-bar-close probe" aria-label="x"></button></div></header>`;
     case "voice":
       return `<div class="${cls}" data-abgin-voice="paused"><button type="button" class="btn btn-primary btn-circle voice-play probe" aria-label="x"><span class="voice-sign probe"></span></button><span class="voice-bars probe"></span><span class="voice-time probe">0:07</span></div>`;
+    case "fog":
+      return `<div class="${cls} probe"><img src="data:," alt=""><p class="fog-words probe">x</p><div class="fog-clear"></div></div>`;
     case "beads":
       return `<ul class="${cls}"><li class="probe"><button type="button" class="btn btn-circle" aria-label="x">x</button><span class="beads-label probe">x</span></li></ul>`;
     case "composer":

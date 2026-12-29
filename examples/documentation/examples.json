@@ -498,7 +498,12 @@
     {
       "id": "playground-stage",
       "page": "playground-stage.html",
-      "sources": ["src/catalog/hum.ts", "src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
+      "sources": [
+        "src/catalog/hum.ts",
+        "src/catalog/playground-stage.css",
+        "src/catalog/playground-stage.ts",
+        "assets/valley.jpg"
+      ],
       "components": {}
     },
     {
@@ -580,6 +585,14 @@
         "cutout": {
           "anchor": "place",
           "interaction": "static"
+        },
+        "fog": {
+          "anchor": "window",
+          "interaction": "enhanced"
+        },
+        "handwriting": {
+          "anchor": "thanks",
+          "interaction": "enhanced"
         },
         "gallery": {
           "anchor": "pictures",

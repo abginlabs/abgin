@@ -34,7 +34,7 @@
     position: fixed;
     z-index: 30;
     inset-block-end: var(--ab-fab-bottom);
-    inset-inline-end: var(--ab-fab-margin);
+    inset-inline-end: calc(var(--ab-fab-margin) + var(--ab-scroll-room-end, 0%));
   }
 
   /* The shadow lifts it off the page. It is drawn by a layer of its own, because the button's box-shadow belongs to
@@ -92,7 +92,7 @@
     position: fixed;
     inset: auto;
     inset-block-end: calc(var(--ab-fab-bottom) + var(--ab-fab-dial-size) + var(--ab-gap-group));
-    inset-inline-end: var(--ab-fab-margin);
+    inset-inline-end: calc(var(--ab-fab-margin) + var(--ab-scroll-room-end, 0%));
     flex-direction: column-reverse;
     align-items: flex-end;
     gap: var(--ab-gap-related);

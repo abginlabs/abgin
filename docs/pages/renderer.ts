@@ -9,7 +9,7 @@ const crystal =
   "color: light-dark(oklch(0% 0 0), oklch(100% 0 0)); --ab-material-adaptivity: 0; --ab-material-saturation: 1; --ab-optics-blur: 0px; --ab-optics-tint: 0; --ab-optics-ior: 1.5; --ab-optics-bevel: 64px; --ab-optics-thickness: 30px; --ab-optics-max-shift: 64px; --ab-optics-lens: 0.9; --ab-optics-dispersion: 0.6; --ab-optics-specular: 0.9";
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Glass engine",
   route: "/docs/glass/renderer/",
   source: "packages/glass/README.md",
@@ -228,6 +228,10 @@ export const page: Page = {
         "The picture comes from another site that doesn’t allow reading it.",
         "Something else lies between the glass and the picture.",
       ],
+    },
+    {
+      title: "Keep the photo in reach",
+      text: "Glass sees what is painted behind it, up to the nearest box that is a picture of its own. An `opacity` below 1 makes such a box, also while it fades, and so do `filter`, `mask` and `mix-blend-mode`. Glass inside it loses the photo and looks like an empty outline. Fade the glass itself, or what lies on it, not a box around it.",
     },
     {
       title: "What it weighs",

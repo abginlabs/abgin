@@ -243,14 +243,12 @@
   /* The page behind does not scroll while a modal is open. Nothing has to be undone: the rule ends with the modal, however
      it goes. `--ab-scroll-gutter` keeps the width of a page that had a scrollbar. The room it keeps is outside what the
      backdrop can cover, so @abgin/ui/modal keeps it as padding instead, on the side the scrollbar was: the backdrop then
-     covers the whole window, and nothing moves. */
+     covers the whole window, and nothing moves. What is fixed to the window keeps the same room, --ab-scroll-room-start
+     and --ab-scroll-room-end, by itself. */
   :root:has(.modal:modal) {
     overflow: hidden;
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
-    padding-inline: var(--ab-private-scroll-room-left, 0) var(--ab-private-scroll-room-right, 0);
-  }
-  :root:where([dir="rtl"]):has(.modal:modal) {
-    padding-inline: var(--ab-private-scroll-room-right, 0) var(--ab-private-scroll-room-left, 0);
+    padding-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
   }
 
   @media (prefers-contrast: more) {

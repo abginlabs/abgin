@@ -807,6 +807,13 @@ const MOCKUPS = `<div class="mockup mockup-window">
   <img class="mockup-screen" src="${PICTURE}" alt="Hills at sunset on a phone" />
 </div>`;
 
+/** A photo behind fogged glass with a word in it, and a line by hand. */
+const FOG = `<div class="fog" style="block-size: 18rem; border-radius: var(--ab-radius-container)">
+  <img src="${PICTURE}" alt="Hills at sunset behind fogged glass" />
+  <p class="fog-words" style="position: absolute; inset: 8% 40% 50% 5%">Hello</p>
+</div>
+<p class="handwriting">See you soon</p>`;
+
 /** One picture in two versions: the eye completes each of them behind the line. */
 const COMPARE = `<div class="compare">
   <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in gray" style="filter: grayscale(1)" />
@@ -1169,6 +1176,7 @@ export const BLOCKS: readonly Block[] = [
       ["A conversation", CHAT],
       ["A group: a color for each person", GROUP_CHAT],
       ["Things on one string", BEADS],
+      ["A photo behind fogged glass, and a line by hand", FOG],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
       ["Cards of different heights in columns", MASONRY],

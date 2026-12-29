@@ -4,7 +4,7 @@
 @layer abgin.design {
   .chip {
     --ab-private-chip-pane: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pane));
-    --ab-private-chip-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    --ab-private-chip-filter: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-filter));
     backdrop-filter: var(--ab-private-chip-filter, revert-layer);
   }
   .chip:not(:focus-visible, :has(:focus-visible)) {

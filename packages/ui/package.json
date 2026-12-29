@@ -48,6 +48,10 @@
       "types": "./dist/direction.d.ts",
       "default": "./dist/direction.js"
     },
+    "./display-text": {
+      "types": "./dist/display-text.d.ts",
+      "default": "./dist/display-text.js"
+    },
     "./dock": {
       "types": "./dist/dock.d.ts",
       "default": "./dist/dock.js"
@@ -87,6 +91,10 @@
     "./file-input": {
       "types": "./dist/file-input.d.ts",
       "default": "./dist/file-input.js"
+    },
+    "./fog": {
+      "types": "./dist/fog.d.ts",
+      "default": "./dist/fog.js"
     },
     "./focus": {
       "types": "./dist/focus.d.ts",
@@ -183,6 +191,10 @@
     "./date-field": {
       "types": "./dist/date-field.d.ts",
       "default": "./dist/date-field.js"
+    },
+    "./handwriting": {
+      "types": "./dist/handwriting.d.ts",
+      "default": "./dist/handwriting.js"
     },
     "./icon-grid": {
       "types": "./dist/icon-grid.d.ts",
@@ -342,7 +354,8 @@
     "dist",
     "src",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "OFL.txt"
   ],
   "scripts": {
     "build": "tsc -b"

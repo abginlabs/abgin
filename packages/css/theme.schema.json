@@ -446,7 +446,7 @@
         },
         "small-title": {
           "type": "string",
-          "description": "Small titles, such as those of rows and panels: \"text\" for the text font, or a font. Left out, they take the title's.",
+          "description": "Small titles, such as those of rows and panels: \"text\" for the text font, or a font. Left out, panels take the title's and rows the text font.",
           "examples": ["text", "system", "rounded", "serif", "mono", "Inter, sans-serif"]
         },
         "title-weight": {

@@ -990,6 +990,10 @@
           "types": "./dist/direction.d.ts",
           "default": "./dist/direction.js"
         },
+        "./display-text": {
+          "types": "./dist/display-text.d.ts",
+          "default": "./dist/display-text.js"
+        },
         "./dock": {
           "types": "./dist/dock.d.ts",
           "default": "./dist/dock.js"
@@ -1022,6 +1026,10 @@
           "types": "./dist/focus.d.ts",
           "default": "./dist/focus.js"
         },
+        "./fog": {
+          "types": "./dist/fog.d.ts",
+          "default": "./dist/fog.js"
+        },
         "./gallery": {
           "types": "./dist/gallery.d.ts",
           "default": "./dist/gallery.js"
@@ -1029,6 +1037,10 @@
         "./glass-tint": {
           "types": "./dist/glass-tint.d.ts",
           "default": "./dist/glass-tint.js"
+        },
+        "./handwriting": {
+          "types": "./dist/handwriting.d.ts",
+          "default": "./dist/handwriting.js"
         },
         "./icon-grid": {
           "types": "./dist/icon-grid.d.ts",
@@ -1351,6 +1363,9 @@
           "oppositeSide",
           "physicalSide"
         ],
+        "./display-text": [
+          "displayText"
+        ],
         "./dock": [
           "DOCK_EVENT",
           "DockDetail",
@@ -1416,6 +1431,12 @@
           "rovingFocus",
           "tabbable"
         ],
+        "./fog": [
+          "Point",
+          "breatheOn",
+          "fog",
+          "wipeFog"
+        ],
         "./gallery": [
           "GALLERY_EVENT",
           "GalleryDetail",
@@ -1429,6 +1450,10 @@
           "colorOf",
           "glassTint",
           "oklchOf"
+        ],
+        "./handwriting": [
+          "handwriting",
+          "writeAgain"
         ],
         "./icon-grid": [
           "ICON_GRID_EVENT",
@@ -2420,6 +2445,13 @@
       "file-tabs",
       "file-tabs-close"
     ],
+    "fog": [
+      "fog",
+      "fog-clear",
+      "fog-page",
+      "fog-pane",
+      "fog-words"
+    ],
     "footer": [
       "footer",
       "footer-bottom",
@@ -2460,6 +2492,14 @@
       "gallery-strip",
       "gallery-track",
       "gallery-view"
+    ],
+    "handwriting": [
+      "handwriting",
+      "handwriting-lg",
+      "handwriting-md",
+      "handwriting-sm",
+      "handwriting-xl",
+      "handwriting-xs"
     ],
     "hero": [
       "hero",
@@ -4155,6 +4195,15 @@
     "--ab-focus-halo",
     "--ab-focus-offset",
     "--ab-focus-width",
+    "--ab-fog-amount",
+    "--ab-fog-bottom",
+    "--ab-fog-color",
+    "--ab-fog-drops",
+    "--ab-fog-edges",
+    "--ab-fog-finger",
+    "--ab-fog-pen",
+    "--ab-fog-seconds",
+    "--ab-fog-start",
     "--ab-font-field",
     "--ab-font-mono",
     "--ab-font-sans",
@@ -4195,6 +4244,10 @@
     "--ab-glass-tint-strength",
     "--ab-groove-depth",
     "--ab-groove-fill",
+    "--ab-handwriting-font",
+    "--ab-handwriting-pen",
+    "--ab-handwriting-size",
+    "--ab-handwriting-speed",
     "--ab-hero-center-measure",
     "--ab-hero-content-basis",
     "--ab-hero-content-gap",
@@ -4675,6 +4728,8 @@
     "--ab-screen-parallax",
     "--ab-screen-shadow",
     "--ab-scroll-gutter",
+    "--ab-scroll-room-end",
+    "--ab-scroll-room-start",
     "--ab-scrollbar-color",
     "--ab-scrollbar-radius",
     "--ab-scrollbar-thickness",

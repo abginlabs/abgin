@@ -51,6 +51,8 @@ test("the field look is offered on the cards whose component it changes, found f
 });
 
 test("a setting changes the card and the address, a link opens it so, and Reset puts it back", async ({ page }) => {
+  // The page opens more than once here, and it holds every component.
+  test.setTimeout(120_000);
   await open(page, "?theme=light");
   const button = card(page, "button");
   await button.locator('input[value="error"]').check();
@@ -75,6 +77,8 @@ test("a setting changes the card and the address, a link opens it so, and Reset 
 });
 
 test("a card's field look and theme are its own: the page's dials change the others", async ({ page }) => {
+  // The page opens more than once here, and it holds every component.
+  test.setTimeout(120_000);
   await open(page, "?field=underline");
   const input = card(page, "input");
   await input.locator("select[aria-label='Field look']").selectOption("outline");
@@ -126,7 +130,7 @@ for (const width of [1440, 390])
   for (const design of ["standard", "skeuo"])
     for (const dir of ["ltr", "rtl"])
       test(`every specimen fits its column: ${design}, ${String(width)} px, ${dir}`, async ({ page }) => {
-        test.slow();
+        test.setTimeout(120_000);
         await page.setViewportSize({ width, height: 900 });
         // Menus, popovers and dialogs shown open in place, so what they hold is checked too.
         await open(page, `?theme=both&design=${design}&dir=${dir}&open=on`);

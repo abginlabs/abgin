@@ -291,6 +291,7 @@
   :root:has(.command:modal) {
     overflow: hidden;
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
+    padding-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
   }
 
   @media (pointer: coarse) {

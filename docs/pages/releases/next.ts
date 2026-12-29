@@ -4,6 +4,16 @@ export const release: Release = {
   date: "next",
   lead: "Snap layouts, a menu bar, file tabs, and what twelve whole apps taught us.",
   improved: [
+    ["drawer", "The page no longer jumps to the side when a drawer or a sheet opens."],
+    ["navbar", "Bars and buttons fixed to the window stay in place while a dialog is open."],
+    ["tile", "In pure glass a tile bends the photo behind it at its rim."],
+    ["badge", "In pure glass a badge bends the photo behind it at its rim."],
+    ["range", "In pure glass the track is a clear groove, no longer a gray band."],
+    ["button", "In pure glass a main button keeps its color over a dark photo."],
+    ["list", "In pure glass the quiet words are easy to read over a photo."],
+    ["list", "A select, a switch or a button in a pane of pure glass no longer turns gray."],
+    ["list", "The title of a row has the text font, also in a theme with a font for titles."],
+    ["display-text", "In Glass a new text shows at once. The old letters stayed."],
     ["taste", "The cat of Halloween is whole, and each figure sits right on the edge of its card."],
     ["chat", "Each person in a group has a color of their own, with `data-person`."],
     ["chat", "Reactions, a quote of the message it answers, and a line for the day."],
@@ -60,5 +70,6 @@ export const release: Release = {
     ["widgets", "A colored widget has the fonts and corners of your theme file too."],
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
-  quiet: "chip color-field dropdown input-group menu move range sortable tabbar tabs tile window-bar",
+  quiet:
+    "alert chip color-field command dock dropdown fab gallery input-group menu modal move sheet sortable tabbar table tabs to-top toggle toolbar window-bar",
 };

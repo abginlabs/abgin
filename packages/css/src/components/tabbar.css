@@ -36,7 +36,8 @@
     position: fixed;
     z-index: 30;
     inset-block-end: var(--ab-tabbar-bottom);
-    inset-inline: var(--ab-tabbar-margin);
+    inset-inline: calc(var(--ab-tabbar-margin) + var(--ab-scroll-room-start, 0%))
+      calc(var(--ab-tabbar-margin) + var(--ab-scroll-room-end, 0%));
     inline-size: auto;
     max-inline-size: var(--ab-tabbar-max-width);
   }

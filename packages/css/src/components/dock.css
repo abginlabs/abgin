@@ -49,8 +49,10 @@
     position: fixed;
     z-index: 30;
     inset-block-end: max(var(--ab-gap-group), env(safe-area-inset-bottom));
-    inset-inline: 0;
-    max-inline-size: calc(100% - var(--ab-gap-related) * 2);
+    inset-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
+    max-inline-size: calc(
+      100% - var(--ab-gap-related) * 2 - var(--ab-scroll-room-start, 0%) - var(--ab-scroll-room-end, 0%)
+    );
     margin-inline: auto;
     transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }

@@ -225,3 +225,9 @@ other way too.
 
 Lists are content, so they stay solid in both appearances, as iOS keeps its settings rows solid. Put them under a
 glass [App bar](appbar.md) and the content scrolls under the bar.
+
+In pure glass (`data-material="clear"`) a list is a pane of clear glass. A select, a switch or a button in it keeps its rim and
+its tint, but it doesn't blur or bend the pane once more. The same is true in a card, an alert, an accordion and a table.
+
+A row's title has the text font, also in a theme with a font for titles. `font.small-title` in the
+[theme file](../THEMES.md) gives it another one.

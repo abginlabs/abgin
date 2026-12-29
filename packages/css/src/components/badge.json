@@ -10,5 +10,5 @@
   },
   "defaults": { "color": "neutral" },
   "color": ["content", "ink", "shading"],
-  "surfaces": []
+  "surfaces": [{ "selector": ".badge", "role": "container", "look": false }]
 }

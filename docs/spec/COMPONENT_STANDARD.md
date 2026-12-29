@@ -273,6 +273,8 @@ fail when a component has neither the classes nor a reason.
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
 | button-extra | They are parts of a button and take its colors, such as btn-primary. | They are parts of a button and grow with its size, such as btn-lg. |
 | calendar | Yes | A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day. |
+| fog | Its color is the milk in the fog. It comes from the page, or from --ab-fog-color. | It is as large as the box you give it, and the photo fills it. |
+| handwriting | It has the color of the text around it, as ink on that page. | Yes |
 | beads | The beads are buttons, avatars and pictures, with their own colors. --ab-beads-color-seed colors the small ones. | A bead is as large as what hangs there. --ab-beads-size is the width all of them share. |
 | voice | Its button and its bars take the main color, or in a chat the color of the bubble; --ab-voice-color is another one. | It is one line, as high as its button. --ab-voice-height changes the bars. |
 | chat | Your own messages take the main color, the others the color of the surface or of the person (data-person), so it is always clear who said what. | A message is as big as its words, in the text size of the page. |
@@ -483,10 +485,12 @@ Core components (D-90)
 - `.checkbox`, `.radio`, `.toggle`, and `.range` are control surfaces with `"layer": false` in the manifest: native inputs have no child
   elements, so their material is CSS in every quality. The engine skips every element that cannot host a layer
   (`<input type="submit" class="btn">`), and such an element keeps its CSS material.
-- `.card`, `.table`, `.accordion`, `.alert`, `.input`, `.select`, and `.textarea` are containers: opaque, never registered by the engine, and
-  no reason to load it. `data-surface="overlay"` (or `bar`, `control`) makes one card a glass surface that holds text of any kind to
+- `.card`, `.table`, `.accordion`, `.alert`, `.input`, `.select`, and `.textarea` are containers: opaque, except in pure glass, and
+  no reason to load the engine elsewhere. `data-surface="overlay"` (or `bar`, `control`) makes one card a glass surface that holds text of any kind to
   its contrast (D-89).
-- Fields, links, button groups, badges, progress, spinners, and dividers have no role.
+- `.list`, `.tile` and `.badge` are containers with `"look": false`: in pure glass the engine bends the photo at their rim, and no style
+  draws them by their role.
+- Links, button groups, progress, spinners, and dividers have no role.
 
 Navigation and overlays (D-95 to D-97)
 
@@ -1055,6 +1059,8 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
 | Chart | `chart`, `chart-bars`, `chart-line`, `chart-split`, `chart-heat`, `chart-days`, `chart-values`, `chart-plain`, `chart-scale`, `chart-average`, `chart-legend`, `chart-name`, `chart-name-row` | `<div>` read as a list, with an `<i>` for each number: its name and the number in words | Optional (draws the numbers of `data-values`, with a scale, names, a tooltip and the arrow keys) | none | color, size | Implemented optional |
 | Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-day`, `chat-quote`, `chat-reactions`, `chat-typing`, `chat-answer`, `chat-now`, `chat-steps` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
+| Fog | `fog`, `fog-page`, `fog-words`, `fog-clear` | `<div>` with an `<img>` | Optional (the glass people wipe, drawn with WebGL 2); without it a plain mist | none | none | Implemented optional |
+| Handwriting | `handwriting` | Any element with words | Optional (the hand that writes); without it a script font | none | size | Implemented optional |
 | Beads | `beads`, `beads-garland`, `beads-curtain`, `beads-label`, `beads-seed` | `<ul>` or `<ol>` with an `<li>` for each bead, whose first element is the bead | Optional (swinging, pulling, taking off); without it they hang still | none | none | Implemented optional |
 | Voice message | `voice`, `voice-recorder`, `voice-play`, `voice-sign`, `voice-bars`, `voice-time`, `voice-says`, `voice-cancel`, `voice-done` | `<div>` around an `<audio>`; the bars are an `<input type="range">` | Required (the bars, the row that records); without it the browser's own player | none | none | Implemented optional |
 | Composer | `composer`, `composer-large`, `composer-add`, `composer-files`, `composer-send` | `<form>` around an input group with a `<textarea>`, an `<input type="file">` and one `<button>` | Optional (Enter sends, the files as chips, stop); without it a plain form | none | none | Implemented optional |
@@ -1068,7 +1074,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
 | Image shape | `cutout`, `cutout-circle`, `cutout-squircle`, `cutout-hexagon`, `cutout-diamond`, `cutout-arch`, `cutout-flower`, `cutout-blob` | `<img>`, `<video>`, `<canvas>`, or `<svg>`: the picture itself | None | none | shape | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
-| Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
+| Display text | `display-text` | any text element, such as `<time>` or `<h1>` | Optional (paints a new text at once in Glass) | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Countdown | `countdown`, `countdown-unit`, `countdown-value`, `countdown-digit`, `countdown-text`, `countdown-label` | `<div role="timer">` with a part for each unit: its number and its word | Optional (counts down every second, rolls the digits, says the numbers to a screen reader) | none | size | Implemented optional |
 | Compare | `compare`, `compare-item`, `compare-range`, `compare-handle`, `compare-label`, `compare-vertical` | `<input type="range">` beside the two versions | Required (moves the line, adds the handle) | none | none | Implemented optional |

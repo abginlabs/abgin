@@ -7,7 +7,9 @@ import { beads } from "@abgin/ui/beads";
 import { compare } from "@abgin/ui/compare";
 import { composer } from "@abgin/ui/composer";
 import { countdown } from "@abgin/ui/countdown";
+import { fog } from "@abgin/ui/fog";
 import { gallery } from "@abgin/ui/gallery";
+import { handwriting } from "@abgin/ui/handwriting";
 import { masonry } from "@abgin/ui/masonry";
 import { voice } from "@abgin/ui/voice";
 import { voiceRecorder, type VoiceDetail } from "@abgin/ui/voice-recorder";
@@ -70,5 +72,7 @@ document.addEventListener("abgin:voice", (event) => {
 });
 
 beads.mount(document.getElementById("garland") as HTMLElement);
+fog.mount(document.getElementById("window") as HTMLElement);
+handwriting.mount(document.getElementById("thanks") as HTMLElement);
 
 drawIcons();

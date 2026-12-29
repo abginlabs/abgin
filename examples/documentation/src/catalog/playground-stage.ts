@@ -43,8 +43,15 @@ function startOthers(): void {
     if (!message.querySelector("audio")?.src) hum(message);
 }
 
+/** The markup of the playground has no pictures of its own, so fogged glass gets its photo here. */
+const photo = (document.getElementById("photo") as HTMLTemplateElement).content;
+function givePhotos(): void {
+  for (const pane of content.querySelectorAll(".fog:not(:has(img))")) pane.prepend(photo.cloneNode(true));
+}
+
 const stage: Stage = {
   refresh: async () => {
+    givePhotos();
     await auto.ready;
     await auto.refresh(content);
     startOthers();

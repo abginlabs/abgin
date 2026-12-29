@@ -1,4 +1,4 @@
-/* Range, glass: the thumb. The track stays opaque, so its value is legible. While you drag it, the thumb turns into a clear
+/* Range, glass: the thumb. The track stays opaque, so its value is legible (in pure glass it is clear too). While you drag it, the thumb turns into a clear
    lens that grows, as on iOS, and the filled track shows through it. Let go and it settles back. */
 
 @layer abgin.design {
@@ -6,6 +6,14 @@
 
   .range {
     --ab-range-thumb: var(--ab-material-text-fill);
+    /* In pure glass the track is a groove of clear glass, as that of a progress bar is. */
+    --ab-private-range-groove: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pill));
+    --ab-range-track: var(
+      --ab-private-range-groove,
+      color-mix(in oklab, var(--ab-color-base-content) 22%, var(--ab-color-base-100))
+    );
+    --ab-range-track-depth:
+      var(--ab-private-if-clear) inset 0 1px 2px oklch(0% 0 0 / 0.28), inset 0 -1px 0 oklch(100% 0 0 / 0.35);
   }
 
   /* Pure glass (data-material="clear", D-132): the thumb is a lens at rest too. Before the drag, which it would undo
@@ -13,12 +21,12 @@
   .range::-webkit-slider-thumb {
     --ab-range-thumb-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
     --ab-range-thumb-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
-    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-behind) var(--ab-private-lens-filter);
   }
   .range::-moz-range-thumb {
     --ab-range-thumb-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
     --ab-range-thumb-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
-    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-behind) var(--ab-private-lens-filter);
   }
 
   /* The thumb grows as far as the input's height allows: the input clips what is outside it. */

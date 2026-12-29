@@ -4,6 +4,16 @@
 
 ### Added
 
+- `fog`: a photo behind a cold window. The pointer or a finger wipes the glass clear and it fogs up again, drops run down, a
+  finger writes the words of `fog-words`, `fog-clear` is a place a hand has wiped, and another photo comes with a breath.
+  `fog-page` puts it behind the page. `wipeFog()` and `breatheOn()` do it from your code. It draws with WebGL 2 while people
+  can see it; without it a plain mist lies on the photo. Load `@abgin/css/components/fog.css` with `@abgin/ui/fog`.
+- `handwriting`: a line that writes itself, stroke by stroke, and again when its text changes. `writeAgain()` starts anew. The
+  hand knows all letters of the European languages in Latin script; another script keeps its font. The letters are EMS
+  Allure under the SIL Open Font License 1.1, which comes in the package as `OFL.txt`. Load
+  `@abgin/css/components/handwriting.css` with `@abgin/ui/handwriting`.
+- `--ab-scroll-room-start` and `--ab-scroll-room-end`: the room of the page's scrollbar while a dialog hides it, for what you
+  fix to the window yourself. Abgin's own bars, buttons and toasts keep it.
 - `masonry`: cards and photos of different heights in columns, each one close under the one above it, in the order of the
   page. Browsers with `display: grid-lanes` lay it out themselves, and `@abgin/ui/masonry` does it by the same rules in the
   others. Items that come, go or are hidden by a filter glide in every browser. `masonry-two` and `masonry-full` make an item
@@ -57,6 +67,10 @@
 
 ### Changed
 
+- `tile` and `badge` bend the photo behind them at their rim in pure glass, with the glass engine, as cards and lists do.
+- In pure glass a colored button, tile, badge or chip keeps more of its color in a dark theme, where a dark photo made it
+  dull, and quiet words (`--ab-color-muted`) are 88% of the text color.
+- `list-title` has the text font, also in a theme with a font for titles. `font.small-title` in a theme file still sets it.
 - Glass letters of `display-text` have no drawn rim any more, and a brighter light from above instead. The rim followed
   every outline of a letter, so variable fonts such as Inter showed lines inside 4, K and f, and single colored dots over
   white. `--ab-display-text-rim-width` turns it back on for a font whose outlines don't overlap.
@@ -77,6 +91,14 @@
 
 ### Fixed
 
+- `drawer`, `sheet`, `command`: the page jumped to the side by the width of its scrollbar. It keeps the room, as with a
+  modal, and so does what Abgin fixes to the window: `navbar-fixed`, `dock-fixed`, `toolbar-fixed`, `tabbar-fixed`, `fab`,
+  `to-top` and toasts, which jumped with a modal too.
+- In pure glass a select, a switch, a field or a button inside a list, a card, an alert, an accordion or a table turned gray
+  over a light photo: it blurred the pane it stands in once more. It has no filter of its own there.
+- In pure glass the track of a `range` was a solid gray band. It is a clear groove.
+- `display-text`: in Glass the old letters stayed on the screen when only the text changed. `@abgin/ui/display-text`, which
+  `autoInit` starts, has them painted again.
 - `@abgin/taste`: the pumpkin beside the cat of Halloween, a tree beside the snowman of Winter and a leaf at the mailbox of
   Valentine's Day were cut at the side. Each figure that sits on a card stands on its edge now, without a gap under its feet.
 - `context-menu`: on a phone the menu of a long press closed as soon as the finger lifted. It stays open now.

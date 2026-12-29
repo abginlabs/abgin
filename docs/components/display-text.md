@@ -20,8 +20,10 @@ stylesheet. For the glass letters, also import `@abgin/styles/glass/display-text
 [Try it in the playground](../../examples/documentation/playground.html?component=display-text), with every color, size,
 and look, and its code for HTML, React, and Vue.
 
-It needs no JavaScript. The letters stay real text, so screen readers read them, and people can select and copy them.
-To keep a clock current, change the text as you would anywhere else; the glass follows the new digits.
+The letters stay real text, so screen readers read them, and people can select and copy them. To keep a clock current, change
+the text as you would anywhere else. In Glass, Chromium keeps the old digits on the screen when nothing but the text
+changes; `@abgin/ui/display-text` has it paint the new ones, and [`@abgin/ui/auto`](../../packages/ui/README.md) starts it.
+Text that never changes needs no JavaScript.
 
 ## When to use it
 

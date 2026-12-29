@@ -10,8 +10,10 @@ const GUTTER = "--ab-scroll-gutter";
 /** How much of the window the on-screen keyboard covers, in pixels, while a dialog is open; the stylesheets lift the
     dialogs above it. */
 const KEYBOARD = "--ab-keyboard-inset";
-const ROOM_LEFT = "--ab-private-scroll-room-left";
-const ROOM_RIGHT = "--ab-private-scroll-room-right";
+/** The room the page's scrollbar had, while a dialog hides it: the page keeps it as padding, and what is fixed to the
+    window stays away from that edge by it. */
+const ROOM_START = "--ab-scroll-room-start";
+const ROOM_END = "--ab-scroll-room-end";
 const SETTLE = 100;
 
 function dialogFor(root: Root, button: HTMLElement, selector: string): HTMLDialogElement | null {
@@ -106,7 +108,7 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
   const open = new Set<HTMLElement>();
   const release = (): void => {
     if (open.size) return;
-    for (const name of [GUTTER, ROOM_LEFT, ROOM_RIGHT]) doc.documentElement.style.removeProperty(name);
+    for (const name of [GUTTER, ROOM_START, ROOM_END]) doc.documentElement.style.removeProperty(name);
     if (!doc.documentElement.getAttribute("style")) doc.documentElement.removeAttribute("style");
   };
   // Before a dialog opens: whether the page has a scrollbar, and on which side. Its room is kept as padding, which the
@@ -120,9 +122,10 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
       const page = doc.documentElement;
       const left = page.clientLeft;
       const right = view.innerWidth - page.clientWidth - left;
+      const [start, end] = view.getComputedStyle(page).direction === "rtl" ? [right, left] : [left, right];
       page.style.setProperty(GUTTER, "auto");
-      if (left > 0) page.style.setProperty(ROOM_LEFT, `${String(left)}px`);
-      if (right > 0) page.style.setProperty(ROOM_RIGHT, `${String(right)}px`);
+      if (start > 0) page.style.setProperty(ROOM_START, `${String(start)}px`);
+      if (end > 0) page.style.setProperty(ROOM_END, `${String(end)}px`);
       // It may never open, or be gone before that is known.
       setTimeout(() => {
         if (!doc.querySelector(`${selector}:modal`)) release();

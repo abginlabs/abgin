@@ -142,7 +142,7 @@
   :root:has(.gallery-view:modal) {
     overflow: hidden;
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
-    padding-inline: var(--ab-private-scroll-room-left, 0) var(--ab-private-scroll-room-right, 0);
+    padding-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
   }
 
   /* The script reads how it opens. */

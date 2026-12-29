@@ -138,7 +138,10 @@ export const page: Page = {
     ["border.width, border.strong", "Lines around fields and groups."],
     ["depth", "How strong shadows are, from 0 to 2."],
     ["font.text, font.title, font.code", "system, rounded, serif, mono, or a font of your own."],
-    ["font.small-title", "The font of small titles, in rows and panels. Say text for the text font."],
+    [
+      "font.small-title",
+      "The font of small titles, in rows and panels. Say text for the text font. Left out, rows have the text font.",
+    ],
     ["font.title-weight", "How bold titles are, from 100 to 900. For a font with one weight."],
     ["motion.speed", "How fast things move, from 0.8 to 2."],
     ["glass.opacity, glass.blur", "How thick the glass is."],

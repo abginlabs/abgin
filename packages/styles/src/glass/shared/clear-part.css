@@ -15,3 +15,8 @@
 .CLASS:where([data-material="clear"], [data-material="clear"] *) > * {
   --ab-private-in-glass: var(--ab-private-parent-glass);
 }
+/* What stands in it has only the pane behind it, so it has no filter of its own. */
+.CLASS:where([data-material="clear"], [data-material="clear"] *) > :where(:not([popover], dialog)) {
+  --ab-private-behind: initial;
+  --ab-private-clear-filter: initial;
+}

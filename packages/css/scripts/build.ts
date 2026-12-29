@@ -421,7 +421,7 @@ function glassTextRules(boundaries: string): string {
   return `  /* Only on Glass and in it. Every other style keeps the text and the lines of its theme, or its own. */
   ${glass}, ${glass} :where(${boundaries}) {
 ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(role)};`).join("\n")}
-    --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share("muted", MUTED)}, var(--ab-color-base-100));
+    --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) max(${share("muted", MUTED)}, var(--ab-private-clear-quiet, 0%)), var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share("border", BORDER_STRONG)}, var(--ab-color-base-100));
     /* By day a list, a table and a field take the warmth of the theme's own surfaces, not only a share of the text. */
     --ab-color-region: color-mix(in oklab, color-mix(in oklab, var(--ab-color-base-content) ${REGION * 100}%, var(--ab-color-base-100)), var(--ab-color-base-200) calc(50% * (1 - var(--ab-private-dark)) * var(--ab-private-gw)));
@@ -611,7 +611,7 @@ ${presets
     .map((name) => `[data-material="${name}"]`)
     .join(
       ", ",
-    )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-glyph: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
+    )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-glyph: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-quiet: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
   [data-material="clear"] {
     --ab-private-if-clear: ;
     /* The sheen: light on the edge facing the light, a fainter one opposite, a glow in the lower rim, a thick slab's lift. */
@@ -638,8 +638,19 @@ ${[
     --ab-private-clear-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
     --ab-private-clear-rim: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.4), oklch(100% 0 0 / 0.16)), var(--ab-private-sheen);
     --ab-private-clear-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-filter);
-    /* How much of its color a small colored part keeps (a badge, an on chip): the rest is the glass. */
-    --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) 55%;
+    /* How much of its color a colored part keeps (a main button, a badge, an on chip): the rest is the glass. A dark
+       photo would turn the color dull, so in a dark theme it keeps more and glows. */
+    --ab-private-clear-tint: var(--ab-private-if-glass) var(--ab-private-if-transparent) calc(55% + 25% * var(--ab-private-dark));
+    /* Quiet words over a photo can't also be gray: size and weight keep them quiet. */
+    --ab-private-clear-quiet: var(--ab-private-if-glass) var(--ab-private-if-transparent) 88%;
+  }
+  /* What stands in a pane of clear glass has no photo right behind it, only the pane: a filter of its own would take the
+     pane's paint a second time and turn gray. The pane switches the filters inside it off, and what opens over the page
+     from there switches them on again. */
+  :root { --ab-private-behind: ; }
+  :where([data-material="clear"]) :where([popover], dialog) {
+    --ab-private-behind: ;
+    --ab-private-clear-filter: var(--ab-private-if-clear) var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-filter);
   }
   /* Legible pure glass (data-glass-legible, D-132): off by default, so the glass stays clear; on a part, every word in pure
      glass gets a soft shade of the opposite tone right behind its letters, and an icon the same shade as a drop shadow,
@@ -799,7 +810,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
   ${roots}${surfaces} {
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
-    --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
+    --ab-private-control-filter: var(--ab-private-behind) ${filter("--ab-material-control-thickness")};
     --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent), var(--ab-private-sheen, 0 0 transparent), 0 0 0 1px oklch(0% 0 0 / calc(0.16 - 0.08 * var(--ab-private-dark))), 0 1px 3px oklch(0% 0 0 / calc(0.12 - 0.04 * var(--ab-private-dark)));
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
@@ -807,7 +818,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-material-bar-fill: ${fill("--ab-material-bar-thickness", "--ab-color-base-100")};
     --ab-material-overlay-fill: ${fill("--ab-material-overlay-thickness", "--ab-color-base-100")};
     --ab-material-text-fill: ${textFill};
-    --ab-private-bar-filter: ${filter("--ab-material-bar-thickness")};
+    --ab-private-bar-filter: var(--ab-private-behind) ${filter("--ab-material-bar-thickness")};
     --ab-private-overlay-filter: ${filter("--ab-material-overlay-thickness")};
   }
 `;

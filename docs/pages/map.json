@@ -99,6 +99,7 @@
         "carousel",
         "divider",
         "footer",
+        "fog",
         "hero",
         "masonry",
         "screen",
@@ -134,7 +135,8 @@
         "timeline",
         "tree",
         "beads",
-        "voice"
+        "voice",
+        "handwriting"
       ]
     },
     {

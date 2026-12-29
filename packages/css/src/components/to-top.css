@@ -49,7 +49,7 @@
     position: fixed;
     z-index: 30;
     inset-block-end: calc(var(--ab-to-top-bottom) + var(--ab-private-to-top-stack));
-    inset-inline-end: var(--ab-to-top-margin);
+    inset-inline-end: calc(var(--ab-to-top-margin) + var(--ab-scroll-room-end, 0%));
     display: flex;
     pointer-events: none;
   }
@@ -59,7 +59,7 @@
     inset-inline: var(--ab-to-top-margin) auto;
   }
   .to-top-center {
-    inset-inline: 0;
+    inset-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
     inline-size: fit-content;
     margin-inline: auto;
   }

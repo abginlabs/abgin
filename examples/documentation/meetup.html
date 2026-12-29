@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="@abgin/css/themes/nilufar.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
     <link rel="stylesheet" href="@abgin/css/components/beads.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fog.css" />
+    <link rel="stylesheet" href="@abgin/css/components/handwriting.css" />
     <link rel="stylesheet" href="@abgin/css/components/chat.css" />
     <link rel="stylesheet" href="@abgin/css/components/voice.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
@@ -118,6 +120,10 @@
       <section id="place" aria-labelledby="place-title">
         <h2 id="place-title">The place</h2>
         <p>A garden hall by the river, with tea at the door.</p>
+        <div class="fog meetup-window" id="window">
+          <img src="./assets/valley.jpg" alt="The view from the hall: fog in the valley, a river in front" />
+          <p class="fog-words">Tea is<br />ready</p>
+        </div>
         <ul class="meetup-pictures" aria-label="Pictures of the place">
           <li><span class="cutout cutout-arch meetup-hall" role="img" aria-label="The hall at dusk"></span></li>
           <li><span class="cutout cutout-squircle meetup-garden" role="img" aria-label="The garden"></span></li>
@@ -350,6 +356,8 @@
           </fieldset>
         </form>
       </section>
+
+      <p class="handwriting" id="thanks">See you tonight</p>
     </main>
   </body>
 </html>

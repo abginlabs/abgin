@@ -193,7 +193,8 @@ raises it.
 
 ## Standard and glass
 
-In glass appearance, the thumb uses CSS material. The track stays opaque so the selected value remains visible. While
+In glass appearance, the thumb uses CSS material. The track stays opaque so the selected value remains visible; in pure
+glass (`data-material="clear"`) it is a clear groove, and what is chosen has its color. While
 you drag, the thumb becomes the same clear lens as the toggle's knob. On iPhone, Safari shows the press only when the page
 listens for touches; `@abgin/ui/auto` does that for you.
 

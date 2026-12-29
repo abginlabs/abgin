@@ -220,6 +220,7 @@
   :root:has(.sheet:modal) {
     overflow: hidden;
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
+    padding-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
   }
 
   @media (prefers-contrast: more) {

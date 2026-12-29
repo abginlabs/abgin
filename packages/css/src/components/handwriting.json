@@ -1,0 +1,17 @@
+{
+  "name": "handwriting",
+  "base": "handwriting",
+  "category": "data",
+  "native": "any element with words, such as <p> or <h2>",
+  "optional": true,
+  "parts": [],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "exceptions": {
+    "color": "It has the color of the text around it, as ink on that page."
+  },
+  "javascript": "optional",
+  "module": "handwriting",
+  "surfaces": []
+}

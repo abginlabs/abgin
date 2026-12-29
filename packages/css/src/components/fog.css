@@ -1,0 +1,93 @@
+/* Fog: a photo behind a pane of cold glass, with anything you like in front of it.
+     <div class="fog"><img src="/window.webp" alt="…"><p class="fog-words">Good<br>morning</p> … </div>
+   @abgin/ui/fog draws the glass: the pointer or a finger wipes it clear, it fogs up again, drops run down, and a finger
+   writes the words into the box of `fog-words`. `fog-clear` is a place a hand has wiped. Give the <img> another src, and
+   the new photo comes with a breath on the glass. `fog-page` puts it behind the whole page. Without the script, or
+   without WebGL, the fog is a plain mist and the words stand in it. */
+
+@layer abgin.components {
+  .fog {
+    /* How much fog there is, from 0 to 1: at the start (on a phone at the top), at the bottom, at the edges, everywhere. */
+    --ab-fog-start: 0.9;
+    --ab-fog-bottom: 0.5;
+    --ab-fog-edges: 0.7;
+    --ab-fog-amount: 0.12;
+    /* The milk in it: lighter than the photo, or nobody could read what a finger wrote there. */
+    --ab-fog-color: light-dark(oklch(97% 0.008 240 / 0.42), oklch(74% 0.015 240 / 0.3));
+    /* Half as wide as a finger. */
+    --ab-fog-finger: 20px;
+    /* How long a wiped place needs to fog up again, in seconds. */
+    --ab-fog-seconds: 26;
+    /* 0: no drops. */
+    --ab-fog-drops: 1;
+    /* The width of the writing, as a part of the size of its letters. */
+    --ab-fog-pen: 0.036;
+    --ab-private-fog-way: to right;
+    --ab-private-fog-letters: 3rem;
+
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    /* For the script, which reads a color and a length as the browser has worked them out. */
+    column-rule: var(--ab-fog-finger) solid var(--ab-fog-color);
+  }
+  .fog:dir(rtl) {
+    --ab-private-fog-way: to left;
+  }
+  .fog > img,
+  .fog > picture > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    object-fit: cover;
+  }
+  .fog-pane {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+  .fog::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Twice, since a plain mist hides less than the fog the script draws. */
+    background: linear-gradient(var(--ab-fog-color) 0 0), var(--ab-fog-color);
+    mask-image:
+      linear-gradient(var(--ab-private-fog-way), oklch(0% 0 0 / var(--ab-fog-start)) 12%, oklch(0% 0 0 / 0) 62%),
+      linear-gradient(to top, oklch(0% 0 0 / var(--ab-fog-bottom)), oklch(0% 0 0 / 0) 38%),
+      radial-gradient(farthest-corner, oklch(0% 0 0 / 0) 55%, oklch(0% 0 0 / var(--ab-fog-edges))),
+      linear-gradient(oklch(0% 0 0 / var(--ab-fog-amount)) 0 0);
+    pointer-events: none;
+  }
+  .fog[data-abgin-fog]::before,
+  .fog:not([data-abgin-fog]) > .fog-pane {
+    display: none;
+  }
+
+  .fog-page {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .fog-words {
+    margin: 0;
+    font-family: cursive;
+    font-size: var(--ab-private-fog-letters);
+    line-height: 1.2;
+  }
+  /* A finger writes them: the words themselves are only for those who hear or search the page. */
+  .fog[data-abgin-fog] .fog-words {
+    opacity: 0;
+  }
+  .fog-clear {
+    pointer-events: none;
+  }
+}

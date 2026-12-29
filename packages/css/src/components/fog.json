@@ -1,0 +1,19 @@
+{
+  "name": "fog",
+  "base": "fog",
+  "category": "layout",
+  "native": "<div> with an <img>",
+  "optional": true,
+  "parts": ["words", "clear", "page", "pane"],
+  "modifiers": {},
+  "exceptions": {
+    "color": "Its color is the milk in the fog. It comes from the page, or from --ab-fog-color.",
+    "size": "It is as large as the box you give it, and the photo fills it."
+  },
+  "javascript": "optional",
+  "module": "fog",
+  "created": {
+    "fog": ["fog-pane"]
+  },
+  "surfaces": []
+}

@@ -242,7 +242,8 @@
     min-inline-size: 0;
   }
   .list-title {
-    font-family: var(--ab-theme-font-small-title, var(--ab-theme-font-title, inherit));
+    /* The words of a row are read, not looked at: a title font for big headlines stays out of them. */
+    font-family: var(--ab-theme-font-small-title, inherit);
     overflow: hidden;
     text-overflow: ellipsis;
   }

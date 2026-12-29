@@ -197,7 +197,7 @@
   .navbar-floating {
     --ab-navbar-radius: var(--ab-radius-container);
 
-    inline-size: min(72rem, 100% - var(--ab-gap-group) * 2);
+    inline-size: min(72rem, 100% - var(--ab-gap-group) * 2 - var(--ab-private-navbar-room, 0%));
     margin-block-start: var(--ab-gap-group);
     margin-inline: auto;
     border-width: var(--ab-border-width);
@@ -211,9 +211,12 @@
   .navbar-fixed {
     position: fixed;
     inset-block-start: 0;
-    inset-inline: 0;
+    inset-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
     z-index: 10;
     margin-block-start: 0;
+  }
+  .navbar-floating:where(.navbar-fixed) {
+    --ab-private-navbar-room: calc(var(--ab-scroll-room-start, 0%) + var(--ab-scroll-room-end, 0%));
   }
   .navbar-floating:where(.navbar-sticky, .navbar-fixed) {
     inset-block-start: var(--ab-gap-related);

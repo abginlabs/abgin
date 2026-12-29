@@ -2235,6 +2235,25 @@ Deviations from D-33 and their reasons:
   has two names, `flow-tolerance` until Safari 27.2 and `fit-tolerance` since, so both are written.
 - **A filter is the `hidden` attribute,** not a function of ours. The motion follows from what the page does.
 
+### D-140 Fog and handwriting are drawn from strokes (Accepted, 2026-12-29)
+
+- **The photo stays an `<img>`.** The canvas of `fog` lies over it and reads its `object-position`, so CSS says where the photo
+  is, a new `src` brings another one, and without WebGL 2 the page still has its photo under a plain mist.
+- **One hand for both.** Letters are single strokes with an order, which no web font has, so they come from an SVG stroke
+  font: EMS Allure, under the SIL Open Font License 1.1. The names of its authors stand in a comment the minifiers keep, and
+  the license is in the package (`packages/ui/OFL.txt`). The code stays MIT.
+- **Text stays text.** `handwriting` draws in a shadow root and `fog-words` stay in the page, so a screen reader, a translation
+  and a framework find the words they know. A script the hand can't write keeps its font.
+- **It rests.** Nothing is drawn out of sight or when nothing moves, and drops alone take half the frames.
+
+### D-141 A pane of clear glass is the only filter in it (Accepted, 2026-12-29)
+
+- What stands in a pane has only the pane behind it: a backdrop filter there takes the pane's own paint a second time, and it
+  turns gray. In pure glass a list, a card, an alert, an accordion and a table switch the filters inside them off
+  (`--ab-private-behind`), and what opens over the page from there has its own again.
+- The room of the scrollbar is two values on the page while a dialog is open, `--ab-scroll-room-start` and `-end`. The page
+  keeps them as padding, and what is fixed to the window, which padding doesn't reach, keeps them itself.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.
@@ -2244,6 +2263,7 @@ See the [release-readiness summary](RELEASE_READINESS.md) for approval and owner
 - **D-42. MIT is the code license.** The permissive terms suit the package's contribution and adoption model.
   The [license file](../LICENSE) currently names “The Abgin contributors.” Attribution and documentation
   licensing still need maintainer approval (D-41, D-103).
+- The letters of `handwriting` and `fog` are under the SIL Open Font License 1.1 (D-140).
 - The standalone build includes third-party notices where needed. The
   [design reference](spec/DESIGN_REFERENCE.md#6-intellectual-property) describes asset boundaries.
 

@@ -76,8 +76,10 @@
     position: fixed;
     z-index: 30;
     inset-block-end: var(--ab-toolbar-bottom);
-    inset-inline: 0;
-    max-inline-size: calc(100% - var(--ab-gap-group) * 2);
+    inset-inline: var(--ab-scroll-room-start, 0%) var(--ab-scroll-room-end, 0%);
+    max-inline-size: calc(
+      100% - var(--ab-gap-group) * 2 - var(--ab-scroll-room-start, 0%) - var(--ab-scroll-room-end, 0%)
+    );
     margin-inline: auto;
     transition:
       translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),

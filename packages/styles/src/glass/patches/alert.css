@@ -45,4 +45,8 @@
     --ab-private-alert-glass: initial;
     --ab-alert-depth: initial;
   }
+  .alert:where([data-material="clear"], [data-material="clear"] *) > :where(:not([popover], dialog)) {
+    --ab-private-behind: initial;
+    --ab-private-clear-filter: initial;
+  }
 }

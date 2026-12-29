@@ -1,0 +1,38 @@
+/* Handwriting: <p class="handwriting">Good morning</p>. With @abgin/ui/handwriting the words write themselves, stroke by
+   stroke, once people can see them, and again when they change. Until then, without the script, and in a script this
+   hand can't write (Arabic, Chinese), they stand there in a script font. They stay real text: read aloud, found, copied. */
+
+@layer abgin.components {
+  .handwriting {
+    /* The size of the letters. They are fine and slanted, so they need more of it than a title. */
+    --ab-handwriting-size: 4rem;
+    /* How thick the pen is, as a part of the size. */
+    --ab-handwriting-pen: 0.04;
+    /* How fast the hand is: how many times the size of a letter in a second. */
+    --ab-handwriting-speed: 12;
+    --ab-handwriting-font: cursive;
+
+    position: relative;
+    max-inline-size: 100%;
+    font-family: var(--ab-handwriting-font);
+    font-size: var(--ab-handwriting-size);
+    font-weight: var(--ab-weight-regular);
+    line-height: 1.2;
+  }
+
+  .handwriting-xs {
+    --ab-handwriting-size: 1.75rem;
+  }
+  .handwriting-sm {
+    --ab-handwriting-size: 2.5rem;
+  }
+  .handwriting-md {
+    --ab-handwriting-size: 4rem;
+  }
+  .handwriting-lg {
+    --ab-handwriting-size: 6rem;
+  }
+  .handwriting-xl {
+    --ab-handwriting-size: 9rem;
+  }
+}

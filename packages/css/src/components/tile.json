@@ -12,5 +12,5 @@
   },
   "defaults": { "color": "none" },
   "color": ["content", "ink"],
-  "surfaces": []
+  "surfaces": [{ "selector": ".tile", "role": "container", "look": false }]
 }

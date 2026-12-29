@@ -10,5 +10,7 @@
   },
   "defaults": { "color": "none" },
   "color": ["ink"],
+  "javascript": "optional",
+  "module": "display-text",
   "surfaces": [{ "selector": ".display-text", "role": "text" }]
 }

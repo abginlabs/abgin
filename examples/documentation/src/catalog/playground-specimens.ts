@@ -3105,6 +3105,26 @@ ul[aria-label="Team"] li > span {
   margin-block-end: var(--ab-gap-group);
 }`,
   },
+  fog: {
+    hint: "Wipe over the glass. The playground puts a photo in it. On your page, your picture is the first thing in the pane.",
+    height: 420,
+    layout: "fill",
+    html: `<div class="fog">
+  <p class="fog-words">Good<br />evening</p>
+</div>`,
+    css: `.fog {
+  block-size: 22rem;
+  border-radius: var(--ab-radius-container);
+}
+.fog-words {
+  position: absolute;
+  inset: 8% 50% 45% 5%;
+}`,
+  },
+  handwriting: {
+    hint: "Change the words in the code, and the hand writes the new ones.",
+    html: `<p class="handwriting">Good morning</p>`,
+  },
   beads: {
     hint: "Pass over the string, pull a bead, and let it go. One that is pulled far to the side comes off.",
     height: 380,

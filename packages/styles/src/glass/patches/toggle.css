@@ -6,7 +6,7 @@
   /* @include lens */
 
   .toggle {
-    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-behind) var(--ab-private-control-filter));
   }
 
   /* Pure glass (data-material="clear", D-132): the knob is a lens at rest too. Before the press, which it would undo
@@ -14,6 +14,10 @@
   .toggle::before {
     --ab-toggle-before-fill: var(--ab-private-if-clear) var(--ab-private-lens-fill);
     --ab-toggle-before-depth: var(--ab-private-if-clear) var(--ab-private-lens-edge);
+    backdrop-filter: var(--ab-private-if-clear) var(--ab-private-behind) var(--ab-private-lens-filter);
+  }
+  /* Over the color of the switch it has something to brighten, also in a pane. */
+  .toggle:where(:checked)::before {
     backdrop-filter: var(--ab-private-if-clear) var(--ab-private-lens-filter);
   }
 

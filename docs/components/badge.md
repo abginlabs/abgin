@@ -81,7 +81,7 @@ Badges use their own styles in both appearances. On glass, solid and soft badges
 adjust the text color of outline badges.
 
 In pure glass (`data-material="clear"`) a badge is glass tinted with its color. A soft badge takes only a trace of its
-color.
+color. On a page with the [glass engine](../../packages/glass/README.md) it bends the photo at its rim.
 
 ## Unsupported
 

@@ -3,14 +3,16 @@
 
 @layer abgin.design {
   .badge:where(:not(.badge-soft, .badge-outline)) {
-    --ab-private-badge-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    --ab-private-badge-filter: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
     --ab-badge-fill: color-mix(in oklab, var(--ab-badge-bg) var(--ab-private-clear-tint, 100%), transparent);
     --ab-badge-depth:
       var(--ab-private-if-clear) inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 0 0 1px oklch(100% 0 0 / 0.22);
     backdrop-filter: var(--ab-private-badge-filter, revert-layer);
   }
   .badge-soft {
-    --ab-private-badge-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    --ab-private-badge-filter: var(--ab-private-if-clear)
+      var(--ab-private-in-glass, var(--ab-private-clear-filter) var(--ab-private-refraction,));
     --ab-badge-fill: var(--ab-private-if-clear)
       color-mix(
         in oklab,
