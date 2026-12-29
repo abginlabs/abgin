@@ -10,10 +10,15 @@
     --ab-knob-track: var(--sk-groove);
     --ab-knob-gap: calc(var(--ab-knob-size) * 0.09);
     --ab-knob-needle: color-mix(in oklab, var(--sk-ink) 15%, var(--ab-knob-fill));
-    --ab-knob-needle-from: 18%;
-    --ab-knob-needle-length: 24%;
+    --ab-knob-needle-from: var(--ab-private-knob-rim, 18%);
+    --ab-knob-needle-length: var(--ab-private-knob-short, 24%);
     --sk-cap-top: light-dark(oklch(100% 0 0), var(--sk-metal-top));
     --sk-cap-bottom: light-dark(oklch(92% 0.005 265), var(--sk-metal-bottom));
+  }
+  /* With a number on it the cap is darker by night, so the number and its unit read. */
+  [data-style="skeuo"] .knob-inside {
+    --sk-cap-top: light-dark(oklch(100% 0 0), oklch(39% 0.014 277));
+    --sk-cap-bottom: light-dark(oklch(92% 0.005 265), oklch(30% 0.014 278));
   }
   [data-style="skeuo"] .knob-label {
     --ab-knob-label-weight: var(--ab-weight-bold);
@@ -302,7 +307,7 @@
     }
   }
   /* The value reads off a small dark screen under the knob. */
-  [data-style="skeuo"] .knob-value {
+  [data-style="skeuo"] .knob:not(.knob-inside) > .knob-value {
     --ab-knob-value-padding: 0.1em 0.45em;
     --ab-knob-value-radius: 0.3rem;
     background: var(--sk-screen);
@@ -319,7 +324,7 @@
       background-image: none;
       --ab-knob-input-depth: none;
     }
-    [data-style="skeuo"] .knob-value {
+    [data-style="skeuo"] .knob:not(.knob-inside) > .knob-value {
       background: none;
       --ab-knob-value-depth: none;
       --ab-knob-value-ink: CanvasText;

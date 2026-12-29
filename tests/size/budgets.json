@@ -211,6 +211,11 @@
       "budget": 3500,
       "accepted": 3228
     },
+    "js-knob-menu": {
+      "what": "One behavior with its runtime: knob menu",
+      "budget": 1900,
+      "accepted": 1821
+    },
     "js-code-entry": {
       "what": "One behavior with its runtime: code entry",
       "budget": 1950,
@@ -663,8 +668,8 @@
     },
     "css-knob": {
       "what": "Optional component CSS: knob (increment)",
-      "budget": 1200,
-      "accepted": 1132
+      "budget": 1700,
+      "accepted": 1627
     },
     "css-link": {
       "what": "One component's CSS: link (increment)",
@@ -1133,8 +1138,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13850,
-      "accepted": 13802
+      "budget": 13900,
+      "accepted": 13865
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1198,8 +1203,8 @@
     },
     "style-skeuo-largest-slice": {
       "what": "Style: Skeuo, its largest component slice",
-      "budget": 1350,
-      "accepted": 1346
+      "budget": 1400,
+      "accepted": 1389
     },
     "style-glass-core": {
       "what": "Style: Glass, the core every page of it loads",

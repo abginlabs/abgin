@@ -32,6 +32,7 @@ Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaSc
 | `meter-primary`, `meter-secondary`, `meter-accent`, `meter-neutral`, `meter-info`, `meter-success`, `meter-warning`, `meter-error` | The color of a good value; `primary` is the default |
 | `meter-xs`, `meter-sm`, `meter-md`, `meter-lg`, `meter-xl` | Size: how thick the bar is, or how big the ring; `md` is the default, an 8 px bar or a 40 px ring |
 | `meter-circle` | A ring that fills clockwise from the top, with round ends |
+| `meter-ring`, `meter-inside` | A frame around a ring, and what stands in its middle: a number, a picture or a button |
 | `meter-vertical` | A bar that stands up and fills from the bottom, such as the level of a sound. `--ab-meter-length` says how tall |
 
 ## Good, fair, and poor
@@ -49,6 +50,16 @@ words beside the ring too, such as "Almost full": a color alone is not enough.
 
 `meter-circle` turns a `<meter>` or a `<progress>` into a ring. A `<progress>` without a value has no end in sight: a
 quarter of the ring goes round instead.
+
+Put something in the middle with a `meter-ring` around the ring and a `meter-inside` after it. The frame is as big as the
+ring, and what is inside stays in its middle. A picture is cut round and fills the middle:
+
+```html
+<div class="meter-ring">
+  <meter class="meter meter-circle meter-xl" value="1.4" max="2" aria-label="Water today"></meter>
+  <div class="meter-inside" aria-hidden="true">70%</div>
+</div>
+```
 
 The ring needs the value as a number in CSS. Chrome and Edge read it from the attributes. Firefox and Safari can't yet,
 so mount `@abgin/ui/meter` on the ring, or let `@abgin/ui/auto` do it. It passes the value on as `--ab-meter-value`,

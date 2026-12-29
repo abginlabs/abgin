@@ -21,6 +21,7 @@
     --ab-carousel-size: 100%;
     --ab-carousel-gap: var(--ab-gap-group);
     --ab-carousel-inset: 0rem;
+    --ab-carousel-room: calc(var(--ab-space) * 10);
     --ab-carousel-radius: var(--ab-radius-container);
     --ab-carousel-button-size: 2.25rem;
     --ab-carousel-button-inset: 0.75rem;
@@ -30,17 +31,19 @@
     --ab-private-carousel-chevron: 1.5rem;
 
     position: relative;
-    display: block;
+    display: flow-root;
     min-inline-size: 0;
   }
 
-  /* The row that scrolls. Its scroll bar is hidden: a finger or a trackpad needs none, and the buttons serve a mouse. */
+  /* The row that scrolls. Its scroll bar is hidden: a finger or a trackpad needs none, and the buttons serve a mouse.
+     What scrolls sideways is cut at its top and bottom too, so it has room there for the shadows of the items, most of it
+     under them, and takes that room from the space around it. */
   .carousel-track {
     display: flex;
+    box-sizing: content-box;
     gap: var(--ab-carousel-gap);
-    margin: 0;
-    padding-block: 0;
-    padding-inline: var(--ab-carousel-inset);
+    margin: calc(var(--ab-carousel-room) * -0.3) 0 calc(var(--ab-carousel-room) * -1);
+    padding: calc(var(--ab-carousel-room) * 0.3) var(--ab-carousel-inset) var(--ab-carousel-room);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
@@ -52,8 +55,16 @@
   .carousel-track::-webkit-scrollbar {
     display: none;
   }
+  /* The keyboard is on the row: the ring goes around the carousel, not around that room. */
   .carousel-track:where(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+  .carousel:where(:has(.carousel-track:focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: calc(-1 * var(--ab-focus-width));
+    border-radius: var(--ab-carousel-radius);
+    box-shadow: 0 0 0 var(--ab-focus-width) var(--ab-focus-halo);
   }
 
   .carousel-item {
@@ -161,6 +172,8 @@
   /* Without the script, a mouse gets a thin scroll bar to reach the other items. */
   @media (hover: hover) and (pointer: fine) {
     .carousel:where(:not([data-abgin-carousel])) > .carousel-track {
+      --ab-carousel-room: 0px;
+
       scrollbar-width: thin;
     }
   }

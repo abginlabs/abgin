@@ -64,11 +64,24 @@ export const page: Page = {
 <meter class="meter [[meter-circle]] meter-warning meter-xl" value="0.9" aria-label="Storage, 90%"></meter>
 <progress class="meter [[meter-circle]]" aria-label="Loading"></progress>`,
     },
+    {
+      title: "In the middle of a ring",
+      note: "A number, a picture or a button. A picture is cut round.",
+      code: `<div class="[[meter-ring]]">
+  <meter class="meter meter-circle meter-xl" value="0.7" aria-label="Water, 70%"></meter>
+  <div class="[[meter-inside]]" aria-hidden="true">70%</div>
+</div>
+<div class="[[meter-ring]]">
+  <meter class="meter meter-circle meter-success" style="--ab-meter-ring: 8rem" value="0.45" aria-label="Sleep, 45%"></meter>
+  <div class="[[meter-inside]]" aria-hidden="true"><b class="type-title-2">3:36</b> of 8 hours</div>
+</div>`,
+    },
   ],
   classes: [
     ["Color", classesOf("meter", colors)],
     ["Shape", "meter-circle meter-vertical"],
     ["Size", classesOf("meter", sizes)],
+    ["Around a ring", "meter-ring meter-inside"],
   ],
   rows: [
     {

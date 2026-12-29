@@ -273,7 +273,7 @@
     },
     "knob": {
       "since": "next",
-      "hash": "40013b9218065aee",
+      "hash": "b94b66482039598f",
       "first": "0.4.0"
     },
     "link": {
@@ -303,7 +303,7 @@
     },
     "meter": {
       "since": "next",
-      "hash": "e8f8b78c1d9ff1a2",
+      "hash": "4ddb856bc1b14161",
       "first": "0.4.0"
     },
     "mockup": {

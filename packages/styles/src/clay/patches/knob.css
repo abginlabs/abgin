@@ -10,8 +10,8 @@
     --ab-knob-track: var(--cl-well);
     --ab-knob-needle: color-mix(in oklab, var(--ab-knob-color) 80%, var(--cl-ink));
     --ab-knob-needle-width: max(3px, calc(var(--ab-knob-size) * 0.07));
-    --ab-knob-needle-from: 20%;
-    --ab-knob-needle-length: 14%;
+    --ab-knob-needle-from: var(--ab-private-knob-rim, 20%);
+    --ab-knob-needle-length: var(--ab-private-knob-short, 14%);
   }
   /* The rope: round ends would need a script; a soft inner shade makes it puffy. */
   [data-style="clay"] .knob::before {

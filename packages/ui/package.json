@@ -184,6 +184,10 @@
       "types": "./dist/knob.d.ts",
       "default": "./dist/knob.js"
     },
+    "./knob-menu": {
+      "types": "./dist/knob-menu.d.ts",
+      "default": "./dist/knob-menu.js"
+    },
     "./meter": {
       "types": "./dist/meter.d.ts",
       "default": "./dist/meter.js"

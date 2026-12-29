@@ -41,6 +41,10 @@ Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript
 | `knob-input` | The range input. Its `min`, `max`, `step` and `value` are the knob's |
 | `knob-value` | Optional: the value, written by the script as it changes (the input's `aria-valuetext` if it has one) |
 | `knob-label` | Optional: a short name under the knob |
+| `knob-min`, `knob-max` | Optional: the first and the last number, just outside the rim at the two ends of the arc |
+| `knob-inside` | The value stands large in the middle of the cap, and the needle keeps to the rim |
+| `knob-unit` | Optional, with `knob-inside`: a small word under the value, such as "minutes" |
+| `knob-menu`, `knob-stop` | A menu: a knob on a `<nav>`, with a link at each stop. See [A knob that is a menu](#a-knob-that-is-a-menu) |
 | `knob-primary`, `knob-secondary`, `knob-accent`, `knob-neutral`, `knob-info`, `knob-success`, `knob-warning`, `knob-error` | The color of the arc and the needle; primary by default |
 | `knob-xs`, `knob-sm`, `knob-md`, `knob-lg`, `knob-xl` | Size: 2.75rem, 3.25rem, 4.5rem (the default), 6.5rem and 9rem across. The smallest is still a 44 px target |
 | `knob-center` | The zero is at the top, and the arc runs from there to either side, for balance, tone or a filter |
@@ -52,6 +56,55 @@ Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript
   <input class="knob-input" type="range" min="-10" max="10" value="4" aria-label="Balance" />
 </div>
 ```
+
+### The number inside
+
+On a large knob the value can stand in the middle of the cap. `knob-min` and `knob-max` say where the scale starts and
+ends:
+
+```html
+<div class="knob knob-inside" style="--ab-knob-size: 12rem; --ab-knob-value: 0.3636">
+  <input class="knob-input" type="range" min="5" max="60" step="5" value="25" aria-label="Time" aria-valuetext="25 minutes" />
+  <span class="knob-value" aria-hidden="true">25</span>
+  <span class="knob-unit" aria-hidden="true">minutes</span>
+  <span class="knob-min" aria-hidden="true">5</span>
+  <span class="knob-max" aria-hidden="true">60</span>
+</div>
+```
+
+The value grows with the knob. A knob with a `knob-unit` writes the number alone, also when the input has an
+`aria-valuetext`. `knob-inside` suits `knob-lg` and larger.
+
+### A knob that is a menu
+
+For an app with two to five places. The names stand round the knob, from the start over the top to the end, and they are
+plain links, so the keyboard, a screen reader and a router use them as any other link. The knob is for the hand: turn it,
+the name it points at lights up, and letting go opens that place.
+
+```html
+<nav class="knob knob-menu knob-lg" aria-label="Main">
+  <a class="knob-stop" href="/stones">Stones</a>
+  <a class="knob-stop" href="/" aria-current="page">Today</a>
+  <a class="knob-stop" href="/body">Body</a>
+  <input class="knob-input" type="range" min="0" max="1" step="any" value="0.5" inert />
+</nav>
+```
+
+```js
+import { knob } from "@abgin/ui/knob";
+import { knobMenu } from "@abgin/ui/knob-menu";
+
+const menu = document.querySelector(".knob-menu");
+knob.mount(menu);
+knobMenu.mount(menu);
+// or let @abgin/ui/auto do both
+```
+
+The knob points at the link with `aria-current`, and follows when your router moves it. Letting go clicks the link, so a
+click handler of yours runs as usual. Keep the input `inert`: the links are the menu, and nothing is there twice. A
+`<button>` works as a `knob-stop` too.
+
+`--ab-knob-room` is the room at each side for the names, `6rem` by default.
 
 ## How it moves
 
@@ -90,6 +143,7 @@ A drag fires `input` as it goes and one `change` when you let go, as a slider do
 | `--ab-knob-needle`, `--ab-knob-needle-width` | the text color of the knob | The needle on the cap, and its width |
 | `--ab-knob-needle-from`, `--ab-knob-needle-length` | 12% and 26% of the cap | Where the needle starts from the centre, and how long it is |
 | `--ab-knob-zero` | `0`, and `0.5` with `knob-center` | Where the arc starts, 0 to 1 |
+| `--ab-knob-room` | 6rem | With `knob-menu`: the room at each side for the names |
 | `--ab-knob-value` | set by the script | How far it is turned, 0 to 1. Set it in your HTML, so it is right before the script has loaded |
 
 The script sets `--ab-knob-value` and `data-abgin-knob` on the wrapper. Design languages draw their own dial
@@ -122,8 +176,12 @@ such as Clay or Skeuo sets them to draw its own.
 - For a value with a unit, set `aria-valuetext` on the input ("40 percent"); the script shows it in `knob-value` too.
 - The focus ring goes around the cap. In forced colors the arc takes the system's highlight color.
 
+- In a `knob-menu` the links are the menu, in the order you write them. Give the `<nav>` a name, and keep the input
+  `inert`.
+
 ## Direction
 
+In a right-to-left page the first name of a `knob-menu` stands at the right.
 Clockwise is always more, in right-to-left pages too, as on any physical knob, and so is a drag up or to the right.
 Where scripts are off, the slider follows the page's direction, as a range does.
 

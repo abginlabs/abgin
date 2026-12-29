@@ -4,6 +4,7 @@
      closer stripes in the poor one, so the color is never the only sign.
    - A ring: add meter-circle, on a <meter>, or on a <progress> for a task under way, like the ring of a download on
      iPhone. A <progress> without a value spins.
+   - In the middle of a ring: <div class="meter-ring"> around it, with a <div class="meter-inside"> after it.
    - Upright: meter-vertical, for a level; --ab-meter-length says how tall.
    The ring needs the value as a number in CSS. Chromium reads it from the attributes; @abgin/ui/meter passes it on in
    the other browsers, as --ab-meter-value from 0 to 1, which you can also set yourself. */
@@ -179,6 +180,32 @@
     background: none;
     box-shadow: none;
   }
+  /* Something in the middle of a ring: a number, a picture or a button. The band is cut out of the ring, so what is in the
+     middle stands beside the ring, in one frame as big as the ring. */
+  .meter-ring {
+    position: relative;
+    display: inline-grid;
+    vertical-align: middle;
+  }
+  .meter-inside {
+    position: absolute;
+    inset: 18%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    border-radius: var(--ab-radius-pill);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .meter-inside > :where(img, video) {
+    position: absolute;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
   /* Where the browser can read the value in CSS, the ring needs no script. */
   @supports (z-index: attr(x type(<integer>), 0)) {
     .meter-circle {

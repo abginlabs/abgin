@@ -397,6 +397,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   ],
   meter: ["meter", "behavior"],
   knob: ["knob", "behavior", "fraction"],
+  // The knob itself is counted above: a page mounts both.
+  "knob-menu": ["knob-menu", "behavior", "direction", "fraction"],
   loader: ["loader", "behavior"],
   // A newly shown error is read out.
   field: ["field", "behavior", "announce", "live-region"],

@@ -233,9 +233,8 @@ for (const { directory, name } of releasePackages) {
       raw = execFileSync(
         process.execPath,
         [ATTW, tarball, "--format", "json", "--profile", "esm-only", "--entrypoints", ...scripts],
-        {
-          encoding: "utf8",
-        },
+        // The report has a few lines for every entry point; Node's default of 1 MiB cuts it off.
+        { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 },
       );
     } catch (error) {
       raw = (error as { stdout?: string }).stdout ?? "";

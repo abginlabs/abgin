@@ -123,7 +123,7 @@ Nothing moves by itself, so there is nothing to turn off for people who ask for 
 | `--ab-mockup-width`, `--ab-mockup-height` | see the table above | The screen, in its own pixels. Numbers without a unit |
 | `--ab-mockup-page` | `--ab-color-base-100` | The color around the camera and behind the content |
 | `--ab-mockup-body` | a dark gray | The frame |
-| `--ab-mockup-glass` | nearly black | The edge between the frame and the screen, and the camera |
+| `--ab-mockup-glass` | nearly black | The edge between the frame and the screen, and the camera, which stays black with `mockup-material` |
 | `--ab-mockup-bezel` | 8 on a phone | How wide that edge is, in pixels of the device |
 | `--ab-mockup-rim` | 6 on a phone | How wide the frame around it is |
 | `--ab-mockup-corner` | 58 on a phone | How round the screen is |

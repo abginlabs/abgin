@@ -137,3 +137,54 @@ test("disabled, a drag changes nothing; unmounted, the page is as it was", async
   await expect(page.locator("#k")).not.toHaveAttribute("data-abgin-knob");
   expect(await page.locator("#k").getAttribute("style")).toBeNull();
 });
+
+for (const dir of ["ltr", "rtl"])
+  test(`a menu: the names stand round the knob, and turning it presses the one it points at, ${dir}`, async ({
+    page,
+  }) => {
+    await open(
+      page,
+      SHEETS,
+      `<div dir="${dir}"><nav class="knob knob-menu knob-lg" id="k" aria-label="Main">
+         <a class="knob-stop" href="#plan">Plan</a><a class="knob-stop" href="#today" aria-current="page">Today</a>
+         <a class="knob-stop" href="#body">Body</a>
+         <input class="knob-input" type="range" min="0" max="1" step="any" value="0.5" id="i" inert></nav></div>`,
+    );
+    await page.evaluate(async () => {
+      const { knob } = await import("@abgin/ui/knob");
+      const { knobMenu } = await import("@abgin/ui/knob-menu");
+      const menu = document.getElementById("k") as HTMLElement;
+      // As a router does: the pressed link becomes the current one.
+      menu.addEventListener("click", (event) => {
+        const pressed = (event.target as Element).closest("a");
+        if (!pressed) return;
+        for (const link of menu.querySelectorAll("a")) link.removeAttribute("aria-current");
+        pressed.setAttribute("aria-current", "page");
+      });
+      knob.mount(menu);
+      knobMenu.mount(menu);
+    });
+    const names = page.locator(".knob-stop");
+    const dial = (await page.locator("#k").boundingBox())!;
+    const [plan, today, body] = await Promise.all([0, 1, 2].map(async (i) => (await names.nth(i).boundingBox())!));
+    const [left, right] = dir === "ltr" ? [plan!, body!] : [body!, plan!];
+    expect(left.x + left.width).toBeLessThanOrEqual(dial.x + 1);
+    expect(right.x).toBeGreaterThanOrEqual(dial.x + dial.width - 1);
+    expect(today!.y + today!.height).toBeLessThanOrEqual(dial.y + 1);
+    expect(await needle(page)).toBeCloseTo(0.5, 2);
+
+    // A drag to the right turns it clockwise, to the name at the right.
+    const [x, y] = [dial.x + dial.width / 2, dial.y + dial.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 30, y, { steps: 3 });
+    await page.mouse.move(x + 60, y, { steps: 3 });
+    const at = dir === "ltr" ? 2 : 0;
+    await expect(names.nth(at)).toHaveAttribute("data-abgin-knob-stop", "");
+    await page.mouse.up();
+    await expect(names.nth(at)).toHaveAttribute("aria-current", "page");
+    expect(await needle(page)).toBeCloseTo(0.8333, 2);
+    // Pressing a name turns it there.
+    await names.nth(1).click();
+    await expect.poll(() => needle(page)).toBeCloseTo(0.5, 2);
+  });

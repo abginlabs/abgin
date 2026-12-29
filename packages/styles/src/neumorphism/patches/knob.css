@@ -38,8 +38,8 @@
   }
   /* The pointer: a short line of the color near the rim. */
   [data-style="neumorphism"] .knob {
-    --ab-knob-needle-from: 22%;
-    --ab-knob-needle-length: 16%;
+    --ab-knob-needle-from: var(--ab-private-knob-rim, 22%);
+    --ab-knob-needle-length: var(--ab-private-knob-short, 16%);
   }
   @media (forced-colors: active) {
     [data-style="neumorphism"] .knob::after {

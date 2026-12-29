@@ -4,11 +4,11 @@
   "category": "forms",
   "native": "<input type=\"range\"> inside a wrapper, with an optional value and label",
   "optional": true,
-  "parts": ["input", "value", "label"],
+  "parts": ["input", "value", "label", "unit", "min", "max", "stop"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["center"]
+    "own": ["center", "inside", "menu"]
   },
   "defaults": {
     "color": "primary"

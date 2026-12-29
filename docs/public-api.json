@@ -1021,6 +1021,10 @@
           "types": "./dist/knob.d.ts",
           "default": "./dist/knob.js"
         },
+        "./knob-menu": {
+          "types": "./dist/knob-menu.d.ts",
+          "default": "./dist/knob-menu.js"
+        },
         "./loader": {
           "types": "./dist/loader.d.ts",
           "default": "./dist/loader.js"
@@ -1359,6 +1363,10 @@
           "KNOB_ATTRIBUTE",
           "KNOB_PROPERTY",
           "knob"
+        ],
+        "./knob-menu": [
+          "KNOB_STOP_ATTRIBUTE",
+          "knobMenu"
         ],
         "./loader": [
           "LoaderDetail",
@@ -2343,14 +2351,20 @@
       "knob-error",
       "knob-info",
       "knob-input",
+      "knob-inside",
       "knob-label",
       "knob-lg",
+      "knob-max",
       "knob-md",
+      "knob-menu",
+      "knob-min",
       "knob-neutral",
       "knob-primary",
       "knob-secondary",
       "knob-sm",
+      "knob-stop",
       "knob-success",
+      "knob-unit",
       "knob-value",
       "knob-warning",
       "knob-xl",
@@ -2430,10 +2444,12 @@
       "meter-circle",
       "meter-error",
       "meter-info",
+      "meter-inside",
       "meter-lg",
       "meter-md",
       "meter-neutral",
       "meter-primary",
+      "meter-ring",
       "meter-secondary",
       "meter-sm",
       "meter-success",
@@ -3387,6 +3403,7 @@
     "--ab-carousel-inset",
     "--ab-carousel-item-depth",
     "--ab-carousel-radius",
+    "--ab-carousel-room",
     "--ab-carousel-shadow",
     "--ab-carousel-size",
     "--ab-chart-bar",
@@ -3957,6 +3974,7 @@
     "--ab-knob-needle-from",
     "--ab-knob-needle-length",
     "--ab-knob-needle-width",
+    "--ab-knob-room",
     "--ab-knob-size",
     "--ab-knob-text",
     "--ab-knob-thumb-filter",

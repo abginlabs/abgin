@@ -102,6 +102,20 @@ test("next and previous glide a page, and the one that can go no further fades o
   expect(errors).toEqual([]);
 });
 
+test("the row has room for the shadows of its items, and takes no space for it", async ({ page }) => {
+  await open(page, SHEETS, `${CAROUSEL(3)}<p id="after">After</p>`);
+  await mount(page);
+  const box = await page.locator("#track").evaluate((track) => {
+    const { top, bottom } = track.getBoundingClientRect();
+    const item = track.firstElementChild!.getBoundingClientRect();
+    const around = track.parentElement!.getBoundingClientRect();
+    return { over: item.top - top, under: bottom - item.bottom, taller: around.height - item.height };
+  });
+  expect(box.over).toBeCloseTo(12, 0);
+  expect(box.under).toBeCloseTo(40, 0);
+  expect(box.taller).toBeCloseTo(0, 0);
+});
+
 test("buttons beside a title always show, and the one that can go no further dims", async ({ page }) => {
   await open(
     page,

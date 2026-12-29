@@ -40,6 +40,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "input-group": ["input-group", async () => (await import("./input-group.ts")).inputGroup],
   "input-rules": ["input-rules", async () => (await import("./input-rules.ts")).inputRules],
   knob: ["knob", async () => (await import("./knob.ts")).knob],
+  "knob-menu": ["knob-menu", async () => (await import("./knob-menu.ts")).knobMenu],
   loader: ["loader", async () => (await import("./loader.ts")).loader],
   meter: ["meter-circle", async () => (await import("./meter.ts")).meter],
   "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],

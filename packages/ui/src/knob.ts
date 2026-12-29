@@ -47,6 +47,8 @@ export const knob: Behavior = /* @__PURE__ */ defineBehavior({
     const input = element.querySelector<HTMLInputElement>(`input.${prefix}knob-input[type="range"]`);
     if (!input) return;
     const shown = element.querySelector<HTMLElement>(`.${prefix}knob-value`);
+    // A knob that writes its unit under the number shows the number alone.
+    const unit = element.querySelector(`.${prefix}knob-unit`);
     const shownBefore = shown?.textContent ?? null;
     const valueBefore = element.style.getPropertyValue(KNOB_PROPERTY);
 
@@ -70,7 +72,7 @@ export const knob: Behavior = /* @__PURE__ */ defineBehavior({
     };
     /** The needle goes to the value: at once while you drag it or with reduced motion, on the snappy spring otherwise. */
     const update = (jump = false): void => {
-      if (shown) shown.textContent = input.getAttribute("aria-valuetext") ?? input.value;
+      if (shown) shown.textContent = (unit ? null : input.getAttribute("aria-valuetext")) ?? input.value;
       const to = fractionOf(input);
       // A jump doesn't ask for the motion setting: after the write of the knob before it, that is a style pass of the page.
       if (jump || press?.dragging || (scale = motionScale(element)) === 0) {

@@ -1,5 +1,7 @@
 /* Knob: <div class="knob"> around an <input class="knob-input" type="range">, with an optional <span class="knob-value">
-   and <span class="knob-label">. It is a dial from the first paint: the input is the cap, its thumb carries the needle and
+   and <span class="knob-label">, and <span class="knob-min"> and <span class="knob-max"> at the ends of the arc. knob-inside
+   puts the value on the cap, with a <span class="knob-unit"> under it. knob-menu is a <nav> with an <a class="knob-stop">
+   at each stop. It is a dial from the first paint: the input is the cap, its thumb carries the needle and
    turns from -135 degrees (min) to +135 degrees (max), and the wrapper's ::before is the arc of the value. --ab-knob-value
    (0 to 1) says where it points: @abgin/ui/knob writes it, or the page does in its HTML, so it is right before the script
    has loaded. Until then a knob without it shows an empty arc and no needle. Where scripts are off it is a plain slider.
@@ -26,8 +28,8 @@
     --ab-knob-needle: var(--ab-knob-text);
     --ab-knob-needle-width: max(2px, calc(var(--ab-knob-size) * 0.045));
     /* From the centre of the cap: where the needle starts and how long it is, as shares of the cap. */
-    --ab-knob-needle-from: 12%;
-    --ab-knob-needle-length: 26%;
+    --ab-knob-needle-from: var(--ab-private-knob-rim, 12%);
+    --ab-knob-needle-length: var(--ab-private-knob-short, 26%);
     --ab-private-knob-cap: calc(var(--ab-knob-size) - 2 * (var(--ab-knob-arc) + var(--ab-knob-gap)));
     /* Where scripts are off it is a slider, at least this long. */
     --ab-private-knob-slider: 8rem;
@@ -77,10 +79,27 @@
     text-shadow: var(--ab-knob-label-ink-shadow, revert-layer);
   }
 
+  /* What stands under the number, such as its unit, and the first and the last number at the two ends of the arc. */
+  .knob-unit,
+  .knob-min,
+  .knob-max {
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
   /* A knob with its zero in the middle, at the top, such as tone or balance: the arc runs from there to either side.
      --ab-knob-zero puts it elsewhere, from 0 to 1. */
   .knob-center {
     --ab-knob-zero: 0.5;
+  }
+
+  /* Without scripts nothing turns a menu, and its links are all of it. */
+  @media (scripting: none) {
+    .knob-menu > .knob-input {
+      display: none;
+    }
   }
 
   /* @colors */
@@ -203,6 +222,119 @@
         var(--ab-knob-needle-length) no-repeat;
       rotate: var(--ab-private-knob-turn);
     }
+    /* The two numbers stand just outside the rim, each at its end of the arc, 45 degrees under the middle, and grow away
+       from it. The knob keeps room for them at its sides. */
+    .knob:where(:has(> .knob-min, > .knob-max)) {
+      padding-inline: var(--ab-gap-group);
+    }
+    .knob-min,
+    .knob-max {
+      --ab-private-knob-end: calc(var(--ab-knob-size) * 0.354 + var(--ab-space));
+
+      position: absolute;
+      inset-block-start: calc(var(--ab-knob-size) * 0.5 + var(--ab-private-knob-end));
+      inset-inline: 0;
+      inline-size: max-content;
+      margin-inline: auto;
+      translate: calc(50% + var(--ab-private-knob-end));
+    }
+    .knob-min {
+      translate: calc(-50% - var(--ab-private-knob-end));
+    }
+
+    /* The number on the cap: it stands in the middle, and the needle keeps to the rim. The input spans the rows. */
+    .knob-inside {
+      --ab-private-knob-rim: 35%;
+      --ab-private-knob-short: 12%;
+
+      grid-template-rows: 1fr auto auto 1fr;
+      row-gap: 0;
+    }
+    .knob-inside > .knob-input {
+      grid-area: 1 / 1 / 5 / 2;
+    }
+    .knob-inside > :is(.knob-value, .knob-unit) {
+      grid-area: 2 / 1;
+      position: relative;
+    }
+    .knob-inside > .knob-unit {
+      grid-row: 3;
+    }
+    .knob-inside > .knob-value {
+      font-size: calc(var(--ab-knob-size) * 0.24);
+      line-height: 1;
+    }
+    .knob-inside > .knob-label {
+      margin-block-start: var(--ab-gap-tight);
+    }
+
+    /* A menu: a name at each stop, two to five of them, from the start over the top to the end. The names are links. They
+       stand round the knob, so it keeps room for them. */
+    .knob-menu {
+      /* The arc has no value to show. */
+      --ab-private-knob-from: 0deg;
+      --ab-private-knob-to: 0deg;
+      --ab-knob-room: 6rem;
+      --ab-private-knob-stops: 2;
+
+      /* As high as a name, the least a finger can hit. */
+      --ab-private-knob-name: calc(var(--ab-space) * 11);
+
+      margin: var(--ab-private-knob-name) var(--ab-knob-room) 0;
+    }
+    .knob-menu:where(:has(> .knob-stop:nth-of-type(3))) {
+      --ab-private-knob-stops: 3;
+    }
+    .knob-menu:where(:has(> .knob-stop:nth-of-type(4))) {
+      --ab-private-knob-stops: 4;
+    }
+    .knob-menu:where(:has(> .knob-stop:nth-of-type(5))) {
+      --ab-private-knob-stops: 5;
+    }
+    .knob-stop {
+      --ab-private-knob-stop: 0;
+      --ab-private-knob-way: calc(
+        (var(--ab-private-knob-stop) / (var(--ab-private-knob-stops) - 1) - 0.5) * 180deg * var(--ab-direction-sign)
+      );
+      --ab-private-knob-out: calc(var(--ab-knob-size) * 0.5 + var(--ab-space));
+
+      position: absolute;
+      inset-block-start: calc(var(--ab-knob-size) * 0.5);
+      inset-inline: 0;
+      display: grid;
+      place-items: center;
+      inline-size: max-content;
+      max-inline-size: var(--ab-knob-room);
+      min-block-size: var(--ab-private-knob-name);
+      margin-inline: auto;
+      padding-inline: var(--ab-gap-related);
+      border-radius: var(--ab-radius-pill);
+      color: var(--ab-color-muted);
+      text-decoration: none;
+      cursor: pointer;
+      /* Its near edge lies on the circle around the knob, whichever way it stands. */
+      translate: calc(sin(var(--ab-private-knob-way)) * (var(--ab-private-knob-out) + 50%))
+        calc(cos(var(--ab-private-knob-way)) * -1 * (var(--ab-private-knob-out) + 50%) - 50%);
+    }
+    .knob-stop:nth-of-type(2) {
+      --ab-private-knob-stop: 1;
+    }
+    .knob-stop:nth-of-type(3) {
+      --ab-private-knob-stop: 2;
+    }
+    .knob-stop:nth-of-type(4) {
+      --ab-private-knob-stop: 3;
+    }
+    .knob-stop:nth-of-type(5) {
+      --ab-private-knob-stop: 4;
+    }
+    .knob-stop:where(:hover, [aria-current]:not([aria-current="false"]), [data-abgin-knob-stop]) {
+      color: var(--ab-color-base-content);
+    }
+    .knob-stop:where([aria-current]:not([aria-current="false"])) {
+      font-weight: var(--ab-weight-semibold);
+    }
+
     /* The focus ring sits in the gap between the cap and the arc. */
     .knob .knob-input:focus-visible {
       outline-offset: calc(var(--ab-knob-gap) * 0.3);

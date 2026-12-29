@@ -30,6 +30,11 @@
 - `range-center` and `knob-center`, for values with their zero in the middle, such as balance, tone and tempo: the filled
   part runs from there to either side. `--ab-range-zero` and `--ab-knob-zero` put the zero elsewhere. `range-plain` has no
   filled part, for a crossfader.
+- `knob-inside` puts the value of a large knob in the middle of its cap, with a `knob-unit` under it, and `knob-min` and
+  `knob-max` stand at the two ends of the arc.
+- `knob-menu`: a knob with a link at each stop, for an app with two to five places. Press a name, or turn the knob and
+  let go: `@abgin/ui/knob-menu` then presses the link it points at.
+- `meter-ring` and `meter-inside`: a number, a picture or a button in the middle of a `meter-circle`.
 - `--ab-range-length`: how long a vertical range is.
 - `meter-vertical`: a meter that stands up and fills from the bottom, `--ab-meter-length` tall. In Skeuo it is a column of
   lamps.
@@ -56,6 +61,9 @@
 
 ### Fixed
 
+- A carousel no longer cuts off the shadows of its items: its row has room under them (`--ab-carousel-room`), which takes
+  no space on the page. The focus ring goes around the carousel.
+- With `mockup-material` the lid of a laptop has its edge and its shadow, and the camera of a phone stays black.
 - `@abgin/tailwind` writes the shared rules of a style (`languages`) once, not for every component: a page in Jelly has
   about a third less CSS. A radio without a checkbox and the titles in Skeuo have their full look on such a page too.
 - The text font of a theme file reaches buttons, tiles, segmented controls, tabs, menus and everything else with words.
