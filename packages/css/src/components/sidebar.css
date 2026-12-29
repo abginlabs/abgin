@@ -224,7 +224,7 @@
     white-space: nowrap;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title sidebar-title */
+  /* @include small-title sidebar-title */
   .sidebar > :where(hr) {
     flex: none;
     inline-size: 100%;

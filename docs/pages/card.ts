@@ -8,7 +8,7 @@ const small = (names: string, title: string, text: string) => `<article class="c
 </article>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Card",
   lead: "Keeps what belongs together in one box: a picture, a title, a text and what to do next.",
   tile: {
@@ -63,6 +63,21 @@ export const page: Page = {
 </article>`,
     },
     {
+      title: "The whole card is a link",
+      note: "Give the link in the title this class. Other buttons in the card still work.",
+      columns: true,
+      code: `<article class="card">
+  <img class="card-media" src="/field.jpg" alt="" />
+  <div class="card-body">
+    <h3 class="card-title"><a class="[[card-stretch]]" href="#tekapo">Lake Tekapo</a></h3>
+    <p>The lupines bloom until January.</p>
+    <div class="card-actions">
+      <button class="btn btn-sm">Save</button>
+    </div>
+  </div>
+</article>`,
+    },
+    {
       title: "Soft and outline",
       columns: true,
       code: [
@@ -90,7 +105,7 @@ export const page: Page = {
     },
   ],
   classes: [
-    ["Parts", "card-media card-body card-title card-actions"],
+    ["Parts", "card-media card-body card-title card-actions card-stretch"],
     ["Color", classesOf("card", colors)],
     ["Look", "card-soft card-outline"],
     ["Size", classesOf("card", sizes)],
@@ -114,7 +129,7 @@ export const page: Page = {
       points: [
         "Use an article for something that stands alone, a list item in a list of cards, and a div for the rest.",
         "Take the heading level the page needs. The class only gives it its look.",
-        "Put the link in the title or the actions, not around the whole card.",
+        "Put the link in the title, not around the whole card. With card-stretch it still covers all of it.",
       ],
     },
     {

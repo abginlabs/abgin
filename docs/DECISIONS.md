@@ -1496,7 +1496,7 @@ Deviations from D-33 and their reasons:
   every property of every element and pseudo-element of the component sheets as @abgin/css, in both appearances, both themes, and both
   directions, with and without the prefix, with forced colors, with reduced motion and more contrast, and at 375 px, in Chrome, Edge,
   and Firefox (`tests/browser/tailwind.e2e.ts`). With the levels removed the test
-  fails. Tailwind's preflight is not part of that comparison; its root styles (the font family, tested) take precedence over Abgin's base styles.
+  fails. Tailwind's preflight is not part of that comparison; its root styles take precedence over Abgin's base styles, with Abgin's font (the plugin gives Tailwind `font-sans`; tested).
 
 ### D-102 No React or Vue adapter, no server-side component package (Proposed, Phase 12; resolves D-35 and D-37)
 

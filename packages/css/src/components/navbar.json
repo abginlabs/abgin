@@ -6,7 +6,7 @@
   "parts": ["brand", "items", "link", "end", "toggle"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["floating", "sticky"]
+    "own": ["floating", "sticky", "fixed"]
   },
   "exceptions": {
     "color": "Bars take their colors from the theme and the material, so every screen matches."

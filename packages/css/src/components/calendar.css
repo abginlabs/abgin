@@ -65,7 +65,7 @@
     font-size: var(--ab-type-headline-size);
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title calendar-title */
+  /* @include small-title calendar-title */
   .calendar-header > :where(:not(.calendar-title)) {
     display: flex;
   }

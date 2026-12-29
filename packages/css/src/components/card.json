@@ -3,7 +3,7 @@
   "base": "card",
   "category": "data",
   "native": "<article>, <section>, <div>",
-  "parts": ["media", "body", "title", "actions"],
+  "parts": ["media", "body", "title", "actions", "stretch"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],

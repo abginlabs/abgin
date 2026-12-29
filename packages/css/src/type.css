@@ -1,6 +1,7 @@
 /* Text classes (@abgin/css/type.css), an optional stylesheet like prose.css: the eleven named text styles of
    DESIGN_TOKENS.md ("Text styles") as classes, made of their tokens, and three helpers.
 
+   .type-display-1 … .type-display-3     a headline larger than any of them, for the top of a page
    .type-large-title … .type-caption-2   the eleven styles, each from its four --ab-type-<style>-* tokens
    .type-lead                            the opening paragraph of an article
    .type-muted                           quieter words, in the muted ink; goes with any of the above
@@ -16,6 +17,22 @@
    --ab-style-type-body-weight-shift, --ab-style-type-body-leading-scale, --ab-style-type-label-caps and --ab-style-type-label-tracking. */
 @layer abgin.utilities {
   /* Each style names its four tokens; the rules below apply them. */
+  /* Display: 72, 56 and 44 px on a wide screen, and smaller with the window, down to where a long word fits a phone. */
+  .type-display-1 {
+    --ab-private-type-size: var(--ab-type-display-1-size, clamp(2.75rem, 1.6rem + 4.9vw, 4.5rem));
+    --ab-private-type-leading: 1.05;
+    --ab-private-type-tracking: -0.03;
+  }
+  .type-display-2 {
+    --ab-private-type-size: var(--ab-type-display-2-size, clamp(2.5rem, 1.8rem + 3vw, 3.5rem));
+    --ab-private-type-leading: 1.08;
+    --ab-private-type-tracking: -0.028;
+  }
+  .type-display-3 {
+    --ab-private-type-size: var(--ab-type-display-3-size, clamp(2.25rem, 1.9rem + 1.5vw, 2.75rem));
+    --ab-private-type-leading: 1.12;
+    --ab-private-type-tracking: -0.025;
+  }
   .type-large-title {
     --ab-private-type-size: var(--ab-type-large-title-size);
     --ab-private-type-leading: var(--ab-type-large-title-leading);
@@ -107,6 +124,9 @@
   }
 
   /* Titles: the title font, and the style's title character. A title is balanced over its lines. */
+  .type-display-1,
+  .type-display-2,
+  .type-display-3,
   .type-large-title,
   .type-title-1,
   .type-title-2,
@@ -115,10 +135,25 @@
   .type-headings :where(h1, h2, h3, h4, h5, h6) {
     font-family: var(--ab-theme-font-title, var(--ab-theme-font-text, var(--ab-style-type-title-font, inherit)));
     font-size: var(--ab-private-type-size);
-    font-weight: clamp(100, calc(var(--ab-private-type-weight) + var(--ab-style-type-title-weight-shift, 0)), 900);
+    font-weight: var(
+      --ab-theme-weight-title,
+      clamp(100, calc(var(--ab-private-type-weight, 700) + var(--ab-style-type-title-weight-shift, 0)), 900)
+    );
     line-height: calc(var(--ab-private-type-leading) * var(--ab-style-type-title-leading-scale, 1));
     letter-spacing: calc((var(--ab-private-type-tracking) + var(--ab-style-type-title-tracking-shift, 0)) * 1em);
     text-wrap: balance;
+  }
+  /* The small ones may have a font of their own in a theme (font.small-title). */
+  .type-headline,
+  .type-headings :where(h4, h5, h6) {
+    font-family: var(
+      --ab-theme-font-small-title,
+      var(--ab-theme-font-title, var(--ab-theme-font-text, var(--ab-style-type-title-font, inherit)))
+    );
+    font-weight: var(
+      --ab-theme-weight-small-title,
+      clamp(100, calc(var(--ab-private-type-weight) + var(--ab-style-type-title-weight-shift, 0)), 900)
+    );
   }
   /* Running text: the page's font, and the style's body character. No widow at the end of a paragraph. */
   .type-body,
@@ -159,6 +194,9 @@
   }
 
   /* Letter spacing pulls apart the joined letters of Arabic script: none in Arabic, Persian, Urdu and the others. */
+  .type-display-1:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-display-2:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-display-3:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
   .type-large-title:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
   .type-title-1:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
   .type-title-2:lang(ar, fa, ur, ps, sd, ug, ckb, ks),

@@ -38,6 +38,7 @@ Element: `<nav>`, `<header>`. JavaScript: none.
 | `navbar-xs`, `navbar-sm`, `navbar-md`, `navbar-lg`, `navbar-xl` | Size; `md` is the default |
 | `navbar-floating` | Distance to the edges, rounded corners, a border |
 | `navbar-sticky` | Stays at the top while its container scrolls |
+| `navbar-fixed` | Lies over the page at the top of the window, so a picture can start behind it |
 
 Children wrap when there is no room. `navbar-end` is pushed to the end; everything else keeps its order.
 
@@ -65,8 +66,9 @@ The bar is a size container. Below 40rem of its own width:
   dismissal.
 - A list without `popover` wraps onto its own line.
 
-`navbar-sticky` sticks to the top of its scroll container. To pin a bar to the viewport, set `position: fixed` and
-reserve space for it in your layout.
+`navbar-sticky` sticks to the top of its scroll container and takes its own room in the page. `navbar-fixed` takes none:
+what comes first starts at the top of the window, behind the bar. With both, a jump to a heading stops below the bar. If
+your own element holds the bar with `position: fixed`, put `navbar-sticky` on the bar in it for that.
 
 ## Customize it
 

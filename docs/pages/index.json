@@ -57,8 +57,8 @@
       "first": "0.4.0"
     },
     "card": {
-      "since": "0.4.0",
-      "hash": "f09cab8db1f2f950",
+      "since": "next",
+      "hash": "4922c406b36675fd",
       "first": "0.4.0"
     },
     "carousel": {
@@ -232,8 +232,8 @@
       "first": "0.4.0"
     },
     "icons": {
-      "since": "0.4.0",
-      "hash": "1854e34da2636015",
+      "since": "next",
+      "hash": "c5da252a38c14f4e",
       "first": "0.4.0"
     },
     "indicator": {
@@ -357,8 +357,8 @@
       "first": "0.5.0"
     },
     "navbar": {
-      "since": "0.4.0",
-      "hash": "67bc8923cb753d8a",
+      "since": "next",
+      "hash": "abb601ad24d519e2",
       "first": "0.4.0"
     },
     "navbar-mega": {
@@ -613,7 +613,7 @@
     },
     "tailwind": {
       "since": "next",
-      "hash": "c6e61e1d80c7a071",
+      "hash": "75d5edd33435490b",
       "first": "0.4.0"
     },
     "taste": {
@@ -627,8 +627,8 @@
       "first": "0.4.0"
     },
     "text": {
-      "since": "0.4.0",
-      "hash": "bddfe68b0a13800e",
+      "since": "next",
+      "hash": "c81f2a6d651f8fbb",
       "first": "0.4.0"
     },
     "textarea": {
@@ -637,8 +637,8 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "0.4.0",
-      "hash": "91597e24b5a2059c",
+      "since": "next",
+      "hash": "eaa75495841312a6",
       "first": "0.4.0"
     },
     "tile": {

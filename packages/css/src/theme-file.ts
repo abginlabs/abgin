@@ -84,7 +84,14 @@ export interface ThemeDials {
   readonly border?: { readonly width?: string; readonly strong?: string };
   readonly depth?: number;
   readonly noise?: number;
-  readonly font?: { readonly text?: string; readonly title?: string; readonly code?: string };
+  /** `title-weight` is for a title font with few weights; `small-title` keeps it from the titles of rows and panels. */
+  readonly font?: {
+    readonly text?: string;
+    readonly title?: string;
+    readonly code?: string;
+    readonly "small-title"?: string;
+    readonly "title-weight"?: number;
+  };
   readonly motion?: { readonly speed?: number };
   readonly glass?: { readonly opacity?: number; readonly blur?: string; readonly saturation?: number };
   /** The look of every form field in the theme, as the field-* classes give it: box when left out. */
@@ -137,6 +144,7 @@ export const LIMITS = {
   depth: [0, 2],
   noise: [0, 1],
   speed: [0.8, 2],
+  weight: [100, 900],
   glass: { opacity: [0.2, 0.95], blur: [0, 2.5], saturation: [1, 2.5] },
 } as const;
 
@@ -361,8 +369,9 @@ function checkDials(
   if (input["depth"] !== undefined) range(`${prefix}depth`, input["depth"], LIMITS.depth, ", from flat to deep");
   if (input["noise"] !== undefined)
     range(`${prefix}noise`, input["noise"], LIMITS.noise, ", from none to a coarse grain");
-  group("font", ["text", "title", "code"], (path, _key, value) => {
-    if (typeof value !== "string" || !(value in FONTS || value === STYLE_OWN || FONT_LIST.test(value)))
+  group("font", ["text", "title", "code", "small-title", "title-weight"], (path, key, value) => {
+    if (key === "title-weight") range(path, value, LIMITS.weight, ", from thin to black");
+    else if (typeof value !== "string" || !(value in FONTS || value === STYLE_OWN || FONT_LIST.test(value)))
       add(
         path,
         `${quote(value)} is not a font: system, rounded, serif, mono, style (the style's own), or a font list such as "Inter, sans-serif"`,
@@ -615,6 +624,8 @@ export interface ThemeFileCssOptions extends ResolveOptions {
 
 const number = (n: number): string => String(Number(n.toFixed(4)));
 
+const fontValue = (font: string): string => (font in FONTS ? FONTS[font as keyof typeof FONTS] : font);
+
 /** The values a theme's dials set, shared by both modes. */
 function dialValues(dials: ThemeDials): [string, string][] {
   const out: [string, string][] = [];
@@ -644,8 +655,20 @@ function dialValues(dials: ThemeDials): [string, string][] {
   if (dials.noise !== undefined) out.push(["--ab-theme-noise", number(dials.noise)]);
   for (const part of ["text", "title", "code"] as const) {
     const font = dials.font?.[part];
-    if (font !== undefined && font !== STYLE_OWN)
-      out.push([`--ab-theme-font-${part}`, font in FONTS ? FONTS[font as keyof typeof FONTS] : font]);
+    if (font !== undefined && font !== STYLE_OWN) out.push([`--ab-theme-font-${part}`, fontValue(font)]);
+  }
+  const small = dials.font?.["small-title"];
+  const ownSmall = small !== undefined && small !== STYLE_OWN;
+  if (ownSmall)
+    out.push([
+      "--ab-theme-font-small-title",
+      small === "text" ? "var(--ab-theme-font-text, inherit)" : fontValue(small),
+    ]);
+  // The weight belongs to the title font: small titles take it too, unless they have a font of their own.
+  const weight = dials.font?.["title-weight"];
+  if (weight !== undefined) {
+    out.push(["--ab-theme-weight-title", number(weight)]);
+    if (!ownSmall) out.push(["--ab-theme-weight-small-title", number(weight)]);
   }
   return out;
 }

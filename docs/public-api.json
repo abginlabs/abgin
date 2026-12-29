@@ -517,7 +517,11 @@
           "types": "./dist/element.d.ts",
           "default": "./dist/element.js"
         },
-        "./package.json": "./package.json"
+        "./package.json": "./package.json",
+        "./react": {
+          "types": "./dist/react.d.ts",
+          "default": "./dist/react.js"
+        }
       },
       "declarations": {
         ".": [
@@ -527,6 +531,7 @@
           "IconData",
           "IconNode",
           "IconOptions",
+          "IconParts",
           "IconSet",
           "IconSetOptions",
           "IconSetPreset",
@@ -542,6 +547,10 @@
         "./element": [
           "IconElementOptions",
           "defineIconElement"
+        ],
+        "./react": [
+          "IconProps",
+          "iconComponent"
         ]
       }
     },
@@ -1768,6 +1777,7 @@
       "card-secondary",
       "card-sm",
       "card-soft",
+      "card-stretch",
       "card-success",
       "card-title",
       "card-warning",
@@ -2470,6 +2480,7 @@
       "navbar",
       "navbar-brand",
       "navbar-end",
+      "navbar-fixed",
       "navbar-floating",
       "navbar-items",
       "navbar-lg",
@@ -3083,6 +3094,9 @@
       "type-callout",
       "type-caption-1",
       "type-caption-2",
+      "type-display-1",
+      "type-display-2",
+      "type-display-3",
       "type-footnote",
       "type-headings",
       "type-headline",
@@ -4629,6 +4643,7 @@
     "--ab-textarea-target",
     "--ab-textarea-text",
     "--ab-theme-font-code",
+    "--ab-theme-font-small-title",
     "--ab-theme-font-text",
     "--ab-theme-font-title",
     "--ab-theme-radius-box",
@@ -4637,6 +4652,8 @@
     "--ab-theme-size-control",
     "--ab-theme-size-small",
     "--ab-theme-space",
+    "--ab-theme-weight-small-title",
+    "--ab-theme-weight-title",
     "--ab-tile-bg",
     "--ab-tile-border",
     "--ab-tile-color",
@@ -4787,6 +4804,9 @@
     "--ab-type-caption-2-size",
     "--ab-type-caption-2-tracking",
     "--ab-type-caption-2-weight",
+    "--ab-type-display-1-size",
+    "--ab-type-display-2-size",
+    "--ab-type-display-3-size",
     "--ab-type-footnote-leading",
     "--ab-type-footnote-size",
     "--ab-type-footnote-tracking",

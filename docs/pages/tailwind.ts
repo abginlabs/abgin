@@ -39,6 +39,14 @@ export const page: Page = {
 <p class="[[bg-base-200]] [[text-base-content/70]]">Quiet</p>`,
     },
     {
+      title: "Gaps and corners",
+      note: "The five gaps and the corners of the theme have names too.",
+      codeOnly: true,
+      code: `<section class="flex flex-col [[gap-related]] [[p-group]] [[rounded-box]]">
+  <img class="[[rounded-control]]" src="/field.jpg" alt="" />
+</section>`,
+    },
+    {
       title: "Styles and themes",
       codeOnly: true,
       code: `@plugin "@abgin/tailwind" {

@@ -31,6 +31,10 @@
       "types": "./dist/element.d.ts",
       "default": "./dist/element.js"
     },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

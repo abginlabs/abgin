@@ -19,7 +19,7 @@ const photos = (...names: string[]) =>
   names.map((name) => `  <img src="/${name}.jpg" alt="" style="inline-size: 100%" />`).join("\n");
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Navbar",
   lead: "The bar at the top of a site: its name, the main links, and one action.",
   tile: {
@@ -62,6 +62,15 @@ ${photos("field", "waves", "lake")}
 </main>`,
     },
     {
+      title: "Over a picture",
+      note: "The page starts behind the bar. A link to a heading still stops below it.",
+      screen: { title: "A bar that lies over the first picture", width: 56, height: 24, plain: true },
+      code: `${bar("navbar-floating [[navbar-fixed]]", "Main")}
+<main>
+${photos("lake", "field", "waves")}
+</main>`,
+    },
+    {
       title: "With a menu on a phone",
       note: "Below 40rem the links go into a panel, and the button shows.",
       screen: { title: "The bar on a phone", height: 16, opens: "#main-links" },
@@ -78,7 +87,7 @@ ${photos("field", "waves", "lake")}
   ],
   classes: [
     ["Parts", "navbar-toggle"],
-    ["Place", "navbar-floating navbar-sticky"],
+    ["Place", "navbar-floating navbar-sticky navbar-fixed"],
     ["Size", classesOf("navbar", sizes)],
   ],
   rows: [

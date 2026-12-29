@@ -102,7 +102,7 @@
     display: block;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title {.toast-body > :where(strong)} */
+  /* @include small-title {.toast-body > :where(strong)} */
   /* A letter as a mark, without an alternative: the text of the toast names its kind. */
   .toast:where(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
     content: var(--ab-private-toast-mark);

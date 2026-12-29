@@ -35,14 +35,13 @@ test("components, utilities, variants, themes, and behaviors work together", asy
   await page.goto(PAGE);
   await styled(page, "#save");
   await shot(page, info.project.name, "tailwind-light");
-  // Tailwind's preflight sets the root font family, before Abgin's base styles (packages/tailwind/README.md): the root
-  // has Tailwind's font, not Abgin's `--ab-font-sans` (which starts with system-ui).
+  // Tailwind's preflight sets the root font family, and the plugin gives it Abgin's.
   const fonts = await page.locator("html").evaluate((el) => ({
     root: getComputedStyle(el).fontFamily,
     abgin: getComputedStyle(el).getPropertyValue("--ab-font-sans"),
   }));
   expect(fonts.abgin).toMatch(/^\s*system-ui/);
-  expect(fonts.root).not.toMatch(/^system-ui/);
+  expect(fonts.root).toMatch(/^system-ui/);
   // A Tailwind utility overrides the component's padding.
   await expect(page.locator("#wide")).toHaveCSS("padding-inline-start", "40px");
   const large = (await page.locator("#save").boundingBox())?.height ?? 0;

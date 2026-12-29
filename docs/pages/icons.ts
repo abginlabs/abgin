@@ -3,7 +3,7 @@ import type { Page } from "./kit/page.ts";
 const row = (...names: string[]) => names.map((name) => `{{${name}.icon icon-lg}}`).join("\n");
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Icons",
   route: "/docs/styling/icons/",
   source: "packages/icons/README.md",
@@ -41,6 +41,21 @@ const own = createIconSet({ [[icons: { leaf }]] });
 
 own.render("leaf");`,
       live: row("leaf"),
+    },
+    {
+      title: "In React",
+      note: "A component for your icons. Name only the ones you use, so no others reach the browser.",
+      code: `import { createIconSet, hugeicons } from "@abgin/icons";
+import { [[iconComponent]] } from "@abgin/icons/react";
+import { Home01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import { createElement } from "react";
+
+const icons = { home: Home01Icon, search: Search01Icon };
+export const Icon = [[iconComponent(createElement, createIconSet({ icons, ...hugeicons }))]];
+
+// In a page:
+<Icon name="search" label="Search" size="lg" />`,
+      live: row("search"),
     },
     {
       title: "Without a build step",

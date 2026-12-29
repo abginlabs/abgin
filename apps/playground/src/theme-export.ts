@@ -147,6 +147,8 @@ export function advancedFile(
     text: flat.font?.text ?? STYLE_OWN,
     title: flat.font?.title ?? STYLE_OWN,
     code: flat.font?.code ?? STYLE_OWN,
+    ...(flat.font?.["small-title"] ? { "small-title": flat.font["small-title"] } : {}),
+    ...(flat.font?.["title-weight"] ? { "title-weight": flat.font["title-weight"] } : {}),
   };
   out["motion"] = { ...DEFAULTS.motion, ...flat.motion };
   out["glass"] = { ...DEFAULTS.glass, ...flat.glass };

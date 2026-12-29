@@ -150,6 +150,20 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
 }
 
 const colors = Object.fromEntries(data.colors.map((name) => [name, `var(--ab-color-${name})`]));
+/** The five gaps and the corners of the theme: `gap-related`, `p-group`, `rounded-box`, by the names of a theme file. */
+const spacing = Object.fromEntries(
+  ["tight", "related", "group", "section", "page"].map((name) => [name, `var(--ab-gap-${name})`]),
+);
+const borderRadius = {
+  small: "var(--ab-radius-indicator)",
+  control: "var(--ab-radius-control)",
+  box: "var(--ab-radius-container)",
+};
+/** The fonts of the theme. Tailwind's reset gives the page `sans`, so the page keeps Abgin's letters. */
+const fontFamily = {
+  sans: "var(--ab-theme-font-text, var(--ab-font-sans))",
+  mono: "var(--ab-theme-font-code, var(--ab-font-mono))",
+};
 
 /**
  * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; themes: nilufar; prefix: "ab-"; }`.
@@ -161,7 +175,7 @@ const abgin: ReturnType<typeof plugin.withOptions<AbginTailwindOptions>> = plugi
     api.addBase(base as unknown as CssObject);
     api.addComponents(components as Record<string, CssObject>[]);
   },
-  () => ({ theme: { extend: { colors } } }),
+  () => ({ theme: { extend: { colors, spacing, borderRadius, fontFamily } } }),
 );
 
 export default abgin;

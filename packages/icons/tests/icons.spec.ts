@@ -9,6 +9,7 @@ import {
   type FontAwesomeDefinition,
   type IconNode,
 } from "@abgin/icons";
+import { iconComponent } from "@abgin/icons/react";
 
 // The shapes the packages publish, copied from @hugeicons/core-free-icons 4.4, lucide 1.86, and
 // @fortawesome/free-solid-svg-icons 7.3 (paths shortened).
@@ -171,5 +172,33 @@ describe("isIconData", () => {
     expect(isIconData("house")).toBe(false);
     expect(isIconData({ prefix: "fas" })).toBe(false);
     expect(isIconData([["path"]])).toBe(false);
+  });
+});
+
+describe("iconComponent", () => {
+  it("gives a framework's createElement the props React expects", () => {
+    const Icon = iconComponent(
+      (type, props) => ({ type, props }),
+      createIconSet({ icons: { Home01Icon }, ...hugeicons }),
+    );
+    const { type, props } = Icon({
+      name: "home-01",
+      label: "Home",
+      size: "lg",
+      className: "mine",
+      attributes: { "stroke-width": 2, style: "--ab-icon-size: 2rem; stroke-width: 1", "data-x": 1 },
+    });
+    expect(type).toBe("svg");
+    expect(props).toMatchObject({
+      className: "icon icon-lg mine",
+      viewBox: "0 0 24 24",
+      fill: "none",
+      role: "img",
+      "aria-label": "Home",
+      strokeWidth: "2",
+      "data-x": "1",
+      style: { "--ab-icon-size": "2rem", strokeWidth: "1" },
+    });
+    expect((props["dangerouslySetInnerHTML"] as { __html: string }).__html).toMatch(/^<path d="M3 11/);
   });
 });

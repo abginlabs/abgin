@@ -144,8 +144,8 @@ and @abgin/styles when the package is built, so it has no run-time dependency bu
   component's base class, or under the function that makes it all (`createToaster`).
 - **Explicit inclusion.** Names an application assembles at run time are named with `@source inline()`; the plugin does
   not detect them.
-- **Preflight.** Tailwind's preflight is unchanged; its root styles take precedence over Abgin's base (the font
-  family is tested in `examples/tailwind`).
+- **Preflight.** Tailwind's preflight is unchanged; its root styles take precedence over Abgin's base. The plugin gives
+  Tailwind `font-sans` and `font-mono`, so the page keeps Abgin's font (tested in `examples/tailwind`).
 - **Verified:** the output equals @abgin/css in every computed property of the component sheets (`tests/browser/tailwind.e2e.ts`);
   the example `examples/tailwind` is built with `@tailwindcss/vite` from the packed plugin.
 

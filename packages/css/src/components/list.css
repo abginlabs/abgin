@@ -218,7 +218,7 @@
     min-inline-size: 0;
   }
   .list-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    font-family: var(--ab-theme-font-small-title, var(--ab-theme-font-title, inherit));
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -303,7 +303,7 @@
     --ab-private-title-leading: 1.35;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title list-header */
+  /* @include small-title list-header */
 
   @media (prefers-contrast: more) {
     .list {

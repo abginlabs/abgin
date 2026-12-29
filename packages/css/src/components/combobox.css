@@ -291,7 +291,7 @@
     font-size: var(--ab-text-xs);
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title combobox-header */
+  /* @include small-title combobox-header */
   .combobox-panel .combobox-option {
     position: relative;
     flex-direction: row;

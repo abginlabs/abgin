@@ -90,6 +90,7 @@
      component's title does the same in its own stylesheet. */
   :where(h1, h2, h3, h4, h5, h6) {
     font-family: var(--ab-theme-font-title, inherit);
+    font-weight: var(--ab-theme-weight-title, revert-layer);
   }
 
   /* A theme region resolves its own content color (theme tokens are redeclared on the element), and so does a region of

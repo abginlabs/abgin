@@ -200,6 +200,7 @@ describe("the theme file and its schema", () => {
     expect(at({ glass: { opacity: 0.55, blur: "12px", saturation: 1.8 } })).toEqual([]);
     expect(at({ glass: { blur: "80px" } })).toEqual(['glass.blur: "80px" is out of range: from 0px to 40px']);
     expect(at({ font: { text: "rounded", title: "Fraunces, serif", code: "mono" } })).toEqual([]);
+    expect(at({ font: { "title-weight": 50 } })[0]).toMatch(/^font\.title-weight: 50 is out of range/);
     expect(at({ font: { text: "a;b" } })[0]).toMatch(/^font\.text: "a;b" is not a font/);
     expect(at({ styles: { clay: { depth: 0.2, light: { primary: "oklch(53.076% 0.2178 29.23)" } } } })).toEqual([]);
     expect(at({ styles: { paper: {} } })).toEqual([
@@ -377,7 +378,13 @@ describe("a theme from a file", () => {
       border: { width: "2px", strong: "3px" },
       depth: 1.5,
       noise: 0.4,
-      font: { text: "rounded", title: "serif", code: "Fira Code, monospace" },
+      font: {
+        text: "rounded",
+        title: "serif",
+        code: "Fira Code, monospace",
+        "small-title": "text",
+        "title-weight": 400,
+      },
       motion: { speed: 1.25 },
       glass: { opacity: 0.7, blur: "20px", saturation: 1.4 },
     });
@@ -394,7 +401,14 @@ describe("a theme from a file", () => {
       "--ab-theme-depth": "1.5",
       "--ab-theme-noise": "0.4",
       "--ab-theme-font-code": "Fira Code, monospace",
+      "--ab-theme-font-small-title": "var(--ab-theme-font-text, inherit)",
+      "--ab-theme-weight-title": "400",
     });
+    // The weight is the title font's: small titles with a font of their own keep their weight, others take it too.
+    expect(dials.has("--ab-theme-weight-small-title")).toBe(false);
+    expect(css({ name: "one", light: {}, font: { "title-weight": 300 } })).toContain(
+      "--ab-theme-weight-small-title: 300",
+    );
     expect(dials.get("--ab-theme-font-text")).toMatch(/^"Abgin Nunito", Nunito, ui-rounded/);
     // Standard's shadows with the depth: each color half as strong again.
     expect(block(out, '[data-theme="dials-light"]').get("--ab-elevation-1")).toBe(

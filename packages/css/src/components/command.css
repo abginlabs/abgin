@@ -198,7 +198,7 @@
     font-size: var(--ab-type-footnote-size);
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title {.command-group > :where(h1, h2, h3, h4, h5, h6, p):first-child} */
+  /* @include small-title {.command-group > :where(h1, h2, h3, h4, h5, h6, p):first-child} */
 
   .command-item {
     --ab-private-command-item: transparent;

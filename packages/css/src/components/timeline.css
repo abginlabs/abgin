@@ -130,7 +130,7 @@
     font-size: inherit;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title {.timeline > li > :where(strong, h2, h3, h4, h5, h6)} */
+  /* @include small-title {.timeline > li > :where(strong, h2, h3, h4, h5, h6)} */
   .timeline > li > p {
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
   }

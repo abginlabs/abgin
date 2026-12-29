@@ -1,6 +1,6 @@
 # Text classes
 
-`@abgin/css/type.css` gives the eleven [named text styles](spec/DESIGN_TOKENS.md#text-styles) a class each, so a
+`@abgin/css/type.css` gives the eleven [named text styles](spec/DESIGN_TOKENS.md#text-styles) a class each, and three larger display sizes, so a
 title, a headline, or a footnote looks the same on every screen. Like [Prose](PROSE.md), it is an explicit import:
 
 ```js
@@ -17,6 +17,9 @@ See them all in each style on the playground's typography page (`apps/playground
 
 | Class | Text style | Size |
 |---|---|---|
+| `type-display-1` | Display 1 | 2.75 to 4.5 rem (44 to 72 px) |
+| `type-display-2` | Display 2 | 2.5 to 3.5 rem (40 to 56 px) |
+| `type-display-3` | Display 3 | 2.25 to 2.75 rem (36 to 44 px) |
 | `type-large-title` | Large title | 2.125 rem (34 px) |
 | `type-title-1` | Title 1 | 1.75 rem (28 px) |
 | `type-title-2` | Title 2 | 1.375 rem (22 px) |
@@ -30,7 +33,8 @@ See them all in each style on the playground's typography page (`apps/playground
 | `type-caption-2` | Caption 2 | 0.6875 rem (11 px), the smallest text Abgin draws |
 
 Each class takes the four tokens of its style, `--ab-type-<style>-size`, `-leading`, `-weight`, and `-tracking`, so
-changing a token changes the class. Sizes are in `rem` and grow with the reader's text size. Give a piece of text one of
+changing a token changes the class. The display classes are for one headline at the top of a page. They grow with the
+window, and `--ab-type-display-1-size` sets a size of your own. Sizes are in `rem` and grow with the reader's text size. Give a piece of text one of
 them: two on one element don't add up, and with Tailwind which one wins is not fixed. Three more:
 
 - `type-lead`: the opening paragraph of an article, a step larger than the body with more room between its lines.
@@ -47,9 +51,10 @@ them: two on one element don't add up, and with Tailwind which one wins is not f
 <p class="type-footnote type-muted">Fri, May 8 to Sun, May 10</p>
 ```
 
-Titles, from Large title to Headline, take the theme's title font, then its text font, then the style's own title
+Titles, from Display 1 to Headline, take the theme's title font, then its text font, then the style's own title
 font. Running text takes the font of the page. A title is balanced over its lines, and running text avoids a lone word
-on its last line.
+on its last line. A theme file can give titles one weight (`font.title-weight`) and keep the small ones, such as
+Headline, in another font (`font.small-title`).
 
 ## Headings, when you ask for them
 

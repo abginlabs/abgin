@@ -94,6 +94,7 @@ describe("SSR-safe imports", () => {
       "@abgin/glass/webgl",
       "@abgin/icons",
       "@abgin/icons/element",
+      "@abgin/icons/react",
       "@abgin/move",
       "@abgin/move/arrange",
       "@abgin/move/drop",

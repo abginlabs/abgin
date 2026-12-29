@@ -24,6 +24,15 @@
   over their edges, a twig with fruit and blossom hangs under the bar, a glass of juice stands on the card that matters
   most, slices are the handles and marks, and slices, leaves and drops fall. Its template is orange and leaf green, on
   cream by day and on a deep green by night.
+- `card-stretch` on the link in a card's title makes the whole card that link. Other buttons in the card still work.
+- `navbar-fixed`: the bar lies over the page, so a picture can start behind it, and a jump to a heading stops below it.
+- `type-display-1`, `type-display-2` and `type-display-3`, for a headline at the top of a page: 72, 56 and 44 pixels on a
+  wide screen, smaller on a phone.
+- A theme file sets the weight of titles (`font.title-weight`), for a font that has only one, and another font for small
+  titles (`font.small-title`).
+- `@abgin/icons/react`: `iconComponent(createElement, set)` makes a React component of an icon set. `set.parts(name)`
+  gives the attributes and the markup to any other framework.
+- `@abgin/tailwind` names the five gaps (`gap-related`, `p-group`) and the corners (`rounded-box`, `rounded-control`).
 
 ### Changed
 
@@ -34,6 +43,7 @@
 
 ### Fixed
 
+- Tailwind's reset no longer takes Abgin's font away: `font-sans` and `font-mono` are the fonts of Abgin and of your theme.
 - `list-plain` keeps the padding and the lines of its rows, and the items of a sidebar have their round corners. Both
   read a length from a plain `0`, which the browser threw away.
 - `@abgin/tailwind` writes the classes that Abgin's own scripts make. A photo opened with no layout, because Tailwind only

@@ -83,7 +83,7 @@
     --ab-private-title-leading: var(--ab-leading-normal);
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title data-table-title */
+  /* @include small-title data-table-title */
   .data-table-count {
     font-variant-numeric: tabular-nums;
   }

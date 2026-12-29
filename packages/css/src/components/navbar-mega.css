@@ -97,7 +97,7 @@
     font-size: inherit;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title navbar-mega-title */
+  /* @include small-title navbar-mega-title */
   .navbar-mega-list {
     display: flex;
     flex-direction: column;

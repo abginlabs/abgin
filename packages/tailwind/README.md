@@ -26,6 +26,10 @@ Register `tailwindcss()` from `@tailwindcss/vite` in the Vite configuration. Add
 
 - **Base styles:** tokens, the light, dark, and `auto` themes, Abgin's reset and base styles, in Tailwind's `base` layer.
 - **Colors:** every color token as a Tailwind color: `bg-primary`, `text-primary-content`, `border-border`, `bg-base-100/80`.
+- **Gaps and corners:** the five gaps of Abgin as spacing (`gap-related`, `p-group`, `mt-section`, `py-page`, `space-y-tight`) and
+  the corners of the theme (`rounded-box`, `rounded-control`, `rounded-small`).
+- **Fonts:** `font-sans` and `font-mono` are the fonts of Abgin and of your theme file, so Tailwind's reset keeps them. A
+  `--font-sans` in your own `@theme` wins.
 - **Components:** the rules of every class your sources use, with variants: `md:btn-lg`, `hover:btn-outline`, `dark:btn-accent`.
 - Component rules use a nested layer inside Tailwind's `utilities` layer. Tailwind utilities can override them,
   as in `btn px-8`. Browser parity tests compare computed styles with `@abgin/css`.
@@ -94,7 +98,8 @@ Tailwind cannot find a name that you put together in code. Write it out with Tai
 
 ## Limits
 
-- Tailwind's preflight styles the root element (its font family, for example), and takes precedence over Abgin's base styles there.
+- Tailwind's preflight styles the root element (its line height, for example), and takes precedence over Abgin's base styles there.
+  The font it sets there is Abgin's.
 - With `languages: glass`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
   minified and 70 B Brotli each).
 - With a style, its rules that can meet a component's are repeated for each component the style restyles and a page uses,

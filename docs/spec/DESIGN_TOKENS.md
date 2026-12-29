@@ -247,13 +247,18 @@ larger text setting in the browser or the system makes every style larger, and l
 The optional [text classes](../TYPE.md) (`@abgin/css/type.css`) give each style a class, `type-title-1` and so on, and
 `type-headings` gives the headings of a part of the page the styles.
 
+Three classes go beyond Large title, for one headline at the top of a page: `type-display-1`, `type-display-2` and
+`type-display-3`, up to 4.5, 3.5 and 2.75 rem and smaller on a phone. Set `--ab-type-display-1-size` (or 2, 3) for a size
+of your own.
+
 ### The type of each style
 
 Each style sets its type to suit its material through eight settings. They are off without a style, so Standard draws
 the tokens as they are. The text classes and the titles inside components read them: dialogs and sheets, cards, empty
 states, heroes, app bars, the calendar, the data table, the timeline, toasts and the headings of groups, all through
-one shared title (`packages/css/src/shared/title.css`). A region of another style inside a style takes them back. Set
-one on a region of a style to change it there.
+two shared titles (`packages/css/src/shared/title.css`, and `small-title.css` up to the size of a headline). A theme's
+own title weight and fonts (`font.title-weight`, `font.small-title`, [Themes](../THEMES.md)) win over the style's. A
+region of another style inside a style takes them back. Set one on a region of a style to change it there.
 
 | Setting | What it changes | Without one |
 |---|---|---|

@@ -101,7 +101,8 @@
     font-size: 2.125rem;
   }
   /* Its title, in the style's type (shared/title.css). */
-  /* @include title {.appbar-title, .appbar-large-title} */
+  /* @include small-title appbar-title */
+  /* @include title appbar-large-title */
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .appbar::before {

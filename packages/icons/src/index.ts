@@ -68,9 +68,17 @@ export interface IconSetOptions extends IconSetPreset {
   readonly defaults?: IconOptions;
 }
 
+/** An icon before it is written: the attributes of the `<svg>`, by their names in SVG, and what is in it as markup. */
+export interface IconParts {
+  readonly attributes: Readonly<Record<string, string>>;
+  readonly body: string;
+}
+
 export interface IconSet {
   /** Renders a named icon. Throws when the set has no icon of that name, so a typo fails the build. */
   render(name: string, options?: IconOptions): string;
+  /** The same icon in parts, for a framework that makes its own elements (`@abgin/icons/react`). */
+  parts(name: string, options?: IconOptions): IconParts;
   /** Whether the set has an icon of that name, in any spelling it accepts. */
   has(name: string): boolean;
   /** The icon data of a name, or `undefined`. */
@@ -106,6 +114,11 @@ export const fontAwesome: IconSetPreset = {
 
 /** Renders one icon as an `<svg class="icon">` string. */
 export function renderIcon(data: IconData, options: IconOptions = {}, preset: IconSetPreset = {}): string {
+  const { attributes, body } = partsOf(data, options, preset);
+  return `<svg${attributeText(attributes)}>${body}</svg>`;
+}
+
+function partsOf(data: IconData, options: IconOptions, preset: IconSetPreset): IconParts {
   const source = toSource(data);
   const attributes: Record<string, string> = {
     xmlns: SVG_NS,
@@ -131,7 +144,7 @@ export function renderIcon(data: IconData, options: IconOptions = {}, preset: Ic
   const stroke = options.strokeWidth === undefined ? undefined : String(options.strokeWidth);
   if (stroke !== undefined && "stroke-width" in attributes) attributes["stroke-width"] = stroke;
   const body = source.nodes ? source.nodes.map((node) => element(node, stroke)).join("") : (source.body ?? "");
-  return `<svg${attributeText(attributes)}>${body}</svg>`;
+  return { attributes, body };
 }
 
 /** Makes a set from an icon package or your own icons; `render("home-01")` then finds `Home01Icon` with the Hugeicons preset. */
@@ -149,19 +162,14 @@ export function createIconSet(options: IconSetOptions): IconSet {
     }
     return undefined;
   };
-  return {
-    get,
-    has: (name) => get(name) !== undefined,
-    render(name, own = {}) {
+  const make =
+    <T>(write: (data: IconData, options: IconOptions, preset: IconSetPreset) => T) =>
+    (name: string, own: IconOptions = {}): T => {
       const data = get(name);
       if (data === undefined) throw new Error(`Abgin icons: the set has no icon named "${name}".`);
-      return renderIcon(
-        data,
-        { ...defaults, ...own, attributes: { ...defaults.attributes, ...own.attributes } },
-        preset,
-      );
-    },
-  };
+      return write(data, { ...defaults, ...own, attributes: { ...defaults.attributes, ...own.attributes } }, preset);
+    };
+  return { get, has: (name) => get(name) !== undefined, render: make(renderIcon), parts: make(partsOf) };
 }
 
 /** Whether a value has the shape of icon data. */

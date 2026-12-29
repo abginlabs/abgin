@@ -56,6 +56,8 @@ For another package, write a small preset: `svg` holds the attributes every `<sv
 turns a name you write into the name the package exports. You can use two sets on the same page, for example
 Hugeicons for the interface and your own set for product logos.
 
+In React, `iconComponent(createElement, set)` from `@abgin/icons/react` makes an `<Icon name>` component of the set.
+
 On a page without a build step, `defineIconElement(set)` from `@abgin/icons/element` defines an
 `<ab-icon name="home-01">` element that renders in the browser.
 

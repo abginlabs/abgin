@@ -136,6 +136,32 @@
     margin-block-start: auto;
   }
 
+  /* The whole card is one link: the link in its title stretches over it, so a screen reader reads the title only.
+     Other links and buttons of the card lie above it. */
+  .card:where(:has(.card-stretch)) {
+    position: relative;
+  }
+  .card-stretch {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+    box-shadow: none;
+  }
+  .card-stretch::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--ab-card-radius);
+    content: "";
+  }
+  .card-stretch:where(:focus-visible)::after {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+    box-shadow: var(--ab-private-focus-halo);
+  }
+  .card:where(:has(.card-stretch)) :where(a, button):where(:not(.card-stretch)) {
+    z-index: 1;
+  }
+
   /* @colors */
 
   .card-soft {

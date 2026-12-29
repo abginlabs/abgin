@@ -207,26 +207,34 @@
     inset-block-start: 0;
     z-index: 10;
   }
-  .navbar-floating:where(.navbar-sticky) {
+  /* Over the page instead of in it: what comes first starts at the top of the window, behind the bar. */
+  .navbar-fixed {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 10;
+    margin-block-start: 0;
+  }
+  .navbar-floating:where(.navbar-sticky, .navbar-fixed) {
     inset-block-start: var(--ab-gap-related);
   }
   /* A bar that stays at the top keeps what the page scrolls to, the target of a link or the next control by Tab, from
      going under it: the page leaves its height free at the top, for a floating bar its gap too. */
-  :root:has(.navbar-sticky) {
+  :root:has(.navbar-sticky, .navbar-fixed) {
     scroll-padding-block-start: calc(
       var(--ab-private-navbar-stuck, var(--ab-control-height-md)) + var(--ab-space) * 4 + var(--ab-gap-related)
     );
   }
-  :root:has(.navbar-sticky.navbar-xs) {
+  :root:has(:is(.navbar-sticky, .navbar-fixed).navbar-xs) {
     --ab-private-navbar-stuck: var(--ab-control-height-xs);
   }
-  :root:has(.navbar-sticky.navbar-sm) {
+  :root:has(:is(.navbar-sticky, .navbar-fixed).navbar-sm) {
     --ab-private-navbar-stuck: var(--ab-control-height-sm);
   }
-  :root:has(.navbar-sticky.navbar-lg) {
+  :root:has(:is(.navbar-sticky, .navbar-fixed).navbar-lg) {
     --ab-private-navbar-stuck: var(--ab-control-height-lg);
   }
-  :root:has(.navbar-sticky.navbar-xl) {
+  :root:has(:is(.navbar-sticky, .navbar-fixed).navbar-xl) {
     --ab-private-navbar-stuck: var(--ab-control-height-xl);
   }
 

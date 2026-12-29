@@ -162,10 +162,7 @@
   .field-solo,
   .field-solo-filled,
   .field-solo-inverted {
-    --ab-field-fill: var(
-      --ab-surface-well-fill,
-      color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100))
-    );
+    --ab-field-fill: var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-region), var(--ab-color-base-100)));
     --ab-field-cell: var(--ab-field-fill);
     --ab-field-cell-edge: var(--ab-surface-well-cell-edge, var(--ab-color-border-strong));
     --ab-field-cell-sink: var(--ab-surface-well-cell-sink, 0px);

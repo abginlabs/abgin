@@ -15,7 +15,7 @@ const styles = [
 ] as const;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Typography",
   route: "/docs/styling/text/",
   source: "docs/TYPE.md",
@@ -41,6 +41,14 @@ export const page: Page = {
       note: "Give a piece of text one of them. They grow when people make the text of their browser bigger.",
       wide: true,
       code: styles.map(([name, label]) => `<p class="[[type-${name}]]">${label}</p>`).join("\n"),
+    },
+    {
+      title: "Display",
+      note: "Three larger ones, for one headline at the top of a page. They get smaller on a phone.",
+      wide: true,
+      code: `<h2 class="[[type-display-1]]">Night ferry</h2>
+<p class="[[type-display-2]]">Night ferry</p>
+<p class="[[type-display-3]]">Night ferry</p>`,
     },
     {
       title: "Lead, muted and label",
@@ -74,7 +82,7 @@ export const page: Page = {
     },
   ],
   classes: [
-    ["Titles", "type-title-1 type-title-2 type-headline"],
+    ["Titles", "type-display-1 type-display-2 type-display-3 type-title-1 type-title-2 type-headline"],
     ["Text", "type-body type-callout type-caption-1 type-caption-2"],
     ["More", "type-lead type-headings"],
   ],

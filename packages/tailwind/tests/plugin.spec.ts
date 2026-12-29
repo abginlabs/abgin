@@ -256,6 +256,13 @@ export default abgin({ themes: "zarin", themeFile: brand, prefix: "ab-" });`,
     });
   });
 
+  it("names the gaps, the corners and the fonts of Abgin for Tailwind", async () => {
+    const out = await build('@import "tailwindcss"; @plugin "@abgin/tailwind";', ["gap-related", "rounded-box"]);
+    expect(out).toContain("gap: var(--ab-gap-related)");
+    expect(out).toContain("border-radius: var(--ab-radius-container)");
+    expect(out).toMatch(/html, :host \{[^}]*font-family: var\(--ab-theme-font-text, var\(--ab-font-sans/);
+  });
+
   it("includes classes that no source contains with @source inline()", async () => {
     const out = await build(`${css()} @source inline("toast toast-success toast-region");`, []);
     expect(out).toContain(".toast-success");

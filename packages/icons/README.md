@@ -9,6 +9,7 @@ at build time and no icon JavaScript reaches the page.
 | Import | Contents |
 |---|---|
 | `@abgin/icons` | `renderIcon`, `createIconSet`, `isIconData`, and the `hugeicons`, `fontAwesome`, and `lucide` presets |
+| `@abgin/icons/react` | `iconComponent`, which makes a React (or Preact) component of a set |
 | `@abgin/icons/element` | `defineIconElement`, which defines `<ab-icon name="…">` for pages without a build step |
 
 ## Use an icon set
@@ -43,6 +44,25 @@ import { createIconSet } from "@abgin/icons";
 import logo from "./logo.svg?raw";
 
 const brand = createIconSet({ icons: { logo } });
+```
+
+## In React
+
+`iconComponent` makes a component that draws the icons as real elements. Give it React's own `createElement`, and only the
+icons you use, so no others reach the browser. `set.parts(name)` gives the attributes and the markup to any other
+framework.
+
+```jsx
+import { createIconSet, hugeicons } from "@abgin/icons";
+import { iconComponent } from "@abgin/icons/react";
+import { Home01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import { createElement } from "react";
+
+const icons = { home: Home01Icon, search: Search01Icon };
+export const Icon = iconComponent(createElement, createIconSet({ icons, ...hugeicons }));
+
+<Icon name="home" />
+<Icon name="search" label="Search" size="lg" className="icon-primary" />
 ```
 
 ## Options
