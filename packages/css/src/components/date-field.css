@@ -122,12 +122,13 @@
   .date-field-panel {
     --ab-date-field-inset: var(--ab-gap-group);
 
+    /* Not only while it is open: it would change its shape while it fades out. */
+    flex-direction: column;
+    gap: var(--ab-gap-group);
     padding: var(--ab-date-field-inset);
   }
   .date-field-panel:popover-open {
     display: flex;
-    flex-direction: column;
-    gap: var(--ab-gap-group);
   }
   /* Quick choices: a row of quiet buttons over the calendar. */
   .date-field-presets {

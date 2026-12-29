@@ -205,12 +205,16 @@ const SET = [
   "position-try-fallbacks",
   "position-anchor",
 ];
-const styled = new WeakSet<HTMLElement>();
+/** Content that has some of them, and what gives its anchor back the name it had. */
+const styled = new WeakMap<HTMLElement, () => void>();
 /** Content whose `transform-origin` the script set. An origin of the author's own is left alone. */
 const grown = new WeakSet<HTMLElement>();
 function clear(floating: HTMLElement): void {
   if (grown.delete(floating)) floating.style.removeProperty("transform-origin");
-  if (!styled.delete(floating)) return;
+  const release = styled.get(floating);
+  if (!release) return;
+  styled.delete(floating);
+  release();
   for (const property of SET) floating.style.removeProperty(property);
 }
 
@@ -273,7 +277,7 @@ export function anchorTo(floating: HTMLElement, anchor: HTMLElement, scope: Scop
   });
 }
 
-function byBrowser(floating: HTMLElement, anchor: HTMLElement, scope: Scope, { implicit }: AnchorOptions): void {
+function byBrowser(floating: HTMLElement, anchor: HTMLElement, _: Scope, { implicit }: AnchorOptions): void {
   clear(floating);
   if (implicit) return;
   const name = `--ab-anchor-${String(++names)}`;
@@ -281,10 +285,9 @@ function byBrowser(floating: HTMLElement, anchor: HTMLElement, scope: Scope, { i
   const computed = getComputedStyle(anchor).getPropertyValue("anchor-name");
   anchor.style.setProperty("anchor-name", computed && computed !== "none" ? `${computed}, ${name}` : name);
   floating.style.setProperty("position-anchor", name);
-  styled.add(floating);
-  scope.onDispose(() => {
-    if (before) anchor.style.setProperty("anchor-name", before);
-    else anchor.style.removeProperty("anchor-name");
+  // Not when the scope ends: without the name it would jump to the corner of the window while it fades out.
+  styled.set(floating, () => {
+    anchor.style.setProperty("anchor-name", before);
   });
 }
 
@@ -300,7 +303,7 @@ function byScript(
   const { style } = floating;
   const attribute = `data-${readPrefix(doc.documentElement)}placement`;
   clear(floating);
-  styled.add(floating);
+  styled.set(floating, () => {});
   style.setProperty("position-area", "none");
   style.setProperty("position-try-fallbacks", "none");
   const update = (): void => {

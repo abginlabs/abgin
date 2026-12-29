@@ -12,6 +12,8 @@
 - With the Tailwind plugin the names under a chart in two parts have their dots back, and an icon grid the line that
   shows where an icon lands.
 - With the Tailwind plugin the tooltip of a `btn-circle`, `btn-square` or `btn-fold` has its look on every page.
+- The list of a `combobox`, the calendar of a `date-field` and the names beside a folded sidebar fade out where they are.
+  They jumped to the top left corner of the window for a moment. The calendar keeps its shape too.
 - A `tooltip` keeps its distance from the edges of the window. On a phone it used to touch them.
 - The `composer` stays as light as the page in use. A main color close to black put a gray veil on it.
 - `knob-menu`: a name wider than the knob stands over its place, in the middle.

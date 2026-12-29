@@ -72,6 +72,29 @@ const heard = (page: Page): Promise<string[]> =>
 const panel = (page: Page, id: string) => page.locator(`#${id} .date-field-panel`);
 const day = (page: Page, id: string, date: string) => page.locator(`#${id} [data-date="${date}"]`);
 
+test("closing, the calendar fades out in its place and its shape", async ({ page }) => {
+  await start(page, page$(DATE));
+  await page.locator("#d .date-field-button").click();
+  await expect(panel(page, "d")).toBeVisible();
+  await settled(page);
+  const jumped = await panel(page, "d").evaluate(async (panel: HTMLElement) => {
+    const field = document.querySelector("#d")!;
+    const { offsetWidth, offsetHeight } = panel;
+    const seen: string[] = [];
+    panel.querySelector<HTMLElement>('[data-date="2026-12-15"]')!.click();
+    while (panel.offsetWidth) {
+      const same = panel.offsetWidth === offsetWidth && panel.offsetHeight === offsetHeight;
+      if (!same || panel.getBoundingClientRect().top < field.getBoundingClientRect().bottom)
+        seen.push(`${String(panel.offsetWidth)} x ${String(panel.offsetHeight)}`);
+      await new Promise(requestAnimationFrame);
+    }
+    return seen;
+  });
+  expect(jumped).toEqual([]);
+  // Its place is only named while it is needed.
+  await expect(page.locator('#d [style*="anchor-name"]')).toHaveCount(0);
+});
+
 test("without a script the inputs are the browser's own", async ({ page }) => {
   await open(page, SHEETS, page$(`${DATE}${RANGE}${TIME()}`));
   await expect(page.locator(".date-field-button, .date-field-panel, .date-field-box")).toHaveCount(0);
