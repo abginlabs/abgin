@@ -67,7 +67,7 @@ const state = {
   engine: query.get("engine") !== "off",
   /** The glass material of the components (the bar keeps regular): clear is the pure glass mode. */
   material: pick(["regular", "clear"], query.get("material"), "regular"),
-  set: pick(["all", "eight", "next", "third", "fourth", "icon"], query.get("set"), "all"),
+  set: pick(["all", "eight", "next", "third", "fourth", "icon", "fifth"], query.get("set"), "all"),
   /** data-glass-tint on the page: a theme color by name, or auto, the main color of the photo. */
   tint: query.get("tint"),
 };
@@ -96,6 +96,18 @@ const SETS = {
     "status-motion",
   ]),
   icon: new Set(["app-icon", "dock"]),
+  fifth: new Set([
+    "app-icon",
+    "chat",
+    "data-table",
+    "dock",
+    "hero",
+    "indicator",
+    "mockup",
+    "screen",
+    "swap",
+    "toolbar",
+  ]),
 };
 /** The components, once each: a kind of a component (such as combobox-tags) is left out. */
 const shown = components.filter((c) => !c.of && (state.set === "all" || SETS[state.set].has(c.name)));
@@ -142,6 +154,20 @@ const filtered = (style: CSSStyleDeclaration): boolean => {
  * Marks each painted part of a component as glass (it blurs what is behind it) or solid (an opaque fill or a
  * gradient), and sums their areas. A component is glass when its solid parts are small next to its glass.
  */
+/**
+ * Parts that stay solid on purpose, in pure glass too: a count that must be seen at once, a picture or drawing, a device
+ * with the page it shows, and the paper, kind and small app faces drawn in an icon. They are marked, but not counted.
+ */
+const KEPT = [
+  ".indicator-item",
+  ".hero-media",
+  ".mockup",
+  ".mockup *",
+  ".app-icon-kind",
+  ".app-icon-mini",
+  ".app-icon-sheet",
+].join(", ");
+
 function inspect(box: Element, win: Window): Verdict {
   let glass = 0;
   let solid = 0;
@@ -163,9 +189,17 @@ function inspect(box: Element, win: Window): Verdict {
       glass += area;
       continue;
     }
-    // A gradient drawn zero pixels high (the unused underline of a code entry) paints nothing.
+    // A gradient drawn zero pixels high (the unused underline of a code entry) paints nothing, and neither does one
+    // whose colors are all clear (the light a button keeps ready for a press).
     const drawn = !/(^|[\s,])0px\b/.test(style.backgroundSize);
-    const painted = alphaOf(style.backgroundColor) >= 0.85 || (/gradient/.test(style.backgroundImage) && drawn);
+    const stops = style.backgroundImage.match(/(?:oklab|oklch|lab|lch|rgba?|hsla?|color)\([^()]*\)/g) ?? [];
+    const opaque = stops.some((stop) => alphaOf(stop) >= 0.85);
+    const painted =
+      alphaOf(style.backgroundColor) >= 0.85 || (/gradient/.test(style.backgroundImage) && drawn && opaque);
+    if (painted && area >= 64 && element.matches(KEPT)) {
+      element.dataset["pg"] = "kept";
+      continue;
+    }
     if (painted && area >= 64) {
       element.dataset["pg"] = "solid";
       solid += area;

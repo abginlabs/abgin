@@ -423,6 +423,10 @@ The table is a region: a surface on the page, with its bar, titles, and rows on 
 no glass of its own, so rows stay readable. Under what stays while the rest scrolls lies a solid color, so nothing shows
 through it.
 
+In pure glass (`data-material="clear"`) the table is a pane of clear glass. Its bar, tools and titles are bands of the
+same glass that blur the rows scrolling under them, and pinned columns lie on a pane of it. Import
+`@abgin/styles/glass/data-table.css` for it.
+
 ## Disabled
 
 A row people can't choose has a disabled checkbox; the head and Shift leave it out. The page buttons, the fields, and the

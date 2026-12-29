@@ -1,0 +1,11 @@
+/* Chat, glass: in pure glass the bubbles of others are panes of clear glass, and your own are glass tinted with their
+   color, both with the soft shade behind their words. Someone typing is a small pane of the same glass. */
+
+@layer abgin.design {
+  /* @include clear-part chat-bubble */
+  /* @include clear-part chat-typing */
+  .chat-mine .chat-bubble {
+    --ab-private-part-pane: var(--ab-private-if-clear)
+      color-mix(in oklab, var(--ab-chat-mine-fill, var(--ab-color-primary)) var(--ab-private-clear-tint), transparent);
+  }
+}

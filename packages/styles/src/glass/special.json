@@ -17,8 +17,8 @@
     "properties": ["backdrop-filter"]
   },
   "badge": {
-    "why": "The blur behind a badge in pure glass (a badge has no slot for it).",
-    "properties": ["backdrop-filter"]
+    "why": "The blur behind a badge in pure glass (a badge has no slot for it), and the soft shade behind the words of a soft badge.",
+    "properties": ["backdrop-filter", "text-shadow"]
   },
   "button": {
     "why": "The blur behind a glass control.",
@@ -40,9 +40,17 @@
     "why": "In pure glass (D-132) the shade behind the characters of the field.",
     "properties": ["text-shadow"]
   },
+  "data-table": {
+    "why": "In pure glass (D-132) the bar, tools, titles and pinned totals are bands of glass that blur the rows under them, and pinned columns lie on a clear pane.",
+    "properties": ["backdrop-filter", "background", "background-color"]
+  },
   "display-text": {
     "why": "Letters cut from the glass, where the browser can clip a background to text.",
     "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode"]
+  },
+  "dock": {
+    "why": "In pure glass (D-132) a colored button in the dock is clear glass with a trace of its color, a deep symbol and its soft halo.",
+    "properties": ["background-color", "box-shadow", "color", "text-shadow"]
   },
   "file-input": {
     "why": "In pure glass (D-132) the words of the drop zone take the full text color over a photo.",

@@ -186,5 +186,8 @@ In Standard the bar is a white plate with full colors on it. In glass the bar is
 the icons lie on it without a second layer of glass. In Neumorphism, Clay, Jelly and Skeuo each icon is a small piece of
 the style's own material.
 
+In pure glass (`data-material="clear"`) each button is clear glass with a trace of its color, and its symbol is a deep
+shade of that color, the same as an app icon there. Import `@abgin/styles/glass/dock.css` for it.
+
 The dock keeps to the glass of the stylesheet while its icons grow, because the
 [glass engine](../../packages/glass/README.md) draws a surface only while its size rests.

@@ -1,0 +1,24 @@
+/* Dock, glass: in pure glass a button in the dock is clear glass with a trace of its color, and its symbol takes a deep
+   shade of that color, as an app icon does there. The dock is the glass under them, so they have no blur of their own.
+   A button without a color keeps no face, only the light at its rim. */
+
+@layer abgin.design {
+  .dock > .dock-item:where(:not([class~="app-icon"])) {
+    --ab-private-dock-on: var(--ab-private-if-clear) var(--ab-private-if-glass) var(--ab-private-if-transparent);
+    --ab-private-dock-face: var(--ab-private-dock-on)
+      color-mix(in oklab, var(--ab-btn-color,) 16%, var(--ab-material-text-fill));
+    --ab-private-dock-ink: var(--ab-private-dock-on)
+      light-dark(
+        oklch(from var(--ab-btn-color,) min(l, 0.42) min(c, 0.16) h),
+        oklch(from var(--ab-btn-color,) max(l, 0.88) min(c, 0.08) h)
+      );
+    --ab-private-dock-edge:
+      var(--ab-private-dock-on) inset 0 1px 0 oklch(100% 0 0 / 0.55), inset 0 0 0 1px oklch(100% 0 0 / 0.22),
+      0 2px 8px oklch(0% 0 0 / 0.12);
+
+    background-color: var(--ab-private-dock-face, revert-layer);
+    box-shadow: var(--ab-private-dock-edge, revert-layer);
+    color: var(--ab-private-dock-ink, revert-layer);
+    text-shadow: var(--ab-private-clear-halo, revert-layer);
+  }
+}

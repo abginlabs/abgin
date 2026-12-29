@@ -107,6 +107,10 @@
 @import "@abgin/styles/glass/stat.css";
 @import "@abgin/styles/glass/steps.css";
 @import "@abgin/styles/glass/tile.css";
+@import "@abgin/styles/glass/chat.css";
+@import "@abgin/styles/glass/data-table.css";
+@import "@abgin/styles/glass/dock.css";
+@import "@abgin/styles/glass/screen.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";
 @import "@abgin/styles/clay.css";

@@ -93,6 +93,9 @@
   zones, menus and trees are clear panes; a meter has a glass groove, and radios and checkboxes blur what is behind them.
   App icons are clear glass with a trace of their color and the symbol in a deep shade of it, and the flap of a folder
   and the page of a file are glass too. `data-icon-look="clear"` gives that look to icons in any Glass.
+  Chat bubbles are clear glass, your own tinted with the main color; a data table is a clear pane whose bar and titles
+  blur the rows under them; a screen's page is a clear pane; buttons in a dock are clear glass like app icons; and a soft
+  badge is a trace of its color. Counts, pictures and devices stay solid on purpose.
 - `data-glass-tint` tints all the glass in a part of the page: a theme color by name, `--ab-glass-tint-color`, or `auto`,
   where `@abgin/ui/glass-tint` takes the part's own color or the main color of its photo.
 - In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the

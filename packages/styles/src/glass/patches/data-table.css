@@ -1,0 +1,45 @@
+/* Data table, glass: in pure glass the table is a pane of clear glass with the sheen at its rim. Its bar, its tools, its
+   titles and pinned totals are bands of the same glass that blur the rows passing under them, and the columns that stay
+   while the others scroll lie on a pane of it. In any other material every value is the component's own. */
+
+@layer abgin.design {
+  /* @include clear-part data-table */
+  .data-table {
+    --ab-private-data-table-band: var(--ab-private-if-clear) oklch(100% 0 0 / 0.06);
+    --ab-private-data-table-ground: var(
+      --ab-private-data-table-band,
+      var(--ab-surface-region-fill, var(--ab-color-region))
+    );
+    --ab-private-data-table-veil: var(--ab-private-if-clear) transparent;
+    --ab-private-data-table-blur: var(--ab-private-if-clear) blur(12px);
+  }
+  .data-table-bar,
+  .data-table-tools,
+  .data-table table > thead,
+  .data-table-pin-foot[data-abgin-data-table]:not([data-abgin-data-table="stacked"]) table > tfoot {
+    background-color: var(--ab-private-data-table-veil, revert-layer);
+    backdrop-filter: var(--ab-private-data-table-blur, revert-layer);
+  }
+  .data-table-pin-start[data-abgin-data-table="scrolls"]
+    table
+    > *
+    > tr:not(.data-table-details, .data-table-group)
+    > :is(:first-child, .data-table-select + *, .data-table-open + *),
+  .data-table-pin-end[data-abgin-data-table="scrolls"]
+    table
+    > *
+    > tr:not(.data-table-details, .data-table-group)
+    > :last-child {
+    --ab-private-data-table-pinned:
+      var(--ab-private-if-clear)
+        linear-gradient(
+          var(--ab-private-data-table-hover, transparent),
+          var(--ab-private-data-table-hover, transparent)
+        ),
+      linear-gradient(var(--ab-private-data-table-tone, transparent), var(--ab-private-data-table-tone, transparent)),
+      linear-gradient(var(--ab-private-data-table-under, transparent), var(--ab-private-data-table-under, transparent)),
+      linear-gradient(var(--ab-private-clear-pane), var(--ab-private-clear-pane));
+
+    background: var(--ab-private-data-table-pinned, revert-layer);
+  }
+}

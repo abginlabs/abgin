@@ -156,3 +156,6 @@ Set `dir` on the `<html>` element, or on the screens.
 
 A screen has no surface of its own; it is the page. The app bars and the tab bar keep their look in each appearance,
 and in Glass the tab bar stays frosted over the screens while they slide under it.
+
+In pure glass (`data-material="clear"`) the page of a screen is a pane of clear glass, so the picture behind the app
+shows through it, blurred. Import `@abgin/styles/glass/screen.css` for it.

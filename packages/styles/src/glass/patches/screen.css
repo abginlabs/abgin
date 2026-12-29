@@ -1,0 +1,6 @@
+/* Screen, glass: in pure glass the page of a screen is a pane of clear glass, so what lies behind the app shows through,
+   blurred, and its words keep the soft shade behind them. */
+
+@layer abgin.design {
+  /* @include clear-pane */
+}

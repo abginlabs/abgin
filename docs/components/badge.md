@@ -80,6 +80,9 @@ Inline padding is symmetric in LTR and RTL.
 Badges use their own styles in both appearances. On glass, solid and soft badges retain their fill. The built-in themes
 adjust the text color of outline badges.
 
+In pure glass (`data-material="clear"`) a badge is glass tinted with its color. A soft badge takes only a trace of its
+color, with a soft shade behind its words.
+
 ## Unsupported
 
 Badges are capsules by default. Set `--ab-badge-radius` to customize the corners. `ghost`, `link`, and shape modifiers

@@ -1,4 +1,5 @@
-/* Badge, glass: in pure glass a badge is glass tinted with its color, with a thin light rim. */
+/* Badge, glass: in pure glass a badge is glass tinted with its color, with a thin light rim. A soft badge takes only a
+   trace of its color, and its words the soft shade behind them. */
 
 @layer abgin.design {
   .badge:where(:not(.badge-soft, .badge-outline)) {
@@ -7,5 +8,17 @@
     --ab-badge-depth:
       var(--ab-private-if-clear) inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 0 0 1px oklch(100% 0 0 / 0.22);
     backdrop-filter: var(--ab-private-badge-filter, revert-layer);
+  }
+  .badge-soft {
+    --ab-private-badge-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
+    --ab-badge-fill: var(--ab-private-if-clear)
+      color-mix(
+        in oklab,
+        var(--ab-private-badge-vivid, var(--ab-badge-color, var(--ab-color-base-content))) 24%,
+        transparent
+      );
+    --ab-badge-depth: var(--ab-private-if-clear) inset 0 0 0 1px oklch(100% 0 0 / 0.22);
+    backdrop-filter: var(--ab-private-badge-filter, revert-layer);
+    text-shadow: var(--ab-private-clear-halo, revert-layer);
   }
 }

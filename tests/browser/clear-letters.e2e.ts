@@ -202,6 +202,35 @@ test.describe("pure glass: the letters keep 4.5:1", () => {
     expect(failures(results)).toEqual([]);
   });
 
+  test("talk and data: chat bubbles, a data table, a screen, and soft badges", async ({ page }) => {
+    test.setTimeout(120_000);
+    const optional = ["chat", "data-table", "screen"];
+    const items = (stage: string): string =>
+      `<div class="chat"><div class="chat-group"><div class="chat-stack"><p class="chat-bubble" data-letters="${stage} bubble">Lunch?</p></div></div>
+      <div class="chat-group chat-mine"><div class="chat-stack"><p class="chat-bubble" data-letters="${stage} my bubble">Yes, at one</p></div></div></div>
+      <section class="data-table"><header class="data-table-bar"><h2 data-letters="${stage} table title">Orders</h2></header>
+      <div><table><thead><tr><th data-letters="${stage} table head">Customer</th></tr></thead><tbody><tr><td data-letters="${stage} table cell">Contoso</td></tr></tbody></table></div></section>
+      <section class="screen" style="block-size: auto"><p data-letters="${stage} screen">Inbox</p></section>
+      ${["success", "warning", "error"].map((color) => `<span class="badge badge-soft badge-${color}" data-letters="${stage} soft badge ${color}">Paid</span>`).join(" ")}`;
+    await open(
+      page,
+      [
+        CSS.all,
+        ...optional.flatMap((name) => [
+          `/packages/css/dist/components/${name}.css`,
+          `/packages/styles/dist/glass/${name}.css`,
+        ]),
+      ],
+      stages(items),
+    );
+    const results = await letters(page);
+    expect(
+      results.filter((r) => r.samples <= 20).map((r) => r.id),
+      "not drawn",
+    ).toEqual([]);
+    expect(failures(results)).toEqual([]);
+  });
+
   test("the theme files: a neutral button in every theme", async ({ page }) => {
     test.setTimeout(120_000);
     const files = (

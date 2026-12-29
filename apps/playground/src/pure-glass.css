@@ -116,7 +116,7 @@ html[data-photo="white"] {
   inline-size: 390px;
 }
 
-/* What the check found, drawn on the parts: glass in blue, solid paint in orange. */
+/* What the check found, drawn on the parts: glass in blue, solid paint in orange, and solid on purpose in gray. */
 html.pg-mark [data-pg="glass"] {
   outline: 2px solid oklch(78% 0.15 230);
   outline-offset: 1px;
@@ -124,6 +124,11 @@ html.pg-mark [data-pg="glass"] {
 
 html.pg-mark [data-pg="solid"] {
   outline: 2px dashed oklch(75% 0.17 55);
+  outline-offset: 1px;
+}
+
+html.pg-mark [data-pg="kept"] {
+  outline: 2px dotted oklch(70% 0 0);
   outline-offset: 1px;
 }
 

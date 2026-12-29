@@ -151,7 +151,11 @@ a Persian page the others are on the right and yours on the left. The small corn
 ## Standard and glass
 
 In both, the bubbles of others take the fill of a region, which stays opaque in Glass, since they hold text. Your own
-take the main color. The chat has no glass file.
+take the main color.
+
+In pure glass (`data-material="clear"`) the bubbles of others are panes of clear glass, and your own are glass tinted with
+the main color. A soft shade behind the words keeps them readable on any photo. Import `@abgin/styles/glass/chat.css`
+for it.
 
 ## Unsupported
 
