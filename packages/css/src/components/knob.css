@@ -300,7 +300,8 @@
 
       position: absolute;
       inset-block-start: calc(var(--ab-knob-size) * 0.5);
-      inset-inline: 0;
+      /* The room beside the knob counts too, so a name wider than the knob is still over the middle. */
+      inset-inline: calc(var(--ab-knob-room) * -1);
       display: grid;
       place-items: center;
       inline-size: max-content;

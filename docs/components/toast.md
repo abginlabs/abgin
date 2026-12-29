@@ -149,3 +149,8 @@ Without the Popover API the region is fixed, without being above open dialogs. W
 ## Limits
 
 Toasts disappear at once when they close. There is no history: what must not be missed does not belong in a toast.
+
+## With Tailwind
+
+A toast is made by the script, so no class of it stands in your page. Write the name of the function once in your CSS,
+and its look comes along: `@source inline("createToaster");`.

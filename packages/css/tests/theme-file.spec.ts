@@ -427,7 +427,9 @@ describe("a theme from a file", () => {
     );
     expect(out).toMatch(/@media not \(forced-colors: active\) \{\s*:root\[data-theme="dials-light"\]::after/);
     // Another theme inside drops all of it.
-    expect(block(out, ":where([data-theme])").get("--ab-theme-radius-control")).toBe("initial");
+    expect(block(out, ':where([data-theme]:not([data-theme="tint"]))').get("--ab-theme-radius-control")).toBe(
+      "initial",
+    );
   });
 
   it("picks the look of the fields: the values a field-* class gives, and each style's own material", () => {
@@ -447,7 +449,7 @@ describe("a theme from a file", () => {
     expect(neu).toContain("--ab-field-fill: var(--nm-bottom);");
     expect(neu).toContain("--ab-field-share: 0;");
     // Another theme inside starts from the box again.
-    expect(block(out, ":where([data-theme])").get("--ab-field-line")).toBe("initial");
+    expect(block(out, ':where([data-theme]:not([data-theme="tint"]))').get("--ab-field-line")).toBe("initial");
     // Left out, or box, it writes nothing about fields.
     const plain = { name: "plain", light: { primary: "oklch(55% 0.2 262)" } };
     expect(css(plain)).not.toContain("--ab-field-");

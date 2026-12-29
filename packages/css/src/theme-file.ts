@@ -902,11 +902,11 @@ function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOp
         : [`${at}${s}`, `${at} ${s}:not(:where([data-style]))`, `${s} ${at}`];
     });
   const fields = fieldRules(flat, options, scope, within, rule);
+  const initial = (keys: readonly string[]): [string, string][] => keys.map((key) => [key, "initial"]);
   const out: string[] = [
-    ...rule(
-      [":where([data-theme])"],
-      [...resets, ...dials.map(([key]) => key), ...fields.keys].map((key) => [key, "initial"]),
-    ),
+    ...rule([":where([data-theme])"], initial(resets)),
+    // A widget with one color of its own (`tint`) is in the theme still, and keeps its fonts, corners and fields.
+    ...rule([':where([data-theme]:not([data-theme="tint"]))'], initial([...dials.map(([key]) => key), ...fields.keys])),
   ];
   // As the built-in themes: what follows the system first, so a mode the page names wins over it.
   if (selectors.auto.length && blocks.light && blocks.dark) out.push(...rule(selectors.auto, blocks.light));

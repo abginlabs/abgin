@@ -1353,18 +1353,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 30100,
-      "accepted": 30054
+      "budget": 30600,
+      "accepted": 30528
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 36700,
-      "accepted": 36508
+      "budget": 37250,
+      "accepted": 37179
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 37900,
-      "accepted": 37806
+      "budget": 38450,
+      "accepted": 38377
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

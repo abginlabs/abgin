@@ -627,8 +627,8 @@
       "first": "0.4.0"
     },
     "tailwind": {
-      "since": "0.8.0",
-      "hash": "d45d3c93aba4df3e",
+      "since": "next",
+      "hash": "5c99fe788436493a",
       "first": "0.4.0"
     },
     "taste": {

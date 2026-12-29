@@ -22,6 +22,7 @@ describe("selectors", () => {
     expect(specificity(parseSelector(".btn"))).toEqual([0, 1, 0]);
     expect(specificity(parseSelector(".btn:where(.btn-square, .btn-circle) > *"))).toEqual([0, 1, 0]);
     expect(specificity(parseSelector(":is(.a, #b) p::before"))).toEqual([1, 0, 2]);
+    expect(writeSelector(parseSelector(".a > ::before"), { ...options, key: null })).toBe(":not(:not(.a)) > *::before");
     expect(specificity(parseSelector(":not(:not(.x))"))).toEqual([0, 1, 0]);
     expect(specificity(parseSelector("li:nth-child(2n of .item)"))).toEqual([0, 2, 1]);
     expect(specificity(parseSelector(".a:after"))).toEqual([0, 1, 1]);

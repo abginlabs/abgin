@@ -18,6 +18,7 @@
   },
   "color": ["content", "ink", "shading"],
   "scale": ["height", "padding", "font-size"],
+  "created": { "btn-circle btn-square btn-fold": ["tooltip"] },
   "surfaces": [
     {
       "selector": ".btn",

@@ -1,5 +1,25 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The page about Tailwind and its README show the line that brings the look of a toast:
+  `@source inline("createToaster");`. Tailwind doesn't see the name in `createToaster(` or `{createToaster}`.
+
+### Fixed
+
+- With the Tailwind plugin the names under a chart in two parts have their dots back, and an icon grid the line that
+  shows where an icon lands.
+- With the Tailwind plugin the tooltip of a `btn-circle`, `btn-square` or `btn-fold` has its look on every page.
+- A `tooltip` keeps its distance from the edges of the window. On a phone it used to touch them.
+- The `composer` stays as light as the page in use. A main color close to black put a gray veil on it.
+- `knob-menu`: a name wider than the knob stands over its place, in the middle.
+- `shell`: the button that folds the sidebar no longer shows up while the panel of a phone slides out.
+- `sidebar-parts` fade when the bar folds, like the other words.
+- A colored widget (`data-theme="tint"`) keeps the fonts, corners and fields of your theme file.
+- In Skeuo the lamps of a `meter-vertical` all have the same light.
+
 ## [0.8.0] - 2026-12-29
 
 Real glass in every component, app icons, an icon grid, a window bar and five more tastes.

@@ -118,6 +118,10 @@
         display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete,
         overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete;
     }
+    /* Also while the panel leaves again. */
+    .shell > .shell-sidebar:not([class~="sidebar-collapsed"]) [class~="sidebar-toggle"] {
+      display: none;
+    }
   }
   /* In the panel, the button that folds the sidebar into a rail has nothing to fold: the panel closes instead. A sidebar
      that is a rail already keeps it, so it can open up again. */

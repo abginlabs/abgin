@@ -224,6 +224,9 @@ export function parseSelector(text: string): Complex {
       const name = `${colons}${ident}`;
       i += name.length;
       const element = colons === "::" || LEGACY_ELEMENTS.has(name);
+      // `a > ::before` is `a > *::before`: what stands before the pseudo-element is wrapped, and `:is(a >)` is no selector.
+      if (element && parts.at(-1)?.kind === "combinator")
+        parts.push({ kind: "simple", text: "*", specificity: [0, 0, 0] });
       if (s[i] !== "(") {
         parts.push({ kind: "pseudo", name, element, list: null, argument: null });
         continue;

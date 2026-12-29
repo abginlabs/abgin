@@ -419,6 +419,13 @@
     position: absolute;
     display: none;
   }
+  .sidebar-collapsed .sidebar-parts {
+    inline-size: max-content;
+    opacity: 0;
+    transition:
+      opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      display calc(var(--ab-duration-slow) * var(--ab-motion-scale)) allow-discrete;
+  }
   /* A badge becomes a dot at the corner of the icon; its text stays available to assistive technology. */
   .sidebar-collapsed .sidebar-badge {
     --ab-badge-height: 0.5rem;

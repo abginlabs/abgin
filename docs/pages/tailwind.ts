@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Tailwind",
   route: "/docs/integrations/tailwind/",
   source: "packages/tailwind/README.md",
@@ -68,6 +68,12 @@ export const page: Page = {
       note: "What Abgin’s own scripts make comes by itself, such as the viewer of a gallery. A name you put together in code you write out here.",
       codeOnly: true,
       code: `[[@source inline]]("btn-{primary,secondary,error} chart-{bars,line,split}");`,
+    },
+    {
+      title: "Messages from a script",
+      note: "A toast has no class in your page. This line brings its look.",
+      codeOnly: true,
+      code: `[[@source inline]]("createToaster");`,
     },
     {
       title: "Words that are not classes",

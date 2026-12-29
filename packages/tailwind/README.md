@@ -87,7 +87,15 @@ Tailwind's `dark:` variant follows the system setting; to follow Abgin's attribu
 ## Classes that are not in your sources
 
 What Abgin's own scripts write comes by itself: with `gallery` in your page come the classes of the viewer it opens and
-of its buttons, with `date-field` those of the calendar, and with `createToaster` in your script those of a toast.
+of its buttons, and with `date-field` those of the calendar. A toast has no class in your page, so write out the name of
+its function once:
+
+```css
+@source inline("createToaster");
+```
+
+Tailwind finds that name in your script too, but only with a space or a quote on both sides, as in
+`import { createToaster } from`.
 
 Tailwind cannot find a name that you put together in code. Write it out with Tailwind's `@source inline()`:
 

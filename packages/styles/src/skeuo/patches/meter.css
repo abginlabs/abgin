@@ -27,6 +27,8 @@
   [data-style="skeuo"] .meter-vertical {
     --sk-seg-angle: 0deg;
     --sk-seg-tile: 0 100% / 100% var(--sk-seg) repeat-y;
+    /* Across the column, so every segment has the same light. */
+    --sk-lit-sheen: linear-gradient(90deg, oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
   }
   [data-style="skeuo"] .meter:not(.meter-circle) {
     block-size: calc(var(--ab-meter-size) + 6px);

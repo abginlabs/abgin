@@ -71,6 +71,9 @@
     --ab-private-align-block: span-all;
     --ab-private-align-inline: span-all;
     --ab-private-origin-cross: 0;
+
+    /* On the other two sides too, so it never touches the edge of the window. */
+    margin: var(--ab-tooltip-offset);
   }
   .tooltip:where(
     :not([data-placement~="block-end"], [data-placement~="inline-start"], [data-placement~="inline-end"])

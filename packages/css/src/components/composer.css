@@ -46,6 +46,7 @@
     --ab-field-halo: 0;
     --ab-field-line: 0;
     --ab-field-share: 0;
+    --ab-field-glow: 0%;
     --ab-field-fill: var(--ab-composer-bg);
     --ab-input-border: var(--ab-surface-well-edge, color-mix(in oklab, var(--ab-color-base-content) 10%, transparent));
     --ab-field-depth: var(--ab-surface-well-shadow, var(--ab-composer-shadow));
