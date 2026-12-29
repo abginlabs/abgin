@@ -148,6 +148,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/events",
       "@abgin/ui/field",
       "@abgin/ui/file-input",
+      "@abgin/ui/file-tabs",
       "@abgin/ui/focus",
       "@abgin/ui/gallery",
       "@abgin/ui/glass-tint",

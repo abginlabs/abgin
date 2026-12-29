@@ -542,6 +542,10 @@ const HINTS = `<div class="stack">
   ${field("note", "Note", "Ring twice", "For the driver.")}
 </div>`;
 
+const FILE_TABS = `<div class="tabs file-tabs"><div class="tabs-list" role="tablist" aria-label="Open files">
+  <button type="button" class="tab" role="tab" aria-selected="true">menu.md<span class="file-tabs-close" aria-hidden="true"></span></button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-unsaved>prices.csv<span class="file-tabs-close" aria-hidden="true"></span></button>
+</div></div>`;
 const MENU_BAR = `<div class="menubar" role="menubar" aria-label="Notes">
   <button type="button" class="btn btn-ghost" role="menuitem" aria-haspopup="menu" popovertarget="bar-file">File</button>
   <ul class="dropdown-menu menu" popover id="bar-file" role="menu" aria-label="File">
@@ -1191,6 +1195,7 @@ export const BLOCKS: readonly Block[] = [
     parts: [
       ["Ghost buttons in a toolbar", TOOLBAR],
       ["Menus of an app in a row", MENU_BAR],
+      ["Tabs of open files", FILE_TABS],
       ["Apps in a dock, and the trash behind a line", DOCK],
       ["Swaps in a toolbar", SWAPS],
       ["Circles that overlap", AVATARS],

@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
     <link rel="stylesheet" href="@abgin/css/components/dock.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon-grid.css" />
+    <link rel="stylesheet" href="@abgin/css/components/file-tabs.css" />
     <link rel="stylesheet" href="@abgin/css/components/menubar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sortable.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
     <link rel="stylesheet" href="@abgin/css/components/steps.css" />
     <link rel="stylesheet" href="@abgin/css/components/to-top.css" />
@@ -193,6 +195,16 @@
 
       <section aria-labelledby="navigation-actions-title">
         <h2 id="navigation-actions-title">Review commands</h2>
+        <div class="tabs file-tabs" id="file-tabs">
+          <div class="tabs-list" role="tablist" aria-label="Open files">
+            <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="file-menu">menu.md</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="file-prices" data-unsaved>
+              prices.csv
+            </button>
+          </div>
+          <div class="tabs-panel" role="tabpanel" id="file-menu">Lentil soup, flatbread, and the lemon cake.</div>
+          <div class="tabs-panel" role="tabpanel" id="file-prices" hidden>Soup 6, bread 3, cake 4.</div>
+        </div>
         <div class="menubar" role="menubar" id="menubar" aria-label="Release notes">
           <button type="button" class="btn btn-ghost" role="menuitem" popovertarget="notes-file" aria-haspopup="menu">
             File

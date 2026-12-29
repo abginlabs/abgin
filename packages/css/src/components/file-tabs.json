@@ -1,0 +1,17 @@
+{
+  "name": "file-tabs",
+  "base": "file-tabs",
+  "category": "navigation",
+  "native": "<div class=\"tabs file-tabs\"> with a role=\"tablist\" of <button role=\"tab\">",
+  "optional": true,
+  "parts": ["close"],
+  "exceptions": {
+    "color": "It is made of tabs: the color class of the tabs colors it.",
+    "size": "It is made of tabs: their size class sizes it, and the cross follows the text."
+  },
+  "javascript": "required",
+  "module": "file-tabs",
+  "created": { "file-tabs": ["file-tabs-close", "sortable"] },
+  "requires": ["sortable", "tabs"],
+  "surfaces": []
+}

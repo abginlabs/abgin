@@ -1010,6 +1010,10 @@
           "types": "./dist/file-input.d.ts",
           "default": "./dist/file-input.js"
         },
+        "./file-tabs": {
+          "types": "./dist/file-tabs.d.ts",
+          "default": "./dist/file-tabs.js"
+        },
         "./focus": {
           "types": "./dist/focus.d.ts",
           "default": "./dist/focus.js"
@@ -1340,6 +1344,8 @@
           "ConfirmDetail",
           "CountdownEndDetail",
           "ExpandDetail",
+          "FileCloseDetail",
+          "FileSplitDetail",
           "GalleryDetail",
           "IconGridDetail",
           "LoaderDetail",
@@ -1367,6 +1373,14 @@
           "fileInput",
           "formatSize",
           "setFileState"
+        ],
+        "./file-tabs": [
+          "FileCloseDetail",
+          "FileSplitDetail",
+          "PaneSide",
+          "closeTab",
+          "fileTabs",
+          "splitTab"
         ],
         "./focus": [
           "FocusReturn",
@@ -1549,12 +1563,16 @@
           "SORTABLE_ATTRIBUTE",
           "SORT_EVENT",
           "SortDetail",
+          "SortZone",
           "reorder",
           "sortTo",
+          "sortZones",
           "sortable"
         ],
         "./split": [
           "SplitDetail",
+          "largePane",
+          "removePane",
           "setSplit",
           "split",
           "splitTo",
@@ -2346,6 +2364,10 @@
       "file-input-xl",
       "file-input-xs",
       "file-input-zone"
+    ],
+    "file-tabs": [
+      "file-tabs",
+      "file-tabs-close"
     ],
     "footer": [
       "footer",
@@ -4046,6 +4068,7 @@
     "--ab-file-input-zone-depth",
     "--ab-file-input-zone-fill",
     "--ab-file-input-zone-icon",
+    "--ab-file-tabs-close",
     "--ab-fit",
     "--ab-focus-color",
     "--ab-focus-halo",

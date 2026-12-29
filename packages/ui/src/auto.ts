@@ -30,6 +30,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   dock: ["dock", async () => (await import("./dock.ts")).dock],
   field: ["field", async () => (await import("./field.ts")).field],
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
+  "file-tabs": ["file-tabs", async () => (await import("./file-tabs.ts")).fileTabs],
   "range-lens": ["range-lens", async () => (await import("./range-lens.ts")).rangeLens],
   "range-pair": ["range-pair", async () => (await import("./range-pair.ts")).rangePair],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],

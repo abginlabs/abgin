@@ -329,6 +329,7 @@ fail when a component has neither the classes nor a reason.
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
 | tour | An overlay has no semantic color of its own. Its light takes --ab-tour-color. | The card has one size, like a small popover; --ab-tour-max-size gives it another. |
 | toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| file-tabs | It is made of tabs: the color class of the tabs colors it. | It is made of tabs: their size class sizes it, and the cross follows the text. |
 | menubar | It is made of the window or the bar it stands in, and its menus take their colors from the theme. | Yes |
 | window-bar | It is made of the window it belongs to. Only the close button turns red, and the three beads have the colors people know. | Yes |
 
@@ -1121,6 +1122,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Tour | `tour`, `tour-liquid`, `tour-iris`, `tour-comet`, `tour-fade`, `tour-blur`, `tour-gray`, `tour-clear`, `tour-dots`, `tour-line`, `tour-light`, `tour-shade`, `tour-ring`, `tour-foot`, `tour-count`, `tour-close` | `<div popover="manual">` with a `<div>` for each step | Required (the light, the buttons, the keyboard) | overlay | none | Implemented optional |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
+| File tabs | `file-tabs`, `file-tabs-close` | `<div class="tabs file-tabs">` with a `role="tablist"` | Required (closing, sorting, and the way to another pane) | none | none | Implemented optional |
 | Menu bar | `menubar` | `role="menubar"` of `<button role="menuitem">`, each with its `role="menu"` popover | Required (one Tab stop, and the way from one open menu to the next) | None (it stands in a window or a toolbar) | size | Implemented optional |
 | Window bar | `window-bar`, `window-bar-title`, `window-bar-tools`, `window-bar-buttons`, `window-bar-minimize`, `window-bar-maximize`, `window-bar-close`, `window-bar-dots`, `window-bar-signs`, `window-bar-plain` | a `<header>` or `<div>` with a heading and buttons | Optional (`data-window-bar="auto"`, the layout of the visitor's computer) | None (it is made of the window it belongs to) | size | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |

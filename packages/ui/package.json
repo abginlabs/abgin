@@ -252,6 +252,10 @@
       "types": "./dist/gallery.d.ts",
       "default": "./dist/gallery.js"
     },
+    "./file-tabs": {
+      "types": "./dist/file-tabs.d.ts",
+      "default": "./dist/file-tabs.js"
+    },
     "./sortable": {
       "types": "./dist/sortable.d.ts",
       "default": "./dist/sortable.js"

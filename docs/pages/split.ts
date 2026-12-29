@@ -22,7 +22,7 @@ const mail = (from: string, about: string, first = "") =>
   `<li><a class="menu-item" href="#mail"${first}><span><b>${from}</b><br />${about}</span></a></li>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Split panes",
   lead: "Areas with a line between them. People drag the line and choose how large each area is.",
   tile: {
@@ -119,6 +119,19 @@ Listening on port 4600`)}</section>
 </div>`,
     },
     {
+      title: "One large pane",
+      note: "The button gives a pane all the room, and the same press brings the others back as they were.",
+      code: `<div class="split card" style="inline-size: 100%; block-size: 15rem">
+  <div class="split-pane" id="drawing" aria-label="Drawing" style="--ab-split-min: 8rem">
+    <button class="btn btn-sm" type="button" [[data-split-large="drawing"]] style="margin: 1rem">Large</button>
+    <p style="margin: 1rem">The first floor, with the new kitchen.</p>
+  </div>
+  <div class="split-pane" aria-label="Notes" style="--ab-split-min: 8rem">
+    <p style="margin: 1rem">The window should look at the garden.</p>
+  </div>
+</div>`,
+    },
+    {
       title: "Panes as cards",
       note: "With room between them, each pane is a card of its own.",
       wide: true,
@@ -167,6 +180,20 @@ toggleSplit(files); // open or close
 toggleSplit(files, false); // close
 splitTo(files, "20rem"); // any CSS length, or a percentage
 splitTo(files, null); // back to the size of your CSS`,
+    },
+    {
+      title: "Add a pane, and take one away",
+      note: "A new pane takes half of the one before it and slides in. When it goes, that one gets its room back.",
+      codeOnly: true,
+      code: `import { [[largePane]], [[removePane]] } from "@abgin/ui/split";
+
+terminal.before(preview); // slides in, with half of the pane before it
+preview.setAttribute("[[data-split-new]]", "terminal"); // or of the pane with this id
+
+await removePane(preview); // slides shut, and leaves the page
+await removePane(preview, () => setPanes([])); // the same, when your app draws the page
+
+largePane(editor); // all the room, and back with the next call`,
     },
     {
       title: "In Livewire",
@@ -233,6 +260,8 @@ onBeforeUnmount(() => split.unmount(panes.value));
         ["data-split-closes", "On a pane: pulling its line past the smallest size closes it"],
         ["data-split-closed", "On a pane: it is closed at the start"],
         ["data-split-toggle", "On a button: the `id` of the pane it opens and closes"],
+        ["data-split-large", "On a button: the `id` of the pane that gets all the room, and gives it back"],
+        ["data-split-new", "On a pane your app adds: the `id` of the pane whose half it takes"],
         ["data-split-stops", "Places where a line likes to stop, such as `33.3% 50%`"],
         ["data-persist", "A name under which the browser remembers the sizes"],
         ["data-label-handle", "How a line is called. `Resize {name}` is the default"],
@@ -256,6 +285,7 @@ onBeforeUnmount(() => split.unmount(panes.value));
       title: "On a narrow screen",
       points: [
         "A pane that can close does so by itself when the smallest sizes no longer fit, and comes back when they do.",
+        "A pane that holds another split is never smaller than the panes in it need.",
         "When people open one more, another that can close makes room for it.",
         "With `split-stack` the panes stand one under the other on a phone, and each is as tall as its content.",
       ],

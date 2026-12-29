@@ -128,6 +128,7 @@ export default defineConfig({
         "loader.e2e.ts",
         "look-switch.e2e.ts",
         "marks.e2e.ts",
+        "file-tabs.e2e.ts",
         "menubar.e2e.ts",
         "meter.e2e.ts",
         "move-docs.e2e.ts",

@@ -10,6 +10,7 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { animate, createSpring, motionScale, readSpring, rubberBand } from "@abgin/core/motion";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf, inlineSign } from "./direction.ts";
+import { tabbable } from "./focus.ts";
 
 /** Detail of the `abgin:split` event, sent on the split after its panes got another size. */
 export interface SplitDetail {
@@ -17,6 +18,8 @@ export interface SplitDetail {
   readonly sizes: readonly string[];
   /** Whether each pane is closed. */
   readonly closed: readonly boolean[];
+  /** The place of the pane that has all the room for a while, counted from 0, or null. `setSplit()` doesn't need it. */
+  readonly large: number | null;
 }
 
 const WORDS = {
@@ -56,7 +59,13 @@ interface Part {
   toggle(pane: HTMLElement, open?: boolean): boolean;
   resize(pane: HTMLElement, size: string | null): void;
   set(sizes: readonly string[], closed?: readonly boolean[]): void;
-  read(): SplitDetail;
+  /** Lets a pane slide shut for good, and says when it has. */
+  leave(pane: HTMLElement, gone: () => void): void;
+  /** Gives one pane all the room, or all of them their places back. */
+  large(pane: HTMLElement | null): void;
+  /** The least room its panes need, in px: along the lines, and across them. */
+  least(down: boolean, across: boolean): number;
+  tell(): void;
 }
 const parts = new WeakMap<Element, Part>();
 
@@ -72,6 +81,36 @@ export function splitTo(pane: HTMLElement, size: string | null): void {
 export function setSplit(split: HTMLElement, sizes: readonly string[], closed?: readonly boolean[]): void {
   parts.get(split)?.set(sizes, closed);
 }
+
+/** Lets a pane slide shut, gives its room back, and then takes it off the page. An app that draws the page itself passes
+    what takes the pane out of its state. The promise is done when the pane is shut. */
+export function removePane(pane: HTMLElement, remove?: () => void): Promise<void> {
+  return new Promise((done) => {
+    const gone = (): void => {
+      if (remove) remove();
+      else pane.remove();
+      done();
+    };
+    const part = pane.parentElement && parts.get(pane.parentElement);
+    if (part) part.leave(pane, gone);
+    else gone();
+  });
+}
+/** Gives one pane all the room for a while, or with false everything its place back; without `large`, the other way round.
+    In a split inside a pane, the pane fills the splits around it too. Returns whether it is large now. */
+export function largePane(pane: HTMLElement, large: boolean = !pane.hasAttribute(FULL)): boolean {
+  let done = false;
+  for (let each = pane; each.parentElement;) {
+    const part = parts.get(each.parentElement);
+    if (!part) break;
+    if (large || each.hasAttribute(FULL)) part.large(large ? each : null);
+    done = large;
+    each = part.root;
+  }
+  return done;
+}
+/** Marks the pane that has all the room. */
+const FULL = "data-split-full";
 
 const sum = (list: readonly number[]): number => list.reduce((a, b) => a + b, 0);
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -210,7 +249,10 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         const least = style.getPropertyValue("--ab-split-min").trim();
         const most = style.getPropertyValue("--ab-split-max").trim();
         const closes = pane.hasAttribute("data-split-closes");
-        const min = least ? length(least) : closes ? Math.min(160, all / 4) : 0;
+        const own = least ? length(least) : closes ? Math.min(160, all / 4) : 0;
+        // A pane that is a split itself is never smaller than what the panes in it need.
+        const min = Math.max(own, parts.get(pane)?.least(down, !least) ?? 0);
+        if (away.has(pane)) return { min: 0, max: 0, rail: 0, closes: false };
         return {
           min,
           max: Math.max(min, most ? length(most) : all),
@@ -219,16 +261,38 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         };
       });
       const sizes = list.map((pane) => (down ? pane.offsetHeight : pane.offsetWidth));
-      return { from: { sizes, closed: list.map((pane) => pane.hasAttribute("data-split-closed")) }, limits };
+      const closed = list.map((pane) => away.has(pane) || pane.hasAttribute("data-split-closed"));
+      return { from: { sizes, closed }, limits };
     };
+    const thick = (line: HTMLElement): number => (vertical() ? line.offsetHeight : line.offsetWidth);
 
     // --- Showing a layout. What jumps (a pane that closes, a line that is put back) glides there on one spring. ---
 
+    /** The panes that all these numbers are about, in their order. */
+    let known: HTMLElement[] = [];
+    const steady = (list: readonly HTMLElement[]): boolean =>
+      list.length === known.length && list.every((pane, k) => pane === known[k]);
+    /** How large each pane was when the page last stood still. */
+    const seen = new WeakMap<HTMLElement, number>();
+    /** Panes that are out of the way: they leave for good, or another one has all the room. */
+    const away = new Set<HTMLElement>();
+    /** Lines that open or shut with a pane: from 0 to 1 in the first case. */
+    const opening = new Map<HTMLElement, boolean>();
+    /** The room of a pane that is gone, until its neighbor has filled it. */
+    let hole: { pane: HTMLElement; side: "start" | "end"; size: number } | null = null;
+    /** What to do for the panes that slid shut for good. */
+    const leaving = new Map<HTMLElement, () => void>();
+    /** The pane that has all the room, what the others go back to, and what an app hears meanwhile. */
+    let big: { pane: HTMLElement; choices: Map<HTMLElement, Choice>; detail: SplitDetail } | null = null;
     let shown: number[] | null = null;
     let apart: number[] = [];
     let target: Layout = { sizes: [], closed: [] };
     const glide = createSpring({ restDelta: 0.002 });
     let running = false;
+    /** Panes that slide in or out while the sizes glide. */
+    const slides = new Set<HTMLElement>();
+    /** Whether the sizes have to be looked at again once everything stands. */
+    let loose = false;
 
     /** A layout as CSS: each pane in its own unit, and those without a size by their share of the rest. */
     const asCSS = (layout: Layout, moving: boolean): Choice[] => {
@@ -236,7 +300,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       const all = Math.max(1, whole());
       const last = fluid(list);
       return list.map((pane, k) => {
-        const size = layout.sizes[k] ?? 0;
+        const size = Math.max(0, layout.sizes[k] ?? 0);
+        if (big && !moving && pane === big.pane) return { grow: "1", now: "100%", basis: "0px" };
         const unit = own(pane);
         if (layout.closed[k]) return moving ? { now: `${size.toFixed(2)}px`, basis: `${size.toFixed(2)}px` } : {};
         if (pane === last) return { grow: size.toFixed(2), now: "100%", basis: "0px" };
@@ -252,19 +317,38 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         write(pane);
       });
     };
+    /** Opens and shuts the lines, and keeps the room of a pane that is gone; `p` goes from 1 to 0. */
+    const between = (p: number): void => {
+      for (const [line, opens] of opening)
+        line.style.setProperty("--ab-private-split-open", (opens ? 1 - p : p).toFixed(4));
+      if (hole)
+        hole.pane.style.setProperty(
+          `margin-${vertical() ? "block" : "inline"}-${hole.side}`,
+          `${(hole.size * p).toFixed(2)}px`,
+        );
+    };
+    /** Takes away what only the way there needed. */
+    const clean = (): void => {
+      for (const line of opening.keys()) line.style.removeProperty("--ab-private-split-open");
+      opening.clear();
+      if (hole) for (const way of ["block", "inline"]) hole.pane.style.removeProperty(`margin-${way}-${hole.side}`);
+      hole = null;
+    };
     /** The size an open pane had, and the room in it, for when it opens again. */
     const kept = new WeakMap<HTMLElement, { size: number; room: number }>();
     const flags = (moving: boolean): void => {
       const down = vertical();
       panes().forEach((pane, k) => {
-        const closed = target.closed[k] ?? false;
+        const out = away.has(pane);
         const was = pane.hasAttribute("data-split-closed");
+        const closed = out ? was : (target.closed[k] ?? false);
         const on = pane.hasAttribute("data-split-moving");
-        const going = moving && Math.abs(apart[k] ?? 0) > 0.5 && (closed || was || on);
+        const going = moving && Math.abs(apart[k] ?? 0) > 0.5 && (closed || was || on || out || slides.has(pane));
         if (going && !on) {
           const style = getComputedStyle(pane);
           const padding = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
-          const size = was ? (target.sizes[k] ?? 0) : (apart[k] ?? 0) + (target.sizes[k] ?? 0);
+          const to = target.sizes[k] ?? 0;
+          const size = Math.max(to, (apart[k] ?? 0) + to);
           kept.set(pane, { size, room: down ? pane.clientWidth - padding : size - padding });
         }
         // The focus must not stay in a pane that nobody sees.
@@ -272,7 +356,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           (handles()[k] ?? handles()[k - 1])?.focus({ preventScroll: true });
         pane.toggleAttribute("data-split-moving", going);
         pane.toggleAttribute("data-split-closed", closed);
-        if (going) pane.style.setProperty("--ab-private-split-hold", `${String(kept.get(pane)?.room ?? 0)}px`);
+        pane.toggleAttribute("data-split-away", out && !going);
+        if (going || out) pane.style.setProperty("--ab-private-split-hold", `${String(kept.get(pane)?.room ?? 0)}px`);
         else pane.style.removeProperty("--ab-private-split-hold");
       });
     };
@@ -280,14 +365,26 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       const p = glide.value;
       shown = target.sizes.map((size, k) => size + (apart[k] ?? 0) * p);
       paint(shown, true);
+      between(p);
     };
     const settle = (): void => {
       running = false;
       apart = [];
+      slides.clear();
       flags(false);
+      root.toggleAttribute("data-split-covered", big !== null);
+      for (const [line, opens] of opening) line.toggleAttribute("data-split-away", !opens && !big);
+      clean();
       paint(target.sizes, false);
       shown = null;
-      tell();
+      // Panes that came may leave too little room for all, and a window may have changed behind a large one.
+      if (loose && !big) {
+        loose = false;
+        fit();
+      } else tell();
+      const gone = [...leaving.values()];
+      leaving.clear();
+      for (const each of gone) each();
     };
     const step = (dt: number): boolean => {
       glide.step(dt / Math.max(0.01, motionScale(root)));
@@ -305,8 +402,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     };
     let held = 0;
     /** Shows a layout, at once under the hand and on a spring after a jump. */
-    const show = (next: Layout, soft: boolean): void => {
-      const from = shown ?? measure().from.sizes;
+    const show = (next: Layout, soft: boolean, start?: number[]): void => {
+      const from = start ?? shown ?? measure().from.sizes;
       target = next;
       if (soft && motionScale(root)) {
         apart = from.map((size, k) => size - (next.sizes[k] ?? 0));
@@ -335,9 +432,26 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     const made = new Set<HTMLElement>();
     /** Panes that Tab reaches because this script says so. */
     const reached = new Set<HTMLElement>();
+    let needs = 0;
     const tell = (): void => {
       const list = panes();
+      for (const pane of list)
+        if (pane.id)
+          for (const button of doc.querySelectorAll(`[data-split-large="${CSS.escape(pane.id)}"]`))
+            button.setAttribute("aria-pressed", String(pane === big?.pane));
+      if (big) return;
       const { from: now, limits } = measure();
+      // Panes that came or went are for join(), which still needs the sizes from before.
+      if (!running && (!known.length || steady(list))) {
+        known = list;
+        list.forEach((pane, k) => seen.set(pane, now.sizes[k] ?? 0));
+      }
+      list.forEach((pane, k) => {
+        // The stylesheet has to know it too, for a window that gets smaller.
+        const least = parts.has(pane) ? `${String(Math.floor(limits[k]?.min ?? 0))}px` : "";
+        if (least !== pane.style.getPropertyValue("--ab-private-split-least"))
+          pane.style.setProperty("--ab-private-split-least", least);
+      });
       const from = running ? target : now;
       const all = Math.max(1, whole());
       const down = vertical();
@@ -373,6 +487,13 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           } else if (reached.delete(pane)) pane.removeAttribute("tabindex");
         }
       }
+      // The split around this one keeps room for the panes in it.
+      const outer = root.parentElement && parts.get(root.parentElement);
+      const least = outer ? Math.round(part.least(outer.vertical(), true)) : 0;
+      if (outer && least !== needs) {
+        needs = least;
+        outer.tell();
+      }
     };
 
     /** A line between every two panes, also when an app adds or takes away a pane. */
@@ -406,6 +527,12 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           grabber.className = cls("grabber");
           handle.append(grabber);
         }
+      // The line that went with a pane may be another one now.
+      const list = panes();
+      handles().forEach((handle, k) => {
+        const out = [list[k + 1], k ? undefined : list[0]].some((pane) => pane && away.has(pane));
+        if (!big && !out) handle.removeAttribute("data-split-away");
+      });
     };
 
     /** Panes that closed because the window got too narrow for all of them, and the size each gets back. */
@@ -457,6 +584,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     // --- Moving. ---
 
     const told = (): SplitDetail => {
+      if (big) return big.detail;
       const layout = running ? target : measure().from;
       const list = panes();
       return {
@@ -467,6 +595,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           return choice.grow ? `${(Number(choice.grow) / Math.max(1, whole())).toFixed(4)}fr` : (choice.now ?? "");
         }),
         closed: layout.closed,
+        large: null,
       };
     };
     const send = (): void => {
@@ -478,6 +607,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       a.closed.join() === b.closed.join() && a.sizes.every((size, k) => Math.abs(size - (b.sizes[k] ?? 0)) < 0.5);
     /** Changes the layout at once, as a key or a button does. */
     const change = (make: (from: Layout, limits: Limits[]) => Layout): void => {
+      ready();
       const { from, limits } = measure();
       const base = running ? target : from;
       const next = make(base, limits);
@@ -502,6 +632,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     };
 
     const take: Part["take"] = (handle) => {
+      ready();
+      const mine = known;
       const at = handles().indexOf(handle);
       const { from, limits } = measure();
       const base: Layout = running ? { sizes: target.sizes, closed: target.closed } : from;
@@ -533,6 +665,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       };
       return {
         move(by) {
+          // The app took a pane away, or added one, under the hand.
+          if (known !== mine) return;
           const want = by * sign();
           const near = points.find((point) => Math.abs(point - want) < PULL) ?? null;
           const next = solve(base, limits, at, near ?? want);
@@ -543,12 +677,20 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           show(next, jump);
         },
         cancel() {
+          if (known !== mine) {
+            held--;
+            return;
+          }
           state = { ...base, over: 0 };
           pull(0);
           show(base, true);
           drop();
         },
         drop() {
+          if (known !== mine) {
+            held--;
+            return;
+          }
           // Pulled shut in one go: it opens again as large as it was before the hand took the line.
           panes().forEach((pane, k) => {
             const was = kept.get(pane);
@@ -558,6 +700,216 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
           if (!same(base, state)) send();
         },
       };
+    };
+
+    // --- Panes that come and go. ---
+
+    /** Adds this many px to the panes, or takes them, in this order and within their limits. Returns what was too much. */
+    const spend = (sizes: number[], limits: readonly Limits[], order: readonly number[], by: number): number => {
+      let left = by;
+      for (const n of order) {
+        const { min, max } = limits[n] as Limits;
+        const now = sizes[n] ?? 0;
+        const next = left > 0 ? Math.max(now, Math.min(max, now + left)) : Math.min(now, Math.max(min, now + left));
+        left -= next - now;
+        sizes[n] = next;
+      }
+      return left;
+    };
+    /** Whether an app says that this pane is new here. The one it names may be gone since. */
+    const isNew = (pane: HTMLElement): boolean => {
+      const from = pane.getAttribute("data-split-new");
+      return from !== null && (!from || panes().some((each) => each.id === from));
+    };
+    /** Panes that came, and the one that each took its room from. */
+    const donors = new WeakMap<HTMLElement, HTMLElement>();
+    /** The panes at this place's sides, those that take the rest first, for one that comes or goes. */
+    const sides = (list: readonly HTMLElement[], at: number, open: (pane: HTMLElement) => boolean): HTMLElement[] =>
+      list
+        .map((pane, n) => ({
+          pane,
+          far: Math.abs(n - at) * 2 + (n > at ? 1 : 0) + (Math.abs(n - at) < 2 && own(pane) ? 2 : 0),
+        }))
+        .filter(({ pane, far }) => far > 0 && open(pane))
+        .sort((a, b) => a.far - b.far)
+        .map(({ pane }) => pane);
+    /** Notices panes that came and went since the last time. A new one takes half of its neighbor, and slides in. */
+    const join = (): boolean => {
+      const list = panes();
+      if (steady(list)) return false;
+      if (big) spread(false);
+      const old = known;
+      const lines = new Set(handles());
+      arrange();
+      known = list;
+      const isOpen = (pane: HTMLElement): boolean => !away.has(pane) && !pane.hasAttribute("data-split-closed");
+      if (!old.length || stacked() || whole() <= 0) {
+        tell();
+        return true;
+      }
+      const was = new Map(old.map((pane, k) => [pane, running ? (target.sizes[k] ?? 0) : (seen.get(pane) ?? 0)]));
+      const from = new Map(old.map((pane, k) => [pane, shown?.[k] ?? seen.get(pane) ?? 0]));
+      const stays = old.filter((pane) => list.includes(pane));
+      const before = (all: readonly HTMLElement[], pane: HTMLElement): HTMLElement | undefined =>
+        all.slice(0, all.indexOf(pane)).findLast((each) => stays.includes(each));
+      const gone = old.filter((pane) => !list.includes(pane));
+      const come: HTMLElement[] = [];
+      for (const pane of list) {
+        if (stays.includes(pane)) continue;
+        // One that an app draws in the place of another has its size, and nothing moves.
+        const inside = gone.find((each) => pane.contains(each));
+        const other =
+          inside ??
+          (own(pane) || isNew(pane)
+            ? undefined
+            : gone.find((each) => before(old, each) === before(list, pane) && !each.hasAttribute("data-split-away")));
+        if (other) {
+          gone.splice(gone.indexOf(other), 1);
+          was.set(pane, was.get(other) ?? 0);
+          from.set(pane, from.get(other) ?? 0);
+        } else if (isOpen(pane)) come.push(pane);
+      }
+      const { limits, from: now } = measure();
+      const sizes = list.map((pane, k) => (now.closed[k] ? (limits[k]?.rail ?? 0) : (was.get(pane) ?? 0)));
+      const first: HTMLElement[] = [];
+      for (const pane of gone) {
+        away.delete(pane);
+        leaving.delete(pane);
+        const giver = donors.get(pane);
+        const near = sides(old, old.indexOf(pane), (each) => list.includes(each) && isOpen(each));
+        const to = giver && near.includes(giver) ? giver : near[0];
+        if (!to) continue;
+        first.push(to);
+        kept.set(pane, { size: was.get(pane) ?? 0, room: 0 });
+        hole = { pane: to, side: old.indexOf(pane) < old.indexOf(to) ? "start" : "end", size: 0 };
+      }
+      for (const pane of come) {
+        const k = list.indexOf(pane);
+        const said = doc.getElementById(pane.getAttribute("data-split-new") ?? "");
+        const near = sides(list, k, (each) => isOpen(each) && !come.includes(each));
+        const giver = said && near.includes(said) ? said : near[0];
+        if (!giver) continue;
+        donors.set(pane, giver);
+        first.push(giver);
+        const line = handles()[k - 1] ?? handles()[k];
+        const { min, max } = limits[k] as Limits;
+        const size = own(pane);
+        const half = ((sizes[list.indexOf(giver)] ?? 0) - (line ? thick(line) : 0)) / 2;
+        sizes[k] = clamp(kept.get(pane)?.size || (size ? length(size) : half), min, max);
+        slides.add(pane);
+      }
+      for (const pane of list) pane.removeAttribute("data-split-new");
+      // The ones beside them give or take the room, and then the next ones.
+      const room = whole() - sum(handles().map(thick));
+      const order = [...first, ...sides(list, first[0] ? list.indexOf(first[0]) : 0, isOpen)].map((pane) =>
+        list.indexOf(pane),
+      );
+      const others = [...new Set(order)].filter((k) => !come.includes(list[k] as HTMLElement));
+      const comers = come.map((pane) => list.indexOf(pane));
+      const left = spend(sizes, limits, [...others, ...comers], room - sum(sizes));
+      const rest = others[0] ?? comers[0];
+      if (rest !== undefined) sizes[rest] = Math.max(0, (sizes[rest] ?? 0) + left);
+      // What stood there a moment ago is where the way starts.
+      const start = list.map((pane, k) => from.get(pane) ?? (slides.has(pane) ? 0 : (sizes[k] ?? 0)));
+      for (const line of handles()) if (!lines.has(line) && come.length) opening.set(line, true);
+      const open = sum(handles().map((line) => (opening.has(line) ? 0 : thick(line))));
+      const free = whole() - open - sum(start);
+      if (free < 0 && rest !== undefined) start[rest] = Math.max(0, (start[rest] ?? 0) + free);
+      else if (hole) hole.size = free;
+      loose = true;
+      const moves = opening.size > 0 || sizes.some((size, k) => Math.abs(size - (start[k] ?? 0)) > 0.5);
+      if (!moves) hole = null;
+      show({ sizes, closed: now.closed }, moves, start);
+      return true;
+    };
+    /** Before anything else happens: panes that came or went are known, and all of them stand in their places. */
+    const ready = (): void => {
+      if (big) spread(false);
+      join();
+    };
+
+    const leave: Part["leave"] = (pane, done) => {
+      ready();
+      const list = panes();
+      const k = list.indexOf(pane);
+      const { from, limits } = measure();
+      const base = running ? target : from;
+      const isOpen = (each: HTMLElement): boolean => !base.closed[list.indexOf(each)] && each !== pane;
+      const near = sides(list, k, isOpen);
+      const giver = donors.get(pane);
+      const to = giver && near.includes(giver) ? giver : near[0];
+      if (!to || stacked() || !motionScale(root)) {
+        done();
+        return;
+      }
+      if (pane.contains(doc.activeElement)) (tabbable(to)[0] ?? to).focus({ preventScroll: true });
+      const sizes = [...base.sizes];
+      const line = handles()[k - 1] ?? handles()[k];
+      const order = [to, ...near].map((each) => list.indexOf(each));
+      const at = list.indexOf(to);
+      const left = spend(sizes, limits, [...new Set(order)], (sizes[k] ?? 0) + (line ? thick(line) : 0));
+      sizes[at] = (sizes[at] ?? 0) + left;
+      sizes[k] = 0;
+      const start = shown ?? from.sizes;
+      away.add(pane);
+      slides.add(pane);
+      leaving.set(pane, done);
+      if (line) opening.set(line, false);
+      show({ sizes, closed: base.closed.map((shut, n) => shut || n === k) }, true, start);
+    };
+
+    // --- One pane with all the room. ---
+
+    /** Everything back in its place. */
+    const spread = (soft: boolean): void => {
+      if (!big) return;
+      const list = panes();
+      const { pane, choices } = big;
+      const start = shown ?? list.map((each) => (each === pane ? whole() : 0));
+      big = null;
+      away.clear();
+      clean();
+      root.removeAttribute("data-split-covered");
+      pane.removeAttribute(FULL);
+      for (const each of list) {
+        each.removeAttribute("data-split-away");
+        each.removeAttribute("data-split-moving");
+        chosen.set(each, choices.get(each) ?? {});
+        write(each);
+      }
+      running = false;
+      // The window may have another size by now, so the places are counted anew.
+      const { from } = measure();
+      loose = true;
+      for (const each of list) slides.add(each);
+      if (soft) for (const line of handles()) opening.set(line, true);
+      shown = null;
+      show(from, soft, start);
+    };
+    const cover = (pane: HTMLElement | null): void => {
+      if (pane) {
+        ready();
+        const list = panes();
+        const { from } = measure();
+        const base = running ? target : from;
+        const start = shown ?? from.sizes;
+        const choices = asCSS(base, false);
+        big = {
+          pane,
+          choices: new Map(list.map((each, k) => [each, choices[k] ?? {}])),
+          detail: { ...told(), large: list.indexOf(pane) },
+        };
+        for (const each of list) if (each !== pane) away.add(each);
+        if (!pane.contains(doc.activeElement) && list.some((each) => each !== pane && each.contains(doc.activeElement)))
+          (tabbable(pane)[0] ?? pane).focus({ preventScroll: true });
+        pane.id ||= `split-${Math.random().toString(36).slice(2, 8)}`;
+        pane.setAttribute(FULL, "");
+        for (const line of handles()) opening.set(line, false);
+        const sizes = list.map((each) => (each === pane ? whole() : 0));
+        show({ sizes, closed: base.closed.map((shut, k) => shut && list[k] !== pane) }, true, start);
+      } else spread(true);
+      tell();
+      send();
     };
 
     const toggle = (pane: HTMLElement, open?: boolean): boolean => {
@@ -651,6 +1003,9 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         });
       },
       set(sizes, closed) {
+        if (big) spread(false);
+        arrange();
+        known = panes();
         const last = fluid(panes());
         panes().forEach((pane, k) => {
           const size = sizes[k];
@@ -667,13 +1022,28 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         });
         tell();
       },
-      read: told,
+      leave,
+      large(pane) {
+        if (pane !== (big?.pane ?? null)) cover(pane);
+      },
+      least(down, across) {
+        if (big || stacked() || !panes().length) return needs;
+        const { from, limits } = measure();
+        const mins = limits.map(({ min, rail }, k) => (from.closed[k] ? rail : min));
+        if (down === vertical()) return sum(mins) + sum(handles().map(thick));
+        return Math.max(
+          ...panes().map((pane, k) => parts.get(pane)?.least(down, across) ?? (across ? (mins[k] ?? 0) : 0)),
+        );
+      },
+      tell,
     };
     parts.set(root, part);
     scope.onDispose(() => {
       parts.delete(root);
       for (const handle of made) handle.remove();
       for (const pane of reached) pane.removeAttribute("tabindex");
+      for (const pane of panes()) pane.style.removeProperty("--ab-private-split-least");
+      for (const gone of leaving.values()) gone();
     });
 
     // --- Pointers. Where two lines meet, one hand moves both. ---
@@ -805,13 +1175,21 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       event.preventDefault();
     });
     scope.listen(doc, "click", (event) => {
-      const button = event.target instanceof Element ? event.target.closest("[data-split-toggle]") : null;
-      const pane = button && doc.getElementById(button.getAttribute("data-split-toggle") ?? "");
-      if (pane?.parentElement === root) toggle(pane);
+      if (!(event.target instanceof Element)) return;
+      for (const [name, act] of [
+        ["data-split-toggle", toggle],
+        ["data-split-large", largePane],
+      ] as const) {
+        const pane = doc.getElementById(event.target.closest(`[${name}]`)?.getAttribute(name) ?? "");
+        if (pane?.parentElement === root) act(pane);
+      }
     });
 
     // --- Start, and stay right. ---
 
+    // A pane that comes with a split an app has just drawn slides in like any other.
+    const fresh = panes().filter(isNew);
+    if (fresh.length < panes().length) for (const pane of fresh) pane.hidden = true;
     arrange();
     const saved = key ? load(key) : null;
     if (saved?.sizes.length === panes().length) part.set(saved.sizes, saved.closed);
@@ -824,12 +1202,16 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       }
       tell();
     }
+    if (fresh.some((pane) => pane.hidden)) {
+      for (const pane of fresh) pane.hidden = false;
+      join();
+    }
     const watch = scope.track(
       new MutationObserver((changes) => {
         if (changes.some((each) => each.type === "childList" || each.attributeName === "hidden")) {
           arrange();
           look();
-          if (!running && !held) tell();
+          if (join()) send();
         }
         // A framework that drew the page anew took the sizes off.
         if (!running && !held) for (const pane of panes()) write(pane);
@@ -843,7 +1225,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     scope
       .track(
         new ResizeObserver(() => {
-          if (!running && !held) fit();
+          if (big || running || held) loose = true;
+          else fit();
         }),
       )
       .observe(root);

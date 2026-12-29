@@ -59,6 +59,7 @@ function setup(element: HTMLElement, scope: Scope): void {
   const indicator = doc.createElement("span");
   indicator.className = `${prefix}tabs-indicator`;
   indicator.setAttribute("aria-hidden", "true");
+  indicator.setAttribute("data-sort-ignore", "");
   let measured = "";
   /** Measures where the mark belongs, and returns the change that puts it there, if it has to move. */
   const placed = (move: boolean): (() => void) | undefined => {

@@ -4,6 +4,14 @@
 
 ### Added
 
+- `file-tabs`: tabs of open files that people close, sort and drag to another pane, or to the edge of one, where a new pane
+  slides in. A dot marks unsaved work (`data-unsaved`). `closeTab()` and `splitTab()` do the same from your code, and the
+  events `abgin:file-close`, `abgin:sort` and `abgin:file-split` can be canceled by an app that draws the page itself.
+  Load `@abgin/css/components/file-tabs.css` and `sortable.css` with `@abgin/ui/file-tabs`.
+- Panes of a `split` come and go smoothly: a new one takes half of the pane before it, or of the one that `data-split-new`
+  names, and slides in. `removePane()` slides one shut before it leaves, and its neighbor has the room back.
+- `data-split-large` on a button, or `largePane()`: one pane of a `split` has all the room for a while, and the same press
+  brings the others back as they were. `abgin:split` tells it with `large`.
 - `screen-stack`: screens in a part of a page, such as a phone, a window or a panel, that leave the address and the
   history alone, so they work beside a router. Each one scrolls by itself, a pull from the edge goes back, also with a
   mouse, and `<button class="screen-back">` goes back without a link.
@@ -55,6 +63,9 @@
 ### Fixed
 
 - Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
+- A pane added to a `split` after someone moved a line had only its smallest size. Now it has a fair share.
+- A pane that holds another `split` stops at the smallest sizes of the panes in it. Its outer line used to push them to
+  nothing.
 - React hears the values that a `picker`, a `calendar`, a `date-field`, a `combobox`, a number field and the two handles of a
   range set. Its `onChange` stayed silent, since the script had set the value before the event.
 - An `avatar` with a picture that isn't square is round. It was an oval.

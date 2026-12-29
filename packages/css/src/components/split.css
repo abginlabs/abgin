@@ -43,12 +43,13 @@
     --ab-private-split-now: initial;
     --ab-private-split-grow: initial;
     --ab-private-split-hold: initial;
+    --ab-private-split-least: initial;
     --ab-private-split-basis: var(--ab-private-split-now, var(--ab-split-size, 0px));
     --ab-private-split-most: min(var(--ab-private-split-now, var(--ab-split-size, 100%)), var(--ab-split-max, 100%));
 
     box-sizing: border-box;
     flex: var(--ab-private-split-grow, 1) 1 var(--ab-private-split-basis);
-    min-inline-size: var(--ab-split-min, 0);
+    min-inline-size: var(--ab-private-split-least, var(--ab-split-min, 0));
     max-inline-size: var(--ab-private-split-most);
     border-radius: var(--ab-split-radius);
     /* What changes in one pane is no work for the others. */
@@ -61,7 +62,7 @@
   .split-vertical > .split-pane {
     min-inline-size: 0;
     max-inline-size: none;
-    min-block-size: var(--ab-split-min, 0);
+    min-block-size: var(--ab-private-split-least, var(--ab-split-min, 0));
     max-block-size: var(--ab-private-split-most);
   }
   .split-pane[data-split-closed] {
@@ -78,11 +79,36 @@
   .split-pane[data-split-closed]:where(:not(.split-rail, [data-split-moving])) {
     visibility: hidden;
   }
+  /* The one with all the room, and those that wait behind it or leave. They keep the size of what is in them, so they come
+     back as they were. */
+  .split-pane[data-split-full] {
+    max-inline-size: none;
+    max-block-size: none;
+  }
+  .split-pane[data-split-away] {
+    position: absolute;
+    inline-size: 0;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .split-vertical > .split-pane[data-split-away] {
+    inline-size: auto;
+    block-size: 0;
+  }
+  .split:where([data-split-covered]) {
+    position: relative;
+  }
+  .split[data-split-covered] > .split-handle,
+  .split-handle[data-split-away] {
+    display: none;
+  }
   /* While it closes, what is in it keeps its width and slides under the line. */
-  .split-pane[data-split-moving]:where(:not(.split-rail)) > * {
+  .split-pane:is([data-split-moving]:where(:not(.split-rail)), [data-split-away]) > * {
     min-inline-size: var(--ab-private-split-hold, 0);
   }
-  .split-vertical > .split-pane[data-split-moving]:where(:not(.split-rail)) > * {
+  .split-vertical > .split-pane:is([data-split-moving]:where(:not(.split-rail)), [data-split-away]) > * {
     min-inline-size: 0;
   }
 
@@ -101,7 +127,8 @@
     flex: none;
     /* The grabber is wider than a thin line, and still in its middle. */
     place-content: center;
-    inline-size: var(--ab-split-room);
+    /* It opens with a pane that comes, and shuts with one that goes. */
+    inline-size: calc(var(--ab-split-room) * var(--ab-private-split-open, 1));
     background-color: var(--ab-split-line);
     /* The line itself shows the focus. */
     outline: none;
@@ -113,7 +140,7 @@
   }
   .split-vertical > .split-handle {
     inline-size: auto;
-    block-size: var(--ab-split-room);
+    block-size: calc(var(--ab-split-room) * var(--ab-private-split-open, 1));
     cursor: row-resize;
   }
   /* The place where a hand can take it is wider than the line. */

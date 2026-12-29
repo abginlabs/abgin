@@ -112,6 +112,10 @@
           "anchor": "to-top",
           "interaction": "enhanced"
         },
+        "file-tabs": {
+          "anchor": "file-tabs",
+          "interaction": "enhanced"
+        },
         "menubar": {
           "anchor": "menubar",
           "interaction": "enhanced"

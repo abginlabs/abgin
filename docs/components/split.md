@@ -47,6 +47,9 @@ Element: `<div>`, with panes of any element. JavaScript: `@abgin/ui/split`.
 A split can be a pane of another split: `<div class="split split-vertical split-pane">`. Where the lines of both meet, one
 hand moves both.
 
+A pane that holds a split is never smaller than what the panes in it need. Give it a `--ab-split-min` of its own when it
+should stay larger than that.
+
 You may write a `split-handle` yourself, for example to give one line stops of its own, or `aria-disabled="true"` so that it
 stays where it is.
 
@@ -57,6 +60,8 @@ stays where it is.
 | `data-split-closes` | On a pane: people can close it, by pulling its line past the smallest size |
 | `data-split-closed` | On a pane: it is closed. Write it for a pane that is closed at the start |
 | `data-split-toggle="files"` | On a button anywhere on the page: opens and closes the pane with this `id` |
+| `data-split-large="editor"` | On a button anywhere on the page: gives the pane with this `id` all the room, and with the next press everything its place back |
+| `data-split-new="editor"` | On a pane your app adds: the `id` of the pane whose half it takes. Without it that is the one before it |
 | `data-split-stops="33.3% 50%"` | On the split or on one line: places where the line likes to stop, counted from the start |
 | `data-persist="mail"` | On the split: the browser remembers the sizes under this name |
 | `data-label-handle` | On the split: how a line is called. `Resize {name}` is the default, with the label or the heading of the pane before it |
@@ -64,16 +69,20 @@ stays where it is.
 ## JavaScript
 
 ```js
-import { setSplit, splitTo, toggleSplit } from "@abgin/ui/split";
+import { largePane, removePane, setSplit, splitTo, toggleSplit } from "@abgin/ui/split";
 
 toggleSplit(files); // open or close
 toggleSplit(files, true); // open
 splitTo(files, "20rem"); // any CSS length, or a percentage
 splitTo(files, null); // back to the size of your CSS
+largePane(editor); // all the room, and back with the next call
+largePane(editor, false); // back
+removePane(preview); // slides shut, and leaves the page
 ```
 
-**The event `abgin:split`** is sent on the split when people let a line go, after a key, and after a button. `event.detail`
-has the `sizes`, one text for each pane, and `closed`, one yes or no for each.
+**The event `abgin:split`** is sent on the split when people let a line go, after a key, after a button, and when a pane came
+or went. `event.detail` has the `sizes`, one text for each pane, `closed`, one yes or no for each, and `large`, the place of
+the pane that has all the room, or `null`.
 
 **Remember the sizes on your server** in place of the browser:
 
@@ -85,8 +94,32 @@ split.addEventListener("abgin:split", ({ detail }) => {
 setSplit(split, saved.sizes, saved.closed);
 ```
 
-Panes may come and go. When your app adds or removes one, or hides it with `hidden`, the lines follow. When a framework
-draws the page anew and takes the sizes off, the script puts them back.
+When a framework draws the page anew and takes the sizes off, the script puts them back.
+
+### Panes that come and go
+
+Add a pane to the page, or show one that was `hidden`, and it slides in beside the others. It takes half of the pane before
+it, or its own `--ab-split-size`. When it goes, that pane gets the room back. A pane that your app draws in the place of
+another one has its size, and nothing moves.
+
+Use `removePane()` to close a pane for good. It slides shut with what is in it, and then it leaves the page. An app that
+draws the page itself says how:
+
+```js
+import { removePane } from "@abgin/ui/split";
+
+removePane(element, () => setPanes((panes) => panes.filter((pane) => pane.id !== element.id)));
+```
+
+A split that your app has just drawn around a pane starts with the new one sliding in, when that pane has `data-split-new`
+with the `id` of the first.
+
+### One large pane
+
+`largePane()`, or a button with `data-split-large`, gives one pane all the room for a while. The others slide away with
+their lines and wait, so what is in them is as it was when they come back. A pane in a split that is a pane itself fills the
+splits around it too. Put an element between them where it should stop. Any other change, such as a button that opens the
+terminal, brings all panes back first.
 
 ## Keyboard
 
@@ -110,6 +143,8 @@ A line that is pressed twice goes back to its first place as well.
 | At the end | The grabber gives a little and springs back |
 | Past the smallest size | A pane that can close glides shut. Its content keeps its shape and slides under the line |
 | Near a stop | The line jumps to it, and lets go again when the hand goes on |
+| A pane comes, or goes | It slides in from its line, or shut behind it, and its neighbor gives and takes the room |
+| One pane gets all the room | The others slide away under their lines, and come back the same way |
 | A button, a key, or two presses | The panes glide to their new sizes |
 
 With reduced motion the panes change at once.
@@ -119,7 +154,7 @@ With reduced motion the panes change at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-split-size` | the rest | On a pane: its size, such as `16rem` or `30%` |
-| `--ab-split-min` | `0`, or 160 pixels when it can close | On a pane: the smallest size |
+| `--ab-split-min` | `0`, or 160 pixels when it can close, or what the panes in it need | On a pane: the smallest size |
 | `--ab-split-max` | none | On a pane: the largest size |
 | `--ab-split-rail` | `3.5rem` | On a pane with `split-rail`: how wide the strip is |
 | `--ab-split-line` | `--ab-color-border` | The color of the line |

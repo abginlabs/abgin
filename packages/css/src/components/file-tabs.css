@@ -1,0 +1,71 @@
+/* File tabs: tabs that people close, sort and drag to another pane, <div class="tabs file-tabs">. @abgin/ui/file-tabs adds
+   the cross to each tab and moves them. All of tabs.css goes with it: colors, sizes, tabs-soft and tabs-outline.
+   - data-unsaved, on a tab: a dot stands in the place of the cross until the pointer comes. */
+
+@layer abgin.components {
+  .file-tabs {
+    --ab-file-tabs-close: 1.25em;
+  }
+  .file-tabs [role="tab"]:not(:disabled, [aria-disabled="true"]) {
+    cursor: default;
+  }
+  .file-tabs [role="tab"] {
+    /* A finger that rests on a tab picks it up and selects nothing. */
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* The words begin where they would, and the cross has the room between them and the edge. */
+  .file-tabs [role="tab"]:has(> .file-tabs-close) {
+    padding-inline-end: calc(var(--ab-tabs-padding, var(--ab-control-padding-md)) / 2);
+  }
+
+  .file-tabs-close {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-file-tabs-close);
+    block-size: var(--ab-file-tabs-close);
+    border-radius: calc(var(--ab-radius-control) * 0.6);
+    opacity: 0;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  [role="tab"]:is([aria-selected="true"], [data-unsaved], :focus-visible) > .file-tabs-close {
+    opacity: 1;
+  }
+  .file-tabs-close::after {
+    content: "";
+    inline-size: 55%;
+    block-size: 55%;
+  }
+  /* @include cross {[role="tab"]:is(:not([data-unsaved]), :hover) > .file-tabs-close::after} */
+
+  /* Unsaved work: a dot, which is a cross again under the pointer. */
+  [data-unsaved]:not(:hover) > .file-tabs-close::after {
+    inline-size: 45%;
+    block-size: 45%;
+    border-radius: 50%;
+    background-color: currentcolor;
+  }
+  @media (hover: hover) {
+    [role="tab"]:hover > .file-tabs-close {
+      opacity: 1;
+    }
+    .file-tabs-close:hover {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+    }
+  }
+  /* The mark of the chosen tab goes along with the tab in the hand. */
+  .file-tabs > :has(> [data-sort-lifted]) > [data-sort-ignore] {
+    opacity: 0;
+  }
+
+  @media (forced-colors: active) {
+    .file-tabs-close::after {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}

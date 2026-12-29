@@ -19,6 +19,7 @@ import type { LoaderDetail } from "./loader.ts";
 import type { GalleryDetail } from "./gallery.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
+import type { FileCloseDetail, FileSplitDetail } from "./file-tabs.ts";
 import type { SheetDetail } from "./sheet.ts";
 import type { SidebarToggleDetail } from "./sidebar.ts";
 import type { SortDetail } from "./sortable.ts";
@@ -41,6 +42,8 @@ export type {
   RowsDetail,
   ScreenDetail,
   SelectDetail,
+  FileCloseDetail,
+  FileSplitDetail,
   SheetDetail,
   SidebarToggleDetail,
   SortDetail,
@@ -91,7 +94,11 @@ export interface AbginEventMap {
   "abgin:gallery": CustomEvent<GalleryDetail>;
   /** An item was dropped in another place; cancel it when your app draws the new order. Sent on the list it lands in. */
   "abgin:sort": CustomEvent<SortDetail>;
-  /** The panes of a split have other sizes, or one was opened or closed. Sent on the split, once the hand lets go. */
+  /** A file tab is about to close; cancel it to ask first, or to close it yourself. Sent on the file tabs. */
+  "abgin:file-close": CustomEvent<FileCloseDetail>;
+  /** A file tab was dropped on the edge of a pane; cancel it to draw the new pane yourself. Sent on the file tabs. */
+  "abgin:file-split": CustomEvent<FileSplitDetail>;
+  /** The panes of a split have other sizes, or one came, went, opened, closed or got all the room. Sent on the split. */
   "abgin:split": CustomEvent<SplitDetail>;
   /** A tab bar's dock minimized or expanded. Sent on the dock. */
   "abgin:tabbar": CustomEvent<TabbarDetail>;

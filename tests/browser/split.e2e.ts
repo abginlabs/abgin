@@ -187,3 +187,72 @@ test("Tab reaches a pane that scrolls and holds nothing to stop at", async ({ pa
   });
   await expect(page.locator("#text")).not.toHaveAttribute("tabindex");
 });
+
+test("panes come with half of their neighbor and give it back, and an outer pane keeps room for the inner ones", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  const pane = (id: string) =>
+    `<div class="split-pane" id="${id}" style="--ab-split-min: 120px"><button>${id}</button></div>`;
+  await show(page, `<div class="split" id="split" style="block-size: 200px">${pane("a")}${pane("b")}</div>`, 801);
+  /** Rounded, as half of an odd number of pixels is drawn one way here and another way there. */
+  const tens = async (page: Page) => (await widths(page)).map((width) => Math.round((width ?? 0) / 10) * 10);
+  const add = (html: string, before: string) =>
+    page.evaluate(
+      ([html, before]) => {
+        document.getElementById(before!)!.insertAdjacentHTML("afterend", html!);
+      },
+      [html, before],
+    );
+  await drag(page, "#split > .split-handle", 100);
+  await page.mouse.up();
+  expect(await tens(page)).toEqual([500, 300]);
+  await add(pane("c"), "b");
+  await expect.poll(() => tens(page)).toEqual([500, 150, 150]);
+  // The one that an app names gives its half.
+  await add(pane("d").replace("<div", '<div data-split-new="a"'), "a");
+  await expect.poll(() => tens(page)).toEqual([250, 250, 150, 150]);
+  await page.locator("#d button").focus();
+  await page.evaluate(async () => {
+    const { removePane } = await import("@abgin/ui/split");
+    await removePane(document.getElementById("d")!);
+  });
+  expect(await tens(page)).toEqual([500, 150, 150]);
+  await expect(page.locator("#a button")).toBeFocused();
+
+  // One in the place of another has its size. A split inside knows what its panes need.
+  await page.evaluate(
+    async ([one, two]) => {
+      const { split } = await import("@abgin/ui/split");
+      document.getElementById("a")!.outerHTML = `<div class="split split-pane" id="in">${one!}${two!}</div>`;
+      split.mount(document.getElementById("in")!);
+    },
+    [pane("e"), pane("f")],
+  );
+  await expect.poll(() => tens(page)).toEqual([500, 150, 150]);
+  await page.locator("#split > .split-handle").first().press("Home");
+  expect((await tens(page))[0]).toBe(240);
+  expect(errors).toEqual([]);
+});
+
+test("one pane has all the room for a while, through the splits around it", async ({ page }) => {
+  const errors = pageErrors(page);
+  await show(
+    page,
+    `<button data-split-large="code">Large</button><div class="split" id="split" style="block-size: 300px">${FILES}
+     <div class="split split-vertical split-pane" id="right"><div class="split-pane" id="code" aria-label="Code">Code</div>
+     <div class="split-pane" id="out" aria-label="Output" style="--ab-split-size: 30%">Out</div></div></div>`,
+  );
+  const button = page.getByRole("button", { name: "Large" });
+  const before = [await sizes(page), await sizes(page, "#right")];
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#files")).toBeHidden();
+  await expect(page.locator("#out")).toBeHidden();
+  expect(await page.locator("#code").evaluate((el) => [el.clientWidth, el.clientHeight])).toEqual([802, 300]);
+  await button.click();
+  await expect(page.locator("#out")).toBeVisible();
+  expect([await sizes(page), await sizes(page, "#right")]).toEqual(before);
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  expect(errors).toEqual([]);
+});

@@ -211,6 +211,11 @@
       "hash": "ccfb827dcd05d0e5",
       "first": "0.4.0"
     },
+    "file-tabs": {
+      "since": "next",
+      "hash": "fcdc029a8466937c",
+      "first": "next"
+    },
     "footer": {
       "since": "0.4.0",
       "hash": "5f51ee70018eafca",
@@ -567,8 +572,8 @@
       "first": "0.4.0"
     },
     "split": {
-      "since": "0.7.0",
-      "hash": "1c1041e734bd6822",
+      "since": "next",
+      "hash": "dc9d6b8a79799c23",
       "first": "0.7.0"
     },
     "stack": {

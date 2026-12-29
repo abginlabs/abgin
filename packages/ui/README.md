@@ -13,6 +13,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/tabs` | Tab keyboard navigation, selection, the indicator, `select(tab)`, and `abgin:select` events | a `tabs` element |
 | `@abgin/ui/toolbar` | One Tab stop for a toolbar | a `toolbar` element |
 | `@abgin/ui/dropdown` | Menu buttons, menus, submenus, and panels | the document, once |
+| `@abgin/ui/file-tabs` | [Tabs of open files](../../docs/components/file-tabs.md) that people close, sort and drag to another pane or to its edge. Starts the tabs and the sorting of its list too. `closeTab(tab)`, `splitTab(tab, side)`, and the events `abgin:file-close` and `abgin:file-split` | a `file-tabs` element |
 | `@abgin/ui/menubar` | One Tab stop for a [menu bar](../../docs/components/menubar.md), and the way from one open menu to the next with the pointer and the arrow keys. Its menus need `@abgin/ui/dropdown` | a `menubar` element |
 | `@abgin/ui/popover` | `aria-expanded` synchronization, fallback positioning, and cleanup when an opener or popover is removed | the document, once |
 | `@abgin/ui/tooltip` | Tooltips with configurable `delay` and `linger` in `tooltips(root, scope, options)` | the document, once |

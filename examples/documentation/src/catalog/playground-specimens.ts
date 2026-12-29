@@ -3062,6 +3062,40 @@ ul[aria-label="Team"] li > span {
       },
     },
   },
+  "file-tabs": {
+    layout: "fill",
+    height: 340,
+    hint: "Close a tab, or drag one to the other pane or to its edge.",
+    html: `<div class="split card">
+  <div class="split-pane" aria-label="Left">
+    <div class="tabs tabs-sm file-tabs">
+      <div class="tabs-list" role="tablist" aria-label="Files on the left" data-sort-group="files">
+        <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="file-wall" data-sort-id="wall.ts">wall.ts</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="file-tiles" data-sort-id="tiles.ts" data-unsaved>tiles.ts</button>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="file-wall">Eight rows of twelve tiles.</div>
+      <div class="tabs-panel" role="tabpanel" id="file-tiles" hidden>A star has eight points.</div>
+    </div>
+  </div>
+  <div class="split-pane" aria-label="Right">
+    <div class="tabs tabs-sm file-tabs">
+      <div class="tabs-list" role="tablist" aria-label="Files on the right" data-sort-group="files">
+        <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="file-notes" data-sort-id="notes.md">notes.md</button>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="file-notes">The glaze needs another night.</div>
+    </div>
+  </div>
+</div>`,
+    css: `.split {
+  block-size: 16rem;
+}
+.split-pane {
+  --ab-split-min: 8rem;
+}
+.tabs-panel {
+  padding-inline: var(--ab-gap-group);
+}`,
+  },
   menubar: {
     height: 280,
     hint: "Open a menu and move the pointer along the bar, or use the arrow keys.",

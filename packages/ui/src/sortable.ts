@@ -17,7 +17,7 @@ import { animate, createSpring, motionScale, readSpring, velocityOf, type Pointe
 import { createAnnouncer, type Announcer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf } from "./direction.ts";
-import { copyOf, edgeScroll, scrollersOf } from "./drag.ts";
+import { copyOf, edgeScroll, flowFrom, scrollersOf } from "./drag.ts";
 
 /** Marks a mounted list: `sorting` while one of its group is on the way, `over` where it would land, `full` where not. */
 export const SORTABLE_ATTRIBUTE = "data-abgin-sortable";
@@ -36,6 +36,16 @@ export interface SortDetail {
   readonly oldIndex: number;
   readonly index: number;
 }
+
+/** A place that is no list: `box` on the screen, and what happens when the item is dropped there. */
+export interface SortZone {
+  readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  drop(): void;
+}
+/** Other scripts say here what is under the pointer beside the lists: a zone, or a list the item goes to the end of. */
+export const sortZones: Set<
+  (item: HTMLElement, from: HTMLElement, x: number, y: number) => SortZone | HTMLElement | null
+> = /* @__PURE__ */ new Set();
 
 /** How far a press moves before it is a drag, and how long a finger rests on an item that has no handle. */
 const SLOP = { mouse: 4, pen: 6, touch: 10 } as const;
@@ -88,6 +98,7 @@ interface Trip {
   readonly pointer: number | null;
   lane: Lane;
   index: number;
+  zone: SortZone | null;
   /** The place under the pointer, and from there to the corner of the item. */
   x: number;
   y: number;
@@ -122,7 +133,7 @@ const own = (list: HTMLElement): HTMLElement[] => {
     (child): child is HTMLElement =>
       child instanceof HTMLElement &&
       !child.hidden &&
-      !child.matches("template, script, style") &&
+      !child.matches("template, script, style, [data-sort-ignore]") &&
       !child.classList.contains(empty),
   );
 };
@@ -271,7 +282,7 @@ function shiftTo(item: HTMLElement, from: Box, to: Box): void {
 /** Shows the trip as it is now: the others make room, and the slot stands where the item will land. */
 function arrange(t: Trip, jump = false): void {
   for (const lane of t.lanes) {
-    const here = lane === t.lane;
+    const here = lane === t.lane && !t.zone;
     const foreign = lane !== t.source;
     const places = placesOf(lane, t.size, here ? t.index : -1);
     lane.items.forEach((item, i) => {
@@ -291,7 +302,12 @@ function arrange(t: Trip, jump = false): void {
     if (end > lane.list.clientHeight + 0.5)
       style.minBlockSize = `${end + (css.boxSizing === "border-box" ? px(css.borderTopWidth) * 2 : -px(css.paddingTop) - px(css.paddingBottom))}px`;
   }
-  const slot = slotOf(t.lane, t.size, t.index);
+  let slot = slotOf(t.lane, t.size, t.index);
+  if (t.zone) {
+    const [left, top] = corner(t.lane.list);
+    slot = { ...t.zone.box, x: t.zone.box.x - left, y: t.zone.box.y - top };
+  }
+  t.slot.toggleAttribute("data-zone", t.zone !== null);
   const { style } = t.slot;
   if (jump) t.slot.toggleAttribute("data-new", true);
   style.translate = `${slot.x}px ${slot.y}px`;
@@ -304,8 +320,9 @@ function arrange(t: Trip, jump = false): void {
 }
 
 function moveTo(t: Trip, lane: Lane, index: number): boolean {
-  if (lane === t.lane && index === t.index) return false;
-  const jump = lane !== t.lane;
+  if (lane === t.lane && index === t.index && !t.zone) return false;
+  const jump = lane !== t.lane || t.zone !== null;
+  t.zone = null;
   t.lane = lane;
   t.index = index;
   arrange(t, jump);
@@ -418,6 +435,7 @@ function pick(list: HTMLElement, item: HTMLElement, announcer: Announcer, at: Po
     pointer: at?.pointerId ?? null,
     lane: source,
     index: oldIndex,
+    zone: null,
     x: at?.clientX ?? 0,
     y: at?.clientY ?? 0,
     grab: at ? [at.clientX - left - size.x, at.clientY - top - size.y] : [0, 0],
@@ -458,7 +476,7 @@ function pick(list: HTMLElement, item: HTMLElement, announcer: Announcer, at: Po
     }
     const [x, y] = corner(t.lane.list);
     const to = slotOf(t.lane, t.size, t.index);
-    if (t.pointer !== null && !t.waiting) return [t.x - t.grab[0], t.y - t.grab[1], to.w];
+    if (t.pointer !== null && (!t.waiting || t.zone)) return [t.x - t.grab[0], t.y - t.grab[1], to.w];
     return [x + to.x, y + to.y, to.w];
   };
   const step = (dt: number): boolean => {
@@ -569,7 +587,24 @@ function follow(t: Trip): void {
     const r = lane.list.getBoundingClientRect();
     return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
   };
-  const hit = t.lanes.find((lane) => holds(lane, t.x, t.y)) ?? t.lanes.find((lane) => holds(lane, cx, cy));
+  let hit = t.lanes.find((lane) => holds(lane, t.x, t.y));
+  if (!hit)
+    for (const find of sortZones) {
+      const zone = find(t.item, t.source.list, t.x, t.y);
+      if (!zone) continue;
+      if (zone instanceof HTMLElement) {
+        const lane = t.lanes.find(({ list }) => list === zone);
+        if (!lane || lane.full) continue;
+        moveTo(t, lane, lane.items.length);
+        return;
+      }
+      const [a, b] = [zone.box, t.zone?.box];
+      const same = b && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
+      t.zone = zone;
+      if (!same) arrange(t, true);
+      return;
+    }
+  hit ??= t.lanes.find((lane) => holds(lane, cx, cy));
   for (const lane of t.lanes) lane.list.toggleAttribute("data-sort-refused", lane === hit && lane.full);
   if (hit && !hit.full) over = hit;
   const [left, top] = corner(over.list);
@@ -597,23 +632,7 @@ function settle(t: Trip, seen: ReadonlyMap<HTMLElement, DOMRect>): void {
     }
     if (list.getAttribute("style") === "") list.removeAttribute("style");
   }
-  const scale = motionScale(t.source.list);
-  if (!scale) return;
-  const style = getComputedStyle(t.source.list);
-  const easing = style.getPropertyValue("--ab-spring-snappy").trim() || "ease-out";
-  const time = Number.parseFloat(style.getPropertyValue("--ab-spring-snappy-duration")) || 0.4;
-  const moves: [HTMLElement, number, number][] = [];
-  for (const [item, box] of seen) {
-    if (!item.isConnected) continue;
-    const now = item.getBoundingClientRect();
-    const [x, y] = [box.left - now.left, box.top - now.top];
-    if (Math.hypot(x, y) > 1) moves.push([item, x, y]);
-  }
-  for (const [item, x, y] of moves)
-    item.animate([{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }], {
-      duration: (time < 10 ? time * 1000 : time) * scale,
-      easing: CSS.supports("transition-timing-function", easing) ? easing : "ease-out",
-    });
+  flowFrom(seen, t.source.list);
 }
 
 /** Lands on an element of the page. */
@@ -631,10 +650,34 @@ function land(t: Trip, target: HTMLElement): void {
   // A finger or a mouse that let go outside of the frame loop still gets its last steps.
 }
 
+/** Lets go over a zone. What stands there now is the app's work, so the copy only fades away. */
+function dropIn(t: Trip, zone: SortZone): void {
+  const seen = new Map<HTMLElement, DOMRect>();
+  for (const { items } of t.lanes) for (const el of items) seen.set(el, el.getBoundingClientRect());
+  const over = (): void => {
+    clearTimeout(timer);
+    watch.disconnect();
+    settle(t, seen);
+    finish(t);
+  };
+  const watch = new MutationObserver(over);
+  watch.observe(t.source.list, { childList: true });
+  t.waiting = true;
+  t.slot.toggleAttribute("data-off", true);
+  t.ghost.toggleAttribute("data-off", true);
+  // The app may ask first, or draw a moment later. When nothing comes, the item is back in its place.
+  const timer = setTimeout(over, WAIT);
+  zone.drop();
+}
+
 function drop(t: Trip, announcer: Announcer, back = false): void {
   if (trip !== t || t.landing || t.waiting) return;
   const { item, source, oldIndex } = t;
   if (back) moveTo(t, source, oldIndex);
+  if (t.zone) {
+    dropIn(t, t.zone);
+    return;
+  }
   const { lane, index } = t;
   const [from, to] = [source.list, lane.list];
   const active = item.ownerDocument.activeElement;

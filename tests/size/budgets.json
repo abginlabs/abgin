@@ -293,18 +293,18 @@
     },
     "js-split": {
       "what": "One behavior with its runtime: split",
-      "budget": 7150,
-      "accepted": 7114
+      "budget": 9550,
+      "accepted": 9465
     },
     "css-split": {
       "what": "Optional component CSS: split (increment)",
-      "budget": 1050,
-      "accepted": 1032
+      "budget": 1150,
+      "accepted": 1099
     },
     "js-sortable": {
       "what": "One behavior with its runtime: sortable",
-      "budget": 9400,
-      "accepted": 9312
+      "budget": 9600,
+      "accepted": 9554
     },
     "js-icon-grid": {
       "what": "One behavior with its runtime: icon-grid",
@@ -1113,8 +1113,8 @@
     },
     "js-tabs": {
       "what": "One behavior with its runtime: tabs",
-      "budget": 3850,
-      "accepted": 3829
+      "budget": 3900,
+      "accepted": 3852
     },
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
@@ -1163,8 +1163,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 80400,
-      "accepted": 80295
+      "budget": 84500,
+      "accepted": 84405
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1560,6 +1560,16 @@
       "what": "One behavior with its runtime: theme-behind",
       "budget": 3450,
       "accepted": 3360
+    },
+    "css-file-tabs": {
+      "what": "Optional component CSS: file-tabs (increment)",
+      "budget": 500,
+      "accepted": 456
+    },
+    "js-file-tabs": {
+      "what": "One behavior with its runtime: file-tabs",
+      "budget": 20200,
+      "accepted": 20089
     }
   }
 }

@@ -1,4 +1,28 @@
-// What the scripts that drag things share (sortable, icon-grid): the copy in the hand, and the scrolling at the edges.
+// What the scripts that drag things share (sortable, icon-grid): the copy in the hand, the scrolling at the edges, and
+// the way to a new place.
+
+import { motionScale } from "@abgin/core/motion";
+
+/** Lets elements that have a new place glide there from where they were seen. */
+export function flowFrom(seen: ReadonlyMap<HTMLElement, DOMRect>, root: HTMLElement): void {
+  const scale = motionScale(root);
+  if (!scale) return;
+  const style = getComputedStyle(root);
+  const easing = style.getPropertyValue("--ab-spring-snappy").trim() || "ease-out";
+  const time = Number.parseFloat(style.getPropertyValue("--ab-spring-snappy-duration")) || 0.4;
+  const moves: [HTMLElement, number, number][] = [];
+  for (const [item, box] of seen) {
+    if (!item.isConnected) continue;
+    const now = item.getBoundingClientRect();
+    const [x, y] = [box.left - now.left, box.top - now.top];
+    if (Math.hypot(x, y) > 1) moves.push([item, x, y]);
+  }
+  for (const [item, x, y] of moves)
+    item.animate([{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }], {
+      duration: (time < 10 ? time * 1000 : time) * scale,
+      easing: CSS.supports("transition-timing-function", easing) ? easing : "ease-out",
+    });
+}
 
 /** The strip at the edge of what scrolls where a drag scrolls it, in CSS px, and the most it scrolls in a second. */
 const EDGE = 56;

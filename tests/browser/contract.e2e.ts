@@ -165,6 +165,8 @@ function markup(c: Published, cls: string): string {
     case "dock":
       return `<div class="toolbar ${cls}"><button type="button" class="btn dock-item probe" aria-current="true">x<span class="dock-label probe">x</span></button></div>`;
     case "navbar":
+    case "file-tabs":
+      return `<div class="tabs ${cls}"><div class="tabs-list" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x<span class="file-tabs-close probe"></span></button></div></div>`;
     case "menubar":
       return `<div class="${cls}" role="menubar"><button type="button" class="btn btn-ghost probe" role="menuitem">x</button></div>`;
     case "toolbar":

@@ -2,8 +2,11 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Snap layouts, a menu bar, words that suit any photo, and what eleven whole apps taught us.",
+  lead: "Snap layouts, a menu bar, file tabs, and what twelve whole apps taught us.",
   improved: [
+    ["split", "A new pane takes half of its neighbor and slides in, and gives the room back."],
+    ["split", "One pane can have all the room for a while, with `data-split-large` on a button."],
+    ["split", "A pane that holds other panes is never smaller than they need."],
     ["button", "A press at the very edge of a wide button counts, as on tabs, tiles, chips and days."],
     ["screen", "`screen-stack` keeps screens out of the address, in a panel or beside a router."],
     ["calendar", "Up to three colored dots on a day show what it holds, with `data-marks`."],
@@ -49,5 +52,5 @@ export const release: Release = {
     ["widgets", "A colored widget has the fonts and corners of your theme file too."],
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
-  quiet: "chip color-field dropdown input-group menu move range tabbar tabs tile window-bar",
+  quiet: "chip color-field dropdown input-group menu move range sortable tabbar tabs tile window-bar",
 };
