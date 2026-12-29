@@ -12,7 +12,7 @@
     "own": ["squircle", "arch", "free", "folder", "group", "file", "row", "dark", "tinted"]
   },
   "defaults": { "color": "primary" },
-  "color": ["content"],
+  "color": [],
   "surfaces": [
     { "selector": ".app-icon-face", "role": "control", "layer": false },
     { "selector": ".app-icon-flap", "role": "control", "layer": false },
