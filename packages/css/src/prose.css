@@ -41,6 +41,19 @@
       padding-inline-start: calc(var(--ab-space) * 6);
     }
 
+    /* A reset, such as Tailwind's, takes their marks away. A list with a class keeps the look of its class. */
+    &:where(ul:not([class])) {
+      list-style: disc;
+    }
+
+    &:where(ul ul:not([class])) {
+      list-style: circle;
+    }
+
+    &:where(ol:not([class], [type])) {
+      list-style: decimal;
+    }
+
     &:where(li :is(ul, ol)) {
       margin-block: var(--ab-gap-related);
     }

@@ -2111,6 +2111,19 @@ Deviations from D-33 and their reasons:
 - **No glass on glass, as everywhere.** Inside another glass surface these have no glass of their own.
 - **Another style, or another material, keeps every value of its own.**
 
+### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
+
+- **It joins parts, it draws none.** The field, the buttons, the chips of the files and the swap in the round button are
+  the ones of every page, so each style brings its look. Only the quiet frame and the way they stand are new.
+- **The form stays a form.** The files live in the browser's own file field, so `submit` and `FormData` hold everything, with
+  any framework or none. `aria-busy` on the form is the one state: an answer is coming, and the round button stops it.
+- **The frame stays quiet in use.** A person who writes sees the caret, and a ring around the largest field of the page
+  shouts. With more contrast asked for, the edge is strong again.
+- **The words come first on a phone:** they get the whole width, and the buttons one row under them. With 36rem of room
+  everything stands in one line. The room of the composer decides, not the window, because a chat often sits in a pane.
+- **Enter starts a new line on a touch screen,** whose keyboard has no Shift with Enter, unless the page says
+  `enterkeyhint="send"`.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

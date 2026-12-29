@@ -714,8 +714,8 @@ export function themeCss(theme: Theme, options: ThemeCssOptions = {}): string {
   };
   // A color with less room for light and shade says so (readable.ts); a theme inside, whose colors have all of it, drops
   // the value. :where() weighs nothing, so the theme's own blocks still win.
-  const shading = [...new Set([...light, ...dark].map((line) => line.slice(0, line.indexOf(":"))))].filter((key) =>
-    key.startsWith("--ab-private-shading-"),
+  const shading = [...new Set([...light, ...dark].map((line) => line.slice(0, line.indexOf(":"))))].filter(
+    (key) => key.startsWith("--ab-private-shading-") || key === "--ab-private-theme-field-focus",
   );
   const out = [
     ...rule(

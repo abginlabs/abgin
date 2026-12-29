@@ -72,8 +72,8 @@
       "first": "0.5.0"
     },
     "chat": {
-      "since": "0.4.0",
-      "hash": "819ccdb2619cc4f0",
+      "since": "next",
+      "hash": "7d87312774a2bed8",
       "first": "0.4.0"
     },
     "checkbox": {
@@ -125,6 +125,11 @@
       "since": "0.7.0",
       "hash": "5caca8f690a4d72d",
       "first": "0.7.0"
+    },
+    "composer": {
+      "since": "next",
+      "hash": "90fff48240a1bad2",
+      "first": "next"
     },
     "context-menu": {
       "since": "0.7.0",
@@ -522,8 +527,8 @@
       "first": "0.4.0"
     },
     "sidebar": {
-      "since": "0.4.0",
-      "hash": "15e27df3e06d3a5f",
+      "since": "next",
+      "hash": "8f5deee2fae49926",
       "first": "0.4.0"
     },
     "skeleton": {
@@ -587,8 +592,8 @@
       "first": "0.4.0"
     },
     "swap": {
-      "since": "0.4.0",
-      "hash": "fdefe407d217e5dd",
+      "since": "next",
+      "hash": "ff90385170443eed",
       "first": "0.4.0"
     },
     "swipe": {

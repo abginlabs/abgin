@@ -13,7 +13,7 @@ ${item("folder", "Projects")}
 const count = (number: number) => ` <span class="badge badge-sm [[sidebar-badge]]">${number}</span>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Sidebar",
   lead: "The main links of an app, at its side.",
   tile: {
@@ -130,10 +130,29 @@ ${three}
 ${three}
 </nav>`,
     },
+    {
+      title: "With the parts of the page",
+      note: "The parts unfold under the page people are on. The one they are reading is marked while they scroll.",
+      columns: true,
+      code: `<nav class="sidebar" aria-label="Handbook">
+  <ul class="sidebar-menu">
+    <li>
+      <a class="sidebar-item" href="/plants" aria-current="page">{{file.icon}}<span class="sidebar-label">Plants</span></a>
+      <ol class="[[sidebar-parts]]">
+        <li><a class="[[sidebar-part]]" href="#water" [[aria-current="location"]]>Water</a></li>
+        <li><a class="sidebar-part" href="#light">Light</a></li>
+        <li><a class="sidebar-part" href="#soil">Soil</a></li>
+      </ol>
+    </li>
+${item("folder", "Tools")}
+  </ul>
+</nav>`,
+    },
   ],
   classes: [
     ["Parts of a row", "sidebar-item sidebar-label sidebar-badge"],
     ["Around the rows", "sidebar-menu"],
+    ["Parts of the page", "sidebar-parts sidebar-part"],
     ["Parts", "sidebar-header sidebar-brand sidebar-toggle sidebar-action sidebar-title sidebar-group sidebar-footer"],
     ["Place", "sidebar-floating sidebar-sticky sidebar-collapsed"],
     ["Color", classesOf("sidebar", colors)],
@@ -180,6 +199,7 @@ sidebar.addEventListener("abgin:sidebar", ({ detail }) => console.log(detail.col
       title: "Accessibility",
       points: [
         'Name the nav, such as “Main”, and mark this page with aria-current="page".',
+        'The part people are reading has aria-current="location". The script sets it.',
         "In the rail the names are still read, so every row keeps its label.",
         "The button needs a name, such as “Collapse sidebar”.",
       ],

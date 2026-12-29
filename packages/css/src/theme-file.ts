@@ -1009,7 +1009,7 @@ ${out.join("\n")}
 
 /** What follows from the main color: the text on it, the focus, how it reads as text, and how much shine it takes. */
 const FROM_PRIMARY =
-  /^--ab-(?:color-(?:primary(?:-content)?|focus)|private-(?:floor-primary|shading-primary|ink-primary-glass|\w+-ink-primary))$/;
+  /^--ab-(?:color-(?:primary(?:-content)?|focus)|private-(?:theme-field-focus|floor-primary|shading-primary|ink-primary-glass|\w+-ink-primary))$/;
 
 /**
  * The rules of `primaries`: for each name, what the main color decides, worked out and checked on this theme's page as
@@ -1039,13 +1039,25 @@ function primaryValues(theme: ResolvedTheme, data: TokenData): [string, [string,
       const scheme = resolveScheme(mode, tokens, rules, {}, ["primary"], target);
       const picked = new Map([...scheme.values].filter(([key]) => FROM_PRIMARY.test(key)));
       picked.set("--ab-private-ink-primary", scheme.values.get("--ab-private-ink-primary") ?? "0%");
+      // Around it, or in its other mode, the frame of a field may be a gray one.
+      if (
+        MODES.some((m) => modes[m]?.values.has("--ab-private-theme-field-focus")) &&
+        !picked.has("--ab-private-theme-field-focus")
+      )
+        picked.set("--ab-private-theme-field-focus", picked.get("--ab-color-focus") ?? "initial");
       values[mode] = picked;
     }
     const both = (key: string): string => {
       const usual = key.includes("-shading-") ? "1" : "";
-      const [light, dark] = MODES.map((mode) => values[mode] && (values[mode].get(key) ?? usual));
+      const [light, dark] = MODES.map(
+        (mode) =>
+          values[mode] &&
+          (values[mode].get(key) ??
+            (key.endsWith("-field-focus") ? values[mode].get("--ab-color-focus") : undefined) ??
+            usual),
+      );
       if (light === undefined || dark === undefined || light === dark) return light ?? dark ?? usual;
-      if (key.includes("-color-")) return `light-dark(${light}, ${dark})`;
+      if (key.includes("-color-") || key.endsWith("-field-focus")) return `light-dark(${light}, ${dark})`;
       const unit = light.endsWith("%") ? "%" : "";
       const step = Number((Number.parseFloat(dark) - Number.parseFloat(light)).toFixed(4));
       return `calc(${light} + ${String(step)}${unit} * var(--ab-private-dark))`;

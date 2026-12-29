@@ -26,7 +26,7 @@
       --ab-code-entry-text,
       var(--ab-field-cell-edge, var(--ab-surface-well-cell-edge, var(--ab-color-border-strong)))
     );
-    --ab-code-entry-ring: var(--ab-code-entry-text, var(--ab-focus-color));
+    --ab-code-entry-ring: var(--ab-code-entry-text, var(--ab-private-theme-field-focus, var(--ab-focus-color)));
     /* The box the next character goes in, counted from 0. @abgin/ui/code-entry sets it. */
     --ab-code-entry-at: 0;
 

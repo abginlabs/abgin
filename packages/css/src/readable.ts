@@ -23,6 +23,8 @@ const SLAB = 0.08;
 const SHINE = SHADE / 2;
 /** How much deeper a dark theme's page may go to keep its words readable, at most. */
 const DEEPER = 0.02;
+/** A focus color with less chroma than this looks black on a light page, and white on a dark one. */
+const QUIET = 0.04;
 
 /**
  * `roles` are the colors the theme sets: only they move, lose shading, or take more of the text color. A color the
@@ -122,5 +124,17 @@ export function readable(
     const share = /^([\d.]+)%$/.exec(values.get(name) ?? "")?.[1];
     const wanted = Math.round(derived.ink[role] * 100);
     if (share === undefined || Number(share) < wanted) values.set(name, `${String(wanted)}%`);
+  }
+  // A field draws its whole frame in the focus color. One that is nearly gray would stand there like a black box, so the
+  // frame takes the lightest gray that is still seen beside the field and beside the page (3:1, WCAG 1.4.11). The ring
+  // of the keyboard, on buttons and links, stays as strong as it is.
+  let line = color("--ab-color-focus");
+  if (line.c < QUIET) {
+    const grounds = ["base-100", "base-200"].map((n) => rgb(color(`--ab-color-${n}`)));
+    const step = scheme === "light" ? -0.005 : 0.005;
+    line = { ...line, l: scheme === "light" ? 0.75 : 0.35 };
+    while (line.l > 0 && line.l < 1 && !grounds.every((ground) => contrast(rgb(line), ground) >= 3.05))
+      line = { ...line, l: line.l + step };
+    values.set("--ab-private-theme-field-focus", formatOklch(fitGamut(line)));
   }
 }

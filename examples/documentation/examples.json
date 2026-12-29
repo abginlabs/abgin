@@ -544,6 +544,10 @@
           "anchor": "place",
           "interaction": "enhanced"
         },
+        "composer": {
+          "anchor": "questions",
+          "interaction": "enhanced"
+        },
         "countdown": {
           "anchor": "countdown",
           "interaction": "enhanced"

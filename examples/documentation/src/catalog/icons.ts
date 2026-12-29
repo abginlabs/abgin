@@ -33,6 +33,11 @@ const ICONS: Readonly<Record<string, IconShape>> = {
     fill: "none",
     body: '<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
   },
+  stop: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" />',
+  },
   "arrow-up": {
     viewBox: "0 0 24 24",
     fill: "none",

@@ -1,0 +1,34 @@
+{
+  "name": "composer",
+  "base": "composer",
+  "category": "forms",
+  "native": "<form> around an input group with a <textarea>, an <input type=\"file\">, and one <button>",
+  "optional": true,
+  "parts": [
+    "add",
+    "files",
+    "send"
+  ],
+  "modifiers": {
+    "own": [
+      "large"
+    ]
+  },
+  "exceptions": {
+    "color": "Its round button takes the color, such as btn-primary; the frame of the field stays quiet.",
+    "size": "It is as high as its words. composer-large is for the start of a chat."
+  },
+  "javascript": "optional",
+  "module": "composer",
+  "created": {
+    "composer": [
+      "composer-files",
+      "chip",
+      "chip-remove"
+    ]
+  },
+  "requires": [
+    "chip"
+  ],
+  "surfaces": []
+}

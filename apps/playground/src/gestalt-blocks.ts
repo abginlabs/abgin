@@ -579,6 +579,17 @@ const POINTED = `<div class="toolbar" role="toolbar" aria-label="Page">
 </div>
 <span class="tooltip tooltip-open" role="tooltip" popover="manual" id="tip-bell" data-placement="inline-end center">Three new since this morning</span>`;
 
+/** The field at the foot of a chat. */
+const COMPOSER = `<form class="composer">
+  <div class="input input-group input-group-grow">
+    <textarea rows="1" aria-label="Your question" placeholder="Ask anything"></textarea>
+    <div class="input-bar">
+      <label class="btn btn-ghost btn-circle composer-add">${icon("plus")}<input type="file" multiple aria-label="Add a file"></label>
+      <button type="button" class="btn btn-primary btn-circle composer-send" aria-label="Send">${icon("arrow-up")}</button>
+    </div>
+  </div>
+</form>`;
+
 /** A conversation: the messages of one person sit close as one shape, and the runs stand apart. Your own are on the
     other side, in the main color, and not only by their color. */
 const CHAT = `<ol class="chat" aria-label="Messages with Sara">
@@ -1043,6 +1054,7 @@ export const BLOCKS: readonly Block[] = [
       ["Groups in a sidebar", SIDEBAR],
       ["Choices, and the way out", ACTIONS],
       ["A conversation", CHAT],
+      ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["A countdown: each number with its word", COUNTDOWN],
       ["A chart: each bar with its name, and the scale beside them", BARS],
       ["Three choices of a look", LOOK_SWITCH],

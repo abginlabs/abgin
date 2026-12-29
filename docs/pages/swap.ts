@@ -4,7 +4,7 @@ const sky = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{
 const skyAndScreen = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{moon}}{{computer}}</span>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Swap",
   lead: "One button that turns into another when you press it, like play and pause.",
   tile: {
@@ -84,8 +84,21 @@ export const page: Page = {
   ${skyAndScreen}
 </button>`,
     },
+    {
+      title: "From your own code",
+      note: "swap-on shows the second piece where the button has no state of its own, such as send that becomes stop.",
+      code: `<button class="btn btn-primary btn-circle" aria-label="Send">
+  <span class="[[swap]]" aria-hidden="true">{{arrow-up}}{{stop}}</span>
+</button>
+<button class="btn btn-primary btn-circle" aria-label="Stop">
+  <span class="swap [[swap-on]]" aria-hidden="true">{{arrow-up}}{{stop}}</span>
+</button>`,
+    },
   ],
-  classes: [["Light and dark", "swap-theme"]],
+  classes: [
+    ["Light and dark", "swap-theme"],
+    ["Shows the second piece", "swap-on"],
+  ],
   rows: [
     {
       title: "What turns it",

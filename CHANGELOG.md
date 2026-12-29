@@ -27,6 +27,15 @@
 - `primaries` in a theme file: more main colors, each with a name, and `data-primary="cherry"` on a card or a section puts
   one on. Its buttons, links, fields and focus rings follow, checked for every style in light and dark. A color takes
   about 1 KB, where a whole theme for it took 15.
+- [`composer`](docs/components/composer.md): the field at the foot of a chat, for a question to an AI or a message to a
+  person. It is one quiet line that grows with the text, with a button for files, a choice, and one round button. On a phone
+  the buttons stand under the words. `@abgin/ui/composer` sends with Enter, lists chosen, pasted and dropped files as chips,
+  and turns the button to stop while an answer comes, with `abgin:stop`.
+- `chat-answer`, `chat-now` and `chat-steps`: an answer from an AI without a bubble, a line that says what happens now, and
+  the finished steps folded away.
+- `sidebar-parts`: the parts of the open page unfold under its item in a sidebar. `@abgin/ui/sidebar-parts` marks the one
+  being read while the page scrolls.
+- `swap-on` shows the second piece of a swap from your own code.
 - `range-center` and `knob-center`, for values with their zero in the middle, such as balance, tone and tempo: the filled
   part runs from there to either side. `--ab-range-zero` and `--ab-knob-zero` put the zero elsewhere. `range-plain` has no
   filled part, for a crossfader.
@@ -73,6 +82,10 @@
 
 ### Fixed
 
+- With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.
+- With Tailwind, lists in `prose` keep their bullets and numbers.
+- In a folded sidebar, a `sidebar-brand` without a picture no longer pushes the button down.
+- A `segmented` control and the bubbles of a `chat` in Standard can be seen on a gray area.
 - A carousel no longer cuts off the shadows of its items: its row has room under them (`--ab-carousel-room`), which takes
   no space on the page. The focus ring goes around the carousel.
 - With `mockup-material` the lid of a laptop has its edge and its shadow, and the camera of a phone stays black.

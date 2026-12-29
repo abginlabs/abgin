@@ -144,6 +144,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}"><div class="mockup-screen probe">x</div></div>`;
     case "gallery":
       return `<div class="${cls}"><a class="probe" href="#x">x</a></div>`;
+    case "composer":
+      return `<form class="${cls}"><div class="input input-group input-group-grow"><textarea rows="1" aria-label="x"></textarea><div class="input-bar"><button type="button" class="btn btn-circle composer-send probe" aria-label="x">x</button></div></div></form>`;
     case "split":
       return `<div class="${cls}"><div class="split-pane probe">x</div></div>`;
     case "sortable":

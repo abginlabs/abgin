@@ -42,7 +42,8 @@
       [aria-pressed="true"],
       [aria-expanded="true"],
       :has(> input:checked),
-      [open] > summary > *
+      [open] > summary > *,
+      .swap-on
     )::after {
     animation: ab-swap-pass calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
   }

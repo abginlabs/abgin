@@ -14,6 +14,9 @@
      </ol>
    - The sides follow the text direction: the others start where a line starts, your own end where it ends.
    - Bubbles of one run sit close and round off as one shape; runs sit further apart (the Gestalt rules).
+   - An answer of an AI, or any long text, is no bubble: chat-answer stands on the page, with prose for its headings,
+     lists and tables. chat-now says over it what is being done, in one quiet line. chat-steps is a <details> with the
+     steps that were taken: aria-busy="true" while they go on, and folded away when they are done.
    - chat-typing is a bubble of three dots for "is typing", with role="status" and a name such as "Sara is typing". */
 
 @layer abgin.components {
@@ -27,6 +30,8 @@
     /* The corner where two bubbles of one run meet, and where a run points at its speaker. */
     --ab-chat-join: var(--ab-radius-indicator);
     --ab-chat-width: min(32rem, 80%);
+    /* An answer is no bubble: it takes the line, up to a width that reads well. */
+    --ab-chat-answer-width: 48rem;
 
     display: flex;
     flex-direction: column;
@@ -84,7 +89,11 @@
   .chat-bubble {
     margin: 0;
     padding: var(--ab-gap-related) var(--ab-gap-group);
-    border: var(--ab-border-width) solid var(--ab-chat-bubble-edge, var(--ab-surface-container-edge, transparent));
+    border: var(--ab-border-width) solid
+      var(
+        --ab-chat-bubble-edge,
+        var(--ab-surface-container-edge, color-mix(in oklab, var(--ab-color-base-content) 5%, transparent))
+      );
     border-radius: var(--ab-chat-radius);
     background-color: var(--ab-chat-bubble-fill, var(--ab-surface-container-fill, var(--ab-color-base-200)));
     box-shadow: var(--ab-chat-bubble-depth, var(--ab-surface-container-shadow, none));
@@ -170,7 +179,148 @@
     }
   }
 
+  /* An answer: long text on the page itself, as wide as it reads well. The picture stands beside its first line. */
+  .chat-group:where(:has(> .chat-stack > :is(.chat-answer, .chat-now, .chat-steps))) {
+    align-items: flex-start;
+    gap: var(--ab-gap-group);
+  }
+  .chat-stack:where(:has(> :is(.chat-answer, .chat-now, .chat-steps))) {
+    flex: 1;
+    align-items: stretch;
+    gap: var(--ab-gap-group);
+    max-inline-size: var(--ab-chat-answer-width);
+  }
+  .chat-answer {
+    display: flow-root;
+    min-inline-size: 0;
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    line-height: var(--ab-leading-relaxed);
+    overflow-wrap: anywhere;
+  }
+  .chat-answer > :where(:first-child) {
+    margin-block-start: 0;
+  }
+  .chat-answer > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  /* What it is doing now, and the steps it took, folded away. Both are one quiet line, as high as a small picture, so
+     the answer comes in without a jump. */
+  .chat-now,
+  .chat-steps > :where(summary) {
+    --ab-private-chat-quiet: var(--ab-text-bare-muted, var(--ab-color-muted));
+
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    inline-size: fit-content;
+    min-block-size: var(--ab-control-height-sm);
+    margin: 0;
+    color: var(--ab-private-chat-quiet);
+    font-size: var(--ab-text-sm);
+  }
+  .chat-steps > :where(summary) {
+    border-radius: var(--ab-radius-indicator);
+    list-style: none;
+    cursor: pointer;
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .chat-steps > :where(summary)::-webkit-details-marker {
+    display: none;
+  }
+  .chat-steps > :where(summary)::after {
+    flex: none;
+    inline-size: var(--ab-text-md);
+    block-size: var(--ab-text-md);
+    transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    content: "";
+
+    --ab-private-chevron-turn: 90deg;
+  }
+  /* @include chevron {.chat-steps > :where(summary)::after} */
+  .chat-steps:where([open]) > :where(summary)::after {
+    --ab-private-chevron-turn: 270deg;
+  }
+  @media (hover: hover) {
+    .chat-steps > :where(summary:hover) {
+      color: var(--ab-text-bare, var(--ab-color-base-content));
+    }
+  }
+  .chat-steps::details-content {
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .chat-steps[open]::details-content {
+    opacity: 1;
+  }
+  /* The steps hang on one line, a dot for each. */
+  .chat-steps > :where(ol, ul) {
+    margin: 0;
+    padding: 0;
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-size: var(--ab-text-sm);
+    list-style: none;
+  }
+  .chat-steps > :where(ol, ul) > li {
+    --ab-private-chat-dot: calc(var(--ab-space) * 1.75);
+
+    position: relative;
+    padding-block: var(--ab-gap-tight);
+    padding-inline-start: calc(var(--ab-private-chat-dot) + var(--ab-gap-related));
+  }
+  .chat-steps > :where(ol, ul) > li::before {
+    position: absolute;
+    inset-block-start: calc(var(--ab-gap-tight) + 0.5lh - var(--ab-private-chat-dot) / 2);
+    inset-inline-start: 0;
+    inline-size: var(--ab-private-chat-dot);
+    block-size: var(--ab-private-chat-dot);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    content: "";
+  }
+  .chat-steps li[aria-current="step"]::before {
+    background-color: var(--ab-color-primary);
+  }
+  .chat-steps > :where(ol, ul) > li:not(:last-child)::after {
+    position: absolute;
+    inset-block: calc(var(--ab-gap-tight) + 0.5lh + var(--ab-private-chat-dot))
+      calc(var(--ab-gap-tight) * -1 - 0.5lh + var(--ab-private-chat-dot));
+    inset-inline-start: calc(var(--ab-private-chat-dot) / 2 - var(--ab-border-width) / 2);
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
+    content: "";
+  }
+
+  /* Busy: a light goes through the words, from their start to their end. With reduced motion they stay as they are. */
+  .chat-now,
+  .chat-steps[aria-busy="true"] > :where(summary),
+  .chat-steps li[aria-current="step"] {
+    background: linear-gradient(
+        calc(90deg * var(--ab-direction-sign)),
+        var(--ab-text-bare-muted, var(--ab-color-muted)) 35%,
+        var(--ab-chat-now-light, color-mix(in oklab, var(--ab-text-bare-muted, var(--ab-color-muted)) 35%, transparent))
+          50%,
+        var(--ab-text-bare-muted, var(--ab-color-muted)) 65%
+      )
+      100% 0 / 300% 100% text;
+    color: transparent;
+    animation: ab-chat-now calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
+  }
+  @keyframes ab-chat-now {
+    from {
+      background-position-x: calc(50% + 50% * var(--ab-direction-sign));
+    }
+    to {
+      background-position-x: calc(50% - 50% * var(--ab-direction-sign));
+    }
+  }
   @media (forced-colors: active) {
+    .chat-now,
+    .chat-steps[aria-busy="true"] > :where(summary),
+    .chat-steps li[aria-current="step"] {
+      background: none;
+      color: CanvasText;
+      animation-name: none;
+    }
     .chat-bubble,
     .chat-typing {
       border: var(--ab-border-width) solid CanvasText;

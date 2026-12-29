@@ -251,6 +251,21 @@
       "budget": 6300,
       "accepted": 6182
     },
+    "js-composer": {
+      "what": "One behavior with its runtime: composer",
+      "budget": 2600,
+      "accepted": 2494
+    },
+    "css-composer": {
+      "what": "Optional component CSS: composer (increment)",
+      "budget": 850,
+      "accepted": 787
+    },
+    "js-sidebar-parts": {
+      "what": "One behavior with its runtime: sidebar-parts",
+      "budget": 1900,
+      "accepted": 1823
+    },
     "css-tour": {
       "what": "Optional component CSS: tour (increment)",
       "budget": 1700,
@@ -398,8 +413,8 @@
     },
     "css-sidebar": {
       "what": "Optional component CSS: sidebar (increment)",
-      "budget": 2000,
-      "accepted": 1818
+      "budget": 2150,
+      "accepted": 2109
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
@@ -423,8 +438,8 @@
     },
     "css-chat": {
       "what": "Optional component CSS: chat (increment)",
-      "budget": 700,
-      "accepted": 669
+      "budget": 1500,
+      "accepted": 1454
     },
     "css-chart": {
       "what": "Optional component CSS: chart (increment)",
@@ -933,8 +948,8 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 4400,
-      "accepted": 4334
+      "budget": 4500,
+      "accepted": 4459
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
@@ -988,8 +1003,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 30450,
-      "accepted": 30407
+      "budget": 30600,
+      "accepted": 30527
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -1078,13 +1093,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 69000,
-      "accepted": 68460
+      "budget": 70500,
+      "accepted": 69994
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3300,
-      "accepted": 3260
+      "budget": 3350,
+      "accepted": 3315
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1133,8 +1148,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4500,
-      "accepted": 4461
+      "budget": 4550,
+      "accepted": 4519
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1258,8 +1273,8 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 5500,
-      "accepted": 5490
+      "budget": 5550,
+      "accepted": 5501
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
@@ -1273,8 +1288,8 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 35100,
-      "accepted": 35041
+      "budget": 35200,
+      "accepted": 35123
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",

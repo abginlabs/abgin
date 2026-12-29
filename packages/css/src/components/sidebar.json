@@ -4,7 +4,21 @@
   "category": "navigation",
   "native": "<nav>, <aside>",
   "optional": true,
-  "parts": ["header", "brand", "toggle", "action", "menu", "item", "label", "badge", "title", "group", "footer"],
+  "parts": [
+    "header",
+    "brand",
+    "toggle",
+    "action",
+    "menu",
+    "item",
+    "label",
+    "badge",
+    "title",
+    "group",
+    "parts",
+    "part",
+    "footer"
+  ],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],

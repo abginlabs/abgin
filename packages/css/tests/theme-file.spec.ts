@@ -697,6 +697,17 @@ describe("colors in and out as oklch(), hex or rgb()", () => {
     expect(focus("oklch(57% 0.195 60)")).toBeGreaterThan(0.05);
   });
 
+  it("gives a field in use a soft gray frame when the main color is near black", () => {
+    const frame = (primary: string) =>
+      readColor(
+        block(themeFileCss({ name: "a", light: { primary } }, data), '[data-theme="a-light"]').get(
+          "--ab-private-theme-field-focus",
+        ) ?? "",
+      );
+    expect(frame("oklch(20% 0.01 280)")?.l).toBeGreaterThan(0.55);
+    expect(frame("oklch(57% 0.195 262)")).toBeFalsy();
+  });
+
   it("writes a theme file's CSS, and the file itself, in a form", () => {
     const file: ThemeFile = { name: "ocean", light: { primary: "#0a84ff", accent: "oklch(70% 0.35 145)" } };
     const written = writeThemeFile(file, data, { format: "hex" });

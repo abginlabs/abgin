@@ -360,6 +360,7 @@ const CONTENT: Record<string, string> = {
   "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   gallery: "photos that are links; one that must not open has data-gallery-ignore",
+  composer: "a form around an input group, a button and a file field, which are off by themselves",
   split: "a layout; a line that must not move is a split-handle with aria-disabled",
   sortable: "a list; an item people can't move is data-sort-locked",
   tour: "a panel; its buttons are buttons",

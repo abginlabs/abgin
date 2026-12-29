@@ -62,14 +62,49 @@ one shape.
 
 Remove it when the message comes, and add the message in its place.
 
+## An answer from an AI
+
+A long answer reads better without a bubble. Put it in `chat-answer`, and add `prose` to it for titles,
+lists and code ([Prose](../PROSE.md)). While it is made, `chat-now` is one quiet line that says what happens now, and `chat-steps` keeps the finished steps
+folded away.
+
+```html
+<li class="chat-group">
+  <div class="chat-stack">
+    <details class="chat-steps">
+      <summary>Looked in two books</summary>
+      <ol>
+        <li>Compared your photo with 40 others</li>
+        <li>Read about water and light</li>
+      </ol>
+    </details>
+    <div class="chat-answer">
+      <p>Most likely it gets too much water.</p>
+    </div>
+  </div>
+</li>
+<li class="chat-group">
+  <div class="chat-stack"><p class="chat-now" role="status">Reading about light</p></div>
+</li>
+```
+
+| Class | Meaning |
+|---|---|
+| `chat-answer` | A long message without a bubble. It takes the width, up to a good line |
+| `chat-now` | What happens now, in one line. A light goes through its words |
+| `chat-steps` | A `<details>` with the steps in an `<ol>`. With `aria-busy="true"` its title has the light too, and `aria-current="step"` marks the step that runs |
+
+The field for the next question is a [composer](composer.md).
+
 ## How it moves
 
 | Moment | What you see |
 |---|---|
 | Someone is typing | The three dots rise one after another, again and again (`--ab-duration-slow`) |
+| Something happens now | A light goes through the words of `chat-now`, again and again |
 | A message comes | It shows at once, in its place at the bottom |
 
-With reduced motion the dots keep still.
+With reduced motion the dots and the words keep still.
 
 ## Customize it
 
@@ -78,6 +113,8 @@ With reduced motion the dots keep still.
 | `--ab-chat-radius` | `--ab-radius-container` | The corners of a bubble |
 | `--ab-chat-join` | `--ab-radius-indicator` | The small corners where two bubbles of a run meet |
 | `--ab-chat-width` | `min(32rem, 80%)` | How wide a bubble can grow |
+| `--ab-chat-answer-width` | `48rem` | How wide an answer without a bubble can grow |
+| `--ab-chat-now-light` | A lighter gray | The light that goes through the line about now |
 
 ## Style slots
 

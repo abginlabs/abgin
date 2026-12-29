@@ -1,6 +1,6 @@
 /* Sidebar: <nav class="sidebar" aria-label="Main"> with an optional .sidebar-header (.sidebar-brand, .sidebar-toggle), a
    .sidebar-action, .sidebar-menu lists of .sidebar-item links (an icon, a .sidebar-label, a .sidebar-badge), .sidebar-title
-   headings, .sidebar-group disclosures, and a .sidebar-footer. Every part is optional and every value is a token.
+   headings, .sidebar-group disclosures, a .sidebar-parts list of .sidebar-part links under the item of the open page, and a .sidebar-footer. Every part is optional and every value is a token.
    .sidebar-collapsed shows a rail of icons; the labels stay the accessible names. @abgin/ui/sidebar toggles it, remembers
    it, and shows the labels of the rail as tooltips. Without JavaScript the sidebar is a list of links. */
 
@@ -260,6 +260,71 @@
     rotate: calc(135deg * var(--ab-direction-sign));
   }
 
+  /* The parts of the open page: they come in under its item, on a line that starts under the item's icon. Only the item of
+     the current page shows its list. */
+  .sidebar-parts {
+    margin-block: 0;
+    margin-inline: calc(var(--ab-sidebar-height) / 2) 0;
+    padding: 0;
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
+    list-style: none;
+    transition:
+      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .sidebar-parts {
+      translate: 0 calc(var(--ab-space) * -2);
+      opacity: 0;
+    }
+  }
+  .sidebar-item:where(:not([aria-current]), [aria-current="false"]) + .sidebar-parts {
+    display: none;
+  }
+  .sidebar-part {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: max(calc(var(--ab-sidebar-height) * 0.75), var(--ab-target-min));
+    padding-block: var(--ab-space);
+    padding-inline: var(--ab-gap-related);
+    border-start-end-radius: var(--ab-radius-indicator);
+    border-end-end-radius: var(--ab-radius-indicator);
+    color: var(--ab-sidebar-muted);
+    font-size: calc(var(--ab-sidebar-font-size) * 0.9);
+    line-height: var(--ab-leading-tight);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sidebar-part:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  @media (hover: hover) {
+    .sidebar-part:where(:hover) {
+      color: var(--ab-sidebar-fg);
+    }
+  }
+  /* The part one is reading: its piece of the line gets the color, and its words the weight. */
+  .sidebar-part::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--ab-border-width) * -1);
+    border-inline-start: calc(var(--ab-border-width) * 2) solid var(--ab-sidebar-color, var(--ab-color-primary));
+    border-radius: var(--ab-radius-pill);
+    scale: 1 0;
+    transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  .sidebar-part:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-sidebar-fg);
+    font-weight: var(--ab-weight-semibold);
+  }
+  .sidebar-part:where([aria-current]:not([aria-current="false"]))::before {
+    scale: 1;
+  }
+
   .sidebar-footer {
     display: flex;
     flex-direction: column;
@@ -324,8 +389,11 @@
     min-inline-size: 0;
     align-self: center;
   }
+  /* A brand of words alone has nothing left to show, and would only push the button down. */
+  .sidebar-collapsed .sidebar-brand:where(:not(:has(> :not(.sidebar-label)))),
   .sidebar-collapsed .sidebar-group > summary.sidebar-item::after,
-  .sidebar-collapsed .sidebar-group > .sidebar-menu {
+  .sidebar-collapsed .sidebar-group > .sidebar-menu,
+  .sidebar-collapsed .sidebar-parts {
     display: none;
   }
   /* A badge becomes a dot at the corner of the icon; its text stays available to assistive technology. */
@@ -354,7 +422,8 @@
   /* @sizes */
 
   @media (pointer: coarse) {
-    .sidebar-item {
+    .sidebar-item,
+    .sidebar-part {
       min-block-size: var(--ab-target-coarse);
     }
   }

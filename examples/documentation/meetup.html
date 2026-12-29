@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="@abgin/css/components/chat.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
     <link rel="stylesheet" href="@abgin/css/components/compare.css" />
+    <link rel="stylesheet" href="@abgin/css/components/composer.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/compare.css" />
     <link rel="stylesheet" href="@abgin/css/components/countdown.css" />
     <link rel="stylesheet" href="@abgin/css/components/cutout.css" />
@@ -208,6 +209,22 @@
             </div>
           </li>
         </ol>
+        <form class="composer" id="ask">
+          <div class="input input-group input-group-grow">
+            <textarea rows="1" aria-label="Your question" placeholder="Ask the organizers"></textarea>
+            <div class="input-bar">
+              <label class="btn btn-ghost btn-circle composer-add">
+                <span data-icon="plus"></span>
+                <input type="file" multiple aria-label="Add a file" />
+              </label>
+              <button class="btn btn-primary btn-circle composer-send" aria-label="Send">
+                <span class="swap" aria-hidden="true"
+                  ><span data-icon="arrow-up"></span><span data-icon="stop"></span
+                ></span>
+              </button>
+            </div>
+          </div>
+        </form>
       </section>
 
       <section id="look-section" aria-labelledby="look-title">

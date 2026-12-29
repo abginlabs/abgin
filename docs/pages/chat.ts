@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Chat",
   lead: "A talk between people, in bubbles.",
   tile: {
@@ -12,7 +12,7 @@ export const page: Page = {
   <li class="chat-group chat-mine"><div class="chat-stack"><p class="chat-bubble">Yes!</p></div></li>
 </ol>`,
   },
-  sheets: ["chat", "avatar"],
+  sheets: ["chat", "avatar", "prose"],
   samples: [
     {
       title: "Basic",
@@ -70,11 +70,46 @@ export const page: Page = {
   </li>
 </ol>`,
     },
+    {
+      title: "An answer from an AI",
+      note: "A long answer needs no bubble. While it is made, one line says what happens now, and the finished steps fold away.",
+      wide: true,
+      code: `<ol class="chat" aria-label="Your garden">
+  <li class="chat-group chat-mine">
+    <div class="chat-stack"><p class="chat-bubble">Why are the leaves yellow?</p></div>
+  </li>
+  <li class="chat-group">
+    <div class="chat-stack">
+      <details class="[[chat-steps]]">
+        <summary>Looked in two books</summary>
+        <ol>
+          <li>Compared your photo with 40 others</li>
+          <li>Read about water and light</li>
+        </ol>
+      </details>
+      <div class="[[chat-answer]] prose">
+        <p>Most likely it gets <strong>too much water</strong>. Two things help:</p>
+        <ul>
+          <li>Wait until the top of the soil is dry.</li>
+          <li>Use a pot with a hole in the bottom.</li>
+        </ul>
+      </div>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack"><p class="chat-bubble">And how much light?</p></div>
+  </li>
+  <li class="chat-group">
+    <div class="chat-stack"><p class="[[chat-now]]" role="status">Reading about light</p></div>
+  </li>
+</ol>`,
+    },
   ],
   classes: [
     ["Parts", "chat-group chat-stack chat-bubble chat-avatar chat-meta chat-name chat-time"],
     ["Your own messages", "chat-mine"],
     ["Is typing", "chat-typing"],
+    ["An answer from an AI", "chat-answer chat-now chat-steps"],
   ],
   rows: [
     {
@@ -83,6 +118,8 @@ export const page: Page = {
         ["--ab-chat-radius", "The corners of a bubble"],
         ["--ab-chat-join", "The small corners where two bubbles meet"],
         ["--ab-chat-width", "How wide a bubble can grow"],
+        ["--ab-chat-answer-width", "How wide an answer without a bubble can grow"],
+        ["--ab-chat-now-light", "The light that goes through the line about now"],
       ],
     },
     {

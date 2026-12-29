@@ -14,6 +14,7 @@
    - .swap-theme is for a sun and a moon, or any day and night pair: the first sets below the edge, turning, while the
      second rises into its place. It is the look of the light and dark switch (@abgin/ui/theme-switch). A third piece,
      a screen, is the switch's third choice, the system's own mode; the switch says which shows.
+   - .swap-on shows the second piece for a state that none of these say, set by a script.
    How a piece leaves and comes is the style's: Standard turns it away and fades it. Reduced motion keeps a short fade. */
 
 @layer abgin.components {
@@ -104,7 +105,8 @@
       [aria-pressed="true"],
       [aria-expanded="true"],
       :has(> input:checked),
-      [open] > summary > *
+      [open] > summary > *,
+      .swap-on
     )
     > :nth-child(1 of :not(input)) {
     --ab-private-swap-motion: var(--ab-swap-motion);
@@ -122,7 +124,8 @@
       [aria-pressed="true"],
       [aria-expanded="true"],
       :has(> input:checked),
-      [open] > summary > *
+      [open] > summary > *,
+      .swap-on
     )
     > :nth-child(2 of :not(input)) {
     --ab-private-swap-motion: var(--ab-swap-enter-motion);

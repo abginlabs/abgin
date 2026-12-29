@@ -27,6 +27,7 @@ light and dark switch.
 | Class | Meaning |
 |---|---|
 | `swap` | Base class. The first piece shows when the button is off, the second when it is on |
+| `swap-on` | Shows the second piece, for a swap in a button that has no state of its own, such as send that becomes stop |
 | `swap-theme` | A day and night pair: the first piece sets below the edge, turning, and the second rises into its place |
 
 ## What turns it on

@@ -4,6 +4,7 @@
 
 import { startLook } from "@abgin/styles/look";
 import { compare } from "@abgin/ui/compare";
+import { composer } from "@abgin/ui/composer";
 import { countdown } from "@abgin/ui/countdown";
 import { gallery } from "@abgin/ui/gallery";
 import { drawIcons } from "./icons.ts";
@@ -25,5 +26,18 @@ startLook(document.getElementById("look") as HTMLFormElement);
 const walk = document.querySelector("#pictures .gallery") as HTMLElement;
 for (const link of walk.querySelectorAll("a")) link.href = link.querySelector("img")?.src ?? link.href;
 gallery.mount(walk);
+
+// A question shows under the others at once. Your page would send it, with its files, and wait for the answer.
+const ask = document.getElementById("ask") as HTMLFormElement;
+composer.mount(ask);
+ask.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = document.createElement("li");
+  question.className = "chat-group";
+  question.innerHTML = `<div class="chat-stack"><p class="chat-bubble"></p></div>`;
+  (question.querySelector(".chat-bubble") as HTMLElement).textContent = ask.querySelector("textarea")?.value ?? "";
+  document.querySelector("#questions .chat")?.append(question);
+  ask.reset();
+});
 
 drawIcons();

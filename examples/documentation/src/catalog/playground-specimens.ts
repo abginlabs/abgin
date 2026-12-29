@@ -813,6 +813,26 @@ ${SCROLL}`,
       },
     },
   },
+  composer: {
+    layout: "fill",
+    height: 320,
+    hint: "Write something: Enter sends, Shift with Enter starts a new line. Paste or drop a file on it.",
+    states: { "An answer comes": set(".composer", "aria-busy", "true") },
+    html: `<form class="composer">
+  <div class="input input-group input-group-grow">
+    <textarea rows="1" aria-label="Your question" placeholder="Ask anything"></textarea>
+    <div class="input-bar">
+      <label class="btn btn-ghost btn-circle composer-add">
+        <span data-icon="plus"></span>
+        <input type="file" multiple aria-label="Add a file" />
+      </label>
+      <button type="button" class="btn btn-primary btn-circle composer-send" aria-label="Send">
+        <span class="swap" aria-hidden="true"><span data-icon="arrow-up"></span><span data-icon="stop"></span></span>
+      </button>
+    </div>
+  </div>
+</form>`,
+  },
   command: {
     height: 460,
     hint: "Press the button, or Ctrl+K (⌘K on a Mac), and type. Up and Down pick a row, Enter runs it.",

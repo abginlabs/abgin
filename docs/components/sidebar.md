@@ -74,6 +74,24 @@ Every part is optional. A sidebar can be a single `.sidebar-menu`, or have all o
   `sidebar-item` class, followed by a nested `.sidebar-menu`. It opens and closes without JavaScript.
 - **Footer.** `.sidebar-footer` sits at the bottom, for an account item or settings.
 
+## The parts of a page
+
+Under the item of the open page, a list can show the parts of that page. It comes in when the item gets
+`aria-current="page"`, and only the open page shows its list.
+
+```html
+<li>
+  <a class="sidebar-item" href="/plants" aria-current="page"><span class="sidebar-label">Plants</span></a>
+  <ol class="sidebar-parts">
+    <li><a class="sidebar-part" href="#water">Water</a></li>
+    <li><a class="sidebar-part" href="#light">Light</a></li>
+  </ol>
+</li>
+```
+
+`@abgin/ui/sidebar-parts` marks the part people are reading with `aria-current="location"` while they scroll, the page or a
+box in it, and keeps the mark in sight in a long list. `@abgin/ui/auto` mounts it for you. Without it the links still work.
+
 ## Collapse to a rail
 
 Add `sidebar-collapsed` to show only the icons. The labels are hidden from view but stay the accessible names, so
@@ -115,6 +133,7 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | `sidebar-menu`, `sidebar-item`, `sidebar-label`, `sidebar-badge` | A list of items, each with an icon, a label, and an optional badge. |
 | `sidebar-title` | A section heading. |
 | `sidebar-group` | A `<details>` element that holds a nested list. |
+| `sidebar-parts`, `sidebar-part` | The parts of the open page, under its item. |
 | `sidebar-footer` | The bottom area. |
 | `sidebar-collapsed` | Shows the rail of icons. |
 | `sidebar-floating`, `sidebar-sticky` | Placement. |
@@ -127,6 +146,8 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 |---|---|
 | Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The toggle's chevrons turn around |
 | Open a group | The chevron turns. The items show at once |
+| Open a page with parts | Its parts fade in under the item |
+| Scroll the page | The mark goes to the part being read |
 | Hover an item | It tints |
 | Press an item | It tints a little more |
 | Keyboard focus | A focus ring fades in |

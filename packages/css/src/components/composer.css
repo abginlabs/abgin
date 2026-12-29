@@ -1,0 +1,187 @@
+/* Composer: the field at the foot of a chat, for a question to an AI or a message to a person. It floats: a form around
+   one input group that grows with its text, with a button for files, a quiet choice, and one round button.
+     <form class="composer">
+       <div class="input input-group input-group-grow">
+         <textarea rows="1" aria-label="Your question" placeholder="Ask anything" name="ask"></textarea>
+         <div class="input-bar">
+           <label class="btn btn-ghost btn-circle composer-add"><svg>…</svg><input type="file" multiple aria-label="Add a file"></label>
+           <button type="button" class="btn btn-ghost btn-pill" popovertarget="depth">Twice</button>
+           <button class="btn btn-primary btn-circle composer-send" aria-label="Send">
+             <span class="swap" aria-hidden="true"><svg>…arrow…</svg><svg>…stop…</svg></span>
+           </button>
+         </div>
+       </div>
+     </form>
+   - With room it is one line, and its buttons stay at the bottom while the text grows. On a phone the words get the
+     whole width, and the buttons stand under them.
+   - The parts are Abgin's own: the field, the buttons, the choice, the chips of the files. This only joins them.
+   - While an answer comes the form has aria-busy="true", and the round button stops it.
+   - composer-large is for the start of a chat, where the field is the page.
+   @abgin/ui/composer sends with Enter, lists the chosen files, and turns the button. Without it this is a plain form. */
+
+@layer abgin.components {
+  .composer {
+    --ab-composer-width: 48rem;
+    --ab-composer-font-size: var(--ab-text-md);
+    --ab-composer-bg: var(--ab-surface-well-fill, color-mix(in oklab, oklch(100% 0 0) 4%, var(--ab-color-base-100)));
+    --ab-composer-hint: color-mix(in oklab, var(--ab-color-muted) 88%, var(--ab-color-base-100));
+    --ab-composer-shadow: 0 0.75rem 2.25rem color-mix(in oklab, var(--ab-color-scrim) 18%, transparent);
+    --ab-composer-padding: calc(var(--ab-space) * 1.5);
+    --ab-private-composer-cell: max(var(--ab-control-height-md), var(--ab-target-min));
+
+    container: ab-composer / inline-size;
+    inline-size: 100%;
+    max-inline-size: var(--ab-composer-width);
+    margin-inline: auto;
+  }
+  .composer-large {
+    --ab-composer-font-size: var(--ab-text-lg);
+    --ab-composer-padding: calc(var(--ab-space) * 2);
+  }
+
+  /* The caret says where you type, so the frame stays quiet: a line you hardly see, a little stronger in use. Its
+     corners follow the round buttons in them, so a single line is a pill. */
+  .composer > [class~="input-group"] {
+    --ab-field-ring: 0;
+    --ab-field-halo: 0;
+    --ab-field-line: 0;
+    --ab-field-share: 0;
+    --ab-field-fill: var(--ab-composer-bg);
+    --ab-input-border: var(--ab-surface-well-edge, color-mix(in oklab, var(--ab-color-base-content) 10%, transparent));
+    --ab-field-depth: var(--ab-surface-well-shadow, var(--ab-composer-shadow));
+    --ab-field-depth-on: var(--ab-surface-well-shadow-on, var(--ab-composer-shadow));
+    --ab-input-radius: var(
+      --ab-composer-radius,
+      var(--ab-field-radius, calc(var(--ab-private-composer-cell) / 2 + var(--ab-composer-padding)))
+    );
+    --ab-input-group-rows: 1;
+
+    flex-wrap: wrap;
+    padding: var(--ab-composer-padding);
+  }
+  .composer > [class~="input-group"]:has(> textarea:focus) {
+    --ab-input-border: color-mix(in oklab, var(--ab-color-base-content) 16%, transparent);
+  }
+  /* :not() outweighs the same rule of the input group, whichever stylesheet comes first. */
+  .composer > [class~="input-group"] > textarea:not([hidden]) {
+    flex-basis: 100%;
+    padding-block: var(--ab-space);
+    padding-inline: var(--ab-gap-related);
+    font-size: var(--ab-composer-font-size);
+    line-height: var(--ab-leading-normal);
+  }
+  .composer [class~="input-group"] ::placeholder {
+    color: var(--ab-composer-hint);
+  }
+
+  /* One row, whatever the phone: the choice gives way, never a button. */
+  .composer [class~="input-bar"] {
+    flex-wrap: nowrap;
+    min-inline-size: 0;
+  }
+  .composer [class~="input-bar"] > * {
+    flex: none;
+  }
+  .composer [class~="input-bar"] > :where(.segmented) {
+    flex: 0 1 auto;
+  }
+  .composer [class~="btn-ghost"] {
+    --ab-btn-text: var(--ab-color-muted);
+
+    font-weight: var(--ab-weight-regular);
+  }
+  @container ab-composer (inline-size < 24rem) {
+    .composer [class~="input-bar"] > :where(.segmented) {
+      --ab-segmented-padding: var(--ab-space);
+      --ab-segmented-font-size: var(--ab-text-xs);
+    }
+  }
+  /* With room for it, everything stands in one line around the text. */
+  @container ab-composer (inline-size >= 36rem) {
+    .composer > [class~="input-group"] > textarea:not([hidden]) {
+      flex: 1 1 0;
+      padding-block: calc((var(--ab-private-composer-cell) - 1lh) / 2);
+      padding-inline: var(--ab-gap-tight);
+    }
+    .composer [class~="input-bar"] {
+      display: contents;
+    }
+    .composer [class~="input-bar"] > * {
+      align-self: end;
+      order: 3;
+    }
+    .composer [class~="input-bar"] > .composer-add {
+      order: -1;
+    }
+    .composer > [class~="input-group"]:not(:has(.composer-add)) > textarea:not([hidden]) {
+      padding-inline-start: var(--ab-gap-related);
+    }
+    .composer [class~="input-bar"] > :where(.segmented) {
+      align-self: end;
+      margin-block-end: calc((var(--ab-private-composer-cell) - var(--ab-control-height-sm)) / 2);
+    }
+  }
+  .composer-send {
+    margin-inline-start: auto;
+  }
+  /* Nothing to send yet. */
+  .composer:where(:not([aria-busy="true"])) .composer-send:where([aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: default;
+  }
+
+  /* The field of the files covers its button: it takes the press, the drop and the focus, and stays invisible. */
+  .composer-add {
+    position: relative;
+    overflow: hidden;
+  }
+  .composer-add > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    opacity: 0;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .composer-add > input::file-selector-button {
+    cursor: pointer;
+  }
+  .composer-add:where(:has(> :focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(var(--ab-focus-width) * -1);
+  }
+
+  /* The chosen files, over the text. */
+  .composer-files {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    order: -2;
+    gap: var(--ab-gap-tight);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    cursor: default;
+  }
+  .composer-files > * {
+    max-inline-size: calc(var(--ab-composer-width) / 3);
+  }
+  .composer-files span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Files are held over it. */
+  .composer:where([data-abgin-composer="over"]) > [class~="input-group"] {
+    --ab-input-border: var(--ab-focus-color);
+
+    border-style: dashed;
+  }
+
+  @media (prefers-contrast: more) {
+    .composer > [class~="input-group"] {
+      --ab-field-ring: 1;
+      --ab-input-border: var(--ab-color-border-strong);
+    }
+  }
+}

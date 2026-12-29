@@ -425,6 +425,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "theme-switch": ["theme-switch", "behavior"],
   countdown: ["countdown", "behavior"],
   compare: ["compare", "behavior", "fraction"],
+  composer: ["composer", "behavior"],
+  "sidebar-parts": ["sidebar-parts", "behavior"],
   "smooth-scroll": ["smooth-scroll", "behavior"],
   dock: ["dock", "behavior"],
   split: ["split", "behavior", "direction"],

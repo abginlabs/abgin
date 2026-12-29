@@ -124,6 +124,10 @@
       "types": "./dist/sidebar.d.ts",
       "default": "./dist/sidebar.js"
     },
+    "./sidebar-parts": {
+      "types": "./dist/sidebar-parts.d.ts",
+      "default": "./dist/sidebar-parts.js"
+    },
     "./theme-switch": {
       "types": "./dist/theme-switch.d.ts",
       "default": "./dist/theme-switch.js"
@@ -159,6 +163,10 @@
     "./compare": {
       "types": "./dist/compare.d.ts",
       "default": "./dist/compare.js"
+    },
+    "./composer": {
+      "types": "./dist/composer.d.ts",
+      "default": "./dist/composer.js"
     },
     "./data-table": {
       "types": "./dist/data-table.d.ts",

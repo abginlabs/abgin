@@ -56,6 +56,8 @@ export interface AbginEventMap {
   "abgin:columns": CustomEvent<ColumnsDetail>;
   /** A careful action was confirmed: held to the end, or pressed a second time. Sent on the button. */
   "abgin:confirm": CustomEvent<ConfirmDetail>;
+  /** The round button of a busy composer was pressed: stop the answer. Sent on the form. */
+  "abgin:stop": CustomEvent<null>;
   /** A countdown reached zero, at once if the moment had passed. Sent on the countdown. */
   "abgin:countdown-end": CustomEvent<CountdownEndDetail>;
   /** Someone pressed an app in a dock. Sent on its icon. */

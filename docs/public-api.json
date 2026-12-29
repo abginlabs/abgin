@@ -949,6 +949,10 @@
           "types": "./dist/compare.d.ts",
           "default": "./dist/compare.js"
         },
+        "./composer": {
+          "types": "./dist/composer.d.ts",
+          "default": "./dist/composer.js"
+        },
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
@@ -1081,6 +1085,10 @@
         "./sidebar": {
           "types": "./dist/sidebar.d.ts",
           "default": "./dist/sidebar.js"
+        },
+        "./sidebar-parts": {
+          "types": "./dist/sidebar-parts.d.ts",
+          "default": "./dist/sidebar-parts.js"
         },
         "./smooth-scroll": {
           "types": "./dist/smooth-scroll.d.ts",
@@ -1227,6 +1235,10 @@
           "COMPARE_ATTRIBUTE",
           "COMPARE_PROPERTY",
           "compare"
+        ],
+        "./composer": [
+          "COMPOSER_ATTRIBUTE",
+          "composer"
         ],
         "./context-menu": [
           "CONTEXT_MENU_ATTRIBUTE",
@@ -1454,6 +1466,9 @@
           "SidebarToggleDetail",
           "setCollapsed",
           "sidebar"
+        ],
+        "./sidebar-parts": [
+          "sidebarParts"
         ],
         "./smooth-scroll": [
           "SCROLL_STOPS",
@@ -1838,13 +1853,16 @@
     ],
     "chat": [
       "chat",
+      "chat-answer",
       "chat-avatar",
       "chat-bubble",
       "chat-group",
       "chat-meta",
       "chat-mine",
       "chat-name",
+      "chat-now",
       "chat-stack",
+      "chat-steps",
       "chat-time",
       "chat-typing"
     ],
@@ -1995,6 +2013,13 @@
       "compare-label",
       "compare-range",
       "compare-vertical"
+    ],
+    "composer": [
+      "composer",
+      "composer-add",
+      "composer-files",
+      "composer-large",
+      "composer-send"
     ],
     "context-menu": [
       "context-menu"
@@ -2733,6 +2758,8 @@
       "sidebar-md",
       "sidebar-menu",
       "sidebar-neutral",
+      "sidebar-part",
+      "sidebar-parts",
       "sidebar-primary",
       "sidebar-secondary",
       "sidebar-sm",
@@ -2889,6 +2916,7 @@
     ],
     "swap": [
       "swap",
+      "swap-on",
       "swap-theme"
     ],
     "swipe": [
@@ -3434,12 +3462,14 @@
     "--ab-chart-track",
     "--ab-chart-track-depth",
     "--ab-chart-value",
+    "--ab-chat-answer-width",
     "--ab-chat-bubble-depth",
     "--ab-chat-bubble-edge",
     "--ab-chat-bubble-fill",
     "--ab-chat-join",
     "--ab-chat-mine-fill",
     "--ab-chat-mine-ink",
+    "--ab-chat-now-light",
     "--ab-chat-radius",
     "--ab-chat-width",
     "--ab-checkbox-before-depth",
@@ -3586,6 +3616,13 @@
     "--ab-compare-line-size",
     "--ab-compare-radius",
     "--ab-compare-reach",
+    "--ab-composer-bg",
+    "--ab-composer-font-size",
+    "--ab-composer-hint",
+    "--ab-composer-padding",
+    "--ab-composer-radius",
+    "--ab-composer-shadow",
+    "--ab-composer-width",
     "--ab-connector-color",
     "--ab-connector-width",
     "--ab-container-depth-outline",
