@@ -5,6 +5,7 @@
   "css": "jelly.css",
   "theme": "nilufar",
   "patches": {
+    "app-icon": "patches/app-icon.css",
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",
     "fab": "patches/fab.css",
@@ -72,6 +73,10 @@
       "why": "The colored light on the page behind the jelly, the blur that lets the page show through the pieces, and the sheen on surfaces that have no face slot yet. The blur also sits on the thumbs of the switch, the segmented control and the tab bar, their ::before.",
       "properties": ["backdrop-filter", "background-attachment", "background-image"],
       "own": ["segmented::before", "tabbar::before", "toggle::before"]
+    },
+    "app-icon": {
+      "why": "The face of a folder or a file is only the room its pieces stand in, so the blur of a control comes off it.",
+      "properties": ["backdrop-filter"]
     },
     "color-well": {
       "why": "The native color swatch keeps its fill inside its rim: a part of the browser's that reads no slot.",

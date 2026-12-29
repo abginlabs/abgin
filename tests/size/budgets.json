@@ -531,6 +531,11 @@
       "budget": 1150,
       "accepted": 1123
     },
+    "css-app-icon": {
+      "what": "Optional component CSS: app-icon (increment)",
+      "budget": 3350,
+      "accepted": 3334
+    },
     "css-mockup": {
       "what": "Optional component CSS: mockup (increment)",
       "budget": 2500,
@@ -1021,6 +1026,11 @@
       "budget": 150,
       "accepted": 83
     },
+    "css-glass-app-icon": {
+      "what": "Glass rules of one component: app-icon (increment)",
+      "budget": 200,
+      "accepted": 190
+    },
     "css-glass-table": {
       "what": "Glass rules of one component: table (increment)",
       "budget": 150,
@@ -1198,13 +1208,13 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8750,
-      "accepted": 8714
+      "budget": 8800,
+      "accepted": 8755
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 10750,
-      "accepted": 10734
+      "budget": 10800,
+      "accepted": 10749
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
@@ -1213,8 +1223,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13950,
-      "accepted": 13926
+      "budget": 14250,
+      "accepted": 14215
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1223,8 +1233,8 @@
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
-      "budget": 4950,
-      "accepted": 4937
+      "budget": 5000,
+      "accepted": 4967
     },
     "style-clay-fixed-core": {
       "what": "Style: Clay, the core of its fixed build",
@@ -1273,8 +1283,8 @@
     },
     "style-skeuo-fixed-core": {
       "what": "Style: Skeuo, the core of its fixed build",
-      "budget": 4200,
-      "accepted": 4198
+      "budget": 4250,
+      "accepted": 4213
     },
     "style-skeuo-largest-slice": {
       "what": "Style: Skeuo, its largest component slice",
@@ -1318,8 +1328,8 @@
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 37800,
-      "accepted": 37783
+      "budget": 37850,
+      "accepted": 37819
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",

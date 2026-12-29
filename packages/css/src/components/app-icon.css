@@ -1,0 +1,683 @@
+/* App icon: the picture of an app with its name, as on the home screen of a phone or the desktop of a computer, and the
+   folders and files that lie beside it.
+   - App: <a class="app-icon" href="/mail"><span class="app-icon-face"><svg …></svg></span>
+     <span class="app-icon-label">Mail</span></a>. The face takes a symbol, a picture of any size, or a letter.
+   - Folder: <button class="app-icon app-icon-folder" aria-expanded="false"> with .app-icon-sheet for each paper in it,
+     at most three, and an .app-icon-flap in front. aria-expanded="true" opens it.
+   - App folder: .app-icon-group, with an .app-icon-mini for each app, opens a popover, .app-icon-panel.
+   - File: .app-icon-file, with an .app-icon-page in its face and the .app-icon-kind on the page.
+   What an icon says: aria-pressed or aria-selected (chosen), aria-busy (updating), data-state="installing" with
+   --ab-app-icon-progress, data-state="locked" and "offline", data-running, disabled, and a count with indicator-item.
+   Shapes and looks go on one icon as a class, or on everything around it: data-icon-shape and data-icon-look. */
+
+@layer abgin.components {
+  .app-icon {
+    --ab-private-app-icon-side: var(--ab-app-icon-size, 3.75rem);
+    /* Its color, and what a look makes of it: the color of the face and of what is drawn on it. */
+    --ab-private-app-icon-base: var(--ab-app-icon-color, var(--ab-color-primary));
+    --ab-private-app-icon-tone: var(--ab-private-app-icon-base);
+    --ab-private-app-icon-drawn: var(--ab-app-icon-content, var(--ab-private-app-icon-auto));
+    /* How gray it is: an app that is locked or offline keeps a trace of its color. */
+    --ab-private-app-icon-quiet: 0%;
+    --ab-private-app-icon-paint: color-mix(
+      in oklab,
+      light-dark(oklch(64% 0.008 275), oklch(47% 0.01 275)) var(--ab-private-app-icon-quiet),
+      var(--ab-private-app-icon-tone)
+    );
+    /* White on a deep color, and black on a bright one. */
+    --ab-private-app-icon-auto: oklch(100% 0 0);
+    --ab-private-app-icon-shape: 0.27;
+    --ab-private-app-icon-corner: round;
+    --ab-private-app-icon-symbol: 0.62;
+
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    gap: var(--ab-gap-related);
+    box-sizing: border-box;
+    inline-size: calc(var(--ab-private-app-icon-side) + var(--ab-space) * 6);
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-medium) var(--ab-app-icon-font-size, var(--ab-text-xs)) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
+    text-align: center;
+    text-decoration: none;
+    vertical-align: top;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app-icon:where(a, button, label) {
+    cursor: pointer;
+  }
+  @supports (color: oklch(from currentcolor l c h)) {
+    .app-icon {
+      --ab-private-app-icon-auto: oklch(
+        from var(--ab-private-app-icon-paint) clamp(0.2, (0.645 - l) * 1000, 1) 0.001 h
+      );
+    }
+  }
+
+  .app-icon-label {
+    --ab-private-app-icon-plate: 0.1em 0.45em; /* the room of its plate, when it is chosen */
+    display: block;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: var(--ab-private-app-icon-plate);
+    overflow: hidden;
+    border-radius: var(--ab-radius-control);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The three pieces that are made of the style's material: the face, the flap of a folder and the page of a file.
+     They take the control slots of the Look Contract (docs/LOOK_CONTRACT.md). */
+  .app-icon-face,
+  .app-icon-flap,
+  .app-icon-page {
+    --ab-part-fill: var(--ab-private-app-icon-paint);
+    --ab-part-fill-off: var(--ab-private-app-icon-paint);
+    --ab-part-color: var(--ab-private-app-icon-paint);
+    --ab-part-text: var(--ab-private-app-icon-drawn);
+    --ab-part-vivid: 1;
+    --ab-part-on: 0;
+    --ab-part-off: 0;
+    --ab-lift: var(--ab-control-lift, 1);
+    --ab-private-app-icon-fill: var(--ab-control-paint, var(--ab-private-app-icon-paint));
+    --ab-private-app-icon-light: var(--ab-control-face-color, var(--ab-control-face));
+    --ab-private-app-icon-depth:
+      var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent)),
+      var(--ab-control-glow-color, 0 0 transparent);
+
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    background-color: var(--ab-app-icon-fill, var(--ab-private-app-icon-fill));
+    background-image: var(--ab-app-icon-face, var(--ab-private-app-icon-light, revert-layer));
+    box-shadow: var(--ab-app-icon-depth, var(--ab-private-app-icon-depth));
+    color: var(--ab-app-icon-ink, var(--ab-private-app-icon-drawn));
+  }
+
+  .app-icon-face {
+    --ab-private-app-icon-radius: calc(var(--ab-private-app-icon-side) * var(--ab-private-app-icon-shape));
+    --ab-private-app-icon-motion: var(--ab-control-motion);
+    /* A count on it, an indicator-item: a little in from the corner, and as large as the icon asks for. */
+    --ab-indicator-size: max(1.25rem, calc(var(--ab-private-app-icon-side) * 0.32));
+    --ab-indicator-dot: calc(var(--ab-indicator-size) * 0.6);
+    --ab-indicator-inset: 5%;
+    --ab-indicator-ring: var(--ab-color-base-100);
+    --ab-indicator-ring-width: var(--ab-border-width-strong);
+
+    isolation: isolate;
+    inline-size: var(--ab-private-app-icon-side);
+    block-size: var(--ab-private-app-icon-side);
+    border-radius: var(--ab-private-app-icon-radius);
+    corner-shape: var(--ab-private-app-icon-corner);
+    font-size: calc(var(--ab-private-app-icon-side) * 0.42);
+    font-weight: var(--ab-weight-bold);
+    line-height: 1;
+    pointer-events: none;
+    transform-origin: var(--ab-control-press-origin, revert-layer);
+    transition:
+      var(
+        --ab-private-app-icon-motion,
+        transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+      ),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .app-icon-face > :is(svg, .icon) {
+    inline-size: calc(var(--ab-private-app-icon-side) * var(--ab-private-app-icon-symbol));
+    block-size: calc(var(--ab-private-app-icon-side) * var(--ab-private-app-icon-symbol));
+    font-size: calc(var(--ab-private-app-icon-side) * var(--ab-private-app-icon-symbol));
+  }
+  /* A picture fills it, and takes its shape. */
+  .app-icon-face > :where(img, picture, video) {
+    display: block;
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    corner-shape: inherit;
+    object-fit: cover;
+  }
+
+  /* Pictures in two layers, as Android keeps them: each half as big again as the icon, so the shape cuts into them and
+     they can slide a little against each other. */
+  .app-icon-layers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+  .app-icon-layers > * {
+    position: absolute;
+    inset: -25%;
+    inline-size: 150%;
+    block-size: 150%;
+    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+
+  /* It comes toward the pointer, and gives way under a press as the controls of the style do. */
+  @media (hover: hover) {
+    .app-icon:where(:hover:not(:disabled, [aria-disabled="true"], .dock-item)) > .app-icon-face {
+      scale: calc(1 + 0.05 * var(--ab-motion-scale));
+    }
+    .app-icon:where(:hover) > .app-icon-face > .app-icon-layers > :first-child {
+      translate: 0 3%;
+    }
+    .app-icon:where(:hover) > .app-icon-face > .app-icon-layers > :last-child {
+      translate: 0 -4%;
+    }
+  }
+  .app-icon:where(:active:not(:disabled, [aria-disabled="true"])) > .app-icon-face {
+    --ab-lift: var(--ab-control-lift-press, var(--ab-control-lift, 1));
+    --ab-private-app-icon-motion: var(--ab-control-motion-press, var(--ab-control-motion));
+    scale: 1;
+    transform: var(--ab-control-press, scale(calc(1 - 0.08 * var(--ab-motion-scale))));
+    translate: var(--ab-control-shift, none);
+  }
+  .app-icon:focus-visible {
+    outline: none;
+  }
+  .app-icon:where(:focus-visible) > .app-icon-face {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  /* Shapes. The rounded square is a squircle where the browser can draw one. */
+  .app-icon-squircle,
+  :where([data-icon-shape="squircle"]) .app-icon {
+    --ab-private-app-icon-shape: 0.27;
+    --ab-private-app-icon-corner: round;
+    --ab-private-app-icon-symbol: 0.62;
+  }
+  @supports (corner-shape: squircle) {
+    .app-icon,
+    .app-icon-squircle,
+    :where([data-icon-shape="squircle"]) .app-icon {
+      --ab-private-app-icon-shape: 0.44;
+      --ab-private-app-icon-corner: squircle;
+    }
+  }
+  :where([data-icon-shape="circle"]) .app-icon,
+  .app-icon-circle {
+    --ab-private-app-icon-shape: 0.5;
+    --ab-private-app-icon-corner: round;
+    --ab-private-app-icon-symbol: 0.56;
+  }
+  :where([data-icon-shape="square"]) .app-icon,
+  .app-icon-square {
+    --ab-private-app-icon-shape: 0.1;
+    --ab-private-app-icon-corner: round;
+  }
+  .app-icon-arch {
+    --ab-private-app-icon-corner: round;
+  }
+  .app-icon-arch > .app-icon-face {
+    border-end-start-radius: calc(var(--ab-private-app-icon-side) * 0.14);
+    border-end-end-radius: calc(var(--ab-private-app-icon-side) * 0.14);
+    border-start-start-radius: calc(var(--ab-private-app-icon-side) * 0.5);
+    border-start-end-radius: calc(var(--ab-private-app-icon-side) * 0.5);
+  }
+
+  /* Its own outline, as Windows allows, and the kinds whose pieces are painted, not the face around them. */
+  .app-icon:where(.app-icon-free, .app-icon-folder, .app-icon-file) > .app-icon-face {
+    background: none;
+    box-shadow: none;
+  }
+  .app-icon-free > .app-icon-face > :where(svg, img) {
+    --ab-private-app-icon-cast: 0 0.06em 0.08em oklch(0% 0 0 / 0.25);
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+    object-fit: contain;
+    filter: drop-shadow(var(--ab-private-app-icon-cast));
+  }
+
+  /* The name beside it: a row of a settings page, or of search results. */
+  .app-icon-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ab-gap-group);
+    inline-size: auto;
+    font-size: var(--ab-app-icon-font-size, var(--ab-text-md));
+    text-align: start;
+  }
+
+  /* Chosen, as on a desktop: a plate behind the icon, and the name on the main color. */
+  .app-icon:where([aria-pressed="true"], [aria-selected="true"])::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--ab-private-app-icon-side) * -0.1);
+    inset-inline: calc(50% - var(--ab-private-app-icon-side) * 0.6);
+    block-size: calc(var(--ab-private-app-icon-side) * 1.2);
+    border-radius: calc(var(--ab-private-app-icon-side) * 0.26);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
+  }
+  .app-icon-row:where([aria-pressed="true"], [aria-selected="true"])::before {
+    inset-inline: calc(var(--ab-private-app-icon-side) * -0.1) auto;
+    inline-size: calc(var(--ab-private-app-icon-side) * 1.2);
+  }
+  .app-icon:where([aria-pressed="true"], [aria-selected="true"]) > .app-icon-label {
+    background-color: var(--ab-color-primary);
+    color: var(--ab-color-primary-content);
+  }
+
+  /* Its app is open: the dot of a dock. */
+  .app-icon:where([data-running])::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(100% + var(--ab-gap-tight));
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: calc(var(--ab-space) * 1.25);
+    block-size: calc(var(--ab-space) * 1.25);
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 55%, transparent);
+  }
+
+  .app-icon-row:where([data-running])::after {
+    inset-inline: calc(var(--ab-private-app-icon-side) / 2 - var(--ab-space) * 0.625) auto;
+  }
+
+  /* On its way: a veil over the picture, and on it a pie that fills (installing) or a ring that turns (updating). */
+  .app-icon:where([aria-busy="true"], [data-state="installing"]) > .app-icon-face::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background-color: oklch(0% 0 0 / 0.5);
+  }
+  .app-icon:where([aria-busy="true"], [data-state="installing"]) > .app-icon-face > :where(svg, .icon) {
+    opacity: 0.3;
+  }
+  .app-icon:where([data-state="installing"]) > .app-icon-face::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 22%;
+    border-radius: 50%;
+    padding: calc(var(--ab-private-app-icon-side) * 0.045);
+    background: conic-gradient(oklch(100% 0 0) calc(var(--ab-app-icon-progress, 0) * 1%), transparent 0) content-box;
+    box-shadow: 0 0 0 calc(var(--ab-private-app-icon-side) * 0.035) oklch(100% 0 0);
+  }
+  /* @include busy-ring {.app-icon:where([aria-busy="true"]:not([data-state="installing"])) > .app-icon-face::after} */
+  .app-icon:where([aria-busy="true"]:not([data-state="installing"])) > .app-icon-face::after {
+    --ab-private-ring-width: calc(var(--ab-private-app-icon-side) * 0.055);
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 24%;
+    color: oklch(100% 0 0);
+  }
+
+  /* Not for now: it loses most of its color, and a mark on its corner says why. */
+  .app-icon:where([data-state="locked"], [data-state="offline"]) {
+    --ab-private-app-icon-quiet: 78%;
+    --ab-private-app-icon-drawn: var(--ab-private-app-icon-auto);
+  }
+  .app-icon:where([data-state="locked"], [data-state="offline"]) :where(img, picture, video, .app-icon-layers) {
+    filter: saturate(0.25) opacity(0.72);
+  }
+  .app-icon-mark {
+    --ab-private-app-icon-bead: max(1.25rem, calc(var(--ab-private-app-icon-side) * 0.34));
+    position: absolute;
+    z-index: 2;
+    inset-block-end: calc(var(--ab-private-app-icon-bead) * -0.22);
+    inset-inline-end: calc(var(--ab-private-app-icon-bead) * -0.22);
+    display: grid;
+    place-items: center;
+    inline-size: var(--ab-private-app-icon-bead);
+    block-size: var(--ab-private-app-icon-bead);
+    border-radius: 50%;
+    background-color: var(--ab-color-base-content);
+    box-shadow: 0 0 0 var(--ab-border-width-strong) var(--ab-color-base-100);
+    color: var(--ab-color-base-100);
+    text-shadow: none;
+  }
+  .app-icon-mark > :is(svg, .icon) {
+    inline-size: 62%;
+    block-size: 62%;
+  }
+  .app-icon:where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+  .app-icon:where(:disabled, [aria-disabled="true"]) > :where(.app-icon-face, .app-icon-label) {
+    opacity: var(--ab-state-disabled-opacity);
+  }
+
+  /* New: a dot before the name. */
+  .app-icon-new {
+    --ab-private-app-icon-dot: 0.6em;
+    display: inline-block;
+    inline-size: var(--ab-private-app-icon-dot);
+    block-size: var(--ab-private-app-icon-dot);
+    margin-inline-end: var(--ab-gap-tight);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-color-primary);
+  }
+  .app-icon:where([aria-pressed="true"], [aria-selected="true"]) .app-icon-new {
+    background-color: currentcolor;
+  }
+
+  /* The folder: a back wall with a tab, papers standing in it, and a flap in front that tips toward you as it opens. */
+  .app-icon-folder > .app-icon-face {
+    --ab-private-app-icon-tall: calc(var(--ab-private-app-icon-side) * 0.8);
+    perspective: calc(var(--ab-private-app-icon-side) * 4);
+    perspective-origin: 50% 60%;
+  }
+  .app-icon-folder > .app-icon-face::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--ab-private-app-icon-side) * 0.1);
+    block-size: var(--ab-private-app-icon-tall);
+    background:
+      linear-gradient(transparent 30%, oklch(0% 0 0 / 0.28) 62%),
+      color-mix(in oklab, var(--ab-private-app-icon-paint) 78%, oklch(25% 0.03 275));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' preserveAspectRatio='none'%3E%3Cpath d='M0 10A10 10 0 0 1 10 0H32c4 0 6.6 1.5 9 4.5l2 2.6c2.2 2.700 4.400 3.900 8 3.900H90a10 10 0 0 1 10 10V70a10 10 0 0 1-10 10H10A10 10 0 0 1 0 70Z'/%3E%3C/svg%3E")
+      0 0 / 100% 100%;
+  }
+  .app-icon-folder:dir(rtl) > .app-icon-face::before {
+    scale: -1 1;
+  }
+  .app-icon-sheet {
+    position: absolute;
+    inset-inline: calc(var(--ab-private-app-icon-side) * 0.09);
+    inset-block-end: calc(var(--ab-private-app-icon-side) * 0.16);
+    block-size: calc(var(--ab-private-app-icon-tall) * 0.74);
+    overflow: hidden;
+    border-radius: calc(var(--ab-private-app-icon-side) * 0.05);
+    background: linear-gradient(oklch(99% 0.004 275), oklch(94% 0.008 275));
+    box-shadow: 0 0 calc(var(--ab-private-app-icon-side) * 0.03) oklch(20% 0.03 275 / 0.25);
+    transform-origin: 50% 100%;
+    transition:
+      translate calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      rotate calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+  .app-icon-sheet > :where(img, svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .app-icon-flap {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--ab-private-app-icon-side) * 0.1);
+    block-size: calc(var(--ab-private-app-icon-tall) * 0.76);
+    border-radius: calc(var(--ab-private-app-icon-side) * 0.1);
+    font-size: calc(var(--ab-private-app-icon-side) * 0.3);
+    transform-origin: 50% 100%;
+    transition: transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+  .app-icon-flap > :is(svg, .icon) {
+    inline-size: calc(var(--ab-private-app-icon-side) * 0.32);
+    block-size: calc(var(--ab-private-app-icon-side) * 0.32);
+  }
+  @media (hover: hover) {
+    .app-icon-folder:where(:hover:not(:disabled, [aria-disabled="true"])) .app-icon-flap {
+      transform: rotateX(-9deg);
+    }
+  }
+  /* Open, or about to take what is dragged over it (@abgin/move). */
+  .app-icon-folder:where([aria-expanded="true"], [data-move-over]) .app-icon-flap {
+    transform: rotateX(-38deg);
+  }
+  .app-icon-folder:where([aria-expanded="true"], [data-move-over]) .app-icon-sheet:nth-child(1) {
+    translate: -4% -17%;
+    rotate: -5deg;
+  }
+  .app-icon-folder:where([aria-expanded="true"], [data-move-over]) .app-icon-sheet:nth-child(2) {
+    translate: 4% -12%;
+    rotate: 4deg;
+  }
+  .app-icon-folder:where([aria-expanded="true"], [data-move-over]) .app-icon-sheet:nth-child(3) {
+    translate: 0 -5%;
+  }
+
+  /* The app folder: its apps, small, on a plain face. Up to four stand two by two, more three by three. */
+  .app-icon-group > .app-icon-face,
+  .app-icon-page {
+    --ab-part-vivid: 0;
+    --ab-part-fill: var(--ab-private-app-icon-plain);
+    --ab-part-fill-off: var(--ab-private-app-icon-plain);
+    --ab-part-text: var(--ab-color-base-content);
+    --ab-private-app-icon-fill: var(--ab-control-paint, var(--ab-private-app-icon-plain));
+    --ab-private-app-icon-light: var(--ab-control-face);
+    --ab-private-app-icon-drawn: var(--ab-control-ink, var(--ab-color-base-content));
+  }
+  .app-icon-group > .app-icon-face {
+    --ab-private-app-icon-plain: var(
+      --ab-private-app-icon-paper,
+      var(--ab-control-fill, color-mix(in oklab, var(--ab-color-base-content) 11%, var(--ab-color-base-100)))
+    );
+    --ab-private-app-icon-depth: var(--ab-control-depth, 0 0 transparent);
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    place-items: stretch;
+    /* The small icons are one drawing, and keep their distance in it. */
+    gap: 6.5%;
+    padding: 13.5%;
+  }
+  .app-icon-group:where(:not(:has(.app-icon-mini:nth-child(5)))) > .app-icon-face {
+    grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+    gap: 9%;
+    padding: 17%;
+  }
+  .app-icon-mini {
+    --ab-private-app-icon-mini: var(--ab-private-app-icon-one, var(--ab-app-icon-color, var(--ab-color-primary)));
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 28%;
+    background: linear-gradient(
+      color-mix(in oklab, var(--ab-private-app-icon-mini), oklch(100% 0 0) 22%),
+      var(--ab-private-app-icon-mini)
+    );
+    box-shadow: var(--ab-app-icon-mini-depth, 0 0 transparent);
+    color: oklch(100% 0 0);
+  }
+  @supports (corner-shape: squircle) {
+    .app-icon-mini {
+      border-radius: 44%;
+      corner-shape: squircle;
+    }
+  }
+  .app-icon-mini > * {
+    display: block;
+    inline-size: 70%;
+    block-size: 70%;
+  }
+  .app-icon-mini > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* What an app folder opens: a popover that grows out of the middle of its icon, with its apps three in a row. */
+  .popover.app-icon-panel {
+    --ab-popover-max-size: 21rem;
+    --ab-private-popover-grow: 0.2;
+    --ab-private-side: span-all;
+    --ab-private-origin-block: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--ab-gap-section) var(--ab-gap-related);
+    inline-size: 100%;
+  }
+  .popover.app-icon-panel:popover-open {
+    display: grid;
+  }
+  .app-icon-panel > .app-icon {
+    inline-size: 100%;
+  }
+  .app-icon-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    font: var(--ab-weight-semibold) var(--ab-text-lg) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
+    text-align: center;
+  }
+
+  /* The file: a sheet of paper with a folded ear, its picture or a small view of it, and what kind it is. */
+  .app-icon-page {
+    --ab-private-app-icon-plain: var(--ab-private-app-icon-paper, var(--ab-control-fill, var(--ab-color-base-100)));
+    --ab-private-app-icon-depth: var(--ab-control-depth, inset 0 0 0 1px var(--ab-color-border));
+    --ab-private-app-icon-ear: calc(var(--ab-private-app-icon-side) * 0.24);
+    --ab-private-app-icon-kind: var(--ab-private-app-icon-base);
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    inline-size: calc(var(--ab-private-app-icon-side) * 0.76);
+    block-size: var(--ab-private-app-icon-side);
+    border-radius: calc(var(--ab-private-app-icon-side) * 0.1);
+    font-size: calc(var(--ab-private-app-icon-side) * 0.3);
+  }
+  .app-icon-page > :is(svg, .icon) {
+    inline-size: calc(var(--ab-private-app-icon-side) * 0.36);
+    block-size: calc(var(--ab-private-app-icon-side) * 0.36);
+    /* The picture stands lower than the middle, clear of the ear. */
+    margin-block-start: calc(var(--ab-private-app-icon-side) * 0.12);
+    color: var(
+      --ab-private-app-icon-sign,
+      light-dark(
+        var(--ab-private-app-icon-kind),
+        color-mix(in oklab, var(--ab-private-app-icon-kind), oklch(100% 0 0) 40%)
+      )
+    );
+  }
+  .app-icon-page > :where(img) {
+    grid-area: 1 / 1 / -1 / -1;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    corner-shape: inherit;
+    object-fit: cover;
+  }
+  .app-icon-kind {
+    --ab-private-app-icon-kind-ink: oklch(100% 0 0);
+    grid-row: 2;
+    grid-column: 1;
+    display: block;
+    box-sizing: border-box;
+    inline-size: calc(100% - var(--ab-private-app-icon-side) * 0.14);
+    /* The strip is printed on the page, as far in as the page is round. */
+    margin-block-end: calc(var(--ab-private-app-icon-side) * 0.07);
+    padding-block: calc(var(--ab-private-app-icon-side) * 0.03);
+    border-radius: calc(var(--ab-private-app-icon-side) * 0.05);
+    background-color: var(--ab-private-app-icon-kind);
+    color: var(--ab-private-app-icon-kind-ink);
+    font: var(--ab-weight-bold) max(var(--ab-text-min), calc(var(--ab-private-app-icon-side) * 0.17)) / 1
+      var(--ab-theme-font-text, var(--ab-font-sans));
+    text-shadow: none;
+  }
+  @supports (color: oklch(from currentcolor l c h)) {
+    .app-icon-kind {
+      --ab-private-app-icon-kind-ink: oklch(
+        from var(--ab-private-app-icon-kind) clamp(0.2, (0.645 - l) * 1000, 1) 0.001 h
+      );
+    }
+  }
+  @supports (corner-shape: bevel) {
+    .app-icon-page {
+      border-start-end-radius: var(--ab-private-app-icon-ear);
+      corner-start-end-shape: bevel;
+    }
+    .app-icon-page > :where(img) {
+      corner-start-end-shape: bevel;
+    }
+    .app-icon-page::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inline-size: var(--ab-private-app-icon-ear);
+      block-size: var(--ab-private-app-icon-ear);
+      border-end-start-radius: calc(var(--ab-private-app-icon-side) * 0.09);
+      background: linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--ab-private-app-icon-kind) 45%, oklch(97% 0.01 275)) 50%,
+        transparent 50%
+      );
+    }
+    .app-icon-page:dir(rtl)::after {
+      scale: -1 1;
+    }
+  }
+
+  /* @colors */
+
+  .app-icon-xs {
+    --ab-app-icon-size: 1.75rem;
+  }
+  .app-icon-sm {
+    --ab-app-icon-size: 2.5rem;
+  }
+  .app-icon-md {
+    --ab-app-icon-size: 3.75rem;
+  }
+  .app-icon-lg {
+    --ab-app-icon-size: 5rem;
+  }
+  .app-icon-xl {
+    --ab-app-icon-size: 7.5rem;
+  }
+  /* On a small page the kind is a strip of its color; its word is still read aloud. */
+  :is(.app-icon-xs, .app-icon-sm) .app-icon-kind {
+    block-size: 12%;
+    padding: 0;
+    overflow: hidden;
+    color: transparent;
+  }
+
+  /* Looks: dark, with the color in the drawing, and one tint for all. */
+  :where([data-icon-look="dark"]) .app-icon,
+  .app-icon-dark {
+    --ab-private-app-icon-paper: light-dark(oklch(27% 0.012 275), oklch(33% 0.014 275));
+    --ab-private-app-icon-sign: var(--ab-private-app-icon-drawn);
+    --ab-private-app-icon-tone: var(--ab-private-app-icon-paper);
+    --ab-private-app-icon-drawn: color-mix(in oklab, var(--ab-private-app-icon-base), oklch(100% 0 0) 42%);
+  }
+  :where([data-icon-look="tinted"]) .app-icon,
+  .app-icon-tinted {
+    --ab-private-app-icon-tint: var(--ab-app-icon-tint, var(--ab-color-primary));
+    --ab-private-app-icon-base: var(--ab-private-app-icon-tint);
+    --ab-private-app-icon-paper: var(--ab-private-app-icon-tone);
+    --ab-private-app-icon-sign: var(--ab-private-app-icon-drawn);
+    --ab-private-app-icon-one: var(--ab-private-app-icon-tint);
+    --ab-private-app-icon-tone: light-dark(
+      color-mix(in oklab, var(--ab-private-app-icon-tint) 20%, oklch(98% 0 0)),
+      color-mix(in oklab, var(--ab-private-app-icon-tint) 34%, oklch(20% 0 0))
+    );
+    --ab-private-app-icon-drawn: light-dark(
+      color-mix(in oklab, var(--ab-private-app-icon-tint), oklch(20% 0 0) 32%),
+      color-mix(in oklab, var(--ab-private-app-icon-tint), oklch(100% 0 0) 62%)
+    );
+  }
+
+  /* The picture says which app it is, so it keeps its colors. */
+  @media (forced-colors: active) {
+    .app-icon-face {
+      forced-color-adjust: none;
+    }
+    .app-icon:where([aria-pressed="true"], [aria-selected="true"]) > .app-icon-label {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .app-icon:where([data-running])::after,
+    .app-icon-new {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

@@ -58,6 +58,7 @@ const REQUIRED = [
   "tooltip",
 ];
 const OPTIONAL = [
+  "app-icon",
   "appbar",
   "avatar",
   "button-extra",
@@ -178,10 +179,12 @@ describe("the component registry (D-88)", () => {
     expect(optional.map((c) => c.name)).toEqual(OPTIONAL);
     // Components it places inside itself, whose classes it only names (AGENTS.md, components inside components).
     const named: Readonly<Record<string, string[]>> = {
+      "app-icon": ["dock-item", "icon", "popover"],
       "button-extra": ["indicator-item", "kbd"],
       combobox: ["avatar", "btn"],
       command: ["kbd"],
       composer: ["segmented"],
+      dock: ["app-icon"],
       "file-input": ["btn", "progress"],
       "input-group": ["progress"],
       kbd: ["menu-item"],
@@ -203,11 +206,13 @@ describe("the component registry (D-88)", () => {
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
       // in glass a band of light crosses it as it turns on. The handle of a compare is a button that lies on a picture, so
       // it keeps its glass inside glass. The frame of a mockup is a pane of glass when it is of the page's own material.
+      // The faces of app icons are small panes of CSS glass, and host no layer of the engine.
       // In pure glass (D-132) a chip is a capsule of glass and a list a pane of it, and the initials of an avatar sit on a
       // disc of glass. Keys, code, the numbers of a countdown, a file field, a meter, a stat, steps, and tiles are glass
       // of their own there too.
       if (
         [
+          "app-icon",
           "avatar",
           "calendar",
           "chip",
@@ -258,6 +263,7 @@ describe("the component registry (D-88)", () => {
     expect(withGlass).toEqual([
       "accordion",
       "alert",
+      "app-icon",
       "appbar",
       "avatar",
       "badge",

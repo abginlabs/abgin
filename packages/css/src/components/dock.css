@@ -7,6 +7,7 @@
    them up by their feet, writes the label under each, and grows the icon under the pointer, with the ones beside it.
    - data-running: its app is open, a dot under the label. aria-current="true": it is the one in front, a line there.
      aria-busy="true": it is starting, and a ring turns around its icon.
+   An app icon (app-icon.css) can stand there too: <button class="app-icon dock-item"> with its face and a dock-label.
    - dock-tips: no labels in the bar; the one under the pointer has its label above it.
    - dock-fixed: it floats at the bottom of the screen, and slides away while it is inert.
    Without a script the icon under the pointer grows by itself. @abgin/ui/dock makes one wave of it that follows the
@@ -92,6 +93,13 @@
     flex: none;
     inline-size: var(--ab-private-dock-icon);
     block-size: var(--ab-private-dock-icon);
+  }
+
+  /* An app icon instead of a button (app-icon.css): the same picture, folder or app folder as anywhere else, in the size
+     of the dock. The dock grows it, writes its name and marks it. */
+  .dock > .app-icon.dock-item {
+    --ab-app-icon-size: var(--ab-private-dock-side);
+    display: block;
   }
 
   .dock-label {

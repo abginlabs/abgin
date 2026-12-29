@@ -3,6 +3,10 @@
     "why": "The blur behind an alert in pure glass (D-132).",
     "properties": ["backdrop-filter"]
   },
+  "app-icon": {
+    "why": "The blur behind the frosted face of an app folder.",
+    "properties": ["backdrop-filter"]
+  },
   "appbar": {
     "why": "The blurred band that fades out behind the app bar, on its ::before.",
     "properties": ["backdrop-filter", "background", "mask-image"],

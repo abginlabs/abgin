@@ -27,6 +27,7 @@
 @import "@abgin/css/components/mockup.css";
 @import "@abgin/css/components/date-field.css";
 @import "@abgin/css/components/display-text.css";
+@import "@abgin/css/components/app-icon.css";
 @import "@abgin/css/components/dock.css";
 @import "@abgin/css/components/to-top.css";
 @import "@abgin/css/components/empty-state.css";
@@ -92,6 +93,7 @@
 @import "@abgin/styles/glass/tree.css";
 @import "@abgin/styles/glass/input-group.css";
 @import "@abgin/styles/glass/knob.css";
+@import "@abgin/styles/glass/app-icon.css";
 @import "@abgin/styles/glass/mockup.css";
 @import "@abgin/styles/glass/swap.css";
 @import "@abgin/styles/glass/code.css";

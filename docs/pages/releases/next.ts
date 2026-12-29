@@ -36,6 +36,7 @@ export const release: Release = {
     ["mockup", "`mockup-fit` is never taller than the window."],
     ["mockup", "`--ab-mockup-camera` says how much room the camera takes."],
     ["dock", "A dock at the bottom slides away while it is `inert`."],
+    ["dock", "It takes app icons too, and folders."],
     ["button", "Glass buttons can be seen on a white page, and the colored ones are stronger."],
     ["segmented", "Its track in Glass can be seen on a white page."],
     ["stepper", "Its frame in Glass can be seen on a white page."],

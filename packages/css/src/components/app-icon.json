@@ -1,0 +1,21 @@
+{
+  "name": "app-icon",
+  "base": "app-icon",
+  "category": "data",
+  "native": "a <button> or <a> around a picture and a name",
+  "optional": true,
+  "parts": ["face", "label", "layers", "mark", "new", "sheet", "flap", "mini", "panel", "title", "page", "kind"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "shape": ["circle", "square"],
+    "own": ["squircle", "arch", "free", "folder", "group", "file", "row", "dark", "tinted"]
+  },
+  "defaults": { "color": "primary" },
+  "color": ["content"],
+  "surfaces": [
+    { "selector": ".app-icon-face", "role": "control", "layer": false },
+    { "selector": ".app-icon-flap", "role": "control", "layer": false },
+    { "selector": ".app-icon-page", "role": "control", "layer": false }
+  ]
+}

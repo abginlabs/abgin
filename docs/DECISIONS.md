@@ -2143,6 +2143,26 @@ Deviations from D-33 and their reasons:
 - **The tint is redeclared on the element with the attribute** like a theme, so the fills of the surfaces inside follow,
   and in pure glass the clear pane does too.
 
+### D-135 One app icon for apps, folders and files (Accepted, 2026-12-29)
+
+- **One component, three kinds.** An app, a folder and a file are the same thing to a person: a picture with a name that
+  opens something. They share the size, the name, the states and the looks, and differ only in what stands in the face.
+- **Its color is the app's, not a semantic one.** `--ab-app-icon-color` takes any color; the color classes are for apps
+  that are parts of one product. What is drawn on it turns white or black by its lightness, with at least 3:1.
+- **Shapes by class or by attribute.** `data-icon-shape` and `data-icon-look` on a part of the page let an app follow the
+  device it runs on, as each system has one mask for all icons. Android's two layers draw at 150% (108 dp of 72), so its
+  store files fit as they are. iPhone files are full squares, so they need nothing.
+- **Face, flap and page are controls without an engine layer** (`"layer": false`). They take the material of every style
+  from the control slots. A page of thirty icons would otherwise ask the glass engine for thirty canvases.
+- **`--ab-app-icon-fill`, `-face`, `-depth` and `-ink` are its own slots,** for pure glass and for an app that paints its
+  icons itself. Nothing between the page and the flap has a filter or an opacity while the folder can be used, so the
+  flap can bend what is behind it. A locked or offline icon turns gray by its color, not by a filter.
+- **Skeuo paints enamel instead of a key.** Its colored button is a white key with a ring of light, and there the color,
+  which says which app it is, would be only a line.
+- **No script.** The browser opens the panel of a folder of apps; `aria-expanded` is the page's word for an open folder.
+- **A dock takes it as `app-icon dock-item`,** beside the older `btn dock-item`, so an app looks the same in both places.
+- The grid of a home screen, with pages and dragging, is a component of its own, for later.
+
 ### D-133 The composer is a form around Abgin's own field (Accepted, 2026-12-29)
 
 - **It joins parts, it draws none.** The field, the buttons, the chips of the files and the swap in the round button are

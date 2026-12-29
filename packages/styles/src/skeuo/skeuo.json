@@ -5,6 +5,7 @@
   "css": "skeuo.css",
   "theme": "simin",
   "patches": {
+    "app-icon": "patches/app-icon.css",
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",
     "fab": "patches/fab.css",
@@ -75,6 +76,10 @@
     "base": {
       "why": "The chassis: the grain of the page and the brushed metal of the plates, on the region and on surfaces that have no face slot yet.",
       "properties": ["background-attachment", "background-color", "background-image"]
+    },
+    "app-icon": {
+      "why": "The seam of a folder: a dashed line along the inside of its flap, which no slot draws.",
+      "properties": ["outline", "outline-offset"]
     },
     "badge": {
       "why": "A status LED before the label, drawn on the badge's free ::before; a colored badge keeps a clear rim.",

@@ -1,6 +1,11 @@
 {
   "exceptions": [
     {
+      "path": "packages/css/src/components/app-icon.css",
+      "match": "\\.app-icon-folder > \\.app-icon-face::before",
+      "why": "The back wall of a folder with its tab: the outline of a folder, which no other part shows."
+    },
+    {
       "path": "packages/css/src/components/breadcrumbs.css",
       "match": "\\.breadcrumbs-(slash|dot)\\b",
       "why": "The other separators a trail may choose: a slash and a dot. The default separator is the shared chevron."

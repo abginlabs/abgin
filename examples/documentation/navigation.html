@@ -6,6 +6,8 @@
     <title>Navigation and commands with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/standard.css" />
     <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/app-icon.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/app-icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
     <link rel="stylesheet" href="@abgin/css/components/dock.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
@@ -244,6 +246,60 @@
           </button>
         </div>
         <p id="dock-status" role="status">Files is in front.</p>
+      </section>
+
+      <section aria-labelledby="navigation-shelf-title">
+        <h2 id="navigation-shelf-title">On the shelf</h2>
+        <div class="stack stack-horizontal" id="app-icon">
+          <button type="button" class="app-icon app-icon-info">
+            <span class="app-icon-face"><span data-icon="calendar"></span></span>
+            <span class="app-icon-label">Calendar</span>
+          </button>
+          <button type="button" class="app-icon app-icon-group" popovertarget="shelf-tools">
+            <span class="app-icon-face">
+              <span class="app-icon-mini app-icon-success"></span><span class="app-icon-mini app-icon-secondary"></span>
+            </span>
+            <span class="app-icon-label">Tools</span>
+          </button>
+          <button
+            type="button"
+            class="app-icon app-icon-folder"
+            id="shelf-folder"
+            aria-expanded="false"
+            aria-controls="shelf-files"
+          >
+            <span class="app-icon-face">
+              <span class="app-icon-sheet"></span><span class="app-icon-sheet"></span
+              ><span class="app-icon-flap"></span>
+            </span>
+            <span class="app-icon-label">Drafts</span>
+          </button>
+        </div>
+        <div class="stack stack-horizontal" id="shelf-files" hidden>
+          <button type="button" class="app-icon app-icon-file app-icon-error">
+            <span class="app-icon-face">
+              <span class="app-icon-page"><span class="app-icon-kind">PDF</span></span>
+            </span>
+            <span class="app-icon-label">Notes</span>
+          </button>
+          <button type="button" class="app-icon app-icon-file app-icon-success">
+            <span class="app-icon-face">
+              <span class="app-icon-page"><span class="app-icon-kind">CSV</span></span>
+            </span>
+            <span class="app-icon-label">Numbers</span>
+          </button>
+        </div>
+        <div class="popover app-icon-panel" popover id="shelf-tools" aria-labelledby="shelf-tools-title">
+          <h3 class="app-icon-title" id="shelf-tools-title">Tools</h3>
+          <button type="button" class="app-icon app-icon-success">
+            <span class="app-icon-face"><span data-icon="people"></span></span>
+            <span class="app-icon-label">People</span>
+          </button>
+          <button type="button" class="app-icon app-icon-secondary">
+            <span class="app-icon-face"><span data-icon="chart"></span></span>
+            <span class="app-icon-label">Charts</span>
+          </button>
+        </div>
       </section>
 
       <section aria-labelledby="navigation-notes-title">

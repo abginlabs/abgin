@@ -56,6 +56,10 @@
       "page": "navigation.html",
       "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/navigation.ts"],
       "components": {
+        "app-icon": {
+          "anchor": "app-icon",
+          "interaction": "enhanced"
+        },
         "breadcrumbs": {
           "anchor": "breadcrumbs",
           "interaction": "native"

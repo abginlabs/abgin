@@ -88,6 +88,7 @@ is `@abgin/css/components.json`.
 | Component | Base classes | Selective stylesheet |
 |---|---|---|
 | [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/styles/glass/appbar.css`, and `@abgin/ui/appbar` |
+| [App icon](app-icon.md) | `app-icon`, with `indicator-item` for a count and `popover` for a folder of apps | `@abgin/css/components/app-icon.css`, `@abgin/styles/glass/app-icon.css` |
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
 | [Button extras](button-extra.md) | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | `@abgin/css/components/button-extra.css`, and `@abgin/ui/tooltip` for the name of a folded button |

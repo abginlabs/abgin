@@ -1,0 +1,14 @@
+/* App icon, Jelly: the face, the flap and the page are pieces of the style already; the small icons of an app folder get
+   a little light on top and stand on it. */
+
+@layer abgin.design {
+  [data-style="jelly"] .app-icon {
+    --ab-app-icon-mini-depth:
+      inset 0 1px 1px oklch(100% 0 0 / 0.45),
+      0 1px 3px -1px color-mix(in oklab, var(--ab-color-base-content) 60%, transparent);
+  }
+  /* The face of a folder or a file is only the room its pieces stand in: nothing to blur behind it. */
+  [data-style="jelly"] .app-icon:is(.app-icon-free, .app-icon-folder, .app-icon-file) > .app-icon-face {
+    backdrop-filter: none;
+  }
+}

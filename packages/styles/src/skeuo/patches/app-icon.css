@@ -1,0 +1,53 @@
+/* App icon, Skeuo: an enamelled plate in the app's color, thick, with light across its upper half. A key with a ring of
+   light, as a colored button is, would hide which color the app has. A folder is bound card with a seam, and its papers
+   and the pages of files are white plates. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .app-icon {
+    --ab-app-icon-mini-depth: inset 0 1px 0 oklch(100% 0 0 / 0.5), 0 1px 2px oklch(0% 0 0 / 0.4);
+  }
+  [data-style="skeuo"] .app-icon:not(.app-icon-group) > .app-icon-face,
+  [data-style="skeuo"] .app-icon-flap {
+    --sk-enamel: var(--ab-private-app-icon-paint);
+    --ab-control-paint: var(--sk-enamel);
+    --ab-control-face-color:
+      var(--sk-grain),
+      linear-gradient(165deg, oklch(100% 0 0 / 0.34), oklch(100% 0 0 / 0.05) 42%, transparent 43%, oklch(0% 0 0 / 0.1)),
+      linear-gradient(
+        color-mix(in oklab, var(--sk-enamel), oklch(100% 0 0) 12%),
+        color-mix(in oklab, var(--sk-enamel), oklch(0% 0 0) 14%)
+      );
+    --ab-control-depth:
+      inset 0 1px 0 oklch(100% 0 0 / 0.6), inset 0 0 0 1px oklch(100% 0 0 / 0.14),
+      inset 0 calc(var(--ab-private-app-icon-side) * -0.025) calc(var(--ab-private-app-icon-side) * 0.03)
+        oklch(0% 0 0 / 0.22),
+      0 0 0 1px color-mix(in oklab, var(--sk-enamel) 60%, oklch(15% 0.02 275)),
+      0 calc(var(--ab-private-app-icon-side) * 0.04 * var(--sk-height)) 0
+        color-mix(in oklab, var(--sk-enamel) 55%, oklch(12% 0.02 275)),
+      0 calc(var(--ab-private-app-icon-side) * (0.04 + 0.07 * var(--sk-height)))
+        calc(var(--ab-private-app-icon-side) * 0.14) calc(var(--ab-private-app-icon-side) * -0.03) var(--sk-drop);
+  }
+  /* The dark look and the look in one color reach the white plates too. */
+  [data-style="skeuo"] .app-icon-group > .app-icon-face,
+  [data-style="skeuo"] .app-icon-page {
+    --ab-control-face:
+      var(--sk-grain), var(--sk-sheen),
+      linear-gradient(
+        var(--ab-private-app-icon-paper, var(--sk-key-top)),
+        var(--ab-private-app-icon-paper, var(--sk-key-bottom))
+      );
+  }
+  /* The seam. */
+  [data-style="skeuo"] .app-icon-flap {
+    --ab-control-face-color:
+      var(--sk-grain), linear-gradient(oklch(100% 0 0 / 0.16), transparent 40%, oklch(0% 0 0 / 0.12));
+    outline: max(1px, calc(var(--ab-private-app-icon-side) * 0.012)) dashed oklch(100% 0 0 / 0.5);
+    outline-offset: calc(var(--ab-private-app-icon-side) * -0.055);
+  }
+
+  @media (forced-colors: active) {
+    [data-style="skeuo"] .app-icon-flap {
+      outline: none;
+    }
+  }
+}

@@ -94,6 +94,9 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
       surfaces: [
         { selector: ".accordion", role: "container" },
         { selector: ".alert", role: "container" },
+        { selector: ".app-icon-face", role: "control", layer: false },
+        { selector: ".app-icon-flap", role: "control", layer: false },
+        { selector: ".app-icon-page", role: "control", layer: false },
         { selector: ".appbar-group", role: "bar" },
         { selector: ".btn", role: "control" },
         { selector: ".card", role: "container" },

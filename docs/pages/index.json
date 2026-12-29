@@ -16,6 +16,11 @@
       "hash": "3f7ca75a1c6359be",
       "first": "0.4.0"
     },
+    "app-icon": {
+      "since": "next",
+      "hash": "d2a5bb677457b1bc",
+      "first": "next"
+    },
     "appbar": {
       "since": "0.7.0",
       "hash": "9ca161b21dc537fd",

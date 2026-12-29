@@ -27,6 +27,11 @@
 - `primaries` in a theme file: more main colors, each with a name, and `data-primary="cherry"` on a card or a section puts
   one on. Its buttons, links, fields and focus rings follow, checked for every style in light and dark. A color takes
   about 1 KB, where a whole theme for it took 15.
+- [`app-icon`](docs/components/app-icon.md): apps, folders and files as things to open, in the material of each style. A
+  face takes a symbol, a picture or a letter; a folder tips open and its papers fan out; a folder of apps grows into a
+  panel; a file shows its kind. Shapes for iPhone, Android and Windows, a dark look and one in a single color, and a sign
+  for each state: a count, new, installing, updating, locked, offline, open and chosen.
+- A dock takes app icons and folders, with the markup they have everywhere.
 - [`composer`](docs/components/composer.md): the field at the foot of a chat, for a question to an AI or a message to a
   person. It is one quiet line that grows with the text, with a button for files, a choice, and one round button. On a phone
   the buttons stand under the words. `@abgin/ui/composer` sends with Enter, lists chosen, pasted and dropped files as chips,

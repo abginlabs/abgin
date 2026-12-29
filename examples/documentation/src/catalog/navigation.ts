@@ -77,6 +77,14 @@ const notes = document.querySelector<HTMLElement>("#to-top")!;
 toTop.mount(notes);
 scope.onDispose(() => toTop.unmount(notes));
 
+// A folder is open while the page shows what is in it.
+const folder = document.querySelector<HTMLElement>("#shelf-folder")!;
+const drafts = document.querySelector<HTMLElement>("#shelf-files")!;
+folder.addEventListener("click", () => {
+  drafts.hidden = !drafts.hidden;
+  folder.setAttribute("aria-expanded", String(!drafts.hidden));
+});
+
 // The dock says which app was pressed. Here an app needs a moment to start; then it is in front.
 const apps = document.querySelector<HTMLElement>("#dock")!;
 const appsStatus = document.querySelector<HTMLElement>("#dock-status")!;

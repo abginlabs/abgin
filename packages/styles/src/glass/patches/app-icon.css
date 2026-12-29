@@ -1,0 +1,53 @@
+/* App icon, glass: the face, the flap of a folder and the page of a file are small panes in the app's own color, with
+   the light at their rim, as buttons of a color are. The color stays as deep as the floor for words on it asks. Inside
+   another glass surface, such as a dock, they keep their color and have no blur of their own. */
+
+@layer abgin.design {
+  .app-icon-face,
+  .app-icon-flap,
+  .app-icon-page {
+    --ab-private-app-icon-dense: calc(
+      (
+          1 - var(--ab-private-gw) *
+            (
+              1 -
+                max(
+                  var(--ab-material-color-opacity),
+                  var(--ab-material-legibility-floor-color),
+                  var(--ab-private-floor-color)
+                )
+            )
+        ) *
+        100%
+    );
+    --ab-private-app-icon-pane: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      linear-gradient(165deg, oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.04) 45%, oklch(0% 0 0 / 0.06));
+    --ab-private-app-icon-rim:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0 oklch(100% 0 0 / 0.55),
+      inset 0 0 0 1px oklch(100% 0 0 / 0.22), 0 1px 3px oklch(0% 0 0 / 0.16);
+  }
+  :is(.app-icon-face, .app-icon-flap):where(:not(.app-icon-group > *)) {
+    --ab-control-paint: var(--ab-private-if-glass)
+      color-mix(in oklab, var(--ab-private-app-icon-paint) var(--ab-private-app-icon-dense), transparent);
+    --ab-control-face-color: var(--ab-private-app-icon-pane);
+    --ab-control-depth: var(--ab-private-app-icon-rim);
+  }
+  /* An app folder and a page have no color of their own: a frosted pane, and paper that lets a little light through. */
+  .app-icon-group > .app-icon-face {
+    --ab-control-paint: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      color-mix(in oklab, var(--ab-private-app-icon-plain) 46%, transparent);
+    --ab-control-depth: var(--ab-private-app-icon-rim);
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+  }
+  .app-icon-page {
+    --ab-control-paint: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      color-mix(in oklab, var(--ab-private-app-icon-plain) 82%, transparent);
+    --ab-control-depth: var(--ab-private-app-icon-rim);
+  }
+
+  @media (forced-colors: active) {
+    .app-icon-group > .app-icon-face {
+      backdrop-filter: none;
+    }
+  }
+}

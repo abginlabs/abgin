@@ -71,7 +71,7 @@ export default defineConfig({
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
       // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
       // of the stepper, the sideways scroll of swipe actions, the pieces of a swap and the light and dark switch, the bubbles of a chat, the field at its foot, the row of filter chips, the speed dial, the mega menu, the shapes of status dots and of pictures, the wheels of a countdown, the marks of a chart, the line of a compare, the wave of a dock, a button back to the top, the openings of a page loader, the light of a tour, the drag of a sortable list, the swipe and the pull of a gallery, the lines of a split, the screens of a mockup, the stops of a smooth scroll, the look switcher, the long press of the context menu, the wheels of the
-      // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
+      // picker, the days of the calendar, the dots of the page control, the circles of avatars, the shapes and folders of app icons, the bars of skeletons,
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
       // data table, widgets and the page that makes them, the layouts of a hero, the columns of a footer, the rings of color wells, the boxes of code entry,
@@ -81,6 +81,7 @@ export default defineConfig({
       // real Safari stays a release check.
       name: "webkit",
       testMatch: [
+        "app-icon.e2e.ts",
         "avatar.e2e.ts",
         "button-extra.e2e.ts",
         "builder.e2e.ts",

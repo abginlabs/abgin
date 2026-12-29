@@ -5,6 +5,7 @@
   "css": "clay.css",
   "theme": "sadaf",
   "patches": {
+    "app-icon": "patches/app-icon.css",
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",
     "fab": "patches/fab.css",

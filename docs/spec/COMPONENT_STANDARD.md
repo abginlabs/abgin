@@ -121,7 +121,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree, chart | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree, chart, app-icon | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `success` | status | Someone who is there is green almost everywhere people show who is online; busy, away and offline bring their own color and shape, so they are told apart without color too |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
@@ -351,7 +351,7 @@ An area has one main action, and it is the only button there filled with a color
    people stop and read before they delete, and nothing invites the press.
 3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
 4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
-5. Actions behind a swiped row and the icons of a dock are the exception. Each has its color, since the color says
+5. Actions behind a swiped row, app icons and the icons of a dock are the exception. Each has its color, since the color says
    which is which.
 6. A button inside another component is a `btn` too, so it takes every style and every feature of the button; the
    component only places it and sizes it. A component keeps a look of its own only for what is not a button by role: a
@@ -1073,6 +1073,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
 | Mega menu | `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | A `<button popovertarget>` in an item of a navbar, and a popover panel after it with a `<section>` for each group of links | None | none | none | Implemented optional |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
+| App icon | `app-icon`, `app-icon-face`, `app-icon-label`, `app-icon-layers`, `app-icon-mark`, `app-icon-new`, `app-icon-folder`, `app-icon-sheet`, `app-icon-flap`, `app-icon-group`, `app-icon-mini`, `app-icon-panel`, `app-icon-title`, `app-icon-file`, `app-icon-page`, `app-icon-kind`, `app-icon-squircle`, `app-icon-arch`, `app-icon-free`, `app-icon-row`, `app-icon-dark`, `app-icon-tinted` | `<button>` or `<a>` around a picture and a name | None | control (its face, the flap of a folder, the page of a file); no layer | color, size, shape | Implemented optional |
 | App dock | `dock`, `dock-item`, `dock-label`, `dock-tips`, `dock-fixed` | `role="toolbar"` of `<button>`s | Optional (one wave under the pointer and the keyboard, smaller icons where there is little room, a loading state) | none; the toolbar is the bar | size | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |

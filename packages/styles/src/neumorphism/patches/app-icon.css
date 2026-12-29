@@ -1,0 +1,8 @@
+/* App icon, Neumorphism: the face, the flap and the page are pieces of the style already; the small icons of an app folder get
+   a little light on top and stand on it. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .app-icon {
+    --ab-app-icon-mini-depth: inset 0 1px 0 oklch(100% 0 0 / 0.5), 0 1px 2px oklch(0% 0 0 / 0.4);
+  }
+}

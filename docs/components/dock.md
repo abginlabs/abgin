@@ -46,7 +46,7 @@ Element: `<div role="toolbar">` with the class [`toolbar`](toolbar.md), of [butt
 | Class | Meaning |
 |---|---|
 | `dock` | Base class, next to `toolbar`, which draws the bar in every style |
-| `dock-item` | An app, on a `btn`. A color such as `btn-info` gives the icon its material; `btn-ghost` has none, for a picture that brings its own |
+| `dock-item` | An app, on a `btn` or an [`app-icon`](app-icon.md). A color such as `btn-info` gives the icon its material; `btn-ghost` has none, for a picture that brings its own |
 | `dock-label` | The name of the app, inside its button |
 | `dock-tips` | No names in the bar. The icon under the pointer or with the focus has its name above it |
 | `dock-fixed` | The bar floats at the bottom of the screen, and slides out of it while it is `inert` |
@@ -73,6 +73,19 @@ For a count, put the class `indicator` on the icon and an [indicator](indicator.
 ```
 
 A screen reader says "Mail 4 new". Leave out `aria-label`: people who speak to their computer say the name they see.
+
+## App icons, folders and pictures in it
+
+An [app icon](app-icon.md) can stand in the dock in place of a button, with the same markup as anywhere else: its own
+color or picture, a folder, or a folder of apps. Put `dock-item` on it and name it with `dock-label`. The dock sizes it.
+Everything in the table above works on it too.
+
+```html
+<button class="app-icon dock-item" type="button" value="photos" data-running>
+  <span class="app-icon-face"><img src="photos.png" alt="" /></span>
+  <span class="dock-label">Photos</span>
+</button>
+```
 
 ## Open an app
 

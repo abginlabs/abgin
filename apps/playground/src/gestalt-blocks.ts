@@ -590,6 +590,16 @@ const COMPOSER = `<form class="composer">
   </div>
 </form>`;
 
+/** Apps, folders and files: each picture with its name close under it, and the things apart. What an icon says has a
+    shape of its own: a count, a lock, a plate behind the chosen one. */
+const APP_ICONS = `<div class="stack stack-horizontal" role="group" aria-label="Desktop">
+  <button type="button" class="app-icon app-icon-info"><span class="app-icon-face">${icon("message-01")}<span class="indicator-item">3</span></span><span class="app-icon-label">Mail</span></button>
+  <button type="button" class="app-icon app-icon-accent" data-state="locked"><span class="app-icon-face" aria-hidden="true">W<span class="app-icon-mark">${icon("square-lock-02")}</span></span><span class="app-icon-label">Wallet<span class="visually-hidden">, locked</span></span></button>
+  <button type="button" class="app-icon app-icon-success" aria-pressed="true"><span class="app-icon-face" aria-hidden="true">M</span><span class="app-icon-label">Maps</span></button>
+  <button type="button" class="app-icon app-icon-folder" aria-expanded="true"><span class="app-icon-face"><span class="app-icon-sheet"></span><span class="app-icon-sheet"></span><span class="app-icon-flap"></span></span><span class="app-icon-label">Trips</span></button>
+  <button type="button" class="app-icon app-icon-file app-icon-error"><span class="app-icon-face"><span class="app-icon-page"><span class="app-icon-kind">PDF</span></span></span><span class="app-icon-label">Report</span></button>
+</div>`;
+
 /** A conversation: the messages of one person sit close as one shape, and the runs stand apart. Your own are on the
     other side, in the main color, and not only by their color. */
 const CHAT = `<ol class="chat" aria-label="Messages with Sara">
@@ -1055,6 +1065,7 @@ export const BLOCKS: readonly Block[] = [
       ["Choices, and the way out", ACTIONS],
       ["A conversation", CHAT],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
+      ["Apps, a folder and a file: each picture with its name", APP_ICONS],
       ["A countdown: each number with its word", COUNTDOWN],
       ["A chart: each bar with its name, and the scale beside them", BARS],
       ["Three choices of a look", LOOK_SWITCH],
