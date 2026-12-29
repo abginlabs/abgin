@@ -1,0 +1,134 @@
+/* Pure glass: one of every component in Glass, straight on a photo, with no card around it. Development only. */
+@import "./gallery-styles.css";
+
+/* Only the root paints a color: a body background would cover the photo, which sits under everything. */
+html {
+  background-color: oklch(20% 0.02 255);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  color: var(--ab-color-base-content);
+}
+
+/* The photo fills the window and stays where it is; everything else scrolls over it. */
+.pg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* "White" puts the components on a plain page, the hardest place for glass to be seen. */
+html[data-photo="white"] .pg-photo {
+  visibility: hidden;
+}
+
+html[data-photo="white"] {
+  background-color: oklch(98.5% 0.003 255);
+}
+
+.pg-bar {
+  z-index: 10;
+}
+
+.pg-dials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related, calc(var(--ab-space) * 2)) var(--ab-gap-group, calc(var(--ab-space) * 4));
+  margin-inline-start: auto;
+}
+
+.pg-room {
+  padding: calc(var(--ab-space) * 6);
+  padding-block-start: calc(var(--ab-space) * 4);
+}
+
+.pg-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ab-space) * 2);
+  margin: 0 0 calc(var(--ab-space) * 6);
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: calc(var(--ab-space) * 10) calc(var(--ab-space) * 8);
+  grid-auto-flow: dense;
+  align-items: start;
+}
+
+/* A component: its name on a small glass label, then the component itself, on the photo. */
+.pg-tile {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ab-space) * 3);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.pg-wide {
+  grid-column: 1 / -1;
+}
+
+.pg-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ab-space) * 1.5);
+}
+
+.pg-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: safe center;
+  gap: calc(var(--ab-space) * 3);
+  min-block-size: 6rem;
+  max-inline-size: 100%;
+  contain: layout;
+}
+
+.pg-specimen.pg-fill,
+.pg-specimen.pg-page {
+  align-items: stretch;
+}
+
+.pg-specimen:has(> .tooltip) {
+  padding-block: calc(var(--ab-space) * 12);
+}
+
+.pg-tile iframe {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  border: 0;
+  border-radius: var(--ab-radius-container);
+  background: transparent;
+}
+
+.pg-tile iframe.pg-phone {
+  inline-size: 390px;
+}
+
+/* What the check found, drawn on the parts: glass in blue, solid paint in orange. */
+html.pg-mark [data-pg="glass"] {
+  outline: 2px solid oklch(78% 0.15 230);
+  outline-offset: 1px;
+}
+
+html.pg-mark [data-pg="solid"] {
+  outline: 2px dashed oklch(75% 0.17 55);
+  outline-offset: 1px;
+}
+
+/* A frame: the one component, alone on the photo. */
+html.pg-frame #stage {
+  display: flow-root;
+  min-block-size: 100dvh;
+}

@@ -43,6 +43,7 @@ export default defineConfig({
         taste: resolve(import.meta.dirname, "taste.html"),
         widgets: resolve(import.meta.dirname, "widgets.html"),
         "widget-generator": resolve(import.meta.dirname, "widget-generator.html"),
+        "pure-glass": resolve(import.meta.dirname, "pure-glass.html"),
       },
     },
   },

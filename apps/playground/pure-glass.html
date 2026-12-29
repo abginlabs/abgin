@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-style="glass" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pure glass · Abgin playground</title>
+    <link rel="stylesheet" href="./src/pure-glass.css" />
+    <script type="module" src="./src/pure-glass.ts"></script>
+  </head>
+  <body>
+    <!-- The photo stays still while the components scroll over it, so every piece of glass has something to bend. -->
+    <img class="pg-photo" id="photo" src="./pure-glass/flowers.jpg" alt="" />
+
+    <header class="navbar navbar-floating navbar-sticky pg-bar" id="bar">
+      <a class="navbar-brand" href="./pure-glass.html"> Pure glass <span class="badge badge-sm" id="total"></span> </a>
+      <div class="pg-dials" id="dials"></div>
+    </header>
+
+    <main class="pg-room" id="room" tabindex="-1">
+      <p class="pg-summary" id="summary" role="status"></p>
+      <div class="pg-grid" id="grid"></div>
+    </main>
+  </body>
+</html>
