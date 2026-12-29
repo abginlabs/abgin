@@ -440,7 +440,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "window-bar": ["window-bar", "behavior"],
   dock: ["dock", "behavior"],
   masonry: ["masonry", "behavior"],
-  split: ["split", "behavior", "direction", "focus"],
+  split: ["split", "behavior", "direction", "focus", "together"],
   "file-tabs": [
     "file-tabs",
     "tabs",

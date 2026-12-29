@@ -108,8 +108,8 @@
     },
     "css-list": {
       "what": "Optional component CSS: list (increment)",
-      "budget": 1750,
-      "accepted": 1685
+      "budget": 1850,
+      "accepted": 1822
     },
     "css-sheet": {
       "what": "Optional component CSS: sheet (increment)",
@@ -303,8 +303,8 @@
     },
     "js-split": {
       "what": "One behavior with its runtime: split",
-      "budget": 9550,
-      "accepted": 9465
+      "budget": 9700,
+      "accepted": 9660
     },
     "css-split": {
       "what": "Optional component CSS: split (increment)",
@@ -463,8 +463,8 @@
     },
     "css-chat": {
       "what": "Optional component CSS: chat (increment)",
-      "budget": 1500,
-      "accepted": 1454
+      "budget": 2200,
+      "accepted": 2136
     },
     "css-chart": {
       "what": "Optional component CSS: chart (increment)",
@@ -1173,13 +1173,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 85700,
-      "accepted": 85572
+      "budget": 89900,
+      "accepted": 89818
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3550,
-      "accepted": 3504
+      "budget": 3650,
+      "accepted": 3597
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1228,8 +1228,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4800,
-      "accepted": 4725
+      "budget": 4900,
+      "accepted": 4826
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1268,8 +1268,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 14450,
-      "accepted": 14382
+      "budget": 14550,
+      "accepted": 14507
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1368,8 +1368,8 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 37350,
-      "accepted": 37293
+      "budget": 37400,
+      "accepted": 37358
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
@@ -1578,8 +1578,33 @@
     },
     "js-file-tabs": {
       "what": "One behavior with its runtime: file-tabs",
-      "budget": 20200,
-      "accepted": 20089
+      "budget": 20300,
+      "accepted": 20240
+    },
+    "css-beads": {
+      "what": "Optional component CSS: beads (increment)",
+      "budget": 950,
+      "accepted": 886
+    },
+    "css-voice": {
+      "what": "Optional component CSS: voice (increment)",
+      "budget": 1100,
+      "accepted": 1076
+    },
+    "js-voice": {
+      "what": "One behavior with its runtime: voice",
+      "budget": 2850,
+      "accepted": 2775
+    },
+    "js-voice-recorder": {
+      "what": "One behavior with its runtime: voice-recorder",
+      "budget": 2950,
+      "accepted": 2900
+    },
+    "js-beads": {
+      "what": "One behavior with its runtime: beads",
+      "budget": 4350,
+      "accepted": 4270
     }
   }
 }

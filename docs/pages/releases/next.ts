@@ -14,6 +14,7 @@ export const release: Release = {
     ["split", "A new pane takes half of its neighbor and slides in, and gives the room back."],
     ["split", "One pane can have all the room for a while, with `data-split-large` on a button."],
     ["split", "A pane that holds other panes is never smaller than they need."],
+    ["split", "Many splits on one page measure together, so the page is ready sooner."],
     ["button", "A press at the very edge of a wide button counts, as on tabs, tiles, chips and days."],
     ["screen", "`screen-stack` keeps screens out of the address, in a panel or beside a router."],
     ["calendar", "Up to three colored dots on a day show what it holds, with `data-marks`."],

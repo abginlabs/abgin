@@ -130,34 +130,41 @@ for (const width of [1440, 390])
         await page.setViewportSize({ width, height: 900 });
         // Menus, popovers and dialogs shown open in place, so what they hold is checked too.
         await open(page, `?theme=both&design=${design}&dir=${dir}&open=on`);
-        // Cards out of view are laid out once they are scrolled to; a frame for the sizes to settle. What opens there
+        // Cards out of view are laid out once they are scrolled to; a moment for the sizes to settle. What opens there
         // starts its entrance only then (an alert pops in from a little larger), so a transition still running is
-        // taken to its end: the column is measured as it settles.
-        await page.evaluate(async () => {
-          for (const article of document.querySelectorAll<HTMLElement>(".g-component"))
-            article.style.contentVisibility = "visible";
-          await new Promise((done) => setTimeout(done, 500));
-          for (const motion of document.getAnimations()) if (motion instanceof CSSTransition) motion.finish();
-        });
-        const cut = await page.evaluate(() => {
-          const found: string[] = [];
-          for (const column of document.querySelectorAll<HTMLElement>(".g-theme")) {
-            const box = column.getBoundingClientRect();
-            let out = column.scrollWidth - column.clientWidth;
-            for (const element of column.querySelectorAll("*")) {
-              if (element.closest("[popover]:not(:popover-open), dialog:not([open]), [hidden], .code-entry > input"))
-                continue;
-              let inside = element.parentElement;
-              while (inside && inside !== column && getComputedStyle(inside).overflowX === "visible")
-                inside = inside.parentElement;
-              if (inside !== column) continue;
-              const r = element.getBoundingClientRect();
-              if (r.width && r.height) out = Math.max(out, box.left - r.left, r.right - box.right);
-            }
-            if (out > 1) found.push(`${column.closest("article")?.id ?? "?"} ${String(Math.round(out))} px`);
-          }
-          return [...new Set(found)];
-        });
+        // taken to its end: the column is measured as it settles. A few cards at a time: all of them at once make one
+        // page of thousands of elements that is laid out anew after each of their scripts.
+        const cards = await page.locator(".g-component").count();
+        const cut: string[] = [];
+        for (let from = 0; from < cards; from += 12)
+          cut.push(
+            ...(await page.evaluate(async (start) => {
+              const group = [...document.querySelectorAll<HTMLElement>(".g-component")].slice(start, start + 12);
+              for (const article of group) article.style.contentVisibility = "visible";
+              await new Promise((done) => setTimeout(done, 500));
+              for (const motion of document.getAnimations()) if (motion instanceof CSSTransition) motion.finish();
+              const found: string[] = [];
+              for (const column of group.flatMap((article) => [...article.querySelectorAll<HTMLElement>(".g-theme")])) {
+                const box = column.getBoundingClientRect();
+                let out = column.scrollWidth - column.clientWidth;
+                for (const element of column.querySelectorAll("*")) {
+                  if (
+                    element.closest("[popover]:not(:popover-open), dialog:not([open]), [hidden], .code-entry > input")
+                  )
+                    continue;
+                  let inside = element.parentElement;
+                  while (inside && inside !== column && getComputedStyle(inside).overflowX === "visible")
+                    inside = inside.parentElement;
+                  if (inside !== column) continue;
+                  const r = element.getBoundingClientRect();
+                  if (r.width && r.height) out = Math.max(out, box.left - r.left, r.right - box.right);
+                }
+                if (out > 1) found.push(`${column.closest("article")?.id ?? "?"} ${String(Math.round(out))} px`);
+              }
+              for (const article of group) article.style.contentVisibility = "";
+              return [...new Set(found)];
+            }, from)),
+          );
         expect(cut).toEqual([]);
       });
 

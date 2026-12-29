@@ -11,6 +11,7 @@ import { animate, createSpring, motionScale, readSpring, rubberBand } from "@abg
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf, inlineSign } from "./direction.ts";
 import { tabbable } from "./focus.ts";
+import { together, type Measure } from "./together.ts";
 
 /** Detail of the `abgin:split` event, sent on the split after its panes got another size. */
 export interface SplitDetail {
@@ -109,6 +110,9 @@ export function largePane(pane: HTMLElement, large: boolean = !pane.hasAttribute
   }
   return done;
 }
+const put = (element: Element, name: string, value: string): void => {
+  if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+};
 /** Marks the pane that has all the room. */
 const FULL = "data-split-full";
 
@@ -223,6 +227,9 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       const all = whole();
       const line = handles()[0];
       if (!line || /^-?[\d.]+(px|%)$/.test(size)) return px(size, 0, all);
+      // The usual unit is counted here: a probe makes the browser work out the whole page again.
+      if (/^-?[\d.]+rem$/.test(size))
+        return Number.parseFloat(size) * Number.parseFloat(getComputedStyle(doc.documentElement).fontSize);
       const probe = doc.createElement("i");
       const plain = size.replace(/([\d.]+)%/g, (_, n: string) => `${String((Number(n) / 100) * all)}px`);
       probe.style.cssText = `position:absolute;visibility:hidden;inline-size:${plain}`;
@@ -433,67 +440,77 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     /** Panes that Tab reaches because this script says so. */
     const reached = new Set<HTMLElement>();
     let needs = 0;
-    const tell = (): void => {
+    /** Reads everything it needs, and returns what to write: many splits on one page then cost one layout, not many. */
+    const report = (): (() => void) => {
       const list = panes();
-      for (const pane of list)
-        if (pane.id)
-          for (const button of doc.querySelectorAll(`[data-split-large="${CSS.escape(pane.id)}"]`))
-            button.setAttribute("aria-pressed", String(pane === big?.pane));
-      if (big) return;
-      const { from: now, limits } = measure();
-      // Panes that came or went are for join(), which still needs the sizes from before.
-      if (!running && (!known.length || steady(list))) {
-        known = list;
-        list.forEach((pane, k) => seen.set(pane, now.sizes[k] ?? 0));
-      }
-      list.forEach((pane, k) => {
-        // The stylesheet has to know it too, for a window that gets smaller.
-        const least = parts.has(pane) ? `${String(Math.floor(limits[k]?.min ?? 0))}px` : "";
-        if (least !== pane.style.getPropertyValue("--ab-private-split-least"))
-          pane.style.setProperty("--ab-private-split-least", least);
-      });
+      const { from: now, limits } = big ? { from: target, limits: [] } : measure();
       const from = running ? target : now;
       const all = Math.max(1, whole());
       const down = vertical();
-      const place = (layout: Layout, at: number): number => (sum(layout.sizes.slice(0, at + 1)) / all) * 100;
-      handles().forEach((handle, at) => {
-        const pane = list[at];
-        if (!pane || !list[at + 1]) return;
-        pane.id ||= `split-${Math.random().toString(36).slice(2, 8)}`;
-        const about = {
-          role: "separator",
-          "aria-orientation": down ? "horizontal" : "vertical",
-          "aria-controls": pane.id,
-          "aria-valuemin": place(solve(from, limits, at, -all), at),
-          "aria-valuemax": place(solve(from, limits, at, all), at),
-          "aria-valuenow": place(from, at),
-        };
-        for (const [name, value] of Object.entries(about))
-          handle.setAttribute(name, typeof value === "number" ? String(Math.round(value)) : value);
-        handle.setAttribute("aria-valuetext", `${String(Math.round(about["aria-valuenow"]))}%`);
-        if (made.has(handle) || !handle.hasAttribute("aria-label"))
-          handle.setAttribute("aria-label", word("data-label-handle", nameOf(pane)).trim());
-        if (!handle.hasAttribute("tabindex")) handle.tabIndex = 0;
-      });
-      for (const pane of list) {
-        for (const button of buttons(pane))
-          button.setAttribute("aria-expanded", String(!pane.hasAttribute("data-split-closed")));
-        // A pane that scrolls and holds nothing Tab stops at is a stop itself, so the arrow keys can scroll it.
-        const scrolls = pane.scrollHeight > pane.clientHeight + 1 || pane.scrollWidth > pane.clientWidth + 1;
-        if (reached.has(pane) || !pane.hasAttribute("tabindex")) {
-          if (scrolls && !pane.querySelector("a[href], button, input, select, textarea, summary, [tabindex]")) {
-            pane.tabIndex = 0;
-            reached.add(pane);
-          } else if (reached.delete(pane)) pane.removeAttribute("tabindex");
-        }
-      }
-      // The split around this one keeps room for the panes in it.
-      const outer = root.parentElement && parts.get(root.parentElement);
+      const outer = big ? null : root.parentElement && parts.get(root.parentElement);
       const least = outer ? Math.round(part.least(outer.vertical(), true)) : 0;
-      if (outer && least !== needs) {
-        needs = least;
-        outer.tell();
-      }
+      // A pane that scrolls and holds nothing Tab stops at is a stop itself, so the arrow keys can scroll it.
+      const scrolls = list.map(
+        (pane) =>
+          (pane.scrollHeight > pane.clientHeight + 1 || pane.scrollWidth > pane.clientWidth + 1) &&
+          !pane.querySelector("a[href], button, input, select, textarea, summary, [tabindex]"),
+      );
+      const place = (layout: Layout, at: number): number => (sum(layout.sizes.slice(0, at + 1)) / all) * 100;
+      return () => {
+        for (const pane of list)
+          if (pane.id)
+            for (const button of doc.querySelectorAll(`[data-split-large="${CSS.escape(pane.id)}"]`))
+              put(button, "aria-pressed", String(pane === big?.pane));
+        if (big) return;
+        // Panes that came or went are for join(), which still needs the sizes from before.
+        if (!running && (!known.length || steady(list))) {
+          known = list;
+          list.forEach((pane, k) => seen.set(pane, now.sizes[k] ?? 0));
+        }
+        list.forEach((pane, k) => {
+          // The stylesheet has to know it too, for a window that gets smaller.
+          const need = parts.has(pane) ? `${String(Math.floor(limits[k]?.min ?? 0))}px` : "";
+          if (need !== pane.style.getPropertyValue("--ab-private-split-least"))
+            pane.style.setProperty("--ab-private-split-least", need);
+        });
+        handles().forEach((handle, at) => {
+          const pane = list[at];
+          if (!pane || !list[at + 1]) return;
+          pane.id ||= `split-${Math.random().toString(36).slice(2, 8)}`;
+          const about = {
+            role: "separator",
+            "aria-orientation": down ? "horizontal" : "vertical",
+            "aria-controls": pane.id,
+            "aria-valuemin": place(solve(from, limits, at, -all), at),
+            "aria-valuemax": place(solve(from, limits, at, all), at),
+            "aria-valuenow": place(from, at),
+          };
+          for (const [name, value] of Object.entries(about))
+            put(handle, name, typeof value === "number" ? String(Math.round(value)) : value);
+          put(handle, "aria-valuetext", `${String(Math.round(about["aria-valuenow"]))}%`);
+          if (made.has(handle) || !handle.hasAttribute("aria-label"))
+            put(handle, "aria-label", word("data-label-handle", nameOf(pane)).trim());
+          if (!handle.hasAttribute("tabindex")) handle.tabIndex = 0;
+        });
+        list.forEach((pane, k) => {
+          for (const button of buttons(pane))
+            put(button, "aria-expanded", String(!pane.hasAttribute("data-split-closed")));
+          if (reached.has(pane) || !pane.hasAttribute("tabindex")) {
+            if (scrolls[k]) {
+              pane.tabIndex = 0;
+              reached.add(pane);
+            } else if (reached.delete(pane)) pane.removeAttribute("tabindex");
+          }
+        });
+        // The split around this one keeps room for the panes in it.
+        if (outer && least !== needs) {
+          needs = least;
+          outer.tell();
+        }
+      };
+    };
+    const tell = (): void => {
+      report()();
     };
 
     /** A line between every two panes, also when an app adds or takes away a pane. */
@@ -579,6 +596,21 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         }
       }
       tell();
+    };
+
+    /** The same for many splits at once. When no pane has to close or open, there is only something to tell. */
+    const refit: Measure = () => {
+      if (big || running || held) {
+        loose = true;
+        return undefined;
+      }
+      if (axis !== vertical() || tight.size) return fit;
+      const { from, limits } = measure();
+      const room = whole() - sum(handles().map(thick));
+      if (room <= 0) return undefined;
+      const need = sum(limits.map(({ min, rail }, k) => (from.closed[k] ? rail : min)));
+      const full = need - room > 0.5 && limits.some(({ closes }, k) => closes && !from.closed[k]);
+      return full && !stacked() ? fit : report();
     };
 
     // --- Moving. ---
@@ -1048,7 +1080,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
 
     // --- Pointers. Where two lines meet, one hand moves both. ---
 
-    const together = (handle: HTMLElement, x: number, y: number, reach: number): [Part, HTMLElement][] => {
+    const crossing = (handle: HTMLElement, x: number, y: number, reach: number): [Part, HTMLElement][] => {
       let top = root;
       for (let up: HTMLElement | null = root; (up = up.parentElement?.closest<HTMLElement>(`.${prefix}split`) ?? null);)
         top = up;
@@ -1098,7 +1130,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         x: event.clientX,
         y: event.clientY,
         moved: false,
-        lines: together(handle, event.clientX, event.clientY, reach),
+        lines: crossing(handle, event.clientX, event.clientY, reach),
         held: [],
       };
       for (const [, line] of press.lines) line.setAttribute("data-split-held", "");
@@ -1108,7 +1140,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
       if (!press) {
         const handle = handleOf(event.target);
         if (handle && event.pointerType === "mouse")
-          handle.toggleAttribute("data-split-corner", together(handle, event.clientX, event.clientY, 7).length > 1);
+          handle.toggleAttribute("data-split-corner", crossing(handle, event.clientX, event.clientY, 7).length > 1);
         return;
       }
       if (event.pointerId !== press.id) return;
@@ -1225,8 +1257,7 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
     scope
       .track(
         new ResizeObserver(() => {
-          if (big || running || held) loose = true;
-          else fit();
+          together(refit);
         }),
       )
       .observe(root);

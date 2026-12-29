@@ -84,6 +84,8 @@
   words. `chat-typing` is as high as a bubble with one line, so nothing jumps when the message comes.
 - Glass letters of `display-text` stay glass in legible pure glass: the shade behind the words filled them in white.
 - A pane added to a `split` after someone moved a line had only its smallest size. Now it has a fair share.
+- Many `split`s on one page measure together now, and only then write what they found. Before, each of them made the
+  browser lay out the whole page several times, so a page with twenty of them stood still for seconds.
 - A pane that holds another `split` stops at the smallest sizes of the panes in it. Its outer line used to push them to
   nothing.
 - React hears the values that a `picker`, a `calendar`, a `date-field`, a `combobox`, a number field and the two handles of a
