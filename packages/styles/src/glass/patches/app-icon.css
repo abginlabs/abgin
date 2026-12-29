@@ -1,11 +1,36 @@
 /* App icon, glass: the face, the flap of a folder and the page of a file are small panes in the app's own color, with
    the light at their rim, as buttons of a color are. The color stays as deep as the floor for words on it asks. Inside
-   another glass surface, such as a dock, they keep their color and have no blur of their own. */
+   another glass surface, such as a dock, they keep their color and have no blur of their own.
+   Clear (pure glass, D-132, or data-icon-look="clear" on an icon or a part of the page in any Glass): each is a piece of clear glass
+   with a trace of the app's color, a bright rim, and the symbol in a deep shade of the color, with a soft halo. */
 
 @layer abgin.design {
+  .app-icon {
+    --ab-private-app-icon-clear: var(--ab-private-if-clear);
+  }
+  :where([data-icon-look="clear"]) .app-icon,
+  .app-icon:where([data-icon-look="clear"]) {
+    --ab-private-app-icon-clear:;
+  }
   .app-icon-face,
   .app-icon-flap,
   .app-icon-page {
+    --ab-private-app-icon-on: var(--ab-private-app-icon-clear) var(--ab-private-if-glass)
+      var(--ab-private-if-transparent);
+    --ab-private-app-icon-glass: var(--ab-private-app-icon-on)
+      color-mix(in oklab, var(--ab-private-app-icon-paint) 16%, var(--ab-material-text-fill));
+    --ab-private-app-icon-edge:
+      var(--ab-private-app-icon-on) inset 0 1px 0.5px oklch(100% 0 0 / 0.75), inset 0 0 0 1px oklch(100% 0 0 / 0.3),
+      inset 0 -1px 1px oklch(100% 0 0 / 0.2), 0 2px 8px oklch(0% 0 0 / 0.18);
+    --ab-private-app-icon-blur: var(--ab-private-app-icon-on)
+      var(--ab-private-in-glass, var(--ab-private-control-filter));
+    --ab-private-app-icon-ink: var(--ab-private-app-icon-on)
+      light-dark(
+        oklch(from var(--ab-private-app-icon-base) min(l, 0.42) min(c, 0.16) h),
+        oklch(from var(--ab-private-app-icon-base) max(l, 0.88) min(c, 0.08) h)
+      );
+    --ab-private-app-icon-shade: var(--ab-private-app-icon-on)
+      var(--ab-private-clear-halo, 0 0 3px light-dark(oklch(100% 0 0), oklch(0% 0 0)));
     --ab-private-app-icon-dense: calc(
       (
           1 - var(--ab-private-gw) *
@@ -26,23 +51,49 @@
       var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0 oklch(100% 0 0 / 0.55),
       inset 0 0 0 1px oklch(100% 0 0 / 0.22), 0 1px 3px oklch(0% 0 0 / 0.16);
   }
+  /* The pieces that are glass themselves: not the face of a folder, a file, or a free outline, which only holds them. */
+  :is(
+    .app-icon-face:where(:not(:is(.app-icon-free, .app-icon-folder, .app-icon-file) > *)),
+    .app-icon-flap,
+    .app-icon-page
+  ) {
+    backdrop-filter: var(--ab-private-app-icon-blur, revert-layer);
+    color: var(--ab-app-icon-ink, var(--ab-private-app-icon-ink, revert-layer));
+    text-shadow: var(--ab-private-app-icon-shade, revert-layer);
+  }
   :is(.app-icon-face, .app-icon-flap):where(:not(.app-icon-group > *)) {
-    --ab-control-paint: var(--ab-private-if-glass)
-      color-mix(in oklab, var(--ab-private-app-icon-paint) var(--ab-private-app-icon-dense), transparent);
+    --ab-control-paint: var(
+      --ab-private-app-icon-glass,
+      var(--ab-private-if-glass)
+        color-mix(in oklab, var(--ab-private-app-icon-paint) var(--ab-private-app-icon-dense), transparent)
+    );
     --ab-control-face-color: var(--ab-private-app-icon-pane);
-    --ab-control-depth: var(--ab-private-app-icon-rim);
+    --ab-control-depth: var(--ab-private-app-icon-edge, var(--ab-private-app-icon-rim));
   }
   /* An app folder and a page have no color of their own: a frosted pane, and paper that lets a little light through. */
   .app-icon-group > .app-icon-face {
-    --ab-control-paint: var(--ab-private-if-glass) var(--ab-private-if-transparent)
-      color-mix(in oklab, var(--ab-private-app-icon-plain) 46%, transparent);
-    --ab-control-depth: var(--ab-private-app-icon-rim);
+    --ab-control-paint: var(
+      --ab-private-app-icon-glass,
+      var(--ab-private-if-glass) var(--ab-private-if-transparent)
+        color-mix(in oklab, var(--ab-private-app-icon-plain) 46%, transparent)
+    );
+    --ab-control-depth: var(--ab-private-app-icon-edge, var(--ab-private-app-icon-rim));
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
   }
   .app-icon-page {
-    --ab-control-paint: var(--ab-private-if-glass) var(--ab-private-if-transparent)
-      color-mix(in oklab, var(--ab-private-app-icon-plain) 82%, transparent);
-    --ab-control-depth: var(--ab-private-app-icon-rim);
+    --ab-control-paint: var(
+      --ab-private-app-icon-glass,
+      var(--ab-private-if-glass) var(--ab-private-if-transparent)
+        color-mix(in oklab, var(--ab-private-app-icon-plain) 82%, transparent)
+    );
+    --ab-control-depth: var(--ab-private-app-icon-edge, var(--ab-private-app-icon-rim));
+  }
+
+  .app-icon-face > :is(svg, [class~="icon"]) {
+    --ab-private-app-icon-glow: var(--ab-private-app-icon-on)
+      drop-shadow(0 0 2px light-dark(oklch(100% 0 0 / 0.7), oklch(0% 0 0 / 0.6)));
+
+    filter: var(--ab-private-app-icon-glow, revert-layer);
   }
 
   @media (forced-colors: active) {

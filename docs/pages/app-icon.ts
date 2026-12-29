@@ -163,7 +163,7 @@ ${folder("Songs", { papers: 2, color: "60% 0.18 350", sign: "[[{{music}}]]" })}`
     },
     {
       title: "One look for all",
-      note: "On the part of the page around them: `dark`, or every icon in one color.",
+      note: "On the part of the page around them: `dark`, every icon in one color, or, with Glass, `clear`.",
       plain: true,
       code: [
         part('[[data-icon-look="dark"]]', icons(["Mail", "Music", "Weather", "Books"])),
@@ -171,6 +171,7 @@ ${folder("Songs", { papers: 2, color: "60% 0.18 350", sign: "[[{{music}}]]" })}`
           '[[data-icon-look="tinted"]] style="[[--ab-app-icon-tint: oklch(55% 0.14 155)]]"',
           icons(["Mail", "Music", "Weather", "Books"]),
         ),
+        part('[[data-icon-look="clear"]]', icons(["Mail", "Music", "Weather", "Books"])),
       ].join("\n"),
     },
     {

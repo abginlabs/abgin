@@ -61,6 +61,7 @@ export const release: Release = {
     ["meter", "In pure glass the track is a groove of clear glass."],
     ["menu", "In pure glass a menu on the page lies on clear glass, as a tree does."],
     ["radio", "In pure glass a radio, like a checkbox, blurs what is behind it."],
+    ["app-icon", "In pure glass, and in its clear look, an app icon is clear glass."],
     ["styles", "`data-glass-tint` gives all the glass in a part one tint, also from its photo."],
     ["button", "A plain Glass button can be seen on a white page."],
   ],

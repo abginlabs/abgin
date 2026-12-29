@@ -67,7 +67,7 @@ const state = {
   engine: query.get("engine") !== "off",
   /** The glass material of the components (the bar keeps regular): clear is the pure glass mode. */
   material: pick(["regular", "clear"], query.get("material"), "regular"),
-  set: pick(["all", "eight", "next", "third", "fourth"], query.get("set"), "all"),
+  set: pick(["all", "eight", "next", "third", "fourth", "icon"], query.get("set"), "all"),
   /** data-glass-tint on the page: a theme color by name, or auto, the main color of the photo. */
   tint: query.get("tint"),
 };
@@ -95,6 +95,7 @@ const SETS = {
     "color-field",
     "status-motion",
   ]),
+  icon: new Set(["app-icon", "dock"]),
 };
 /** The components, once each: a kind of a component (such as combobox-tags) is left out. */
 const shown = components.filter((c) => !c.of && (state.set === "all" || SETS[state.set].has(c.name)));

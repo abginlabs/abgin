@@ -167,10 +167,10 @@ test.describe("pure glass: the letters keep 4.5:1", () => {
     expect(failures(results)).toEqual([]);
   });
 
-  test("parts that are glass of their own: keys, code, numbers, pages, steps, tiles, trees, and menus", async ({
+  test("parts that are glass of their own: keys, code, numbers, pages, steps, tiles, trees, menus, and app icons", async ({
     page,
   }) => {
-    const optional = ["kbd", "code", "countdown", "file-input", "stat", "steps", "tile", "tree"];
+    const optional = ["kbd", "code", "countdown", "file-input", "stat", "steps", "tile", "tree", "app-icon"];
     const items = (stage: string): string =>
       `<p><kbd class="kbd" data-letters="${stage} kbd">Ctrl</kbd> <code class="code-inline" data-letters="${stage} code">pnpm dev</code></p>
       <figure class="code-block" style="margin: 0"><figcaption class="code-caption" data-letters="${stage} code caption">Shell</figcaption><pre data-letters="${stage} code block">pnpm add abgin</pre></figure>
@@ -181,7 +181,8 @@ test.describe("pure glass: the letters keep 4.5:1", () => {
       <ol class="steps"><li data-letters="${stage} step done">Cart</li><li aria-current="step" data-letters="${stage} step now">Pay</li><li data-letters="${stage} step next">Done</li></ol>
       <a class="tile" href="#x" data-letters="${stage} tile">Music</a>
       <ul class="tree" role="tree" aria-label="Files"><li role="treeitem" aria-selected="false"><span class="tree-item" data-letters="${stage} tree">main.ts</span></li></ul>
-      <ul class="menu"><li><a class="menu-item" href="#x" data-letters="${stage} menu">Settings</a></li></ul>`;
+      <ul class="menu"><li><a class="menu-item" href="#x" data-letters="${stage} menu">Settings</a></li></ul>
+      ${["oklch(56% 0.19 256)", "oklch(85% 0.17 90)"].map((color, i) => `<button type="button" class="app-icon" style="--ab-app-icon-color: ${color}"><span class="app-icon-face" data-letters="${stage} app icon ${String(i)}">M</span><span class="app-icon-label" data-letters="${stage} app name ${String(i)}">Mail</span></button>`).join("")}`;
     await open(
       page,
       [

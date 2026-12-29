@@ -4,8 +4,8 @@
     "properties": ["backdrop-filter"]
   },
   "app-icon": {
-    "why": "The blur behind the frosted face of an app folder.",
-    "properties": ["backdrop-filter"]
+    "why": "The blur behind the frosted face of an app folder, and the clear look (D-132): the blur, the symbol's deep color and its soft halo.",
+    "properties": ["backdrop-filter", "color", "filter", "text-shadow"]
   },
   "appbar": {
     "why": "The blurred band that fades out behind the app bar, on its ::before.",

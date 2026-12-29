@@ -124,6 +124,7 @@ the same size. Folders and files keep their own shape.
 | Normal | The color on the face | | |
 | Dark | A dark face, and the color in the symbol | `app-icon-dark` | `data-icon-look="dark"` |
 | One color | Every icon in shades of one color | `app-icon-tinted` | `data-icon-look="tinted"` |
+| Clear (Glass) | A piece of clear glass with a trace of the color, the symbol in a deep shade of it | `data-icon-look="clear"` on it | `data-icon-look="clear"` |
 
 The one color is the main color of the theme. `--ab-app-icon-tint` on the part takes another:
 
@@ -301,7 +302,7 @@ page change sides, and the name in a row stands on the left of the picture.
 | Style | What it is made of |
 |---|---|
 | Standard | Flat colors. The paper of a file has a line around it |
-| Glass | A small pane in the app's color, with light at its rim. A folder of apps is frosted |
+| Glass | A small pane in the app's color, with light at its rim. A folder of apps is frosted. In pure glass (`data-material="clear"`) and in the clear look every face, flap and page is clear glass |
 | Neumorphism | Raised from the page, with a glow of its color |
 | Clay | Soft and puffy, and it squashes under a press |
 | Jelly | Wet and shiny, with its color deeper at the top |

@@ -85,6 +85,8 @@
   disc of glass, and a table or a calendar on the page lies on a clear pane. Keys, inline code, page numbers, the
   button of a file field and the circles of steps are small pills of glass; code blocks, countdowns, stats, tiles, drop
   zones, menus and trees are clear panes; a meter has a glass groove, and radios and checkboxes blur what is behind them.
+  App icons are clear glass with a trace of their color and the symbol in a deep shade of it, and the flap of a folder
+  and the page of a file are glass too. `data-icon-look="clear"` gives that look to icons in any Glass.
 - `data-glass-tint` tints all the glass in a part of the page: a theme color by name, `--ab-glass-tint-color`, or `auto`,
   where `@abgin/ui/glass-tint` takes the part's own color or the main color of its photo.
 - In Chrome and Edge the edges of glass bend what lies behind them, on any page, without a picture declared for the

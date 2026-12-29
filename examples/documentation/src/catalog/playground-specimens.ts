@@ -1151,7 +1151,7 @@ ${SCROLL}`,
     options: ["squircle", "arch", "dark", "tinted", "row"],
     hint: "Press the folder of apps: its apps grow out of it.",
     html: `<div class="stack stack-horizontal">
-  <button type="button" class="app-icon" style="--ab-app-icon-color: oklch(56% 0.19 256)">
+  <button type="button" class="app-icon app-icon-info">
     <span class="app-icon-face"><span data-icon="calendar"></span>
       <span class="indicator-item">3<span class="visually-hidden"> new,</span></span></span>
     <span class="app-icon-label">Calendar</span>
@@ -1170,7 +1170,7 @@ ${SCROLL}`,
     </span>
     <span class="app-icon-label">Trips</span>
   </button>
-  <button type="button" class="app-icon app-icon-file" style="--ab-app-icon-color: oklch(55% 0.21 27)">
+  <button type="button" class="app-icon app-icon-file app-icon-error">
     <span class="app-icon-face">
       <span class="app-icon-page"><span class="app-icon-kind">PDF</span></span>
     </span>
