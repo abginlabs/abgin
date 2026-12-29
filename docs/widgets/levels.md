@@ -37,7 +37,7 @@ The same widget, drawn in other ways. Each design has a class and a small styles
 
 | Design | Class | What it shows | Needs from Abgin |
 |---|---|---|---|
-| [Batteries](../../packages/widgets/about/levels-batteries.ts) | `widget-levels-batteries` | Each one in the case of a battery. Medium and large add the numbers | `meter.css` |
+| [Batteries](../../packages/widgets/about/levels-batteries.ts) | `widget-levels-batteries` | Each one in the case of a battery, up to four. Medium and large add the numbers | `meter.css` |
 | [Tiles](../../packages/widgets/about/levels-tiles.ts) | `widget-levels-tiles` | Each one a tile that fills from its foot, with its sign, its number and its name on it | |
 
 | Design | Variable | Where | What it changes |

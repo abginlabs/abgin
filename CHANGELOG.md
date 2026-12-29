@@ -127,6 +127,8 @@
   finds the classes that stand in your files. Now `gallery` brings the viewer with its buttons, `countdown` its digits,
   `sheet` its full height, `date-field` the calendar, `tour` its light and card, and `createToaster` in your script a
   toast. You can take the `@source inline()` lines for these out.
+- The batteries (`widget-levels-batteries`) show their title in the small and the medium size too. Medium has them in one
+  row, each with its name and number.
 
 ## [0.7.0] - 2026-12-27
 

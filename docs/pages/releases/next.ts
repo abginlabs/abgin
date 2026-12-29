@@ -76,6 +76,7 @@ export const release: Release = {
     ["mockup", "With `mockup-material` a laptop's lid can be seen, and a camera stays black."],
     ["alert", "In Jelly a soft alert in a bright orange has no cyan line at its corners."],
     ["themes", "Bright page colors no longer leave a cyan line at round corners in Jelly."],
+    ["widget-levels", "The batteries show their title in every size."],
   ],
   quiet:
     "calendar chip code-entry color-field countdown empty-state field indicator menu pagination picker select tabs tile toggle widget-analog-clock widget-countdown",
