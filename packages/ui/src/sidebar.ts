@@ -13,13 +13,31 @@ export interface SidebarToggleDetail {
   readonly collapsed: boolean;
 }
 
+/** Where a part stands, or NaN while it is hidden. */
+const topOf = (part: Element): number => {
+  const box = part.getBoundingClientRect();
+  return box.height ? box.top : Number.NaN;
+};
+
 /** Collapses or expands a sidebar, as its toggle does; `force` sets the state. Returns whether it is collapsed now. */
 export function setCollapsed(sidebar: HTMLElement, force?: boolean): boolean {
   const prefix = readPrefix(sidebar.ownerDocument.documentElement);
   const cls = `${prefix}sidebar-collapsed`;
   const collapsed = force ?? !sidebar.classList.contains(cls);
   if (sidebar.classList.contains(cls) === collapsed) return collapsed;
+  // What moves up or down, because a title or a list left, glides there while the width changes.
+  const parts = ["item", "title", "action", "toggle"].map((name) => `.${prefix}sidebar-${name}`);
+  const before = [...sidebar.querySelectorAll(`${parts.join()}, hr`)].map((part) => [part, topOf(part)] as const);
   sidebar.classList.toggle(cls, collapsed);
+  const { transitionDuration, transitionTimingFunction: easing } = getComputedStyle(sidebar);
+  const timing = { duration: Number.parseFloat(transitionDuration) * 1000, easing };
+  // A part on its way can reach past the end of the bar: no scroll bar flashes for it.
+  sidebar.animate({ overflowY: ["hidden", "hidden"] }, timing);
+  for (const [part, top] of before) {
+    const y = top - topOf(part);
+    if (y || Number.isNaN(top))
+      part.animate(y ? { transform: [`translateY(${y}px)`, "none"] } : { opacity: [0, 1] }, timing);
+  }
   sidebar.dispatchEvent(
     new CustomEvent<SidebarToggleDetail>("abgin:sidebar", { bubbles: true, detail: { collapsed } }),
   );

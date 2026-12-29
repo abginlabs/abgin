@@ -90,9 +90,10 @@ and the content column grows into the space.
 | Moment | What you see |
 |---|---|
 | Open the sidebar on a narrow screen | It slides in from the start edge on the smooth spring, over a scrim |
+| Close it | It slides out the way it came, and the scrim fades |
 | Collapse to a rail | The sidebar narrows, and the page widens with it |
 
-With reduced motion the sidebar appears and changes width at once.
+With reduced motion the sidebar comes, goes and changes width at once.
 
 ## Customize it
 

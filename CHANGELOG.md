@@ -85,6 +85,9 @@
 - With a near-black or gray main color, a field in use has a soft gray frame, in place of a hard black one.
 - With Tailwind, lists in `prose` keep their bullets and numbers.
 - In a folded sidebar, a `sidebar-brand` without a picture no longer pushes the button down.
+- A sidebar closes softly. In a shell on a phone it slides out the way it came, over a scrim that fades; it used to
+  vanish at once. Folding to a rail, the words fade while the bar gets narrower, every icon keeps its place, and what has
+  to move up or down glides there.
 - A `segmented` control and the bubbles of a `chat` in Standard can be seen on a gray area.
 - A carousel no longer cuts off the shadows of its items: its row has room under them (`--ab-carousel-room`), which takes
   no space on the page. The focus ring goes around the carousel.

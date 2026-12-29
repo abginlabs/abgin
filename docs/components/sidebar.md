@@ -144,7 +144,7 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 
 | Moment | What you see |
 |---|---|
-| Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The toggle's chevrons turn around |
+| Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The words fade, and every icon keeps its place. What has to move up or down glides there, with the behavior mounted. The toggle's chevrons turn around |
 | Open a group | The chevron turns. The items show at once |
 | Open a page with parts | Its parts fade in under the item |
 | Scroll the page | The mark goes to the part being read |
@@ -153,7 +153,7 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, no press |
 
-With reduced motion the width and the chevrons change at once.
+With reduced motion all of it changes at once.
 
 ## Customize it
 

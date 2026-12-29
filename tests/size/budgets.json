@@ -413,8 +413,8 @@
     },
     "css-sidebar": {
       "what": "Optional component CSS: sidebar (increment)",
-      "budget": 2150,
-      "accepted": 2109
+      "budget": 2300,
+      "accepted": 2241
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
@@ -1048,8 +1048,8 @@
     },
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
-      "budget": 4200,
-      "accepted": 4123
+      "budget": 4400,
+      "accepted": 4329
     },
     "js-toolbar": {
       "what": "One behavior with its runtime: toolbar",

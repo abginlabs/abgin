@@ -48,6 +48,8 @@ export const release: Release = {
     ["themes", "With a near-black main color, a field in use has a soft gray frame."],
     ["tailwind", "Lists in long text keep their bullets and numbers."],
     ["sidebar", "Folded, a brand without a picture no longer pushes the button down."],
+    ["sidebar", "It folds softly: the words fade and every icon keeps its place."],
+    ["shell", "On a phone the sidebar slides out when it closes. It used to vanish."],
     ["segmented", "Its track can be seen on a gray area."],
     ["chat", "A bubble can be seen on a gray area."],
     ["navbar", "On a phone the menu of a floating bar is as wide as the bar."],

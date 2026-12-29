@@ -145,6 +145,7 @@ export default defineConfig({
         "screen.e2e.ts",
         "select.e2e.ts",
         "showcase.e2e.ts",
+        "sidebar.e2e.ts",
         "skeleton.e2e.ts",
         "smooth-scroll.e2e.ts",
         "photo-gallery.e2e.ts",

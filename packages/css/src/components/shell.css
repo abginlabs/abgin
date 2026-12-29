@@ -22,21 +22,38 @@
     --ab-shell-gap: var(--ab-gap-group);
   }
 
+  /* The sidebar as a panel over the page: on a narrow screen, and as long as it is open. */
   .shell > .shell-sidebar {
-    grid-column: 1;
-    grid-row: 1;
-    position: sticky;
-    inset: var(--ab-shell-gap) auto auto;
-    block-size: calc(var(--ab-shell-height) - var(--ab-shell-gap) * 2);
-    max-block-size: none;
-    margin: var(--ab-shell-gap);
-    margin-inline-end: 0;
-    overflow: hidden auto;
-  }
-  /* A sidebar that can be opened as a panel is part of the row while there is room for it. */
-  .shell > .shell-sidebar:where([popover]) {
+    position: fixed;
+    inset-block: calc(var(--ab-space) * 2);
+    inset-inline: calc(var(--ab-space) * 2) auto;
+    z-index: 11;
+    block-size: auto;
+    max-inline-size: calc(100vi - var(--ab-space) * 12);
+    margin: 0;
     display: flex;
     color: inherit;
+  }
+  .shell > .shell-sidebar:where(:not(:popover-open)) {
+    translate: calc(-110% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
+    visibility: hidden;
+  }
+  /* With room for it, it is part of the row. */
+  @container ab-shell (inline-size >= 48rem) {
+    .shell > .shell-sidebar:where(:not(:popover-open)) {
+      grid-column: 1;
+      grid-row: 1;
+      position: sticky;
+      inset: var(--ab-shell-gap) auto auto;
+      z-index: auto;
+      block-size: calc(var(--ab-shell-height) - var(--ab-shell-gap) * 2);
+      max-block-size: none;
+      max-inline-size: 100%;
+      margin: var(--ab-shell-gap);
+      margin-inline-end: 0;
+      translate: none;
+      visibility: inherit;
+    }
   }
 
   .shell-main {
@@ -79,38 +96,43 @@
       display: none;
     }
   }
-  /* Narrow: the sidebar is a panel that slides in from the inline start, over a scrim. */
+  /* Narrow: the sidebar slides in from the inline start, over a scrim, and leaves the same way. It is hidden by its
+     visibility, because not every browser lets a popover
+     stay for a motion after it closed. */
   @container ab-shell (inline-size < 48rem) {
     .shell-toggle {
       display: inline-flex;
     }
-    .shell > .shell-sidebar:where([popover]:not(:popover-open)),
     .shell > .shell-sidebar:where(:not([popover])) {
       display: none;
     }
-  }
-  .shell > .shell-sidebar:where(:popover-open) {
-    position: fixed;
-    inset-block: calc(var(--ab-space) * 2);
-    inset-inline: calc(var(--ab-space) * 2) auto;
-    z-index: auto;
-    display: flex;
-    block-size: auto;
-    max-inline-size: calc(100vi - var(--ab-space) * 12);
-    margin: 0;
-    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+    .shell > .shell-sidebar {
+      transition:
+        translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        visibility calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)),
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete;
+    }
+    .shell > .shell-sidebar::backdrop {
+      transition:
+        background-color calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete;
+    }
   }
   /* In the panel, the button that folds the sidebar into a rail has nothing to fold: the panel closes instead. A sidebar
      that is a rail already keeps it, so it can open up again. */
   .shell > .shell-sidebar:where(:popover-open):not([class~="sidebar-collapsed"]) [class~="sidebar-toggle"] {
     display: none;
   }
-  .shell > .shell-sidebar:where([popover])::backdrop {
+  .shell > .shell-sidebar::backdrop {
+    background-color: transparent;
+  }
+  .shell > .shell-sidebar:popover-open::backdrop {
     background-color: var(--ab-shell-scrim);
   }
   @starting-style {
-    .shell > .shell-sidebar:where(:popover-open) {
-      translate: calc(-110% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
+    .shell > .shell-sidebar:popover-open::backdrop {
+      background-color: transparent;
     }
   }
 }

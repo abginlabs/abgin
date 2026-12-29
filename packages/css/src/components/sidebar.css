@@ -12,7 +12,7 @@
     --ab-sidebar-inset: calc(var(--ab-space) * 3);
     --ab-sidebar-gap: var(--ab-gap-tight);
     --ab-sidebar-icon-size: 1.25em;
-    --ab-sidebar-rail-width: calc(var(--ab-sidebar-height) + var(--ab-sidebar-inset) * 2 + var(--ab-border-width) * 2);
+    --ab-sidebar-rail-width: calc(var(--ab-sidebar-height) + var(--ab-sidebar-inset) * 2 + var(--ab-border-width));
     --ab-private-sidebar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-sidebar-bg: var(--ab-private-sidebar-fill);
     --ab-sidebar-fg: var(--ab-color-base-content);
@@ -29,6 +29,7 @@
     /* Icons from the icon component take this size, unless one has a size class of its own. */
     --ab-icon-size: var(--ab-sidebar-icon-size);
 
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -48,7 +49,7 @@
     font-size: var(--ab-sidebar-font-size);
     overflow: hidden auto;
     overscroll-behavior: contain;
-    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    transition: inline-size calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
   .sidebar-header {
@@ -254,7 +255,9 @@
     border-inline-width: 0 2px;
     opacity: 0.7;
     rotate: calc(45deg * var(--ab-direction-sign));
-    transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    transition:
+      rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   .sidebar-group:where([open]) > summary.sidebar-item::after {
     rotate: calc(135deg * var(--ab-direction-sign));
@@ -335,6 +338,7 @@
 
   /* Floating: an inset panel with its own corners and shadow, as on iPadOS and macOS. */
   .sidebar-floating {
+    --ab-sidebar-rail-width: calc(var(--ab-sidebar-height) + var(--ab-sidebar-inset) * 2 + var(--ab-border-width) * 2);
     --ab-sidebar-radius: var(--ab-radius-container);
     --ab-sidebar-shadow: var(--ab-elevation-3);
 
@@ -353,47 +357,66 @@
     max-block-size: calc(100dvb - var(--ab-gap-group) * 2);
   }
 
-  /* Collapsed: a rail of icons. The labels are hidden but remain the accessible names. */
+  /* Collapsed: a rail of icons. The bar gets narrower and the words fade, while every icon keeps its place. The labels
+     remain the accessible names. */
   .sidebar-collapsed {
     inline-size: var(--ab-sidebar-rail-width);
   }
+  .sidebar :where(.sidebar-item, .sidebar-brand, .sidebar-action) > :where(:first-child) {
+    transition: translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sidebar :where(.sidebar-label, .sidebar-title, .sidebar-brand, .sidebar-group > .sidebar-menu) {
+    transition:
+      opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility calc(var(--ab-duration-slow) * var(--ab-motion-scale)),
+      display calc(var(--ab-duration-slow) * var(--ab-motion-scale)) allow-discrete;
+  }
+  .sidebar-collapsed :where(.sidebar-label, .sidebar-title, .sidebar-group > .sidebar-menu),
+  .sidebar-collapsed .sidebar-group > summary.sidebar-item::after {
+    opacity: 0;
+    text-overflow: clip;
+  }
+  /* These leave no room behind. */
+  .sidebar-collapsed .sidebar-title {
+    block-size: 0;
+    margin-block: calc(var(--ab-sidebar-gap) * -1) 0;
+  }
   .sidebar-collapsed .sidebar-header {
     flex-direction: column;
+    align-items: start;
+    justify-content: center;
   }
   .sidebar-collapsed .sidebar-brand {
     flex: none;
+    max-inline-size: 100%;
+  }
+  /* A brand of words alone has nothing left to show, and would only push the button down. */
+  .sidebar-collapsed .sidebar-brand:where(:not(:has(> :not(.sidebar-label)))) {
+    position: absolute;
+    visibility: hidden;
+  }
+  /* The middle of the rail is the middle of an icon. Pictures of another size move there, and so do the buttons. */
+  .sidebar-collapsed .sidebar-item > :where(:first-child:not(svg, i, .sidebar-label)) {
+    translate: calc((var(--ab-sidebar-font-size) * 0.625 - 50%) * var(--ab-direction-sign));
+  }
+  .sidebar-collapsed :where(.sidebar-brand, .sidebar-action) > :where(:first-child:not(.sidebar-label)) {
+    translate: calc((var(--ab-sidebar-height) / 2 - 50%) * var(--ab-direction-sign));
   }
   .sidebar-collapsed .sidebar-toggle {
-    margin-inline: auto;
+    translate: calc((50% - var(--ab-sidebar-height) / 2) * var(--ab-direction-sign));
   }
   .sidebar-collapsed .sidebar-toggle > :where(svg, img, i) {
     scale: calc(-1 * var(--ab-direction-sign)) 1;
   }
-  .sidebar-collapsed :where(.sidebar-label, .sidebar-title) {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    /* stylelint-disable-next-line abgin/named-gap -- hides the box, nothing stands beside it */
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
   .sidebar-collapsed :where(.sidebar-item, .sidebar-action) {
-    justify-content: center;
-    inline-size: var(--ab-sidebar-height);
-    padding-inline: 0;
+    min-inline-size: var(--ab-sidebar-height);
   }
   .sidebar-collapsed .sidebar-action {
-    min-inline-size: 0;
-    align-self: center;
+    padding-inline: 0;
   }
-  /* A brand of words alone has nothing left to show, and would only push the button down. */
-  .sidebar-collapsed .sidebar-brand:where(:not(:has(> :not(.sidebar-label)))),
-  .sidebar-collapsed .sidebar-group > summary.sidebar-item::after,
   .sidebar-collapsed .sidebar-group > .sidebar-menu,
   .sidebar-collapsed .sidebar-parts {
+    position: absolute;
     display: none;
   }
   /* A badge becomes a dot at the corner of the icon; its text stays available to assistive technology. */
@@ -403,7 +426,7 @@
 
     position: absolute;
     inset-block-start: calc(50% - var(--ab-sidebar-height) * 0.3);
-    inset-inline-start: calc(50% + var(--ab-sidebar-height) * 0.12);
+    inset-inline-start: calc(var(--ab-sidebar-height) * 0.62);
     inline-size: 0.5rem;
     block-size: 0.5rem;
     min-inline-size: 0;
