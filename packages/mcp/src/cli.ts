@@ -13,7 +13,7 @@ An assistant starts it by itself. Add it once:
   Claude Code   claude mcp add abgin -- npx -y @abgin/mcp
   Others        command "npx", arguments "-y", "@abgin/mcp"
 
-https://github.com/abginlabs/abgin/tree/main/packages/mcp#readme`;
+https://abgin.dev/mcp/`;
 
 const knowledge = readKnowledge();
 const [option] = process.argv.slice(2);

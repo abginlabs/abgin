@@ -266,17 +266,16 @@ function iconsOf(page: Page) {
 const dataOf = (version: string, notes: Notes, index: Index) =>
   releaseData(notes, addedIn(newIn(index, version), readMap()));
 
-/** The changelog of a version, with links into the documents of its tag. */
+/** The changelog of a version, with links to the pages of the website. */
 async function printNotes(version: string) {
   const notes = (await readReleases(releasesFolder)).get(version);
   assert(notes, `There is no docs/pages/releases/${version}.ts.`);
   const files = await readPages();
   const pages = new Map(files.map(({ id, page }) => [id, page]));
-  const tag = version === next ? "main" : `v${version}`;
   const text = releaseText(
     dataOf(version, notes, makeIndex(files)),
     (id) => pages.get(id)?.title ?? id,
-    (id) => `https://github.com/abginlabs/abgin/blob/${tag}/${pages.get(id)?.source ?? `docs/components/${id}.md`}`,
+    (id) => `https://abgin.dev${pages.get(id)?.route ?? `/docs/components/${id}/`}`,
   );
   console.log(text);
 }

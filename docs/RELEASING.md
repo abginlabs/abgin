@@ -29,7 +29,7 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 
 npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. Nine
 packages are on npm since 0.3.0, and `@abgin/widgets` (D-115) and `@abgin/move` (D-116) since 0.5.0. `@abgin/taste`
-(D-119) followed. `@abgin/mcp` (D-143) comes next and still needs its placeholder. A package added later needs a placeholder published by hand once, before the
+(D-119) followed. `@abgin/mcp` (D-143) has its placeholder. A package added later needs a placeholder published by hand once, before the
 first release that includes it. In an empty folder, write a `package.json` with its name, such as
 `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
@@ -45,7 +45,7 @@ and moves `latest` to it like the other packages.
 Set the next version once from the repository root.
 
 ```sh
-pnpm run release:version 0.8.1
+pnpm run release:version 0.9.0
 ```
 
 The command updates all thirteen distribution manifests and the exact npm dependency pins in the example projects. It also
@@ -69,7 +69,7 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
    Its name must match the package version with a `v` prefix, for example `v0.1.1`. Verify that the tag resolves to
    the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in
-   GitHub. Its text is what `node tools/docs-pages.ts notes 0.8.1` prints, with a link to the release notes of the tag.
+   GitHub. Its text is what `node tools/docs-pages.ts notes 0.9.0` prints, with a link to the release notes of the tag.
    [Managing GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## Verify publication

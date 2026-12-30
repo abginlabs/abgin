@@ -1,7 +1,7 @@
 # @abgin/move
 
 Objects that people move and resize freely inside an area, with a mouse, a finger, a pen or the keyboard, built on
-[Abgin](https://github.com/abginlabs/abgin). For desks, boards, dashboards your users arrange, and windows inside a
+[Abgin](https://abgin.dev/). For desks, boards, dashboards your users arrange, and windows inside a
 page. The objects are ordinary Abgin components, so they take the style and the theme of your page.
 
 The package is new, and names may still change.
@@ -50,7 +50,7 @@ only the ones you import.
 
 The package fetches and saves nothing: keep the JSON of `/layout` wherever your app keeps things.
 
-Read [Move](https://github.com/abginlabs/abgin/blob/main/docs/move/README.md) for every part: areas and objects,
+Read [Move](https://abgin.dev/docs/move/) for every part: areas and objects,
 resizing and snapping, menus, dropping, history and saving, windows, and the keys and words for people who don't use a
 pointer.
 
@@ -67,12 +67,12 @@ setMoveWords(document, {
 });
 ```
 
-The windows have a dock of their own. To use yours, put an [app dock](../../docs/components/dock.md) in the area and name
+The windows have a dock of their own. To use yours, put an [app dock](https://abgin.dev/docs/components/dock/) in the area and name
 it there: `data-move-dock="apps"`. An icon stands for the window whose `data-move` is its `value`. Its marks follow the
 window, a press shows, raises or minimizes it, and a window without an icon gets one while it is open, unless it
 has `data-move-dock="none"`.
 
-The top of a window is the [window bar](../../docs/components/window-bar.md) of `@abgin/css`, so load
+The top of a window is the [window bar](https://abgin.dev/docs/components/window-bar/) of `@abgin/css`, so load
 `@abgin/css/components/window-bar.css` too. It has a layout as on a Mac and one as on Windows, and Move adds the buttons,
 or uses the ones you write in it.
 

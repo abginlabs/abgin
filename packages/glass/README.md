@@ -82,11 +82,11 @@ element is re-registered, and a layer removed by a morph is put back once per pa
 | Element with a solid background | B2 (declared uniform) | Re-read on `style` and `class` changes of the element or an ancestor; the version changes only when the color does |
 | Gradients, images in CSS, other elements | Not supported (ineligible, B0) | - |
 
-For a [Background scene](../../docs/BACKGROUND.md#using-the-image-with-optical-glass), put the same attribute on
+For a [Background scene](https://abgin.dev/docs/glass/background/), put the same attribute on
 the direct `img.background-media` or `picture.background-media`. The picture and its displayed image share one
 source identity. The local scene and its foreground establish whether the pointer-transparent image is the visible
 backdrop. The engine checks the full surface against the fitted image and its supported clip. A visible tint, scrim,
-transparent image, or uncertain intervening paint keeps CSS Glass. The [Background support matrix](../../docs/BACKGROUND.md#using-the-image-with-optical-glass)
+transparent image, or uncertain intervening paint keeps CSS Glass. The [Background support matrix](https://abgin.dev/docs/glass/background/)
 lists the eligible assets and layouts.
 
 Cross-origin sources must be CORS-approved (`crossorigin` attribute and an `Access-Control-Allow-Origin` response).

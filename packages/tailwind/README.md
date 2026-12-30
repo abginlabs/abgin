@@ -37,8 +37,8 @@ Register `tailwindcss()` from `@tailwindcss/vite` in the Vite configuration. Add
 ## Options
 
 Tailwind emits Code and Kbd styles when it finds their classes. Include `code` and `kbd` in the
-`components` option if you restrict the catalog. Import [Prose](../../docs/PROSE.md) and
-[Background](../../docs/BACKGROUND.md) separately.
+`components` option if you restrict the catalog. Import [Prose](https://abgin.dev/docs/styling/prose/) and
+[Background](https://abgin.dev/docs/glass/background/) separately.
 
 ```css
 @plugin "@abgin/tailwind" {
@@ -49,7 +49,7 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 }
 ```
 
-`languages` also takes the styles of [`@abgin/styles`](../../docs/STYLES.md), which the plugin carries:
+`languages` also takes the styles of [`@abgin/styles`](https://abgin.dev/docs/styling/styles/), which the plugin carries:
 `clay`, `jelly`, `neumorphism` and `skeuo`, alone or with Glass (`languages: glass, clay;`). A style comes with its
 rules for the components your sources use, and draws as `@abgin/css` does with the style's file.
 

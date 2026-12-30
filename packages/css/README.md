@@ -3,7 +3,7 @@
 Design tokens, themes, base styles, component CSS in the Standard style, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
-See the [component reference](../../docs/components/README.md) for bundled and selectable components.
+See the [component reference](https://abgin.dev/docs/components/) for bundled and selectable components.
 
 ## Entry points
 
@@ -13,17 +13,17 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/layers.css` | The cascade-layer order statement only |
 | `@abgin/css/tokens.css` | System tokens, light and dark themes, direction and motion tokens |
 | `@abgin/css/themes/light.css`, `themes/dark.css` | One built-in theme each |
-| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `sadaf`, `nilufar`, `simin`, `yalda` and more; and the list of them |
+| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](https://abgin.dev/themes/), light and dark: `sadaf`, `nilufar`, `simin`, `yalda` and more; and the list of them |
 | `@abgin/css/base.css` | Reset, typography defaults, focus indicator |
-| `@abgin/css/prose.css` | Optional [scoped article typography](../../docs/PROSE.md) |
-| `@abgin/css/type.css` | Optional [text classes](../../docs/TYPE.md) for the named text styles |
-| `@abgin/css/background.css` | Optional [decorative scene backgrounds](../../docs/BACKGROUND.md) |
+| `@abgin/css/prose.css` | Optional [scoped article typography](https://abgin.dev/docs/styling/prose/) |
+| `@abgin/css/type.css` | Optional [text classes](https://abgin.dev/docs/styling/text/) for the named text styles |
+| `@abgin/css/background.css` | Optional [decorative scene backgrounds](https://abgin.dev/docs/glass/background/) |
 | `@abgin/css/utilities.css` | `visually-hidden`, `skip-link`, `mirror-rtl`, `responsive` (also part of `standard.css`) |
 | `@abgin/css/components/<name>.css` | One component, including opt-in `code.css` and `kbd.css` |
 | `@abgin/css/select`, `@abgin/css/classes.json` | Build-time component selection and its class manifest |
 | `@abgin/css/vite` | [The plugin for Vite](#with-vite): only what your files use, and your theme file |
-| `@abgin/css/theme-build` | `buildTheme(file)`: the stylesheet of a [theme file](../../docs/THEMES.md) for a build script |
-| `@abgin/css/theme` | [Makes a light and dark theme](../../docs/THEMES.md) from a few choices and checks its contrast |
+| `@abgin/css/theme-build` | `buildTheme(file)`: the stylesheet of a [theme file](https://abgin.dev/docs/styling/themes/) for a build script |
+| `@abgin/css/theme` | [Makes a light and dark theme](https://abgin.dev/docs/styling/themes/) from a few choices and checks its contrast |
 | `@abgin/css/surfaces.json` | Surface manifest (component selectors and their surface roles) |
 | `@abgin/css/components.json` | Component registry: classes, modifier families, elements, roles, files |
 | `@abgin/css/tokens.json` | Resolved token values and legibility floors per theme |
@@ -104,7 +104,7 @@ and the behaviors they need. All options have a default:
 | `add` | More sheets: `"prose"`, `"type"`, `"background"` |
 | `styles`, `themes` | The styles and themes to add. Default: those your files name. Name them when people choose one |
 | `fixed` | The one style of an app that never switches. The page needs no `data-style` |
-| `prefix` | A word before every class, such as `"ab-"` for `.ab-btn`, [beside another library](../../docs/spec/BUILD_AND_DISTRIBUTION.md#51-beside-another-library) |
+| `prefix` | A word before every class, such as `"ab-"` for `.ab-btn`, [beside another library](https://abgin.dev/docs/integrations/beside/) |
 
 It also sets `build.cssTarget`, unless you do, so the build keeps `light-dark()`. For TypeScript, add
 `/// <reference types="@abgin/css/vite-client" />` to a file of types.
@@ -152,7 +152,7 @@ It also sets `build.cssTarget`, unless you do, so the build keeps `light-dark()`
   in forced colors. Interactive component styles target 24 px or 44 px with a coarse pointer. Reduced-motion
   styles avoid movement. Wrap a long label or a label with inline markup in a single element, for example
   `<button class="btn"><span>...</span></button>`. See the
-  [accessibility guide](../../docs/spec/ACCESSIBILITY.md) for application checks.
+  [accessibility guide](https://abgin.dev/docs/accessibility/) for application checks.
 
 ## Customization
 
@@ -175,12 +175,12 @@ const css = themeCss(createTheme({ primary: "oklch(62% 0.21 255)", grays: "warm"
 ```
 
 Load the CSS after the Abgin stylesheets. A color token you set by hand keeps the floors of the color it replaces, so
-check its contrast yourself. See [Make your own theme](../../docs/THEMES.md).
+check its contrast yourself. See [Make your own theme](https://abgin.dev/docs/styling/themes/).
 
 ## Token workflow
 
 Source tokens are DTCG 2025.10 JSON files in `tokens/` (`reference`, `system`, `material`, and `themes/*`: the
-built-in `light` and `dark`, and one file for each light or dark half of a [ready-made theme](../../docs/THEMES.md#ready-made-themes)). The
+built-in `light` and `dark`, and one file for each light or dark half of a [ready-made theme](https://abgin.dev/themes/)). The
 build (`node scripts/build.ts`, run by `pnpm run build`) resolves aliases, validates types, checks that every
 color is in the sRGB gamut and every content color reaches 4.5:1, computes the legibility floors, generates
 `dist/`, and lowers the CSS with Lightning CSS for the support targets (`baseline widely available with

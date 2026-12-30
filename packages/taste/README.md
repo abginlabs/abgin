@@ -1,6 +1,6 @@
 # @abgin/taste
 
-One line dresses a whole [Abgin](https://github.com/abginlabs/abgin) app for a day, a season or a flavor, and one setting
+One line dresses a whole [Abgin](https://abgin.dev/) app for a day, a season or a flavor, and one setting
 takes it off again. A taste brings three things:
 
 - **A template:** the colors of your app, the corners of its buttons and cards, and its depth.
@@ -88,7 +88,7 @@ first words inside. A card with an error or a warning stays plain. The picture o
 room for. Each of the six styles has its own grass, snow, lace, leaves, cloth and juice. No picture covers a word, takes a click or is read aloud by a screen reader.
 People who ask for less motion get the pictures without the movement, and print and high contrast show none.
 
-It all works with a [class prefix](https://github.com/abginlabs/abgin/blob/main/docs/INSTALLATION.md) too, and on a page
+It all works with a [class prefix](https://abgin.dev/docs/integrations/beside/) too, and on a page
 that loads one fixed style.
 
 ## Without a flash

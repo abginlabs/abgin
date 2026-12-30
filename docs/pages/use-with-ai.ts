@@ -1,9 +1,10 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.9.0",
   title: "Use with AI",
   route: "/docs/use-with-ai/",
+  source: "packages/mcp/README.md",
   lead: "Assistants write good pages with Abgin when they can read about it. Give them this.",
   samples: [
     {

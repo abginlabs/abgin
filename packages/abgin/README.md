@@ -24,7 +24,7 @@ The copied `css/` directory contains the minified stylesheets from `@abgin/css`.
 ```
 
 The CSS styles native elements such as popovers and dialogs. Use the
-[component examples](../../docs/components/README.md) for the markup and add the module for keyboard
+[component examples](https://abgin.dev/docs/components/) for the markup and add the module for keyboard
 behaviors, compatibility helpers, and toasts.
 
 Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, `css/type.css`, or `css/background.css` to
@@ -53,7 +53,7 @@ the code for each behavior from the neighboring `chunks/` directory when the pag
 - For CSS Glass, load `css/abgin.css` and set `data-style="glass"`. To opt in to optical rendering, use
   `start({ glass: true })`. The engine starts when a visible surface and the device meet its loading conditions.
   Tests can opt in to software rendering with `start({ glass: { allowSoftware: true } })`.
-- A local [Background scene](../../docs/BACKGROUND.md#using-the-image-with-optical-glass) can use its visible image
+- A local [Background scene](https://abgin.dev/docs/glass/background/) can use its visible image
   or picture as a backdrop source. Load `@abgin/abgin/background.css` explicitly and put `data-backdrop-source` on the
   media. Unsupported compositions use CSS Glass.
 - Keep `chunks/` beside `abgin.js` when copying or serving the distribution.

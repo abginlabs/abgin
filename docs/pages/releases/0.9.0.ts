@@ -1,7 +1,7 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
+  date: "2026-12-30",
   lead: "AI assistants can ask Abgin, and components stay whole while a server updates the page.",
   improved: [
     ["use-with-ai", "`@abgin/mcp` lets an assistant find components, read their code and check its pages."],

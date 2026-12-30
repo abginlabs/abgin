@@ -17,7 +17,7 @@ const size = `<style>
 `;
 
 export const page: Page = {
-  since: "next",
+  since: "0.9.0",
   title: "Screen",
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
   tile: {

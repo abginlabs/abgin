@@ -1,5 +1,31 @@
 # Abgin release notes
 
+## 0.9.0
+
+With Abgin 0.9.0 your AI assistant can ask Abgin by itself, and components stay whole while a server updates the page.
+
+### What's new in 0.9.0
+
+- **An MCP server.** `@abgin/mcp` runs on your computer beside your assistant. It finds the component for a wish, gives its exact
+  code, helps to choose a style and a theme, and checks the finished page. It is free and needs no account:
+  `claude mcp add abgin -- npx -y @abgin/mcp`, or the same command in [another assistant](../packages/mcp/README.md).
+- **Whole after every update.** Livewire, Turbo and htmx bring a page back to the HTML of the server. A calendar, a chart or a
+  toolbar now starts again by itself, and someone who types goes on typing: the text, the caret and an open list stay.
+- **Screens with a part that scrolls.** `screen-scroll` lets a finger pull back such a screen too, and the event
+  `abgin:screen-end` tells an app when a move has ended.
+- **Long names in every icon grid.** `icon-grid-wrap` gives them a second line in a file window or a launcher.
+- **Repairs.** The outer line of a split inside a split follows the hand, the buttons of a window bar keep their signs with
+  Tailwind, and the line at a chosen row follows a very round corner.
+
+The full list is in the [changelog](../CHANGELOG.md#090---2026-12-30).
+
+### Upgrading to 0.9.0
+
+Update every `@abgin` package to 0.9.0 together. No name changed.
+
+- With Livewire, an update closes an open calendar and ends a voice recording. Put `wire:ignore` around those to keep them.
+- For a theme file of your own, make its stylesheet again: `npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css`.
+
 ## 0.8.1
 
 Abgin 0.8.1 repairs what fourteen whole apps found in 0.8.0, and brings the parts they had to build by hand.

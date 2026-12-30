@@ -1,6 +1,6 @@
 {
   "name": "@abgin/abgin",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Abgin for pages without a build step: prebuilt CSS and a browser-ready ES module that starts behaviors and, when asked, the glass engine.",
   "keywords": [
     "abgin",
@@ -11,7 +11,7 @@
     "glass",
     "cdn"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/abgin#readme",
+  "homepage": "https://abgin.dev/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

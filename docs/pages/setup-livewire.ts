@@ -1,7 +1,7 @@
 import { indent, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "next",
+  since: "0.9.0",
   name: "livewire",
   title: "Livewire",
   source: "examples/laravel/README.md",

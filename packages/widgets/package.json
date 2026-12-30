@@ -1,6 +1,6 @@
 {
   "name": "@abgin/widgets",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Phone-style widgets for admin panels and web apps, built on Abgin: one shared parent, and one small file for each widget you use.",
   "keywords": [
     "abgin",
@@ -10,7 +10,7 @@
     "clock",
     "css"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/widgets#readme",
+  "homepage": "https://abgin.dev/widgets/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

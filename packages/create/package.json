@@ -1,6 +1,6 @@
 {
   "name": "@abgin/create",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Start a new Abgin app with one command: npm create @abgin@latest. Pick a phone app, a dashboard, or a landing page.",
   "keywords": [
     "abgin",
@@ -9,7 +9,7 @@
     "template",
     "vite"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/create#readme",
+  "homepage": "https://abgin.dev/docs/start/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

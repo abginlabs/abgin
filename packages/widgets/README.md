@@ -1,6 +1,6 @@
 # @abgin/widgets
 
-Phone-style widgets for admin panels and web apps, built on [Abgin](https://github.com/abginlabs/abgin). They take the
+Phone-style widgets for admin panels and web apps, built on [Abgin](https://abgin.dev/). They take the
 style and the theme of your page, and one color makes them colorful.
 
 There are 33 so far, for numbers and charts, for work, for time, and for pictures, people and buttons. Eleven of them come
@@ -45,5 +45,5 @@ A tool that shows or edits widgets, as Abgin's own widget generator does, can re
 `@abgin/widgets/about`: its name, a sample of its HTML, what it needs, and every setting. `@abgin/widgets/about/all.css`
 has the stylesheets of all of them. An app needs neither.
 
-Read [Widgets](https://github.com/abginlabs/abgin/blob/main/docs/widgets/README.md) for every widget, the sizes, colors,
+Read [Widgets](https://abgin.dev/docs/widgets/) for every widget, the sizes, colors,
 materials and states, and how to make your own.

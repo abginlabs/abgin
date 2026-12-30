@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.9.0] - 2026-12-30
+
+An MCP server for AI assistants, and components that stay whole while a server draws the page anew.
+Coming from 0.8.1, update the versions. No name changed.
 
 ### Added
 
@@ -17,6 +20,7 @@
 - Every component that `autoInit()` mounts starts again after a server drew it anew in place, as Livewire, Turbo and htmx do. About
   thirty lost a part of themselves before: the days of a calendar, the scale of a chart, the keys of a toolbar. What people typed
   or chose stays, with the caret and an open list. Such an element carries `data-abgin-on`, and `wire:ignore` keeps the rest too.
+- The links in the packages, on npm and in a new app lead to the pages on [abgin.dev](https://abgin.dev/).
 
 ### Fixed
 

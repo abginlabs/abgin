@@ -1,6 +1,6 @@
 {
   "name": "@abgin/styles",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Design styles for Abgin that restyle the components, Glass, Neumorphism, Clay, Jelly and Skeuo, each a stylesheet with an optional motion script.",
   "keywords": [
     "abgin",
@@ -11,7 +11,7 @@
     "claymorphism",
     "skeuomorphism"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/styles#readme",
+  "homepage": "https://abgin.dev/styles/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

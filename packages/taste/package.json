@@ -1,6 +1,6 @@
 {
   "name": "@abgin/taste",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Tastes for Abgin: one line dresses a whole app for a day, a season or a flavor, with a template, pictures and an effect, and one setting takes it off again.",
   "keywords": [
     "abgin",
@@ -16,7 +16,7 @@
     "decoration",
     "svg"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/taste#readme",
+  "homepage": "https://abgin.dev/taste/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

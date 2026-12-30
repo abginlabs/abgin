@@ -1,6 +1,6 @@
 {
   "name": "@abgin/core",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Configuration, feature detection, scheduling, motion, and lifecycle primitives shared by Abgin packages.",
   "keywords": [
     "abgin",
@@ -8,7 +8,7 @@
     "configuration",
     "lifecycle"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/core#readme",
+  "homepage": "https://abgin.dev/docs/how-its-built/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

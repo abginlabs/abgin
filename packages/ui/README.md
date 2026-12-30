@@ -3,8 +3,8 @@
 Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on `@abgin/core`.
 Import individual modules during server rendering and mount behaviors in the browser.
 
-See the [component reference](../../docs/components/README.md) and the
-[accessibility guide](../../docs/spec/ACCESSIBILITY.md).
+See the [component reference](https://abgin.dev/docs/components/) and the
+[accessibility guide](https://abgin.dev/docs/accessibility/).
 
 ## Components
 
@@ -13,8 +13,8 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/tabs` | Tab keyboard navigation, selection, the indicator, `select(tab)`, and `abgin:select` events | a `tabs` element |
 | `@abgin/ui/toolbar` | One Tab stop for a toolbar | a `toolbar` element |
 | `@abgin/ui/dropdown` | Menu buttons, menus, submenus, and panels | the document, once |
-| `@abgin/ui/file-tabs` | [Tabs of open files](../../docs/components/file-tabs.md) that people close, sort and drag to another pane or to its edge. Starts the tabs and the sorting of its list too. `closeTab(tab)`, `splitTab(tab, side)`, and the events `abgin:file-close` and `abgin:file-split` | a `file-tabs` element |
-| `@abgin/ui/menubar` | One Tab stop for a [menu bar](../../docs/components/menubar.md), and the way from one open menu to the next with the pointer and the arrow keys. Its menus need `@abgin/ui/dropdown` | a `menubar` element |
+| `@abgin/ui/file-tabs` | [Tabs of open files](https://abgin.dev/docs/components/file-tabs/) that people close, sort and drag to another pane or to its edge. Starts the tabs and the sorting of its list too. `closeTab(tab)`, `splitTab(tab, side)`, and the events `abgin:file-close` and `abgin:file-split` | a `file-tabs` element |
+| `@abgin/ui/menubar` | One Tab stop for a [menu bar](https://abgin.dev/docs/components/menubar/), and the way from one open menu to the next with the pointer and the arrow keys. Its menus need `@abgin/ui/dropdown` | a `menubar` element |
 | `@abgin/ui/popover` | `aria-expanded` synchronization, fallback positioning, and cleanup when an opener or popover is removed | the document, once |
 | `@abgin/ui/tooltip` | Tooltips with configurable `delay` and `linger` in `tooltips(root, scope, options)` | the document, once |
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
@@ -25,27 +25,27 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/chart` | Draws the numbers of `data-values` as bars, a line, a split bar or a heat grid, with a scale of round numbers, and moves them when they change. `setChart(chart, values, labels)` gives it new ones, and `linePath(values)` is the line as an SVG path, for a server | a `chart` element |
 | `@abgin/ui/countdown` | Counts down to `data-countdown-to` every second, rolls the digits, writes the numbers in words, and sends `abgin:countdown-end` at zero | a `countdown` element |
 | `@abgin/ui/dock` | Grows the icon under the pointer or the focus and the ones beside it, makes the icons smaller where there is little room, and sends `abgin:dock` when one is pressed | a `dock` toolbar |
-| `@abgin/ui/loader` | Opens the [page loader](../../docs/components/loader.md) when the page, its fonts and its pictures are there. `loaderWait(promise)` lets it wait for more, `loaderClose(element)` and `loaderOpen(element)` cover the page while an app changes it, and it sends `abgin:loader` | a `loader`, first in the body |
-| `@abgin/ui/gallery` | Opens the photos of a [gallery](../../docs/components/gallery.md) large, to swipe, zoom and pull away, and sends `abgin:gallery`. `openGallery(gallery or photos, options)` opens it from your own code, and `closeGallery()` closes it | a `gallery` element |
-| `@abgin/ui/icon-grid` | Lets people move [the icons of a home screen or a desktop](../../docs/components/icon-grid.md), make folders of apps, put files into folders and take icons away, and sends `abgin:icon-grid`, or `abgin:icon-look` when Space asks for a quick look. `arrangeIcons(grid, on)` starts and ends arranging, `joinIcons(item, target)` puts an icon into a folder, and `removeIcon(item)` takes one away | an `icon-grid` with `data-icon-grid` |
-| `@abgin/ui/sortable` | Lets people [sort](../../docs/components/sortable.md) the items of a list, a board, a grid or a table by dragging, by keys or by taps, and sends `abgin:sort`. `sortTo(item, index, list)` moves one, and `reorder(array, from, to)` gives the new order of an array | a `sortable` element |
-| `@abgin/ui/voice` | Plays a [voice message](../../docs/components/voice.md) with bars to jump along, one at a time on the page. `barsOf(sound)` finds the bars of a recording | a `voice` element |
+| `@abgin/ui/loader` | Opens the [page loader](https://abgin.dev/docs/components/loader/) when the page, its fonts and its pictures are there. `loaderWait(promise)` lets it wait for more, `loaderClose(element)` and `loaderOpen(element)` cover the page while an app changes it, and it sends `abgin:loader` | a `loader`, first in the body |
+| `@abgin/ui/gallery` | Opens the photos of a [gallery](https://abgin.dev/docs/components/gallery/) large, to swipe, zoom and pull away, and sends `abgin:gallery`. `openGallery(gallery or photos, options)` opens it from your own code, and `closeGallery()` closes it | a `gallery` element |
+| `@abgin/ui/icon-grid` | Lets people move [the icons of a home screen or a desktop](https://abgin.dev/docs/components/icon-grid/), make folders of apps, put files into folders and take icons away, and sends `abgin:icon-grid`, or `abgin:icon-look` when Space asks for a quick look. `arrangeIcons(grid, on)` starts and ends arranging, `joinIcons(item, target)` puts an icon into a folder, and `removeIcon(item)` takes one away | an `icon-grid` with `data-icon-grid` |
+| `@abgin/ui/sortable` | Lets people [sort](https://abgin.dev/docs/components/sortable/) the items of a list, a board, a grid or a table by dragging, by keys or by taps, and sends `abgin:sort`. `sortTo(item, index, list)` moves one, and `reorder(array, from, to)` gives the new order of an array | a `sortable` element |
+| `@abgin/ui/voice` | Plays a [voice message](https://abgin.dev/docs/components/voice/) with bars to jump along, one at a time on the page. `barsOf(sound)` finds the bars of a recording | a `voice` element |
 | `@abgin/ui/voice-recorder` | Records a voice message and sends `abgin:voice` with the sound, its length and its bars | a `voice-recorder` element |
-| `@abgin/ui/fog` | Fogs the glass before a [photo](../../docs/components/fog.md): people wipe it clear, drops run down, words are written into it, and another photo comes with a breath. `wipeFog(pane, points)` and `breatheOn(pane)` do it from your code | a `fog` element |
-| `@abgin/ui/handwriting` | Writes [handwriting](../../docs/components/handwriting.md) stroke by stroke. `writeAgain(element)` starts anew. Its letters are EMS Allure, under the SIL Open Font License 1.1 (`OFL.txt`) | a `handwriting` element |
-| `@abgin/ui/display-text` | Lets the browser paint [large letters](../../docs/components/display-text.md) again when only their text changes, in Glass | a `display-text` element |
-| `@abgin/ui/beads` | Lets the [beads](../../docs/components/beads.md) on a string swing and be pulled. `hangBead(item, from)` lets a new one fly there, `swingBeads(list, force)` gives a push, and `abgin:bead` tells of one that comes off | a `beads` element |
-| `@abgin/ui/composer` | Sends a [composer](../../docs/components/composer.md) with Enter, lists chosen, pasted and dropped files as chips, and turns its round button to stop while the form has `aria-busy="true"`, with `abgin:stop` | a `composer` form |
-| `@abgin/ui/sidebar-parts` | Marks the part of the page that is being read in a [sidebar](../../docs/components/sidebar.md#the-parts-of-a-page) | a `sidebar-parts` list |
-| `@abgin/ui/toc` | Marks the part of an article that is being read in its [contents list](../../docs/components/toc.md), and writes the list from the titles with `data-toc` | a `toc` element |
-| `@abgin/ui/masonry` | Lays out a [masonry](../../docs/components/masonry.md) in browsers without grid lanes, and lets its items glide when some come, go or are hidden | a `masonry` |
-| `@abgin/ui/split` | Puts lines between the panes of a [split](../../docs/components/split.md) that people drag or move with keys, and sends `abgin:split`. `toggleSplit(pane)` opens or closes one, `splitTo(pane, size)` gives it a size, and `setSplit(split, sizes, closed)` puts all of them back | a `split` element |
-| `@abgin/ui/tour` | Leads people through a page: lights up one part after another, with [five ways to travel](../../docs/components/tour.md). `tourStart(element, step)` and `tourEnd(element)`, or `startTour(list)` without HTML, and it sends `abgin:tour` | a `tour` element |
-| `@abgin/ui/to-top` | Says when a [back to top](../../docs/components/to-top.md) button comes and goes, and moves a box that scrolls without the page around it | a `to-top` |
-| `@abgin/ui/smooth-scroll` | Makes one movement of the steps of a mouse wheel, with [five ways to stop](../../docs/SMOOTH_SCROLL.md), and `smoothScrollTo(id)` | `<html>` or a box that scrolls, with `data-smooth-scroll` |
+| `@abgin/ui/fog` | Fogs the glass before a [photo](https://abgin.dev/docs/components/fog/): people wipe it clear, drops run down, words are written into it, and another photo comes with a breath. `wipeFog(pane, points)` and `breatheOn(pane)` do it from your code | a `fog` element |
+| `@abgin/ui/handwriting` | Writes [handwriting](https://abgin.dev/docs/components/handwriting/) stroke by stroke. `writeAgain(element)` starts anew. Its letters are EMS Allure, under the SIL Open Font License 1.1 (`OFL.txt`) | a `handwriting` element |
+| `@abgin/ui/display-text` | Lets the browser paint [large letters](https://abgin.dev/docs/components/display-text/) again when only their text changes, in Glass | a `display-text` element |
+| `@abgin/ui/beads` | Lets the [beads](https://abgin.dev/docs/components/beads/) on a string swing and be pulled. `hangBead(item, from)` lets a new one fly there, `swingBeads(list, force)` gives a push, and `abgin:bead` tells of one that comes off | a `beads` element |
+| `@abgin/ui/composer` | Sends a [composer](https://abgin.dev/docs/components/composer/) with Enter, lists chosen, pasted and dropped files as chips, and turns its round button to stop while the form has `aria-busy="true"`, with `abgin:stop` | a `composer` form |
+| `@abgin/ui/sidebar-parts` | Marks the part of the page that is being read in a [sidebar](https://abgin.dev/docs/components/sidebar/) | a `sidebar-parts` list |
+| `@abgin/ui/toc` | Marks the part of an article that is being read in its [contents list](https://abgin.dev/docs/components/toc/), and writes the list from the titles with `data-toc` | a `toc` element |
+| `@abgin/ui/masonry` | Lays out a [masonry](https://abgin.dev/docs/components/masonry/) in browsers without grid lanes, and lets its items glide when some come, go or are hidden | a `masonry` |
+| `@abgin/ui/split` | Puts lines between the panes of a [split](https://abgin.dev/docs/components/split/) that people drag or move with keys, and sends `abgin:split`. `toggleSplit(pane)` opens or closes one, `splitTo(pane, size)` gives it a size, and `setSplit(split, sizes, closed)` puts all of them back | a `split` element |
+| `@abgin/ui/tour` | Leads people through a page: lights up one part after another, with [five ways to travel](https://abgin.dev/docs/components/tour/). `tourStart(element, step)` and `tourEnd(element)`, or `startTour(list)` without HTML, and it sends `abgin:tour` | a `tour` element |
+| `@abgin/ui/to-top` | Says when a [back to top](https://abgin.dev/docs/components/to-top/) button comes and goes, and moves a box that scrolls without the page around it | a `to-top` |
+| `@abgin/ui/smooth-scroll` | Makes one movement of the steps of a mouse wheel, with [five ways to stop](https://abgin.dev/docs/styling/smooth-scroll/), and `smoothScrollTo(id)` | `<html>` or a box that scrolls, with `data-smooth-scroll` |
 | `@abgin/ui/glass-tint` | Tints all the glass in a part of the page with that part's own color or the main color of its picture ([data-glass-tint](../css/README.md)) | an element with `data-glass-tint="auto"` |
-| `@abgin/ui/theme-behind` | Dark or white words by [the photo, the video or the color behind them](../../docs/THEMES.md#words-on-a-photo) | an element with `data-theme-behind` |
-| `@abgin/ui/window-bar` | Gives the [window bars](../../docs/components/window-bar.md) in a part of the page the layout of the visitor's computer: beads on a Mac, flat keys on Windows | an element with `data-window-bar="auto"` |
+| `@abgin/ui/theme-behind` | Dark or white words by [the photo, the video or the color behind them](https://abgin.dev/docs/styling/themes/#words-on-a-photo) | an element with `data-theme-behind` |
+| `@abgin/ui/window-bar` | Gives the [window bars](https://abgin.dev/docs/components/window-bar/) in a part of the page the layout of the visitor's computer: beads on a Mac, flat keys on Windows | an element with `data-window-bar="auto"` |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them. `only` names the ones it may load | the document, once |
 | `@abgin/ui/auto-mount` | `autoMount(scope, behaviors)`: the same for [the behaviors you give it](#only-the-behaviors-you-want), so your build holds no others | the document, once |
 

@@ -1,6 +1,6 @@
 {
   "name": "@abgin/icons",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Renders icons from any icon set (Hugeicons, Font Awesome, Lucide, plain SVG) as accessible SVG for the Abgin icon class. No dependencies; safe during server rendering.",
   "keywords": [
     "abgin",
@@ -10,7 +10,7 @@
     "font-awesome",
     "lucide"
   ],
-  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/icons#readme",
+  "homepage": "https://abgin.dev/docs/styling/icons/",
   "bugs": {
     "url": "https://github.com/abginlabs/abgin/issues"
   },

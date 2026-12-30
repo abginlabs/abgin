@@ -89,7 +89,7 @@ function readme(starter: Starter, modules: readonly string[]): string {
 
 ${starter.description}
 
-Made with [Abgin](https://github.com/abginlabs/abgin), from the ${starter.name} starter of \`@abgin/create\`.
+Made with [Abgin](https://abgin.dev/), from the ${starter.name} starter of \`@abgin/create\`.
 
 ## Run it
 
@@ -110,11 +110,11 @@ ${rows.map(([file, what]) => `| \`${file!}\` | ${what!} |`).join("\n")}
 ## Make it yours
 
 - Change the brand color: make a theme with the
-  [theme builder](https://github.com/abginlabs/abgin/blob/main/docs/THEMES.md) and paste its CSS into
+  [theme builder](https://abgin.dev/docs/styling/themes/) and paste its CSS into
   \`src/theme.css\`.
 - Try the other looks: set \`data-style="glass"\` or \`data-theme="dark"\` on \`<html>\` in \`index.html\`.
 - Look up any component, its classes, and its tokens in the
-  [component pages](https://github.com/abginlabs/abgin/tree/main/docs/components).
+  [component pages](https://abgin.dev/docs/components/).
 - Replace the sample data in \`src/main.ts\` with your own.
 `;
 }

@@ -39,6 +39,8 @@ command = "npx"
 args = ["-y", "@abgin/mcp"]
 ```
 
+The first start loads the package, which can take half a minute. [More about it](https://abgin.dev/mcp/) is on the website.
+
 Then ask for a page, and say what it is for:
 
 > Build the page of one order with Abgin. People check where their order is, change the address, or cancel it.

@@ -1,6 +1,6 @@
 # @abgin/styles
 
-Design styles for [Abgin](https://github.com/abginlabs/abgin): Neumorphism, Clay, Jelly and Skeuo.
+Design styles for [Abgin](https://abgin.dev/): Neumorphism, Clay, Jelly and Skeuo.
 Unlike a pack, which only fills in the surface tokens, a style restyles the components themselves. Your markup stays
 the same: you switch a style with one attribute, for the whole page or one part of it.
 
@@ -35,7 +35,7 @@ const selection = selectCss({ manifest, sources, designs: styles.designs, langua
 ```
 
 With Tailwind, name the style in the plugin's `languages` option instead (`@plugin "@abgin/tailwind" { languages: clay; }`):
-see [Styles](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#with-tailwind). A class prefix works too.
+see [Styles](https://abgin.dev/docs/integrations/tailwind/). A class prefix works too.
 
 ## Motion
 
@@ -50,15 +50,15 @@ start(document.documentElement);
 
 The light is still. To let it follow the pointer, or the tilt of a phone, pass `{ follow: "pointer" }` as well. It
 restyles the whole page as it moves, so keep it for small pages: see
-[A moving light](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#a-moving-light).
+[A moving light](https://abgin.dev/docs/styling/styles/).
 
 ## Colors
 
 Clay, Jelly and Skeuo have colors of their own, chosen for their material. To put your brand color in, see
-[Your colors in a style](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#your-colors-in-a-style).
+[Your colors in a style](https://abgin.dev/docs/styling/themes/).
 Neumorphism takes the colors of your theme.
 
-The colors of Clay, Jelly and Skeuo are [ready-made themes](https://github.com/abginlabs/abgin/blob/main/docs/THEMES.md#ready-made-themes)
+The colors of Clay, Jelly and Skeuo are [ready-made themes](https://abgin.dev/themes/)
 of `@abgin/css`, named in each style's manifest (`"theme"`): a region of one of them takes its style's colors by
 itself while its theme is a built-in one (light, dark, auto). Give it any other theme and that theme's colors make the
 clay, the jelly or the hardware. To use them with another style, load `@abgin/css/themes/sadaf.css`, `themes/nilufar.css`

@@ -1,6 +1,6 @@
 # @abgin/icons
 
-Renders icons from any icon set as accessible SVG for the Abgin [Icon](../../docs/components/icon.md) class. It has no
+Renders icons from any icon set as accessible SVG for the Abgin [Icon](https://abgin.dev/docs/components/icon/) class. It has no
 dependencies, touches no DOM, and runs in the browser, in Node, and during server rendering, so icons can be rendered
 at build time and no icon JavaScript reaches the page.
 
