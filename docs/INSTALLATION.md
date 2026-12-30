@@ -2,7 +2,7 @@
 
 Install the standalone distribution with `npm install @abgin/abgin` or
 [choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
-follow the [repository setup](../README.md#setup).
+follow the [repository setup](../CONTRIBUTING.md#setup).
 
 ## Start a new app
 
