@@ -71,6 +71,11 @@ ${parts}
     gap: var(--ab-gap-section);
     padding: var(--ab-gap-group);
   }
+  /* On a phone the list stands above the article. */
+  @media (width < 30rem) {
+    .page { grid-template-columns: minmax(0, 1fr); }
+    .toc { order: -1; }
+  }
 </style>`,
     },
     {
