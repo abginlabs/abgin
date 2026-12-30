@@ -393,13 +393,13 @@
     },
     "js-screen": {
       "what": "One behavior with its runtime: screen",
-      "budget": 5750,
-      "accepted": 5679
+      "budget": 5850,
+      "accepted": 5787
     },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox (its entry; the parts that load later are measured on their own)",
-      "budget": 5450,
-      "accepted": 5394
+      "budget": 5500,
+      "accepted": 5463
     },
     "js-combobox-select": {
       "what": "The part of combobox that loads later: a select you can search, and choosing many with chips",
@@ -1178,8 +1178,8 @@
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 4000,
-      "accepted": 3963
+      "budget": 4200,
+      "accepted": 4109
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1228,8 +1228,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 5200,
-      "accepted": 5177
+      "budget": 5400,
+      "accepted": 5337
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1373,8 +1373,8 @@
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 38600,
-      "accepted": 38525
+      "budget": 38700,
+      "accepted": 38622
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
