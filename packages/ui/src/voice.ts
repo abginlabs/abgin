@@ -177,7 +177,10 @@ export const voice: Behavior = /* @__PURE__ */ defineBehavior({
     scope.onDispose(() => {
       view.cancelAnimationFrame(frame);
       if (current === audio) current = null;
-      audio.pause();
+      // Started again at once, because a server drew it anew, it plays on.
+      queueMicrotask(() => {
+        if (current !== audio) audio.pause();
+      });
     });
 
     scope.listen(audio, "play", () => {
@@ -261,6 +264,8 @@ export const voice: Behavior = /* @__PURE__ */ defineBehavior({
     draw();
     at = audio.currentTime;
     show();
-    if (!audio.paused) tick();
+    if (audio.paused) return;
+    current = audio;
+    tick();
   },
 });

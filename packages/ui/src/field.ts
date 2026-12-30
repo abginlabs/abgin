@@ -27,6 +27,8 @@ const REASONS = [
 let ids = 0;
 /** Forms whose first wrong field has the focus already, while the browser goes through them. */
 const focused = new WeakSet<HTMLFormElement>();
+/** Fields that showed an error when they stopped: a server drew them anew, and the text is still wrong. */
+const left = new WeakSet<HTMLElement>();
 
 /** Mount it on each `field-validate`, or let `@abgin/ui/auto` do it. */
 export const field: Behavior = /* @__PURE__ */ defineBehavior({
@@ -58,7 +60,9 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
     const own = error.textContent.trim();
     if (!error.id) error.id = `abgin-field-${String(++ids)}`;
 
+    let shown = false;
     const show = (wrong: boolean): void => {
+      shown = wrong;
       error.hidden = !wrong;
       const ids = (control.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id && id !== error.id);
       if (wrong) {
@@ -80,7 +84,11 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
       show(wrong);
     };
 
-    show(control.getAttribute("aria-invalid") === "true");
+    if (left.delete(control) && !control.validity.valid) update();
+    else show(control.getAttribute("aria-invalid") === "true");
+    scope.onDispose(() => {
+      if (shown) left.add(control);
+    });
     let voice: Announcer | undefined;
     scope.listen(control, "change", () => {
       const before = error.hidden;

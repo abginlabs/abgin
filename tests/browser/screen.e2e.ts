@@ -381,6 +381,14 @@ test("a short, slow swipe is called off, and a quick flick goes back however sho
   await app(page);
   await page.locator("#to-mail").click();
   await settled(page);
+  const ends = await page.evaluateHandle(() => {
+    const told: string[] = [];
+    document.addEventListener("abgin:screen-end", (event) => {
+      const { arrived } = (event as CustomEvent<{ arrived: boolean }>).detail;
+      told.push(`${(event.target as Element).id} ${arrived ? "arrived" : "stays"}`);
+    });
+    return told;
+  });
   await swipe(page, 0.01, 0.2, 120);
   await settled(page);
   expect(await visible(page)).toEqual(["mail"]);
@@ -394,6 +402,7 @@ test("a short, slow swipe is called off, and a quick flick goes back however sho
   await settled(page);
   await page.waitForFunction(() => location.hash === "");
   expect(await visible(page)).toEqual(["inbox"]);
+  await expect.poll(() => ends.jsonValue(), "an app hears how each one ended").toEqual(["mail stays", "inbox arrived"]);
 });
 
 test("the swipe works from the right edge on a right-to-left page", async ({ page }) => {

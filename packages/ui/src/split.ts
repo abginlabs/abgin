@@ -464,7 +464,8 @@ export const split: Behavior = /* @__PURE__ */ defineBehavior({
         if (big) return;
         // Panes that came or went are for join(), which still needs the sizes from before.
         if (!running && (!known.length || steady(list))) {
-          known = list;
+          // The same panes stay the same list, or a hand that holds a line would lose it.
+          if (!known.length) known = list;
           list.forEach((pane, k) => seen.set(pane, now.sizes[k] ?? 0));
         }
         list.forEach((pane, k) => {

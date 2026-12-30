@@ -17,7 +17,7 @@ const size = `<style>
 `;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Screen",
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
   tile: {
@@ -119,7 +119,7 @@ ${back("trips", "Trips")}
     },
   ],
   classes: [
-    ["Parts", "screen-back screen-zoom"],
+    ["Parts", "screen-back screen-zoom screen-scroll"],
     ["Ground", "screen-grouped"],
     ["Around screens without the address", "screen-stack"],
   ],
@@ -140,6 +140,21 @@ ${back("trips", "Trips")}
 
 openScreen(document.getElementById("lunch"));
 history.back();`,
+    },
+    {
+      title: "When a move has ended",
+      text: "The screen that shows gets the event abgin:screen-end once it rests. event.detail.arrived is false when someone let go of a pull too early and the screen stays.",
+      code: `document.addEventListener("abgin:screen-end", (event) => {
+  document.title = event.target.getAttribute("aria-label");
+});`,
+    },
+    {
+      title: "A part that scrolls by itself",
+      text: "With a bar that stays and a part below it that scrolls, put screen-scroll on that part. A finger at the edge then still pulls the screen back.",
+      code: `<section class="screen" id="harbor">
+  <header class="appbar">…</header>
+  <div class="[[screen-scroll]]">…</div>
+</section>`,
     },
     {
       title: "Beside a router",

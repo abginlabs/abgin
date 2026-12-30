@@ -256,3 +256,23 @@ test("one pane has all the room for a while, through the splits around it", asyn
   await expect(button).toHaveAttribute("aria-pressed", "false");
   expect(errors).toEqual([]);
 });
+
+test("a split in a split: the outer line follows the hand all the way", async ({ page }) => {
+  // The least size of the inner panes goes with the width of their split, which the outer line changes.
+  await show(
+    page,
+    `<div class="split" id="split" style="block-size: 300px">${FILES}<div class="split-pane split"><main class="split-pane" aria-label="Code" style="--ab-split-min: 20%">Code</main><aside class="split-pane" aria-label="Terminal" style="--ab-split-min: 20%">Terminal</aside></div></div>`,
+  );
+  await drag(page, "#split > .split-handle", 20);
+  const x = await page.locator("#split > .split-handle").evaluate((line) => {
+    const { left, width } = line.getBoundingClientRect();
+    return left + width / 2;
+  });
+  for (let step = 1; step < 4; step++) {
+    // Everything measures itself anew while the hand goes on.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await page.mouse.move(x + step * 20, 150);
+  }
+  await page.mouse.up();
+  expect((await widths(page))[0]).toBe(280);
+});

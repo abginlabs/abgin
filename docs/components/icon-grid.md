@@ -40,6 +40,7 @@ Element: `<ul>` with an `<li>` for each icon. JavaScript: only where people move
 |---|---|
 | `icon-grid` | Rows that fill the width |
 | `icon-grid-columns` | A desktop: it fills the height, from top to bottom, and an icon may have a cell of its own |
+| `icon-grid-wrap` | A longer name goes on in a second line, for files in a window or a launcher. A desktop does so by itself |
 | `icon-grid-pages` | Around several grids: pages that people swipe |
 | `icon-grid-title` | On an `<li>`: a heading between the icons |
 | `icon-grid-remove` | A small button in an `<li>` that takes the icon away. It shows while people arrange, and draws a minus when it is empty |

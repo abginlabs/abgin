@@ -1,7 +1,7 @@
 import { indent, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "livewire",
   title: "Livewire",
   source: "examples/laravel/README.md",
@@ -76,7 +76,8 @@ composer run dev`,
     code: `@import "[[@abgin/css]]";`,
   },
   points: [
-    "Menus, dialogs and tabs work after an update and after wire:navigate. You start nothing again.",
+    "Every component works after an update and after wire:navigate. You start nothing again.",
+    "What people typed or chose stays. An open calendar closes, and a voice recording ends: put wire:ignore around those.",
     "Parts that an @if brings later work by themselves.",
     'An app in Persian or Arabic needs dir="rtl" on the html element, and nothing else.',
   ],

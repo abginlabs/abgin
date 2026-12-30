@@ -1293,6 +1293,7 @@
         ],
         "./auto-where": [
           "AutoName",
+          "KEPT",
           "PAGES",
           "PARTS"
         ],
@@ -1637,6 +1638,7 @@
         "./screen": [
           "SCREEN_ATTRIBUTE",
           "ScreenDetail",
+          "ScreenEndDetail",
           "openScreen",
           "screen"
         ],
@@ -2599,7 +2601,8 @@
       "icon-grid-hand",
       "icon-grid-pages",
       "icon-grid-remove",
-      "icon-grid-title"
+      "icon-grid-title",
+      "icon-grid-wrap"
     ],
     "indicator": [
       "indicator",
@@ -2986,6 +2989,7 @@
       "screen",
       "screen-back",
       "screen-grouped",
+      "screen-scroll",
       "screen-stack",
       "screen-zoom"
     ],

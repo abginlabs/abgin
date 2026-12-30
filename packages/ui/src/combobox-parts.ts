@@ -106,6 +106,9 @@ export interface Suggest {
   readonly under?: HTMLElement;
 }
 
+/** Fields whose list was open when they stopped: a server drew them anew while someone typed. */
+const reopen = new WeakSet<HTMLInputElement>();
+
 /** Suggestions from the `<datalist>` of `input`, in a list of the page under it. */
 export function suggest(
   element: HTMLElement,
@@ -343,6 +346,8 @@ export function suggest(
       )
       .observe(element, { attributes: true, attributeFilter: ["data-more"] });
   scope.onDispose(() => {
+    if (placed) reopen.add(input);
     placed?.dispose();
   });
+  if (reopen.delete(input)) show();
 }

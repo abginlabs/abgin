@@ -15,7 +15,7 @@
   "javascript": "optional",
   "module": "window-bar",
   "created": {
-    "moveWindows": [
+    "window-bar": [
       "btn",
       "btn-circle",
       "window-bar-buttons",

@@ -70,8 +70,15 @@ const latin = (text: string): string => text.replace(NATIVE, (digit) => String(d
 interface Mounted {
   read(): string;
   write(value: string): void;
+  /** The text on show, where its caret is, and the text at the last `change`. */
+  readonly typing: Typing;
+  /** Takes up what someone was typing. */
+  resume(typing: Typing): void;
 }
+type Typing = readonly [text: string, caret: number, settled: string];
 const mounted = new WeakMap<HTMLInputElement, Mounted>();
+/** What a field held when it stopped, in case it starts again while someone types. */
+const left = new WeakMap<HTMLInputElement, Typing>();
 
 /** The plain value: `1234.5` for "1,234.50". */
 export const readValue = (input: HTMLInputElement): string => mounted.get(input)?.read() ?? input.value;
@@ -108,6 +115,8 @@ function start(context: Context, shape: Shape): void {
   let settled = "";
   let told = "";
   let pasted = "";
+  /** Where the caret was after the last letter. */
+  let at = 0;
   const field = input.closest<HTMLElement>(`.${prefix}field`);
   /** The one message a field writes under its control, for whatever is wrong. It wins over the browser's words. */
   const own = field?.querySelector(`.${prefix}field-validate > .${prefix}field-error`)?.textContent.trim();
@@ -126,6 +135,7 @@ function start(context: Context, shape: Shape): void {
     if (input.value !== shown) enter(input, shown);
     // Safari would move the focus here with the caret.
     if (caret !== undefined && doc.activeElement === input) input.setSelectionRange(caret, caret);
+    at = caret ?? text.length;
     shape.changed?.(text);
     check();
     const value = shape.plain(text);
@@ -233,6 +243,13 @@ function start(context: Context, shape: Shape): void {
   mounted.set(input, {
     read: () => plain,
     write: show,
+    get typing() {
+      return [now, at, settled] as const;
+    },
+    resume([text, caret, before]) {
+      put(text, caret);
+      settled = before;
+    },
   });
   scope.onDispose(() => {
     mounted.delete(input);
@@ -282,9 +299,18 @@ export const inputFormat: Behavior = /* @__PURE__ */ defineBehavior({
         input.type = context.kind === "phone" ? "tel" : "text";
         start(context, shape);
         writeValue(input, value);
-        if (focused) input.focus();
+        if (focused) {
+          input.focus();
+          const typing = left.get(input);
+          if (typing && shape.plain(typing[0]) === value) mounted.get(input)?.resume(typing);
+        }
+        const shown = input.type;
         scope.onDispose(() => {
-          const plain = shape.plain(latin(input.value));
+          const own = mounted.get(input);
+          if (own) left.set(input, own.typing);
+          // A server that drew the field anew gave it its own type back, and the browser threw the text away.
+          const lost = !input.value && input.type !== shown;
+          const plain = lost ? (own?.read() ?? "") : shape.plain(latin(input.value));
           if (type === null) input.removeAttribute("type");
           else input.type = type;
           input.value = plain;

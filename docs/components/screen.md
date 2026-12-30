@@ -107,6 +107,18 @@ screen's id open it, as elsewhere. A `<button class="screen-back">` goes one scr
 the page, so give every screen after the first one a way back. A pull from the start edge goes back too, with a finger or a
 mouse. `screen.mount(document)` looks after every stack in the page, also one that comes later.
 
+### A part that scrolls by itself
+
+When a screen has a bar that stays and a part below it that scrolls, put `screen-scroll` on that part. Without it the
+browser takes a finger at the edge for scrolling, and the screen can't be pulled back.
+
+```html
+<section class="screen" id="harbor" aria-label="Harbor" style="display: grid; grid-template-rows: auto minmax(0, 1fr)">
+  <header class="appbar">…</header>
+  <div class="screen-scroll">…</div>
+</section>
+```
+
 ### Beside a router
 
 A router such as React Router or Vue Router keeps the address and the history for itself, and two owners get in each
@@ -150,6 +162,16 @@ document.getElementById("message").addEventListener("abgin:screen", (event) => {
 `openScreen(element)`, or `openScreen(element, card)` to grow it from a card. To go back, call `history.back()`,
 or in a screen stack `openScreen` with an earlier screen.
 
+When the move rests, the screen that shows gets an `abgin:screen-end` event. `event.detail.arrived` is `false` when
+someone let go of a pull too early, so the screen from before stays. Follow this one to keep a title, a router or a
+reading position in step with what people see.
+
+```js
+document.addEventListener("abgin:screen-end", (event) => {
+  document.title = event.target.getAttribute("aria-label");
+});
+```
+
 ## How it moves
 
 | Moment | What you see |
@@ -169,6 +191,7 @@ With reduced motion every change fades instead of sliding or growing. A swipe st
 |---|---|
 | `screen` | One screen of the app: a `<section>` with an `id`. |
 | `screen-stack` | Around screens that stay out of the address. It fills the place it is in, and each screen scrolls by itself. |
+| `screen-scroll` | A part of a screen that scrolls by itself, for example under a bar. A pull from the edge still goes back there. |
 | `screen-back` | The link back to the screen before, or a button that goes there. It also tells the script where back is when a shared link opened the screen. |
 | `screen-zoom` | A card that grows into the screen it opens. It gives a little under the finger first. |
 | `screen-grouped` | A screen of grouped lists and cards, as a phone's settings are: a ground a step darker than the lists and cards on it, in light and in dark. A list or card inside a card or in something that opens over the screen keeps its own fill, and so does a style that fills its regions. |

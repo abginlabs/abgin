@@ -174,12 +174,13 @@
   .list-row:where([aria-current]:not([aria-current="false"])) .list-title {
     font-weight: var(--ab-weight-semibold);
   }
+  /* The line is the edge of the row itself, so it follows the corner of a round one. */
   .list-row:where([aria-current]:not([aria-current="false"]))::before {
     position: absolute;
-    inset-block: 20%;
-    inset-inline-start: 0;
+    inset: 0;
     border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-color-primary);
-    border-radius: var(--ab-radius-pill);
+    border-radius: inherit;
+    clip-path: inset(20% 0 round calc(var(--ab-border-width) * 1.5));
     content: "";
     pointer-events: none;
   }

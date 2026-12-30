@@ -4,6 +4,7 @@
    - icon-grid fills the width with rows. Its cells follow the size of the icons, --ab-app-icon-size.
    - icon-grid-columns is a desktop: it fills the height from top to bottom, and an item may have a cell of its own,
      --ab-icon-grid-x and --ab-icon-grid-y.
+   - icon-grid-wrap gives a longer name a second line, as on a desktop, in rows too.
    - icon-grid-pages holds several grids side by side, and people swipe from one to the next.
    - icon-grid-title is a heading between the icons: a list of all apps, kind by kind.
    - data-span="2 2", "4 2" or "4 4" on an item gives a widget room for so many columns and rows.
@@ -106,9 +107,20 @@
     margin-block-start: var(--ab-icon-grid-gap, var(--ab-gap-group));
   }
 
-  /* A desktop. A longer name goes on in a second line, and a small icon still has room for a word. */
-  .icon-grid-columns {
+  /* A longer name goes on in a second line, and always does so on a desktop. */
+  :is(.icon-grid-wrap, .icon-grid-columns) {
     --ab-private-icon-grid-name: calc(var(--ab-gap-related) + 2.25rem);
+  }
+  :is(.icon-grid-wrap, .icon-grid-columns) > * > * > [class~="app-icon-label"] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* A desktop. A small icon still has room for a word. */
+  .icon-grid-columns {
     --ab-private-icon-grid-cell: max(calc(var(--ab-private-icon-grid-side) + var(--ab-space) * 6), 5rem);
     grid-template:
       repeat(auto-fill, var(--ab-private-icon-grid-row)) /
@@ -128,13 +140,6 @@
   }
   .icon-grid-columns > * > [class~="app-icon"] {
     inline-size: 100%;
-  }
-  .icon-grid-columns > * > * > [class~="app-icon-label"] {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   /* Pages. */

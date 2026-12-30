@@ -28,6 +28,14 @@ Update every `@abgin` package to 0.8.1 together. No class has a new name. Three 
 - Glass letters of `display-text` have no drawn rim. `--ab-display-text-rim-width` brings it back.
 - Abgin writes the digits 0 to 9 on every page. For Persian or Arabic digits, use a font that has them. `data-digits` is gone.
 
+Two things to look at in your own project:
+
+- **A theme file of your own.** Make its stylesheet again: `npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css`. The
+  file from before knows nothing of the text font in colored widgets.
+- **Class names you already use.** These are new in 0.8.1: `beads`, `chat-day`, `file-tabs`, `fog`, `handwriting`, `masonry`,
+  `menubar`, `toc` and `voice`. If one of them is yours, rename yours or give Abgin a
+  [prefix](INSTALLATION.md#6-prefix).
+
 ## 0.8.0
 
 Abgin 0.8.0 turns every component into real glass, and brings app icons, an icon grid, a window bar and five more tastes.

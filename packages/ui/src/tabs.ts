@@ -206,6 +206,7 @@ function setup(element: HTMLElement, scope: Scope): void {
       place = current ? all.indexOf(current) : 0;
       // A morph may have taken the attributes away that make one Tab stop.
       if (all.some((t) => t.tabIndex === 0 && t !== roving.current)) roving.update();
+      reachable(current && panelOf(current))?.();
       measure(false);
     }
     observer.takeRecords();

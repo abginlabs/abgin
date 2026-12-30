@@ -32,7 +32,7 @@ const inside = (id: string, name: string, files: string): string =>
 const all = Object.keys(apps) as App[];
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Icon grid",
   lead: "Apps, folders and widgets that stand in order, as on a phone or a desktop, and move by hand.",
   tile: {
@@ -101,6 +101,17 @@ export const page: Page = {
       live: `<ul class="icon-grid" data-icon-grid aria-label="Apps and a widget" style="--ab-icon-grid-columns: 4; inline-size: min(100%, 22rem)">
 <li data-span="2 2"><article class="card widget widget-weather" data-surface="bar" data-theme="tint" data-sky="clear"><div class="widget-body"><h3 class="widget-title">Tehran</h3><p class="widget-value">21°</p><p class="widget-note">Sunny, 13° to 24°</p></div></article></li>
 ${items(["Mail", "Music", "Photos", "Books", "Calendar"])}\n</ul>`,
+    },
+    {
+      title: "Long names",
+      note: "A name goes on in a second line. On a desktop it does so by itself.",
+      wide: true,
+      code: `<ul class="icon-grid [[icon-grid-wrap]]">
+  <li><button class="app-icon app-icon-file" type="button">…</button></li>
+</ul>`,
+      live: `<ul class="icon-grid icon-grid-wrap" aria-label="Files" style="--ab-icon-grid-columns: 4; inline-size: min(100%, 22rem)">
+${[file("Summer offers for the shop", "PDF", "55% 0.21 27"), file("Costs", "XLSX", "52% 0.13 155"), file("Notes from the meeting", "TXT", "60% 0.02 250")].map((each) => `<li>${each}</li>`).join("\n")}
+</ul>`,
     },
     {
       title: "A desktop",
@@ -182,7 +193,7 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
     },
   ],
   classes: [
-    ["Arrangement", "icon-grid-columns icon-grid-pages"],
+    ["Arrangement", "icon-grid-columns icon-grid-wrap icon-grid-pages"],
     ["Parts", "icon-grid-title icon-grid-remove"],
     ["Made by the script", "icon-grid-hand icon-grid-box"],
   ],

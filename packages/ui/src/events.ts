@@ -18,7 +18,7 @@ import type { ValueDetail } from "./input-format.ts";
 import type { LoaderDetail } from "./loader.ts";
 import type { GalleryDetail } from "./gallery.ts";
 import type { RefreshDetail } from "./refresh.ts";
-import type { ScreenDetail } from "./screen.ts";
+import type { ScreenDetail, ScreenEndDetail } from "./screen.ts";
 import type { BeadDetail } from "./beads.ts";
 import type { VoiceDetail } from "./voice-recorder.ts";
 import type { FileCloseDetail, FileSplitDetail } from "./file-tabs.ts";
@@ -86,6 +86,8 @@ export interface AbginEventMap {
   "abgin:rows": CustomEvent<RowsDetail>;
   /** A screen opens, before it moves in. Sent on the screen. */
   "abgin:screen": CustomEvent<ScreenDetail>;
+  /** A move rests. Sent on the screen that shows. */
+  "abgin:screen-end": CustomEvent<ScreenEndDetail>;
   /** A tab was chosen (on the tabs), or the chosen rows of a data table changed (on the table). */
   "abgin:select": CustomEvent<TabSelectDetail | SelectDetail>;
   /** A drag changed a sheet's height. Sent on the sheet. */

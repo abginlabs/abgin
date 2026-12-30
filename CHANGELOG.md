@@ -7,6 +7,23 @@
 - `@abgin/mcp`: a server your AI assistant can ask. It finds the component for a wish, gives its exact code, helps to choose a
   style and a theme, and checks the page for classes that don't exist and labels that are missing. It runs on your computer:
   `claude mcp add abgin -- npx -y @abgin/mcp`, and the same command for [other assistants](packages/mcp/README.md).
+- `screen-scroll`: a part of a screen that scrolls by itself, for example under a bar. A pull from the edge goes back there too.
+- `abgin:screen-end`: the screen that shows gets this event when a move rests. `event.detail.arrived` is `false` when someone let
+  go of a pull too early.
+- `icon-grid-wrap`: a longer name goes on in a second line, for files in a window or a launcher, as on a desktop.
+
+### Changed
+
+- Every component that `autoInit()` mounts starts again after a server drew it anew in place, as Livewire, Turbo and htmx do. About
+  thirty lost a part of themselves before: the days of a calendar, the scale of a chart, the keys of a toolbar. What people typed
+  or chose stays, with the caret and an open list. Such an element carries `data-abgin-on`, and `wire:ignore` keeps the rest too.
+
+### Fixed
+
+- `split`: in a split inside a split, the outer line stopped under the hand when a least size is in percent.
+- `@abgin/tailwind`: the buttons of a window bar come with `window-bar`. Before, an import of `moveWindows` over several lines left
+  them without their signs, and the Mac dots without their colors.
+- `list`, `sidebar`, `tree`: the line at the chosen row follows the corner of a very round row. It stood outside.
 
 ## [0.8.1] - 2026-12-30
 

@@ -94,6 +94,14 @@
     touch-action: pan-y pinch-zoom;
   }
 
+  /* A part of a screen that scrolls by itself, under a bar that stays: a finger at the edge still pulls the screen. */
+  .screen-scroll {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+
   /* While two screens move, the one leaving stays where it was: held in place over the page at its own scroll. */
   .screen[data-abgin-screen~="frozen"] {
     position: fixed;

@@ -267,8 +267,8 @@
       "first": "0.4.0"
     },
     "icon-grid": {
-      "since": "0.8.1",
-      "hash": "31718a9c07716f02",
+      "since": "next",
+      "hash": "d92751c6dd298b61",
       "first": "0.8.0"
     },
     "icons": {
@@ -477,8 +477,8 @@
       "first": "0.4.0"
     },
     "screen": {
-      "since": "0.8.1",
-      "hash": "7e64389990fdb46b",
+      "since": "next",
+      "hash": "9b2811cd5487741d",
       "first": "0.4.0"
     },
     "search": {
@@ -522,8 +522,8 @@
       "first": "0.6.0"
     },
     "setup-livewire": {
-      "since": "0.6.0",
-      "hash": "c7968d8d7ad24c52",
+      "since": "next",
+      "hash": "9ac1e755b17a50d2",
       "first": "0.6.0"
     },
     "setup-nextjs": {
@@ -707,8 +707,8 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "0.8.1",
-      "hash": "5a53133e0a82395a",
+      "since": "next",
+      "hash": "9bb370de023b32fa",
       "first": "0.4.0"
     },
     "tile": {

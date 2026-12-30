@@ -7,11 +7,14 @@
 
 import { readPrefix } from "@abgin/core/config";
 import { isDisposedError, type Scope } from "@abgin/core/lifecycle";
-import { PAGES, PARTS, type AutoName } from "./auto-where.ts";
+import { KEPT, PAGES, PARTS, type AutoName } from "./auto-where.ts";
 import type { Behavior } from "./behavior.ts";
 import type { Root } from "./overlay.ts";
 
 export type { AutoName };
+
+/** On each element whose behavior starts again when a server takes this away. */
+const MARK = "data-abgin-on";
 
 type Any = Behavior | Behavior<Root>;
 
@@ -78,6 +81,22 @@ export function autoMount(
       if (!isDisposedError(error)) report(error);
     }
   };
+  const start = (element: HTMLElement, name: string, behavior: Behavior): void => {
+    behavior.mount(element);
+    if (!KEPT.includes(name)) element.setAttribute(MARK, "");
+  };
+  /** A server drew the element anew: its behaviors start again with what it has now, before anyone sees it. */
+  const remake = (element: HTMLElement): void => {
+    for (const [name, behavior] of mounted.get(element) ?? []) {
+      if (KEPT.includes(name)) continue;
+      try {
+        behavior.unmount(element);
+        start(element, name, behavior);
+      } catch (error) {
+        report(error);
+      }
+    }
+  };
   const mountRoot = async ({ load }: Place<Root>): Promise<void> => {
     const behavior = await scope.settle(load());
     behavior.mount(root);
@@ -97,7 +116,7 @@ export function autoMount(
     for (const element of found) {
       // Gone again while the module was loaded, no longer a component, or mounted by the application.
       if (!element.isConnected || !element.matches(at) || behavior.isMounted(element)) continue;
-      behavior.mount(element);
+      start(element, name, behavior);
       let own = mounted.get(element);
       if (!own) mounted.set(element, (own = new Map<string, Behavior>()));
       own.set(name, behavior);
@@ -125,7 +144,9 @@ export function autoMount(
         behavior.unmount(element);
         own.delete(name);
       }
-      if (!own.size) mounted.delete(element);
+      if (own.size) continue;
+      mounted.delete(element);
+      element.removeAttribute(MARK);
     }
   };
 
@@ -136,6 +157,10 @@ export function autoMount(
         if (record.type === "attributes") {
           // A class changed: the element itself may have become, or stopped being, a component.
           const element = record.target as HTMLElement;
+          if (record.attributeName === MARK) {
+            if (!element.hasAttribute(MARK)) remake(element);
+            continue;
+          }
           if (mounted.has(element)) release(element);
           if (element.isConnected && all && element.matches(all)) void Promise.all(scan(element));
           continue;
@@ -151,7 +176,7 @@ export function autoMount(
     subtree: true,
     attributes: true,
     // The class, and the data attributes that turn a behavior on.
-    attributeFilter: ["class", ...new Set(Array.from(all.matchAll(/\[([\w-]+)/g), ([, name]) => name ?? ""))],
+    attributeFilter: ["class", MARK, ...new Set(Array.from(all.matchAll(/\[([\w-]+)/g), ([, name]) => name ?? ""))],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
   scope.listen(root, "touchstart", () => undefined, { passive: true });
@@ -168,7 +193,10 @@ export function autoMount(
     { capture: true },
   );
   scope.onDispose(() => {
-    for (const [element, own] of mounted) for (const behavior of own.values()) behavior.unmount(element);
+    for (const [element, own] of mounted) {
+      for (const behavior of own.values()) behavior.unmount(element);
+      element.removeAttribute(MARK);
+    }
     mounted.clear();
   });
   return {

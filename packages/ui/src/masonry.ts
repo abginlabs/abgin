@@ -71,6 +71,9 @@ export const masonry: Behavior = /* @__PURE__ */ defineBehavior({
       return wrote;
     };
 
+    const two = (): void => {
+      element.style.setProperty(TWO, String(Math.min(2, columns)));
+    };
     /**
      * Lays them out, with the heights that `told` has, and lets them glide when some of them came or went. Says whether it
      * wrote something that may change a size.
@@ -87,7 +90,7 @@ export const masonry: Behavior = /* @__PURE__ */ defineBehavior({
       if (wrote) {
         // In other columns the heights were not the real ones: measure them all where they fit.
         columns = count;
-        element.style.setProperty(TWO, String(Math.min(2, count)));
+        two();
         clearAll();
         for (const item of items.keys())
           items.set(item, item.offsetWidth ? Number.parseFloat(view.getComputedStyle(item).height) : undefined);
@@ -139,6 +142,8 @@ export const masonry: Behavior = /* @__PURE__ */ defineBehavior({
     const changes = scope.track(
       new view.MutationObserver((records) => {
         // A framework that draws the page anew may take the places off.
+        // So does a server that draws it anew.
+        if (columns && !element.style.getPropertyValue(TWO)) two();
         const lost = records.some(
           ({ target, attributeName }) =>
             attributeName === "class" ||
@@ -166,7 +171,7 @@ export const masonry: Behavior = /* @__PURE__ */ defineBehavior({
       const fresh = now.filter((item) => !known.has(item));
       if (gone.length || fresh.length || !known.size) {
         changes.disconnect();
-        changes.observe(element, { childList: true, attributeFilter: ["class"] });
+        changes.observe(element, { childList: true, attributeFilter: ["class", "style"] });
         for (const item of now) changes.observe(item, { attributeFilter: ["class", "style"] });
       }
       // The browser lays a new one out and tells its height, and then it gets its place, before anyone sees it.

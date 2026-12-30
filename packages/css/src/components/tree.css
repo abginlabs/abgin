@@ -147,10 +147,12 @@
   .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::after {
     content: "";
     position: absolute;
-    inset-block: 20%;
-    inset-inline-start: 0;
+    /* The edge of the item itself, so it follows a round corner. */
+    inset: 0;
     border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-tree-color, var(--ab-color-primary));
-    border-radius: var(--ab-radius-pill);
+    border-radius: inherit;
+    clip-path: inset(20% 0 round calc(var(--ab-border-width) * 1.5));
+    pointer-events: none;
   }
 
   .tree-item:where([aria-disabled="true"]) {

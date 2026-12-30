@@ -243,6 +243,10 @@ await app.ready;
 - **Pages that change:** automatic mounting follows inserted and removed content and class changes, so Livewire morphs,
   `wire:navigate`, Turbo, htmx, and framework re-renders need no call. Call `refresh(node)` for a shadow root, or after replacing
   the inner parts of a mounted component.
+- **After a morph:** Livewire, Turbo and htmx bring an element back to the HTML of the server and take away what a script added.
+  Automatic mounting marks the elements it looks after with `data-abgin-on`, and starts them again when the mark goes. The text,
+  the caret, the chosen value and an open list stay. What people only looked at starts anew: the month of a calendar, an open
+  date panel, a sorted column. A voice recording ends. Put `wire:ignore` on a component to keep all of it.
 - **React:** one effect at the root: create a scope, `autoInit(scope)`, dispose the scope in the cleanup (`examples/react`). Strict
   Mode runs it twice; components are mounted once. **Vue:** the same in `onMounted` and `onBeforeUnmount` (`examples/vue`).
 - **Server rendering:** render the markup on the server; start behaviors in the browser after hydration.

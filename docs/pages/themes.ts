@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Customize",
   route: "/docs/styling/themes/",
   source: "docs/THEMES.md",
@@ -56,7 +56,7 @@ export const page: Page = {
     {
       title: "Use it",
       formerly: ["four-ways-to-turn-it-on", "light-dark-or-both"],
-      note: "Save it as ocean.theme.json. One command makes the stylesheet, which you load last.",
+      note: "Save it as ocean.theme.json. One command makes the stylesheet, which you load last. Run it again after each update of Abgin.",
       codeOnly: true,
       code: `npx -p @abgin/create [[abgin-theme]] ocean.theme.json -o ocean.css`,
       next: [

@@ -80,5 +80,36 @@ export const PAGES = {
   tooltip: "tooltip,btn-square,btn-circle,btn-fold",
 } as const;
 
+/**
+ * When a server draws the page anew in place, as Livewire, Turbo and htmx do with a morph, it takes away what a script
+ * wrote: the parts it added, the keys it gave its buttons. So a behavior starts again then. These few don't: they have
+ * nothing to lose or look after it themselves, and keep what a person did, such as the sizes of a split.
+ */
+export const KEPT: readonly string[] = [
+  "appbar",
+  "chip-filter",
+  "display-text",
+  "gallery",
+  "glass-tint",
+  "handwriting",
+  "input-group",
+  "input-rules",
+  "knob-menu",
+  "masonry",
+  "meter",
+  "range-lens",
+  "refresh",
+  "sidebar-parts",
+  "smooth-scroll",
+  "sortable",
+  "split",
+  "tabbar",
+  "tabs",
+  "theme-behind",
+  "toggle",
+  "tour",
+  "window-bar",
+];
+
 /** The names of the behaviors that can mount by themselves, each the name of its module in `@abgin/ui`. */
 export type AutoName = keyof typeof PARTS | keyof typeof PAGES;

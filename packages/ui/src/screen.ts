@@ -31,6 +31,13 @@ export interface ScreenDetail {
   readonly direction: "forward" | "back" | "switch";
 }
 
+/** Detail of the `abgin:screen-end` event, dispatched on the screen that shows once a move rests. */
+export interface ScreenEndDetail {
+  readonly direction: ScreenDetail["direction"];
+  /** False when a pull was let go too early, so the screen from before stays. */
+  readonly arrived: boolean;
+}
+
 /** Where the screens keep their part of `history.state`. */
 const KEY = "abginScreen";
 const PROGRESS = "--ab-private-screen-progress";
@@ -72,6 +79,7 @@ interface Move {
   readonly front: HTMLElement;
   readonly behind: HTMLElement;
   readonly kind: Kind;
+  readonly direction: Direction;
   /** The progress at which `to` is the screen: 1 when it is in front. */
   readonly end: 0 | 1;
   /** Where the page was scrolled for `from`, to go back there if the move is called off. */
@@ -104,6 +112,7 @@ interface Press {
 interface Stage {
   open(to: HTMLElement, opener: HTMLElement | null): void;
   back(): void;
+  redrawn(element: HTMLElement): void;
   popstate(event: PopStateEvent): void;
   pagehide(): void;
   /** Whether a pull back may start here. */
@@ -301,6 +310,12 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
         const done = m.done;
         m.done = null;
         done?.(arrived);
+        kept.dispatchEvent(
+          new CustomEvent<ScreenEndDetail>("abgin:screen-end", {
+            bubbles: true,
+            detail: { direction: m.direction, arrived },
+          }),
+        );
       };
       /** Runs the spring of a move to `target`, from the speed a finger gave it. */
       const run = (m: Move, target: number, velocity = 0): void => {
@@ -380,6 +395,7 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
           front,
           behind,
           kind: "slide",
+          direction,
           end,
           fromY,
           spring: createSpring({ value: 1 - end }),
@@ -532,6 +548,11 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
       };
       return {
         open,
+        /** A server drew this screen anew and took its mark and its place in the row away. */
+        redrawn(element: HTMLElement) {
+          finish();
+          adopt(element);
+        },
         popstate,
         pagehide,
         pointerdown,
@@ -566,6 +587,18 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
       return known;
     };
     stageOf(null);
+    // Livewire, Turbo and htmx draw a page anew in place, without what a script wrote: then every screen would show.
+    scope
+      .track(
+        new MutationObserver((records) => {
+          for (const { target } of records) {
+            const element = target as HTMLElement;
+            if (element.matches(selector) && !element.hasAttribute(SCREEN_ATTRIBUTE))
+              stages.get(boxOf(element))?.redrawn(element);
+          }
+        }),
+      )
+      .observe(root, { subtree: true, attributeFilter: [SCREEN_ATTRIBUTE] });
 
     const open = (to: HTMLElement, opener: HTMLElement | null): void => {
       stageOf(boxOf(to))?.open(to, opener);

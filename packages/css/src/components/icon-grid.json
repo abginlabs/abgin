@@ -6,7 +6,7 @@
   "optional": true,
   "parts": ["pages", "title", "remove", "hand", "box"],
   "modifiers": {
-    "own": ["columns"]
+    "own": ["columns", "wrap"]
   },
   "exceptions": {
     "color": "Each icon in it has its own color.",
