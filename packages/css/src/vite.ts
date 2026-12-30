@@ -273,30 +273,36 @@ export default function abgin(options: AbginViteOptions = {}): AbginVitePlugin {
     },
     configureServer(server) {
       server.watcher.add([...places(), ...themes()]);
+      const changed = new Set<string>();
       let soon: ReturnType<typeof setTimeout> | undefined;
+      let work = Promise.resolve();
+      const update = async (): Promise<void> => {
+        // Read now and not when the editor began to write, or half a file would count.
+        for (const file of changed) {
+          changed.delete(file);
+          if (existsSync(file)) read(file);
+          else texts.delete(file);
+        }
+        const before = behaviors;
+        if (!(await write())) return;
+        // Vite doesn't look into node_modules, so it hears of the new sheet from here.
+        server.watcher.emit("change", sheet);
+        const module = server.moduleGraph.getModuleById(INNER);
+        if (!module || behaviors === before) return;
+        server.moduleGraph.invalidateModule(module as never);
+        server.ws.send({ type: "full-reload" });
+      };
       server.watcher.on("all", (event, path) => {
         const file = resolve(path);
-        if (themes().includes(file)) {
-          // The theme is read again below.
-        } else if (!counts(file)) return;
-        else if (event === "unlink") texts.delete(file);
-        else if (event === "add" || event === "change") read(file);
-        else return;
+        if (!/^(?:add|change|unlink)$/.test(event)) return;
+        if (counts(file)) changed.add(file);
+        else if (!themes().includes(file)) return;
         clearTimeout(soon);
         soon = setTimeout(() => {
-          write().then(
-            (changed) => {
-              if (!changed) return;
-              const module = server.moduleGraph.getModuleById(INNER);
-              if (module) server.moduleGraph.invalidateModule(module as never);
-              // Vite doesn't look into node_modules, so it hears of the new sheet from here.
-              server.watcher.emit("change", sheet);
-              if (module) server.ws.send({ type: "full-reload" });
-            },
-            (error: unknown) => {
-              console.error(error instanceof Error ? error.message : error);
-            },
-          );
+          // One after another: an older sheet must never be written over a newer one.
+          work = work.then(update).catch((error: unknown) => {
+            console.error(error instanceof Error ? error.message : error);
+          });
         }, 50);
       });
     },
