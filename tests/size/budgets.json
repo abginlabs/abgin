@@ -1173,13 +1173,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 102700,
-      "accepted": 102522
+      "budget": 103300,
+      "accepted": 103246
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3700,
-      "accepted": 3669
+      "budget": 4000,
+      "accepted": 3963
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1228,8 +1228,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4900,
-      "accepted": 4826
+      "budget": 5200,
+      "accepted": 5177
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1238,8 +1238,8 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 26850,
-      "accepted": 26776
+      "budget": 26900,
+      "accepted": 26853
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
@@ -1253,8 +1253,8 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8800,
-      "accepted": 8755
+      "budget": 8850,
+      "accepted": 8812
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
@@ -1308,13 +1308,13 @@
     },
     "style-neumorphism-core": {
       "what": "Style: Neumorphism, the core every page of it loads",
-      "budget": 3450,
-      "accepted": 3437
+      "budget": 3500,
+      "accepted": 3495
     },
     "style-neumorphism-fixed-core": {
       "what": "Style: Neumorphism, the core of its fixed build",
-      "budget": 2800,
-      "accepted": 2765
+      "budget": 2850,
+      "accepted": 2826
     },
     "style-neumorphism-largest-slice": {
       "what": "Style: Neumorphism, its largest component slice",
@@ -1363,8 +1363,8 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 30600,
-      "accepted": 30528
+      "budget": 30700,
+      "accepted": 30631
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
@@ -1630,6 +1630,16 @@
       "what": "One behavior with its runtime: handwriting",
       "budget": 7050,
       "accepted": 6915
+    },
+    "css-toc": {
+      "what": "Optional component CSS: toc (increment)",
+      "budget": 850,
+      "accepted": 816
+    },
+    "js-toc": {
+      "what": "One behavior with its runtime: toc",
+      "budget": 2450,
+      "accepted": 2420
     }
   }
 }
