@@ -4,7 +4,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
-const line = (words: string) => `<p class="handwriting" id="line">${words}</p>`;
+// Slow enough to be seen at work, also on a busy machine.
+const line = (words: string) => `<p class="handwriting" id="line" style="--ab-handwriting-speed: 3">${words}</p>`;
 const start = async (page: Page, words: string) => {
   await open(page, [CSS.all, "/packages/css/dist/components/handwriting.css"], line(words));
   await page.evaluate(async () => {
@@ -24,7 +25,8 @@ test("words write themselves, stay text, and new ones are written too", async ({
   await start(page, "Olá Zoë");
   const first = await ink(page);
   expect(first.strokes).toBeGreaterThan(5);
-  expect(first.done).toBe(false);
+  // It begins once the browser has seen that the line is on the screen.
+  await expect.poll(async () => (await ink(page)).done).toBe(false);
   await expect(page.locator("#line")).toHaveText("Olá Zoë");
   await expect(page.getByText("Olá Zoë")).toHaveCount(1);
   await expect.poll(async () => (await ink(page)).done, { timeout: 15_000 }).toBe(true);
