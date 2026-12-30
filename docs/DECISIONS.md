@@ -2279,6 +2279,15 @@ Deviations from D-33 and their reasons:
   them. A check that cries wolf is one that assistants learn to ignore.
 - It reads code and never writes it. The assistant and the person decide what to change.
 
+### D-144 A pressed glass keeps its shadow (Accepted, 2026-12-30; refines D-79)
+
+- The engine draws a pressed or stretched surface smaller or larger than its box, so it hides the CSS material. The shadow
+  and the thin dark edge went with it for half a second, on every button and control the engine draws.
+- They can't stay on the element: around the smaller shape they would stand as an empty frame. A second engine element with the
+  size and corners of the drawn shape throws the same shadow meanwhile. The canvas can't, because its bitmap would be made anew in
+  every frame, and `drop-shadow()` knows no spread. It exists only while the shape differs from the box.
+- A morph and a merged group have no shadow, as before. In focus the element keeps its own, so there isn't a second one.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

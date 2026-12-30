@@ -14,6 +14,7 @@ export const release: Release = {
     ["icon-grid", "`icon-grid-wrap` gives long names a second line, in a window or a launcher too."],
   ],
   fixed: [
+    ["renderer", "Pressed glass keeps its shadow and its edge. They went away for a moment."],
     ["split", "In a split inside a split, the outer line follows the hand all the way."],
     ["window-bar", "With Tailwind the window buttons always have their signs and colors."],
     ["list sidebar tree", "The line at the chosen row follows the corner of a very round row."],

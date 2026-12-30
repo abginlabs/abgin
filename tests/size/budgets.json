@@ -1198,7 +1198,7 @@
     },
     "glass-engine": {
       "what": "Glass engine (lazy chunk)",
-      "budget": 26050,
+      "budget": 26250,
       "accepted": 26015
     },
     "glass-optics": {
@@ -1223,7 +1223,7 @@
     },
     "glass-total": {
       "what": "Everything a page with glass, WebGL 2, motion, and glass letters loads",
-      "budget": 54400,
+      "budget": 54600,
       "accepted": 54345
     },
     "dist-abgin-js": {

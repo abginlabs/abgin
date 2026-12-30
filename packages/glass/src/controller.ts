@@ -76,6 +76,7 @@ import {
   type Rect,
 } from "./geometry.ts";
 import {
+  castShadow,
   createLayer,
   ensureAttached,
   fadeIn,
@@ -233,6 +234,8 @@ interface SurfaceRecord extends MotionSurface {
   quietRead: boolean;
   motion: MotionConfig;
   deformation: Deformation | null;
+  /** The parts of its CSS shadow that lie outside the box; they follow a deformed shape. */
+  shadow: string;
   glow: number;
   pointer: Readonly<{ x: number; y: number }> | null;
   /** Viewport px the layer extends beyond the border box on every side, for a deformed shape. */
@@ -1324,6 +1327,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       quietRead: false,
       motion: MOTION_OFF,
       deformation: null,
+      shadow: "",
       glow: 0,
       pointer: null,
       pad: 0,
@@ -1743,6 +1747,11 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     s.position = style.position;
     s.dpr = resolutionOf(s, dpr);
     s.fill = style.backgroundColor;
+    if (!s.shared)
+      s.shadow = style.boxShadow
+        .split(/,(?![^(]*\))/)
+        .filter((part) => !/inset|none/.test(part))
+        .join();
     s.source = null;
     s.region = null;
     s.place = null;
@@ -2263,6 +2272,9 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     // A morph that differs from the surface's own shape hides the CSS material (it would show around it).
     const own = s.shape === s.rest;
     share(s, !own);
+    // A morph has no shadow; a pressed or stretched surface keeps the one it has at rest, but not twice in focus.
+    const casts = !own && s.deformation && progressOf(s) >= 1 && !s.element.matches(":focus-visible");
+    castShadow(layer, casts ? s.shape : null, s.shadow, s.scale, s.borderLeft, s.borderTop);
     if (s.waited && own && s.motion.enabled && !s.motion.reduced) fadeIn(layer);
     s.waited = false;
   }

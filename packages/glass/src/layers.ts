@@ -11,6 +11,7 @@
 
 import { LAYER_ATTRIBUTE } from "./dom.ts";
 import type { ElementScale, Rect } from "./geometry.ts";
+import type { Shape } from "./shape.ts";
 
 export interface Layer {
   readonly surface: HTMLElement;
@@ -28,6 +29,8 @@ export interface Layer {
   readonly group: boolean;
   /** Where the canvas was placed last (own CSS px of its parent), so unchanged styles are not written again. */
   placed: readonly [left: number, top: number, width: number, height: number, clip: boolean] | null;
+  /** Throws the surface's shadow while the drawn shape is not its box (`castShadow`). */
+  cast: HTMLElement | null;
   /** The engine wrote inline styles to the surface since the controller last asked. */
   wrote: boolean;
 }
@@ -73,6 +76,7 @@ export function createLayer(surface: HTMLElement, position: string, group = fals
     suspended: false,
     group,
     placed: null,
+    cast: null,
     wrote: false,
   };
   claimSurface(layer, position);
@@ -87,6 +91,7 @@ export function createLayer(surface: HTMLElement, position: string, group = fals
 export function suspendLayer(layer: Layer): void {
   if (layer.suspended) return;
   layer.suspended = true;
+  castShadow(layer, null);
   layer.canvas.style.visibility = "hidden";
 }
 
@@ -95,6 +100,38 @@ export function resumeLayer(layer: Layer): void {
   if (!layer.suspended) return;
   layer.suspended = false;
   layer.canvas.style.visibility = "";
+}
+
+/**
+ * The shadow of a pressed or stretched surface. Its own is hidden with its CSS material, and would stand around the
+ * smaller shape; this box is as large as the shape and has the same shadow, so the shadow goes along (D-144).
+ * `origin`: the border box's corner in own CSS px of the padding box. `null`: the surface shows its own again.
+ */
+export function castShadow(
+  layer: Layer,
+  shape: Shape | null,
+  shadow = "",
+  scale: { x: number; y: number } = { x: 1, y: 1 },
+  left = 0,
+  top = 0,
+): void {
+  if (!shape || !shadow) {
+    layer.cast?.remove();
+    layer.cast = null;
+    return;
+  }
+  if (!layer.cast) {
+    layer.cast = layer.canvas.cloneNode() as HTMLElement;
+    layer.canvas.after(layer.cast);
+  }
+  const { cx, cy, hw, hh, radii } = shape;
+  const { style } = layer.cast;
+  style.left = `${(cx - hw) / scale.x - left}px`;
+  style.top = `${(cy - hh) / scale.y - top}px`;
+  style.width = `${(2 * hw) / scale.x}px`;
+  style.height = `${(2 * hh) / scale.y}px`;
+  style.borderRadius = radii.map((r) => `${r / scale.x}px`).join(" ");
+  style.boxShadow = shadow;
 }
 
 /** Lets a layer appear over the CSS material that was shown until now. */
@@ -189,6 +226,7 @@ export function ensureAttached(layer: Layer, position: string): boolean {
 }
 
 export function removeLayer(layer: Layer): void {
+  castShadow(layer, null);
   layer.canvas.remove();
   layer.canvas.width = 0;
   layer.canvas.height = 0;

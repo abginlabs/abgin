@@ -265,6 +265,42 @@ test("press and release: the drawn shape compresses and returns, with the GPU ma
   expect(errors).toEqual([]);
 });
 
+test("a pressed control keeps its shadow, around the smaller shape, and leaves nothing behind", async ({ page }) => {
+  await start(page, STAGE(at("b1", 100, 100, 160, 48)));
+  const read = () =>
+    page.evaluate(() => {
+      const el = document.getElementById("b1")!;
+      const [layer, cast] = el.querySelectorAll<HTMLElement>(":scope > [data-abgin-layer]");
+      // The parts of a shadow outside the box, wherever it is drawn now.
+      const outside = (e: Element) =>
+        getComputedStyle(e)
+          .boxShadow.split(/,(?![^(]*\))/)
+          .map((part) => part.trim())
+          .filter((part) => !/inset|none/.test(part));
+      const box = el.getBoundingClientRect();
+      const drawn = cast?.getBoundingClientRect();
+      return {
+        layer: layer !== undefined,
+        own: outside(el),
+        cast: cast ? outside(cast) : null,
+        inset: drawn ? [drawn.left - box.left, box.right - drawn.right, drawn.top - box.top] : null,
+      };
+    });
+  await page.mouse.move(180, 130);
+  const rest = await read();
+  expect(rest).toMatchObject({ layer: true, cast: null });
+  expect(rest.own.length).toBeGreaterThan(0);
+  await page.mouse.down();
+  await expect.poll(async () => (await read()).inset?.[0] ?? 0).toBeGreaterThan(1.5);
+  const pressed = await read();
+  expect(pressed.own).toEqual([]);
+  expect(pressed.cast).toEqual(rest.own);
+  expect(pressed.inset![1]).toBeCloseTo(pressed.inset![0]!, 1);
+  expect(pressed.inset![2]).toBeGreaterThan(0.5);
+  await page.mouse.up();
+  await expect.poll(read).toEqual(rest);
+});
+
 test("rapid presses are continuous and never stick: repeated, moved out, cancelled, right button, blur, removal", async ({
   page,
 }) => {

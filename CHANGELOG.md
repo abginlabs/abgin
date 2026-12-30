@@ -24,6 +24,8 @@ Coming from 0.8.1, update the versions. No name changed.
 
 ### Fixed
 
+- `@abgin/glass`: a button or control that the engine draws keeps its shadow and its thin edge while it is pressed. Both went away
+  on every click and came back half a second later.
 - `split`: in a split inside a split, the outer line stopped under the hand when a least size is in percent.
 - `@abgin/tailwind`: the buttons of a window bar come with `window-bar`. Before, an import of `moveWindows` over several lines left
   them without their signs, and the Mac dots without their colors.

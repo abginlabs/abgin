@@ -372,6 +372,8 @@ motion.stats(); // managed surfaces, moving channels, updates and their CPU time
   `scale` set the element's individual `translate` and `scale`, composed with the author's and restored at rest. The
   engine marks surfaces it drives with `data-abgin-motion`; glass CSS uses it to turn the CSS press transform off and to
   set `touch-action` for draggable surfaces.
+- **Shadow:** the parts of `box-shadow` outside the box follow the pressed or stretched shape, on an engine element of
+  their own that is there only meanwhile.
 - **Hover and press colors** no longer show the CSS material on a drawn surface; transitions after a change of
   configuration, theme, class, or style still do (D-61).
 - **Reduced motion:** targets apply at once, nothing deforms or moves, dragging is off, the light stays (or not,

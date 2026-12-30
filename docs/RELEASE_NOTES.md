@@ -14,8 +14,8 @@ With Abgin 0.9.0 your AI assistant can ask Abgin by itself, and components stay 
 - **Screens with a part that scrolls.** `screen-scroll` lets a finger pull back such a screen too, and the event
   `abgin:screen-end` tells an app when a move has ended.
 - **Long names in every icon grid.** `icon-grid-wrap` gives them a second line in a file window or a launcher.
-- **Repairs.** The outer line of a split inside a split follows the hand, the buttons of a window bar keep their signs with
-  Tailwind, and the line at a chosen row follows a very round corner.
+- **Repairs.** Pressed glass keeps its shadow, the outer line of a split inside a split follows the hand, the buttons of a
+  window bar keep their signs with Tailwind, and the line at a chosen row follows a very round corner.
 
 The full list is in the [changelog](../CHANGELOG.md#090---2026-12-30).
 
