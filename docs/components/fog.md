@@ -97,7 +97,8 @@ The places are in px from the corner of the pane. With `stays` a line stays clea
 - One pane on a page is enough. A browser keeps only a few such pictures alive at once.
 
 It draws only while people can see it: every frame while something moves, half of them while only drops run, and none when the
-glass is still. With `--ab-fog-drops: 0` it is still most of the time.
+glass is still. Water gathers for 20 seconds after someone touches the glass or it comes into view. Then the drops come to
+rest, the wiped places fog up, and nothing is drawn until the next touch. With `--ab-fog-drops: 0` it is still sooner.
 
 ## Customize it
 

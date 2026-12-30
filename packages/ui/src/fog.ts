@@ -99,6 +99,9 @@ function finger(points: readonly Point[]): Point[] {
   });
 }
 
+/** How long new water gathers after the last thing that happened to the glass, in milliseconds. Then it comes to rest. */
+const LIVELY = 20_000;
+
 /** Mount it on each `fog`, or let `@abgin/ui/auto` do it. */
 export const fog: Behavior = /* @__PURE__ */ defineBehavior({
   name: "fog",
@@ -516,9 +519,12 @@ export const fog: Behavior = /* @__PURE__ */ defineBehavior({
       if (drops.length < 150)
         drops.push({ x, y, r: r * 0.4, full: r, speed: 0, rest: Math.random() * 0.6, run: r > 4, last: y });
     };
-    const flow = (dt: number, time: number): void => {
+    /** Moves the drops, and says if any still has a way to go. */
+    const flow = (dt: number, time: number): boolean => {
       const much = (width * height) / 1.3e6;
-      if (drops.length < 90 * Math.min(1, much) && Math.random() < dt * 7 * much) {
+      const lively = time < until;
+      let moves = lively;
+      if (lively && drops.length < 90 * Math.min(1, much) && Math.random() < dt * 7 * much) {
         const [x, y] = [Math.random() * width, Math.random() * height * 0.92];
         if (Math.random() < fogAt(x, y) - 0.15) drip(x, y, 1.2 + Math.random() ** 3 * 2.7);
       }
@@ -531,14 +537,20 @@ export const fog: Behavior = /* @__PURE__ */ defineBehavior({
         // Another drop has just taken it in.
         if (drop.y === Infinity) continue;
         drop.r += (drop.full - drop.r) * Math.min(1, dt * 3);
+        moves ||= drop.run || drop.full - drop.r > 0.05;
         if (!drop.run) {
-          if (Math.random() < dt * 0.004) drop.full += 2.5;
+          if (lively && Math.random() < dt * 0.004) drop.full += 2.5;
           drop.run = drop.full > 5.2;
           continue;
         }
         drop.rest -= dt;
         if (drop.rest <= 0) {
           // It holds on, lets go, and holds on again.
+          if (!lively) {
+            drop.run = false;
+            drop.full = Math.min(5, drop.full);
+            continue;
+          }
           drop.speed = Math.random() < 0.3 ? 0 : 30 + Math.random() * 190 * (drop.r / 6);
           drop.rest = 0.25 + Math.random() * 0.9;
         }
@@ -563,6 +575,7 @@ export const fog: Behavior = /* @__PURE__ */ defineBehavior({
         }
       }
       drops = drops.filter((drop) => drop.y < height + 20 && drop.r > 0);
+      return moves;
     };
 
     // ---- Drawing ----
@@ -571,7 +584,9 @@ export const fog: Behavior = /* @__PURE__ */ defineBehavior({
     let last = 0;
     let owed = 0;
     let seen = false;
+    let until = 0;
     const wake = (): void => {
+      until = performance.now() + LIVELY;
       if (frame || scope.disposed || !seen || !now) return;
       last = performance.now();
       frame = view.requestAnimationFrame(step);
@@ -601,8 +616,8 @@ export const fog: Behavior = /* @__PURE__ */ defineBehavior({
           ["y", "toY"],
         ] as const)
           lean[a] += (lean[b] - lean[a]) * Math.min(1, dt * 3);
-        if (drying) flow(dt, time);
-        moves ||= drying || Math.abs(lean.toX - lean.x) > 0.0001 || Math.abs(lean.toY - lean.y) > 0.0001;
+        if (drying && flow(dt, time)) moves = true;
+        moves ||= Math.abs(lean.toX - lean.x) > 0.0001 || Math.abs(lean.toY - lean.y) > 0.0001;
         // A finger is quick on long strokes and lifts between two letters.
         if (script.length) pen.push(...script.splice(0, 3 * Math.max(1, Math.ceil((dt * quick) / 2.5))));
       }

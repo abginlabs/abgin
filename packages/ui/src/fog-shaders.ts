@@ -6,6 +6,8 @@ in vec2 at;
 out vec2 v;
 void main() { v = at * 0.5 + 0.5; gl_Position = vec4(at, 0.0, 1.0); }`;
 
+// The hash counts with whole numbers, so both sides of a cell of the noise come to the same one: with fractions some
+// graphics cards draw a line there.
 const SHARED = `
 uniform sampler2D sharpA, softA, sharpB, softB;
 uniform vec4 cropA, cropB;    // where the window lies in the photo: x, y, width, height
@@ -14,7 +16,12 @@ uniform vec2 lean;            // the photo moves a little with the pointer
 uniform vec3 wave;            // a breath: how far it has come, how far it has gone, and if there is one
 uniform vec2 mouth;           // where the breath starts, 0 to 1, from the top
 
-float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash(vec2 p) {
+  uvec2 q = uvec2(ivec2(p * 64.0)) * uvec2(1597334673u, 3812015801u);
+  uint n = (q.x ^ q.y) * 1597334673u;
+  n = (n ^ (n >> 16)) * 2654435769u;
+  return float(n >> 8) / 16777216.0;
+}
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
@@ -36,6 +43,7 @@ float turn(vec2 p) { return wave.z < 0.5 ? 0.0 : smoothstep(wave.x - 0.25, wave.
 
 export const PANE: string = `#version 300 es
 precision highp float;
+precision highp int;
 in vec2 v;
 out vec4 color;
 ${SHARED}
@@ -127,6 +135,7 @@ void main() {
 
 export const DROP: string = `#version 300 es
 precision highp float;
+precision highp int;
 in vec3 shape;
 in vec2 middle;
 out vec4 color;
@@ -164,6 +173,7 @@ void main() {
 
 export const TOUCH: string = `#version 300 es
 precision highp float;
+precision highp int;
 uniform vec2 kind;
 out vec4 color;
 void main() {
