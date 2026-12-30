@@ -9,7 +9,7 @@ const toaster = `  import { createScope } from "@abgin/core/lifecycle";
 `;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Toast",
   lead: "A short message that floats above the page and goes away by itself.",
   tile: {

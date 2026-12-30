@@ -31,7 +31,7 @@ const article = `<article class="prose" [[id="story"]]>
   </article>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Contents list",
   lead: "The parts of a long article, with a mark at the one people are reading.",
   tile: {

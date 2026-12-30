@@ -1,8 +1,8 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
-  lead: "Snap layouts, a menu bar, file tabs, and what twelve whole apps taught us.",
+  date: "2026-12-30",
+  lead: "Fogged glass, handwriting, a masonry grid, a menu bar, a Vite plugin and many repairs.",
   improved: [
     ["prose", "Pictures and videos never stand out of the article, also without a figure."],
     ["prose", "`prose-sm`, `prose-lg` and `prose-xl` make a whole article smaller or larger."],

@@ -30,7 +30,7 @@ const choice = (title: string, checked = "") => `    <li>
     </li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Grouped list",
   lead: "Rows in one rounded box, as in the settings of a phone.",
   tile: {

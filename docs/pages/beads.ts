@@ -9,7 +9,7 @@ const bead = (icon: string, title: string, note: string, color = "", mark = fals
   </li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Beads on a string",
   lead: "Things that hang on a string. They swing when you pass, and people can pull them.",
   tile: {

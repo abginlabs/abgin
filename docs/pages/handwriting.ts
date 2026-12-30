@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Handwriting",
   lead: "A short line that writes itself, stroke by stroke, the way a hand moves a pen.",
   tile: {

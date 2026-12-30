@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.1] - 2026-12-30
+
+Fogged glass, handwriting, a masonry grid, a menu bar, a Vite plugin and many repairs.
+Coming from 0.8.0, update the versions. Pure glass is clear now: add `data-glass-legible` where words on a photo need a shade.
 
 ### Added
 

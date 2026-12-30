@@ -6,7 +6,7 @@ const panel = (id: string, words: string, hidden = true) =>
   `<div class="tabs-panel" role="tabpanel" id="${id}"${hidden ? " hidden" : ""} style="padding: 1rem">${words}</div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "File tabs",
   lead: "Tabs of open files. People close them, sort them, and drag one to another pane.",
   tile: {

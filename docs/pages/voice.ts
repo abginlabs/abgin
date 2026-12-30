@@ -12,7 +12,7 @@ const message = (bars: string, seconds: string, sound: string, mark = false) =>
     : `<div class="voice" data-bars="${bars}" data-seconds="${seconds}"><audio controls preload="none" src="/${sound}.m4a"></audio></div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Voice message",
   lead: "A spoken message with bars, and the row that records one.",
   tile: {

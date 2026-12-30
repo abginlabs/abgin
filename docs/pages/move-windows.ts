@@ -48,7 +48,7 @@ ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; 
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",

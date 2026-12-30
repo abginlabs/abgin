@@ -9,7 +9,7 @@ const card = (title: string, text: string, attributes = "") => `<article class="
 </article>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Taste template",
   route: "/docs/taste/template/",
   source: "packages/taste/README.md",

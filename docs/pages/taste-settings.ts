@@ -6,7 +6,7 @@ const choice = (name: string, label: string) => `      <label class="field-inlin
       </label>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Taste settings",
   route: "/docs/taste/settings/",
   source: "packages/taste/README.md",

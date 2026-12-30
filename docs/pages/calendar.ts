@@ -1,7 +1,7 @@
 import { classesOf, colors, type Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Calendar",
   lead: "A month of days to pick a date from.",
   tile: {

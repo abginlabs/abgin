@@ -57,7 +57,7 @@ const numbers = (count: number): string =>
   }).join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Masonry",
   lead: "Cards and photos of different heights in columns, each one close under the one above it.",
   tile: {

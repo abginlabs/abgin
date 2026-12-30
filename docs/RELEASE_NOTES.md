@@ -1,5 +1,32 @@
 # Abgin release notes
 
+## 0.8.1
+
+Abgin 0.8.1 repairs what fourteen whole apps found in 0.8.0, and brings the parts they had to build by hand.
+
+### What's new in 0.8.1
+
+- **A window in the cold.** `fog` lays fogged glass over a photo. People wipe it clear, drops run down, and it fogs up again.
+- **Written by hand.** `handwriting` writes a line stroke by stroke, for a greeting or a signature.
+- **Cards of any height.** `masonry` sets them in columns, close under each other, in the order of the page.
+- **Beads on a string.** `beads` hang, swing and can be pulled, as a garland or a curtain.
+- **Chats with a voice.** `voice` plays a voice message and records one, and each person in a group has a color.
+- **An app with files.** `file-tabs` can be closed, sorted and dragged to another pane, and `menubar` holds File, Edit and View.
+- **Windows side by side.** Rest on the maximize button of a window of Move and choose from six layouts.
+- **Long articles.** `toc` is a contents list that can write itself, and `prose` has three more sizes.
+- **Only what you use.** `@abgin/css/vite` reads your files and gives you their components, styles and themes.
+- **Beside daisyUI or MaryUI.** A page shows how both live in one app.
+
+The full list is in the [changelog](../CHANGELOG.md#081---2026-12-30).
+
+### Upgrading to 0.8.1
+
+Update every `@abgin` package to 0.8.1 together. No class has a new name. Two looks in Glass changed:
+
+- Pure glass (`data-material="clear"`) is clear by default. For the shade behind words and icons, add `data-glass-legible` to
+  that part of the page.
+- Glass letters of `display-text` have no drawn rim. `--ab-display-text-rim-width` brings it back.
+
 ## 0.8.0
 
 Abgin 0.8.0 turns every component into real glass, and brings app icons, an icon grid, a window bar and five more tastes.
