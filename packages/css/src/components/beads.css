@@ -151,7 +151,11 @@
   .beads-curtain {
     display: flex;
     justify-content: space-between;
-    gap: var(--ab-gap-section);
+    gap: var(--ab-gap-tight);
+  }
+  /* On a phone strings of seeds move closer together, so a curtain never makes the page wider. */
+  .beads-curtain > .beads:not(:has(> li > :not(.beads-seed))) {
+    min-inline-size: calc(var(--ab-space) * 5);
   }
 
   /* Pulling: the bead in the hand is ready to come off. */
