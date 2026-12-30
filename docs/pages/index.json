@@ -57,7 +57,7 @@
       "first": "0.8.1"
     },
     "breadcrumbs": {
-      "since": "next",
+      "since": "0.8.1",
       "hash": "c77934c67cc7f948",
       "first": "0.4.0"
     },
@@ -157,7 +157,7 @@
       "first": "0.4.0"
     },
     "countdown": {
-      "since": "next",
+      "since": "0.8.1",
       "hash": "29cc6f29cb0e1135",
       "first": "0.4.0"
     },
@@ -172,7 +172,7 @@
       "first": "0.4.0"
     },
     "date-field": {
-      "since": "next",
+      "since": "0.8.1",
       "hash": "e73e6cba470e6814",
       "first": "0.4.0"
     },
@@ -472,7 +472,7 @@
       "first": "0.4.0"
     },
     "right-to-left": {
-      "since": "next",
+      "since": "0.8.1",
       "hash": "2b3397db186d1680",
       "first": "0.4.0"
     },

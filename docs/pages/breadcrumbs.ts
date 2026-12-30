@@ -9,7 +9,7 @@ const trail = (names: string, last = "Buttons") => `<nav class="breadcrumbs ${na
 </nav>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Breadcrumbs",
   lead: "The way from the first page to this one.",
   tile: {

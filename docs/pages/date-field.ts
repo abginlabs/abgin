@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Date field",
   lead: "A date to type or to pick, from a calendar that opens only when people ask for it.",
   tile: {

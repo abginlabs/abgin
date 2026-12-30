@@ -5,7 +5,7 @@ const unit = (name: string) =>
 const units = (...names: string[]) => names.map(unit).join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.8.1",
   title: "Countdown",
   lead: "The time left until a moment. The digits roll as they change.",
   tile: {

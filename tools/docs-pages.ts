@@ -152,11 +152,20 @@ export function withSince(source: string, since: string) {
 const writtenIndex = () =>
   existsSync(join(root, indexPath)) ? (JSON.parse(readFileSync(join(root, indexPath), "utf8")) as Index) : undefined;
 
+/** The number of the coming release, once its changelog has one. A page that changes after that gets it at once. */
+function numbered(last?: Release) {
+  if (!last) return undefined;
+  const names = readdirSync(releasesFolder).map((name) => name.replace(/\.ts$/, ""));
+  return names.find((name) => release.test(name) && newer(name, last.version));
+}
+
 function makeIndex(files: readonly PageFile[], last?: Release): Index {
   const written = writtenIndex();
+  const number = numbered(last);
   const pages = files.map(({ id, page, demo }) => {
     const hash = hashOf({ page, demo });
-    const since = sinceOf(id, { since: page.since, hash }, last);
+    const told = sinceOf(id, { since: page.since, hash }, last);
+    const since = told === next && number ? number : told;
     return [id, { since, hash, first: firstOf(id, since, last, written) }] as const;
   });
   return { format: 1, pages: Object.fromEntries(pages) };
