@@ -13,7 +13,7 @@ const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 const LEFT = 0.7;
 const WIDGETS = "/packages/widgets/dist";
 const SHEETS = [
-  ...["list", "stat", "sheet", "context-menu", "combobox", "command", "tour"].map(
+  ...["list", "stat", "sheet", "context-menu", "combobox", "command", "tour", "tile"].map(
     (name) => `/packages/css/dist/components/${name}.css`,
   ),
   `${WIDGETS}/base.css`,
@@ -57,6 +57,7 @@ const BOXES = `
   ${each((size) => `<div class="alert alert-${size}" data-box>${icon}<span>Your changes are saved.</span></div>`)}
   ${each((size) => `<div class="toast toast-${size}" data-box><div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div></div>`)}
   ${each((size) => `<div class="table-scroll" data-box><table class="table table-${size}"><thead><tr><th>Name</th><th>City</th></tr></thead><tbody><tr><td>Sara</td><td>Tehran</td></tr></tbody></table></div>`)}
+  <a class="tile" href="#music" data-box><span class="tile-media" aria-hidden="true">${icon}</span><span class="tile-label">Music</span></a>
   <article class="card widget widget-s" data-box><div class="widget-body"><h3 class="widget-title">Tehran</h3><p class="widget-value">21°</p><p style="margin-block-start: auto">Sunny</p></div></article>`;
 
 interface Corner {
@@ -130,6 +131,7 @@ const ELSEWHERE: Readonly<Record<string, string>> = {
   ".input": "a field keeps its own room (rule 6, grouping.e2e.ts)",
   ".select": "a field",
   ".textarea": "a field",
+  ".badge": "a word in the middle of a small box",
   ".tooltip": "a line of text centered in a small box",
   ".sortable-lift": "the row or card in the hand, which keeps its own corners and room",
   ".date-field-panel": "a script builds it, and its days are round",
