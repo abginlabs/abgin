@@ -27,7 +27,7 @@ Element: `<nav> with <ol>`. JavaScript: none.
 |---|---|
 | `breadcrumbs` | Base class |
 | `breadcrumbs-xs`, `breadcrumbs-sm`, `breadcrumbs-md`, `breadcrumbs-lg`, `breadcrumbs-xl` | Size; `md` is the default |
-| `breadcrumbs-slash`, `breadcrumbs-dot` | Another separator: a slash or a dot instead of the chevron |
+| `breadcrumbs-slash`, `breadcrumbs-dot` | Another separator: a slash or a dot instead of the chevron. The slash is not turned in a right-to-left page |
 | `breadcrumbs-separator` | An icon of your own set as the separator, at the start of each item after the first; it takes the place of the drawn one |
 | `breadcrumbs-end` | Lines the trail up on the end side, the right in a left-to-right page |
 

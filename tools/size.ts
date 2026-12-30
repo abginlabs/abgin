@@ -356,7 +356,7 @@ for (const [name, markup] of Object.entries(APPLICATIONS)) {
 /**
  * Behaviors (D-93): what an application bundles for one of them, and nothing else. The modules of `@abgin/ui` each may contain,
  * besides the lifecycle and configuration of `@abgin/core`. `together` takes the first measures of a page in one go, for the
- * ones that measure as they start.
+ * ones that measure as they start. `number` writes a number for people to read.
  */
 const FOCUS = ["focus", "keyboard", "direction"];
 /** The export of a behavior module: `context-menu` exports `contextMenu`. */
@@ -365,7 +365,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   tabs: ["tabs", "behavior", "together", ...FOCUS],
   toolbar: ["toolbar", "behavior", "together", ...FOCUS],
   dropdown: ["dropdown", "behavior", "menu", "overlay", "position", "together", ...FOCUS],
-  combobox: ["combobox", "behavior", "enter", "position", "direction", "reveal"],
+  combobox: ["combobox", "behavior", "number", "enter", "position", "direction", "reveal"],
   command: ["command", "behavior", "dialog", "overlay", "focus", "live-region", "reveal"],
   "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", "together", ...FOCUS],
   popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
@@ -419,7 +419,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "page-control": ["page-control", "behavior", "direction"],
   refresh: ["refresh", "behavior"],
   tree: ["tree", "behavior", "together", ...FOCUS],
-  "data-table": ["data-table", "behavior", "announce", "together", "direction"],
+  "data-table": ["data-table", "behavior", "number", "announce", "together", "direction"],
   "file-input": ["file-input", "behavior"],
   "color-field": ["color-field", "behavior", "enter"],
   screen: ["screen", "behavior", "direction"],
@@ -463,7 +463,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   gallery: ["gallery", "behavior", "direction", "announce", "live-region", "dialog", "overlay", "focus"],
   "to-top": ["toTop", "behavior"],
   tour: ["tour", "behavior", "position", "overlay", ...FOCUS],
-  chart: ["chart", "behavior", "direction"],
+  chart: ["chart", "behavior", "number", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],
   button: ["button", "behavior", "overlay", "announce", "live-region"],

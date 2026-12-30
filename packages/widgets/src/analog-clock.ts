@@ -15,7 +15,7 @@
 //   </article>
 //
 // - `data-time-zone` is an IANA name; without it the clock shows the reader's own time.
-// - `data-face`: `dots`, `numbers`, `roman` or `none`; without it, bars. Numbers follow the language of the page.
+// - `data-face`: `dots`, `numbers`, `roman` or `none`; without it, bars.
 // - Leave out the second hand, and the clock moves once a minute.
 // - `data-night` is on the widget from 18:00 to 6:00 there, for CSS of your own.
 
@@ -30,15 +30,14 @@ const DAY = 86_400;
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"] as const;
 
 /** The twelve numbers around the dial. The time is read from the dial's label, so a screen reader skips them. */
-function numbers(face: string, lang: string | undefined): HTMLElement {
-  const words = new Intl.NumberFormat(lang);
+function numbers(face: string): HTMLElement {
   const ring = document.createElement("div");
   ring.className = "widget-dial-numbers";
   ring.setAttribute("aria-hidden", "true");
   ROMAN.forEach((roman, i) => {
     const hour = document.createElement("b");
     hour.style.setProperty("--ab-private-clock-hour", String(i + 1));
-    hour.textContent = face === "roman" ? roman : words.format(i + 1);
+    hour.textContent = face === "roman" ? roman : String(i + 1);
     ring.append(hour);
   });
   return ring;
@@ -64,11 +63,22 @@ export const analogClock: AnalogClock = {
       minute: "numeric",
       second: "numeric",
     });
-    const time = new Intl.DateTimeFormat(lang, { ...zone, hour: "numeric", minute: "2-digit" });
-    const day = new Intl.DateTimeFormat(lang, { ...zone, weekday: "long", day: "numeric", month: "short" });
+    const time = new Intl.DateTimeFormat(lang, {
+      ...zone,
+      numberingSystem: "latn",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+    const day = new Intl.DateTimeFormat(lang, {
+      ...zone,
+      numberingSystem: "latn",
+      weekday: "long",
+      day: "numeric",
+      month: "short",
+    });
 
     if (face === "numbers" || face === "roman") {
-      const ring = numbers(face, lang);
+      const ring = numbers(face);
       dial.prepend(ring);
       scope.onDispose(() => {
         ring.remove();

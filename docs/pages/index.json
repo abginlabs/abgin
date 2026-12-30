@@ -57,8 +57,8 @@
       "first": "0.8.1"
     },
     "breadcrumbs": {
-      "since": "0.4.0",
-      "hash": "589cfa4c635d419d",
+      "since": "next",
+      "hash": "c77934c67cc7f948",
       "first": "0.4.0"
     },
     "button": {
@@ -157,8 +157,8 @@
       "first": "0.4.0"
     },
     "countdown": {
-      "since": "0.4.0",
-      "hash": "2721085d159dc96a",
+      "since": "next",
+      "hash": "29cc6f29cb0e1135",
       "first": "0.4.0"
     },
     "cutout": {
@@ -172,8 +172,8 @@
       "first": "0.4.0"
     },
     "date-field": {
-      "since": "0.4.0",
-      "hash": "14cc002115e22633",
+      "since": "next",
+      "hash": "e73e6cba470e6814",
       "first": "0.4.0"
     },
     "display-text": {
@@ -472,8 +472,8 @@
       "first": "0.4.0"
     },
     "right-to-left": {
-      "since": "0.4.0",
-      "hash": "0456dd6d8ecd90c5",
+      "since": "next",
+      "hash": "2b3397db186d1680",
       "first": "0.4.0"
     },
     "screen": {

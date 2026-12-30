@@ -139,7 +139,7 @@ let current: Plant | undefined = plants[0];
 // language of the page.
 let language: Language = "en";
 const t = (text: string): string => (language === "fa" ? (PERSIAN[text] ?? text) : text);
-const number = (n: number): string => new Intl.NumberFormat(language).format(n);
+const number = (n: number): string => new Intl.NumberFormat(language, { numberingSystem: "latn" }).format(n);
 const fill = (text: string, values: { n?: number; name?: string }): string =>
   t(text)
     .replace("{n}", values.n === undefined ? "" : number(values.n))
@@ -154,19 +154,20 @@ const when = (left: number): string => {
   return fill("In {n} days", { n: left });
 };
 const dateText = (iso: string, options: Intl.DateTimeFormatOptions): string =>
-  new Intl.DateTimeFormat(language, options).format(dateOf(iso));
+  new Intl.DateTimeFormat(language, { numberingSystem: "latn", numberingSystem: "latn", ...options }).format(
+    dateOf(iso),
+  );
 const timeText = (time: string): string => {
   const [h = 8, m = 0] = time.split(":").map(Number);
-  return new Intl.DateTimeFormat(language, { hour: "numeric", minute: "2-digit" }).format(new Date(2026, 0, 1, h, m));
+  return new Intl.DateTimeFormat(language, { numberingSystem: "latn", hour: "numeric", minute: "2-digit" }).format(
+    new Date(2026, 0, 1, h, m),
+  );
 };
 
 /** Text and labels as the page wrote them, so the page can go back to English. */
 const ORIGINAL_TEXT = new WeakMap<Text, string>();
 const ORIGINAL_LABELS = new WeakMap<Element, Map<string, string>>();
 const LABELS = ["aria-label", "placeholder"];
-/** Persian digits, one for one, so "05" stays two digits. */
-const digits = (text: string): string =>
-  language === "fa" ? text.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)] ?? digit) : text;
 
 /** Puts the texts and labels in `root` into the language of the page. */
 function localize(root: Node): void {
@@ -178,9 +179,6 @@ function localize(root: Node): void {
     if (key in PERSIAN) {
       ORIGINAL_TEXT.set(node, source);
       node.data = source.replace(key, t(key));
-    } else if (/^[\d:]+$/.test(key)) {
-      ORIGINAL_TEXT.set(node, source);
-      node.data = digits(source);
     }
   }
   const elements = root instanceof Element ? [root, ...root.querySelectorAll("*")] : [...doc.querySelectorAll("*")];
@@ -227,6 +225,7 @@ function renderToday(): void {
   const soon = sorted.filter((plant) => leftOf(plant) > 0).slice(0, 5);
 
   $("today-date").textContent = new Intl.DateTimeFormat(language, {
+    numberingSystem: "latn",
     weekday: "long",
     day: "numeric",
     month: "long",

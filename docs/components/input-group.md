@@ -208,8 +208,8 @@ takes the pattern of the new country.
 of a year are this century. The placeholder shows the order of the language, with the last day of this year. A day that
 does not exist sends nothing and is wrong.
 
-**Persian and Arabic digits.** Digits typed as ۱۲۳ or ١٢٣ are read as 123 in every format. `data-digits="native"` also
-shows the digits of the language: `۲٬۴۵۰٬۰۰۰` on a Persian page. A form gets the digits 0 to 9 either way. A Persian page
+**Persian and Arabic digits.** Digits typed as ۱۲۳ or ١٢٣ are read as 123 in every format. They show as
+0 to 9, and a form gets them so. For Persian digits on the page, use a font that has them. A Persian page
 types a date in the Persian calendar and sends the same `2026-12-21` as any other.
 
 **What is wrong.** `min`, `max` and `step` work as on the browser's own fields, and a pattern that is not finished is
@@ -278,7 +278,7 @@ What a screen reader hears is English. For another language, set the words on th
 | `data-done`, on `input-rules` | Done |
 | `data-strength`, on `input-rules` | Strength |
 
-The numbers of the counter follow the nearest `lang`, so a page in Persian shows ۱۹ / ۱۲۰.
+The numbers of the counter have the digits 0 to 9 on every page.
 
 ## Customize it
 

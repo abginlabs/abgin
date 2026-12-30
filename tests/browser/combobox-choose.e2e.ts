@@ -322,7 +322,7 @@ test.describe("a select of many", () => {
       "م\u2009ر",
     );
     await page.locator("#fa .combobox-field").click({ position: { x: 4, y: 4 } });
-    await expect(page.locator("#fa .combobox-count")).toHaveText("۲ از ۳");
+    await expect(page.locator("#fa .combobox-count")).toHaveText("2 از 3");
   });
 });
 

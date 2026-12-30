@@ -104,8 +104,6 @@ export const countdown: Behavior = /* @__PURE__ */ defineBehavior({
     const view = doc.defaultView;
     if (!view) return;
     const prefix = readPrefix(doc.documentElement);
-    const lang = element.closest<HTMLElement>("[lang]")?.lang || undefined;
-    const words = new Intl.NumberFormat(lang, { useGrouping: false });
     // A timer is read when asked; it does not speak by itself, every second.
     if (!element.hasAttribute("aria-live")) element.setAttribute("aria-live", "off");
 
@@ -130,7 +128,7 @@ export const countdown: Behavior = /* @__PURE__ */ defineBehavior({
       wheels.forEach((wheel, i) => {
         wheel.style.setProperty("--ab-countdown-digit", digits.charAt(i));
       });
-      const said = words.format(value);
+      const said = String(value);
       if (text.textContent !== said) text.textContent = said;
     };
 

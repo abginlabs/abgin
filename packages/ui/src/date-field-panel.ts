@@ -177,13 +177,18 @@ export async function buildPanel(field: Field): Promise<Parts> {
     const summary = make("span", "summary");
     summary.setAttribute("aria-live", "polite");
     panel.append(foot(summary));
-    const text = new Intl.DateTimeFormat(lang, { timeZone: "UTC", month: "short", day: "numeric" });
+    const text = new Intl.DateTimeFormat(lang, {
+      timeZone: "UTC",
+      numberingSystem: "latn",
+      month: "short",
+      day: "numeric",
+    });
     const tell = (): void => {
       const [from, to] = twins.map((twin) => parse(twin.value));
       summary.textContent =
         range && from != null
           ? to != null
-            ? `${text.format(from)} – ${text.format(to)} · ${word("days", "{count} days").replace("{count}", (Math.round((to - from) / DAY) + 1).toLocaleString(lang))}`
+            ? `${text.format(from)} – ${text.format(to)} · ${word("days", "{count} days").replace("{count}", String(Math.round((to - from) / DAY) + 1))}`
             : word("pick-end", "Now pick the end")
           : "";
     };
@@ -235,7 +240,12 @@ export async function buildPanel(field: Field): Promise<Parts> {
     if (label) list.setAttribute("aria-label", label);
     panel.append(list, foot());
     const step = Math.max(60, Number(input.step) >= 60 ? Number(input.step) : 1800);
-    const format = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+    const format = new Intl.DateTimeFormat(lang, {
+      timeZone: "UTC",
+      numberingSystem: "latn",
+      hour: "numeric",
+      minute: "2-digit",
+    });
     const [min = "00:00", max = "23:59"] = [input.min || undefined, input.max || undefined];
     for (let s = 0; s < 86_400; s += step) {
       const value = `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}`;

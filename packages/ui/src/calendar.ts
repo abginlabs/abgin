@@ -342,7 +342,13 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
         );
       }
       const text = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat =>
-        new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
+        new Intl.DateTimeFormat(locale, { timeZone: "UTC", numberingSystem: "latn", ...options });
+      // Browsers write a Persian date from the year down. People write it the other way round: the month, then the year.
+      const written = (format: Intl.DateTimeFormat, ms: number): string => {
+        const parts = format.formatToParts(ms);
+        if (/^fa\b/.test(locale) && parts[0]?.type === "year") parts.reverse();
+        return parts.map((part) => part.value).join("");
+      };
       const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
       previous.setAttribute("aria-label", relative.format(-1, "month"));
       next.setAttribute("aria-label", relative.format(1, "month"));
@@ -363,7 +369,7 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       let month = view;
       for (const { title, weekdays, weeks } of panes) {
         const ends = calc.next(month);
-        title.textContent = text({ month: "long", year: "numeric" }).format(month);
+        title.textContent = written(text({ month: "long", year: "numeric" }), month);
         weekdays.replaceChildren(
           ...order.map((ms, i) => {
             const cell = make("span", "weekday", "columnheader");
@@ -386,11 +392,8 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
             button.dataset["date"] = iso(ms);
             button.textContent = number.formatToParts(ms).find((part) => part.type === "day")?.value ?? "";
             const dots = marks.get(iso(ms)) ?? [];
-            const said = (element.dataset["marksLabel"] ?? "events: {count}").replace(
-              "{count}",
-              dots.length.toLocaleString(locale),
-            );
-            button.setAttribute("aria-label", full.format(ms) + (dots.length ? `, ${said}` : ""));
+            const said = (element.dataset["marksLabel"] ?? "events: {count}").replace("{count}", String(dots.length));
+            button.setAttribute("aria-label", written(full, ms) + (dots.length ? `, ${said}` : ""));
             if (dots.length) {
               const row = make("span", "marks");
               row.setAttribute("aria-hidden", "true");

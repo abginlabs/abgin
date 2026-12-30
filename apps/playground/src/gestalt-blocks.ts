@@ -303,7 +303,7 @@ const sent = (id: string): string =>
 const NUMBERS = `<div class="stack">
   ${box("in-amount", "Amount", `<span class="input-currency"></span><input id="in-amount" class="input-format" type="number" data-format="money" data-currency="USD" value="1234.5" />`, { below: sent("in-amount") })}
   ${box("in-euro", "Amount, in German", `<span class="input-currency"></span><input id="in-euro" class="input-format" type="number" data-format="money" data-currency="EUR" value="98765.4" />`, { data: 'lang="de"', below: sent("in-euro") })}
-  ${box("in-toman", "Amount, in Persian digits", `<input id="in-toman" class="input-format" type="number" data-format="money" data-decimals="0" data-digits="native" value="2450000" /><span>تومان</span>`, { data: 'lang="fa" dir="rtl"', below: sent("in-toman") })}
+  ${box("in-toman", "Amount, in Persian", `<input id="in-toman" class="input-format" type="number" data-format="money" data-decimals="0" value="2450000" /><span>تومان</span>`, { data: 'lang="fa" dir="rtl"', below: sent("in-toman") })}
   ${box("in-seats", "Seats, from 1 to 500 in fives", `<input id="in-seats" class="input-format" type="number" data-format="number" min="0" max="500" step="5" value="120" /><span>seats</span>`, { field: "field-validate", words: 'data-max="We have 500 seats." data-step="Seats come in rows of five."', below: `<p class="field-error"></p>` })}
 </div>`;
 
@@ -322,7 +322,7 @@ const PATTERNS = `<div class="stack">
 const DAYS = `<div class="stack">
   ${box("in-day", "Day", `${icon("calendar")}<input id="in-day" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="en-US"', below: sent("in-day") })}
   ${box("in-tag", "Day, in German", `${icon("calendar")}<input id="in-tag" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="de"', below: sent("in-tag") })}
-  ${box("in-rooz", "Day, in Persian", `${icon("calendar")}<input id="in-rooz" class="input-format" type="date" data-format="date" data-digits="native" value="2026-12-21" />`, { data: 'lang="fa" dir="rtl"', below: sent("in-rooz") })}
+  ${box("in-rooz", "Day, in Persian", `${icon("calendar")}<input id="in-rooz" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="fa" dir="rtl"', below: sent("in-rooz") })}
   ${box("in-time", "Time, from 9 to 17", `<input id="in-time" class="input-format" type="time" data-format="time" min="09:00" max="17:00" value="09:30" />`, { field: "field-validate", words: 'data-min="We open at 9." data-max="We close at 17."', below: `<p class="field-error"></p>` })}
 </div>`;
 

@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Date field",
   lead: "A date to type or to pick, from a calendar that opens only when people ask for it.",
   tile: {
@@ -82,7 +82,7 @@ export const page: Page = {
       code: `<div class="field" [[lang="fa" dir="rtl"]]>
   <label class="field-label" for="safar">تاریخ سفر</label>
   <div class="date-field" data-choose-date="انتخاب تاریخ" data-today="امروز" data-clear="پاک کردن">
-    <input class="input" id="safar" type="date" value="2027-03-21" data-digits="native" />
+    <input class="input" id="safar" type="date" value="2027-03-21" />
   </div>
 </div>`,
     },

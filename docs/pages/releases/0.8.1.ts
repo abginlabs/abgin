@@ -78,6 +78,12 @@ export const release: Release = {
     ["knob", "A `knob-menu` can mix links and buttons too."],
     ["modal", "In a `space-y-4` block of Tailwind a dialog stays in the middle, and a sheet at its edge."],
     ["installation", "One Node.js version for everything: 22.12 or newer."],
+    ["input-group", "The eye of a password stays when a Livewire form comes back with errors."],
+    ["calendar", "A Persian title has the month first, then the year."],
+    ["right-to-left", "Abgin writes 0 to 9 on every page, and your font draws them. No more ۱ to ۹ by itself."],
+    ["breadcrumbs", "A slash between the pages stays a slash from right to left. It was a backslash."],
+    ["input-group", "`data-digits` is gone: use a font that has the digits of your language."],
+    ["widgets", "The names of a donut stand under its title, also when it takes two lines."],
     ["knob", "Long names around a `knob-menu` stand in the middle of their place."],
     ["shell", "The fold button no longer shows up while the panel of a phone slides out."],
     ["sidebar", "The parts of the open page fade when the bar folds."],
@@ -85,5 +91,5 @@ export const release: Release = {
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
   quiet:
-    "alert chip color-field command dock dropdown fab gallery input-group menu move sheet sortable table tabs to-top toggle toolbar window-bar",
+    "alert chart chip color-field command countdown data-table dock dropdown fab file-input gallery menu move sheet sortable table tabs to-top toggle toolbar widget-analog-clock widget-digital-clock widget-month widget-sun-moon widget-world-clocks window-bar",
 };

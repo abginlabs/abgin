@@ -5,6 +5,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { enter } from "./enter.ts";
+import { written } from "./number.ts";
 import { anchorTo } from "./position.ts";
 import { revealIn } from "./reveal.ts";
 
@@ -23,15 +24,13 @@ export interface OptionsDetail {
 export const fold = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
 /**
- * The words of a combobox: its `data-` attribute, or English. `{name}` takes a value; a number is written in the digits
- * of the page's language, so a Persian page says ۲.
+ * The words of a combobox: its `data-` attribute, or English. `{name}` takes a value.
  */
 export const wordsOf = (element: HTMLElement) => {
-  const lang = element.closest("[lang]")?.getAttribute("lang") || undefined;
   return (name: string, english: string, values: Readonly<Record<string, string | number>> = {}): string =>
     (element.dataset[name] ?? english).replace(/\{(\w+)\}/g, (_, key: string) => {
       const value = values[key] ?? "";
-      return typeof value === "number" ? value.toLocaleString(lang) : value;
+      return typeof value === "number" ? written(element, value) : value;
     });
 };
 

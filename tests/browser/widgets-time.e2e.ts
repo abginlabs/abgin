@@ -57,11 +57,11 @@ test("the digital clock writes the time and the day of its zone, and goes on eve
   expect(await first.evaluate((el) => el.isConnected)).toBe(true);
   await page.clock.runFor(10_010);
   await expect(value.locator("b")).toHaveText(["01", "01"]);
-  // The language brings its own numbers and its own habit of 12 or 24 hours.
+  // The language brings its own habit of 12 or 24 hours.
   await clock.evaluate((el: HTMLElement) => {
     el.lang = "fa";
   });
-  await expect(value.locator("b")).toHaveText(["۱۳", "۰۱"]);
+  await expect(value.locator("b")).toHaveText(["13", "01"]);
   await expect(value.locator("small")).toHaveCount(0);
   await clock.evaluate((el) => {
     el.dataset["timeZone"] = "Pacific/Auckland";

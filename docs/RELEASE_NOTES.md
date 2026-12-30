@@ -21,11 +21,12 @@ The full list is in the [changelog](../CHANGELOG.md#081---2026-12-30).
 
 ### Upgrading to 0.8.1
 
-Update every `@abgin` package to 0.8.1 together. No class has a new name. Two looks in Glass changed:
+Update every `@abgin` package to 0.8.1 together. No class has a new name. Three things changed:
 
 - Pure glass (`data-material="clear"`) is clear by default. For the shade behind words and icons, add `data-glass-legible` to
   that part of the page.
 - Glass letters of `display-text` have no drawn rim. `--ab-display-text-rim-width` brings it back.
+- Abgin writes the digits 0 to 9 on every page. For Persian or Arabic digits, use a font that has them. `data-digits` is gone.
 
 ## 0.8.0
 

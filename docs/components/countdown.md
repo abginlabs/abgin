@@ -67,8 +67,8 @@ Element: a `<div role="timer">` with a part for each unit, its number and its wo
 - **Days are days of the calendar.** When summer time starts or ends a day has 23 or 25 hours, and a countdown to a
   midnight still shows whole days at midnight.
 - **It shows the units you put in.** Leave out days, and the hours count past 24.
-- **It writes the numbers for a screen reader** in the language of the page, so a Persian countdown says them in
-  Persian. The wheels show Persian or Arabic digits by the `lang` of the page or the countdown.
+- **It writes the numbers for a screen reader** on every tick. The wheels and the words have
+  the digits 0 to 9 on every page; a font with Persian or Arabic digits draws them its own way.
 - **At zero it sets `data-ended`** on the countdown and sends `abgin:countdown-end` from it once, with the moment in
   `detail.to`. Then it stops at zero, or with `data-countdown-after="up"` it goes on counting the time since. A
   moment in the past shows zero at once, or the time since.

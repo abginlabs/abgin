@@ -285,15 +285,15 @@ test("in Persian: right to left, the Persian calendar, its words and digits", as
       "fa",
     ),
   );
-  // Typed in the Persian calendar, in the digits of a keyboard unless the field asks for data-digits="native".
+  // Typed in the Persian calendar.
   await expect(page.locator("#az")).toHaveValue("1405/09/27");
   // Right to left, the button is at the left end of the box.
   const button = page.locator("#fa .date-field-button");
   const start$ = await page.locator("#az").boundingBox();
   expect((await button.boundingBox())?.x ?? 0).toBeLessThan(start$?.x ?? 0);
   await button.click();
-  await expect(page.locator("#fa .calendar-title").first()).toHaveText("۱۴۰۵ آذر");
-  await expect(page.locator("#fa .date-field-summary")).toContainText("۶ روز");
+  await expect(page.locator("#fa .calendar-title").first()).toHaveText("آذر 1405");
+  await expect(page.locator("#fa .date-field-summary")).toContainText("6 روز");
   await expect(page.locator("#fa .date-field-foot .btn")).toHaveText("پاک کردن");
   expect(await sent(page, "from")).toBe("2026-12-18");
 });

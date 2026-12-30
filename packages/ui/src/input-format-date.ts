@@ -118,13 +118,7 @@ export function dateShape(context: Context): Shape {
     return names.map((name) => parts[name]).join(mark);
   };
   // The order of the numbers, for those who don't know it: the last day of this year.
-  if (date) {
-    const native = new Intl.NumberFormat(lang, context.native ? {} : { numberingSystem: "latn" });
-    context.hint(
-      "placeholder",
-      show(`${String(new Date().getFullYear())}-12-31`).replace(/\d/g, (digit) => native.format(Number(digit))),
-    );
-  }
+  if (date) context.hint("placeholder", show(`${String(new Date().getFullYear())}-12-31`));
 
   return {
     write(text, caret, typing) {

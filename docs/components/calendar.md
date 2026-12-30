@@ -40,9 +40,8 @@ without a way to pick a date.
 
 ## Languages and calendars
 
-The calendar speaks the language of the page, from the nearest `lang`. A Persian page gets the Persian calendar with
-Persian digits, a Thai page the Buddhist calendar, and the month names, the days of the week, and what screen readers
-hear all follow. The value in the input stays an ordinary `yyyy-mm-dd` date, so your server needs nothing new.
+The calendar speaks the language of the page, from the nearest `lang`. A Persian page gets the Persian calendar, a Thai page the Buddhist calendar, and the month names, the days of the week, and what screen readers
+hear all follow. The digits are 0 to 9; a font with Persian digits draws them its own way. The value in the input stays an ordinary `yyyy-mm-dd` date, so your server needs nothing new.
 
 ```html
 <!-- 14 December 2026 shows as 23 Azar 1405, and the week starts on Saturday. -->

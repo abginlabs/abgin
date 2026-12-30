@@ -70,10 +70,10 @@ test("the band runs between the handles, and a press on the track moves the near
   await expect(page.locator("#lo")).toBeFocused();
 });
 
-test("right to left the track starts on the right, and the values take the digits of the page", async ({ page }) => {
+test("right to left the track starts on the right, and the values keep the digits 0 to 9", async ({ page }) => {
   await start(page, PAIR("fa", "rtl"));
-  expect(await bubbles(page)).toEqual(["۸۰ €", "۳۲۰ €"]);
-  await expect(page.locator("#lo")).toHaveAttribute("aria-valuetext", "۸۰ €");
+  expect(await bubbles(page)).toEqual(["80 €", "320 €"]);
+  await expect(page.locator("#lo")).toHaveAttribute("aria-valuetext", "80 €");
   // Near the right edge is near the start: the lowest handle moves.
   await press(page, 0.95);
   const [low, high] = (await values(page)).map(Number);

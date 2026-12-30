@@ -32,7 +32,7 @@ export const month: Widget = {
     ).flatMap(([part, options]) => {
       const node = element.querySelector<HTMLElement>(part);
       if (!node || node.textContent.trim()) return [];
-      const format = new Intl.DateTimeFormat(lang, options);
+      const format = new Intl.DateTimeFormat(lang, { numberingSystem: "latn", ...options });
       const type = Object.keys(options)[0];
       return {
         node,

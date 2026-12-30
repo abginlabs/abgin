@@ -182,6 +182,33 @@ test("a chart fills its widget, and small keeps the picture alone", async ({ pag
   await expect(legend("l")).toBeVisible();
 });
 
+test("a donut's names stand under its title, also when the title takes two lines", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all, ...SHEETS],
+    `<div style="inline-size: 30rem">${specimen("breakdown-donut", { size: "m" })}</div>`,
+  );
+  const widget = page.locator(".widget");
+  await widget.evaluate((el) => {
+    el.style.blockSize = "11rem";
+    el.querySelector(".widget-title")!.textContent =
+      "How people paid for their orders in the last thirty days of this year";
+    const chart = el.querySelector<HTMLElement>(".chart")!;
+    chart.dataset["values"] = "0.4, 0.26, 0.14, 0.12, 0.08";
+    chart.dataset["labels"] = "Card, Cash, Wallet, Voucher, Other";
+  });
+  await run(page);
+  await expect(widget.locator(".chart-legend > *")).toHaveCount(5);
+  const [title, legend, box] = await Promise.all(
+    [widget.locator(".widget-title"), widget.locator(".chart-legend"), widget].map(
+      async (at) => (await at.boundingBox())!,
+    ),
+  );
+  expect(title!.height).toBeGreaterThan(30);
+  expect(legend!.y).toBeGreaterThanOrEqual(title!.y + title!.height);
+  expect(legend!.y + legend!.height).toBeLessThan(box!.y + box!.height - 10);
+});
+
 test("the bands of a funnel and a ranking are as wide as their share", async ({ page }) => {
   await openAll(page, placed("funnel", { size: "l" }) + placed("ranking", { size: "l" }));
   const wide = (name: string): Promise<number[]> =>

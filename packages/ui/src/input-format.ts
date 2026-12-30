@@ -5,7 +5,7 @@
 //   pattern of your own, which an `<option data-mask>` of a country in the same group can set too.
 // - The caret stays with the character it was at, deleting goes over fixed characters, and a word being composed (an Android
 //   keyboard, an IME) is left alone until it is done.
-// - Persian and Arabic digits are read everywhere. `data-digits="native"` also shows the digits of the language.
+// - Persian and Arabic digits are read everywhere. They are shown as 0 to 9, and the font of the page draws them.
 // - What is wrong is told as the browser would: `min`, `max` and `step` work, in the browser's words or those of the field.
 // Each change fires `abgin:value` with the plain value; `readValue` and `writeValue` get and set it.
 
@@ -57,8 +57,6 @@ export interface Context {
   readonly group: HTMLElement | null;
   readonly prefix: string;
   readonly lang: string | undefined;
-  /** Shows the digits of the language. */
-  readonly native: boolean;
   readonly scope: Scope;
   /** An input of the browser that isn't on the page: it knows the rules and the words. */
   twin(type: string): HTMLInputElement;
@@ -100,10 +98,9 @@ const WORDS: Readonly<Record<string, string>> = {
   stepMismatch: "step",
 };
 
-function start(context: Context, shape: Shape, lookup: readonly string[]): void {
+function start(context: Context, shape: Shape): void {
   const { input, scope, prefix } = context;
   const doc = input.ownerDocument;
-  const local = (text: string): string => text.replace(/\d/g, (digit) => lookup[Number(digit)] ?? digit);
   /** The text on show, with the digits 0 to 9. */
   let now = "";
   let plain = "";
@@ -125,7 +122,7 @@ function start(context: Context, shape: Shape, lookup: readonly string[]): void 
   };
   const put = (text: string, caret?: number): void => {
     now = text;
-    const shown = local(text);
+    const shown = text;
     if (input.value !== shown) enter(input, shown);
     // Safari would move the focus here with the caret.
     if (caret !== undefined && doc.activeElement === input) input.setSelectionRange(caret, caret);
@@ -252,7 +249,6 @@ export const inputFormat: Behavior = /* @__PURE__ */ defineBehavior({
     if (!element.matches(`input.${prefix}input-format`)) return;
     const input = element as HTMLInputElement;
     const lang = element.closest("[lang]")?.getAttribute("lang") || undefined;
-    const native = element.dataset["digits"] === "native";
     const type = input.getAttribute("type");
     const hinted: string[] = [];
     const context: Context = {
@@ -261,7 +257,6 @@ export const inputFormat: Behavior = /* @__PURE__ */ defineBehavior({
       group: element.closest<HTMLElement>(`.${prefix}input-group`),
       prefix,
       lang,
-      native,
       scope,
       twin(kind) {
         const twin = doc.createElement("input");
@@ -285,12 +280,7 @@ export const inputFormat: Behavior = /* @__PURE__ */ defineBehavior({
         const { value } = input;
         const focused = doc.activeElement === input;
         input.type = context.kind === "phone" ? "tel" : "text";
-        const digits = new Intl.NumberFormat(lang, native ? {} : { numberingSystem: "latn" });
-        start(
-          context,
-          shape,
-          Array.from({ length: 10 }, (_, digit) => digits.format(digit)),
-        );
+        start(context, shape);
         writeValue(input, value);
         if (focused) input.focus();
         scope.onDispose(() => {

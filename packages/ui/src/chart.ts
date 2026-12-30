@@ -21,6 +21,7 @@
 import { readPrefix } from "@abgin/core/config";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf, inlineSign } from "./direction.ts";
+import { written } from "./number.ts";
 
 const WATCHED = "values labels max min format current colors average columns rows"
   .split(" ")
@@ -122,17 +123,13 @@ export function setChart(chart: HTMLElement, values: readonly number[], labels?:
 /** Writes a number as `data-format` asks, in the language around the chart: short on a scale, 12K for 12,000. */
 function writer(element: HTMLElement, short = false): (value: number) => string {
   const [style, currency] = (element.dataset["format"] ?? "").split(":");
-  const options: Intl.NumberFormatOptions =
-    style === "currency" && currency
-      ? { style, currency, maximumFractionDigits: 0 }
-      : style === "percent"
-        ? { style, maximumFractionDigits: 1 }
-        : style === "compact"
-          ? { notation: "compact" }
-          : {};
-  if (short) options.notation = "compact";
-  const format = new Intl.NumberFormat(element.closest<HTMLElement>("[lang]")?.lang || undefined, options);
-  return (value) => format.format(value);
+  const options: Intl.NumberFormatOptions = currency
+    ? { style: style as "currency", currency, maximumFractionDigits: 0 }
+    : style === "percent"
+      ? { style, maximumFractionDigits: 1 }
+      : {};
+  if (short || style === "compact") options.notation = "compact";
+  return (value) => written(element, value, options);
 }
 
 let ids = 0;

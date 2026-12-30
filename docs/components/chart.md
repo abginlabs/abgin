@@ -263,8 +263,8 @@ such as Clay or Skeuo sets them to draw its own.
 
 ## Direction
 
-Right to left, time runs from the right, the scale stands at the left, and the arrow keys follow the picture. The numbers
-take the digits of the page's language.
+Right to left, time runs from the right, the scale stands at the left, and the arrow keys follow the picture. The
+numbers follow the page's language, in the digits 0 to 9.
 
 ## Standard and glass
 

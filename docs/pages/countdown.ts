@@ -5,7 +5,7 @@ const unit = (name: string) =>
 const units = (...names: string[]) => names.map(unit).join("\n");
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Countdown",
   lead: "The time left until a moment. The digits roll as they change.",
   tile: {
@@ -82,7 +82,7 @@ ${units("days", "hours", "minutes", "seconds")}
     },
     {
       title: "Right-to-left",
-      text: "Days stand on the right. A number still reads from left to right, and a Persian page gets Persian digits.",
+      text: "Days stand on the right. A number still reads from left to right.",
     },
   ],
 };

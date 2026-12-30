@@ -113,7 +113,7 @@ range, with its own name in the form, its own label, and its own keys:
 - It fills the band between the handles, and keeps the first at or below the second: a handle stops at the other one.
 - A press on the track moves the handle nearer to it.
 - It writes each value over its handle, and one label for both when they come close. `data-label` gives the values a
-  unit, such as `{value} €`, and screen readers hear the same; the numbers take the digits of the page's language.
+  unit, such as `{value} €`, and screen readers hear the same.
 
 Without the script both handles work and the form gets both values, but the band between them isn't drawn.
 

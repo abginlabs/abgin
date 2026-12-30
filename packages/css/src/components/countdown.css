@@ -79,12 +79,6 @@
       transform calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized)
     );
   }
-  .countdown-digit:lang(fa)::before {
-    content: "۰\A ۱\A ۲\A ۳\A ۴\A ۵\A ۶\A ۷\A ۸\A ۹";
-  }
-  .countdown-digit:lang(ar)::before {
-    content: "٠\A ١\A ٢\A ٣\A ٤\A ٥\A ٦\A ٧\A ٨\A ٩";
-  }
 
   /* The number in words, for a screen reader only. */
   .countdown-text {

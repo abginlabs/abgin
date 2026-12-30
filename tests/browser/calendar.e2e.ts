@@ -275,15 +275,12 @@ test.describe("with @abgin/ui/calendar", () => {
   }) => {
     await start(page, markup('value="2026-12-14"', 'lang="fa-IR" dir="rtl"'));
     const expected = await page.evaluate(() => ({
-      title: new Intl.DateTimeFormat("fa-IR", { timeZone: "UTC", month: "long", year: "numeric" }).format(
-        Date.UTC(2026, 10, 22),
-      ),
       saturday: new Intl.DateTimeFormat("fa-IR", { timeZone: "UTC", weekday: "long" }).format(Date.UTC(2026, 11, 12)),
     }));
-    // 14 December 2026 is 23 Azar 1405, and Azar began on 22 November.
-    await expect(title(page)).toHaveText(expected.title);
+    // 14 December 2026 is 23 Azar 1405, and Azar began on 22 November. The month comes first, as people write it.
+    await expect(title(page)).toHaveText("آذر 1405");
     await expect(page.locator("#cal [role=columnheader]").first()).toHaveAttribute("aria-label", expected.saturday);
-    await expect(day(page, "2026-12-14")).toHaveText("۲۳");
+    await expect(day(page, "2026-12-14")).toHaveText("23");
     await expect(page.locator("#cal .calendar-day").first()).toHaveAttribute("data-date", "2026-11-22");
     await expect(page.locator("#cal .calendar-day")).toHaveCount(30);
     // The arrow back points right, and the one on points left; ArrowLeft moves on a day.

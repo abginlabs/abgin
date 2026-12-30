@@ -19,6 +19,7 @@ import {
   showDetails,
   type RowsDetail,
 } from "./data-table-parts.ts";
+import { written } from "./number.ts";
 
 /** An application that asks a server gets a search when the typing pauses, not one for each letter. */
 const PAUSE = 250;
@@ -63,10 +64,6 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
   const step = (name: string): HTMLElement | null => pages?.querySelector<HTMLElement>(`[data-page="${name}"]`) ?? null;
   /** The rows this took out of view. One that the application hid stays hidden. */
   const out = new WeakSet<HTMLElement>();
-  const locale = (): string[] | undefined => {
-    const language = element.closest<HTMLElement>("[lang]")?.lang;
-    return language ? [language] : undefined;
-  };
 
   // They do nothing without this, so they can be written with `hidden`.
   if (tools) tools.hidden = false;
@@ -109,7 +106,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     const items = pageList(page, count, narrow ? 5 : 7).map((number) => {
       const item = doc.createElement("li");
       const mark = doc.createElement(number ? "button" : "span");
-      mark.textContent = number ? number.toLocaleString(locale()) : "…";
+      mark.textContent = number ? written(element, number) : "…";
       if (number) {
         mark.setAttribute("type", "button");
         mark.dataset["page"] = String(number);
@@ -216,11 +213,9 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
       foot.hidden = total === 0;
       const [from, all] = range?.querySelectorAll("span") ?? [];
       const last = Math.min(first + size, total);
-      const text = (last - first > 1 ? [first + 1, last] : [last])
-        .map((number) => number.toLocaleString(locale()))
-        .join("–");
+      const text = (last - first > 1 ? [first + 1, last] : [last]).map((number) => written(element, number)).join("–");
       if (from && from.textContent !== text) from.textContent = text;
-      if (all) all.textContent = total.toLocaleString(locale());
+      if (all) all.textContent = written(element, total);
       drawPages(page, count);
     }
     // Nothing left of what there was, or nothing there at all. A table that has only one of the two uses it for both.

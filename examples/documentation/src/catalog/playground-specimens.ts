@@ -610,7 +610,7 @@ ${SCROLL}`,
   <li class="chat-group">
     <span class="avatar avatar-sm avatar-accent chat-avatar" role="img" aria-label="آرش کریمی">آ</span>
     <div class="chat-stack">
-      <p class="chat-meta"><span class="chat-name">آرش</span> <time class="chat-time" datetime="10:05">۱۰:۰۵</time></p>
+      <p class="chat-meta"><span class="chat-name">آرش</span> <time class="chat-time" datetime="10:05">10:05</time></p>
       <p class="chat-bubble">سلام، فایل‌ها رسید؟</p>
     </div>
   </li>
@@ -1023,7 +1023,7 @@ ${SCROLL}`,
 }`,
   },
   countdown: {
-    hint: "The digits roll as they change. The Persian one counts in Persian digits, with the units from right to left.",
+    hint: "The digits roll as they change. The Persian one has its units from right to left.",
     html: `<div class="countdown" role="timer" aria-label="The sale ends in" data-countdown-to="">
     <span class="countdown-unit" data-unit="days"><span class="countdown-value"></span><span class="countdown-label">days</span></span>
     <span class="countdown-unit" data-unit="hours"><span class="countdown-value"></span><span class="countdown-label">hours</span></span>
@@ -1133,7 +1133,7 @@ ${SCROLL}`,
         hint: "Pick a range: the months are Persian, the week starts on Saturday, and Friday is the weekend.",
         html: `<div class="field" dir="rtl" lang="fa">
   <label class="field-label" for="trip-from">تاریخ</label>
-  <div class="date-field" data-presets="last-7 this-month" data-last-7="۷ روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا تاریخ پایان را انتخاب کنید" data-disabled-days="weekend">
+  <div class="date-field" data-presets="last-7 this-month" data-last-7="7 روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا تاریخ پایان را انتخاب کنید" data-disabled-days="weekend">
     <input class="input" type="date" id="trip-from" name="from" value="2026-12-20" aria-label="از" />
     <input type="date" id="trip-to" name="to" value="2026-12-27" aria-label="تا" />
   </div>

@@ -24,12 +24,13 @@ export function formatSize(bytes: number, locale?: string): string {
     bytes /= 1000;
     unit++;
   }
-  return new Intl.NumberFormat(locale, {
+  return bytes.toLocaleString(locale, {
+    numberingSystem: "latn",
     style: "unit",
     unit: UNITS[unit],
     unitDisplay: unit === 0 ? "long" : "short",
     maximumFractionDigits: unit > 1 ? 1 : 0,
-  }).format(bytes);
+  });
 }
 
 /** How far the upload of a file is: `progress` from 0 to 1 while it goes, then `done`, or `error` with a message. */
@@ -102,7 +103,7 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
           state?.state === "error"
             ? (state.message ?? input.dataset["errorLabel"] ?? "Couldn't upload")
             : going
-              ? `${new Intl.NumberFormat(locale(), { style: "percent" }).format(state.progress ?? 0)} · ${formatSize(file.size, locale())}`
+              ? `${(state.progress ?? 0).toLocaleString(locale(), { numberingSystem: "latn", style: "percent" })} · ${formatSize(file.size, locale())}`
               : formatSize(file.size, locale());
     };
     painters.set(input, (which, state) => {

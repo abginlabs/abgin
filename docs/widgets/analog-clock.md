@@ -35,7 +35,7 @@ the day in words.
 | `data-face` | `dots`, `numbers`, `roman` or `none`. Without it, twelve bars |
 
 - Leave out the second hand, and the clock moves once a minute.
-- Numbers, the time and the day follow the language of the page: with `lang="fa"` the dial reads ۱ to ۱۲.
+- The time and the day follow the language of the page. The digits are 0 to 9; the font of the page draws them.
 - From 18:00 to 6:00 there, the widget has `data-night`, for CSS of your own.
 
 ```css

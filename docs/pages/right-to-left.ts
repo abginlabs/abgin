@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Right-to-left",
   route: "/docs/right-to-left/",
   source: "docs/spec/ACCESSIBILITY.md",
@@ -77,7 +77,7 @@ export const page: Page = {
     },
     {
       title: "A font",
-      note: "Abgin has none for these letters, so the device chooses. Name one in your theme.",
+      note: "Abgin has none for these letters, so the device chooses. Name one in your theme. Abgin writes the digits 0 to 9, and a font with Persian digits shows them as ۰ to ۹.",
       codeOnly: true,
       code: `{
   "name": "ocean",

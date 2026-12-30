@@ -142,6 +142,21 @@ test("a password shows and hides, keeps the caret, and is hidden when the form i
   await expect(reveal).toHaveAttribute("aria-pressed", "false");
 });
 
+test("the buttons stay when a server draws the form anew", async ({ page }) => {
+  const inside = `<input id="pass" type="password" maxlength="20" aria-label="x" value="secret">${button("reveal")}`;
+  await open(page, SHEETS, group("box", `${inside}<span class="input-count" id="count"></span>`));
+  await mount(page);
+  // As a Livewire morph does it: the same elements, with what its HTML has and nothing else.
+  await page.evaluate(() => {
+    document.getElementById("box")!.removeAttribute("data-abgin-input-group");
+    document.getElementById("reveal")!.removeAttribute("aria-pressed");
+    document.getElementById("count")!.textContent = "";
+  });
+  await expect(page.locator("#reveal")).toBeVisible();
+  await expect(page.locator("#reveal")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#count")).toHaveText("6 / 20");
+});
+
 test("clear empties the field as typing would, and shows only while there is text", async ({ page }) => {
   await open(page, SHEETS, group("box", `<input id="city" aria-label="x" value="Shiraz">${button("clear")}`));
   await mount(page);
@@ -202,7 +217,7 @@ test("the counter follows, warns near the end, and speaks the language of the pa
   );
   await mount(page);
   const count = page.locator("#count");
-  await expect(count).toHaveText("۳ / ۲۰");
+  await expect(count).toHaveText("3 / 20");
   await expect(count).not.toHaveAttribute("data-left");
   await page.locator("#name").fill("x".repeat(18));
   await expect(count).toHaveAttribute("data-left", "2");

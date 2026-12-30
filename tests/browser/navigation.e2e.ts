@@ -745,6 +745,16 @@ test.describe("breadcrumbs and pagination", () => {
     const alone = await page.locator("#alone").boundingBox();
     expect(alone?.width).toBeGreaterThanOrEqual(24);
     expect(alone?.height).toBeGreaterThanOrEqual(24);
+    // A slash is written the same way from right to left, where a chevron turns.
+    const turned = await navs.evaluateAll((all) =>
+      all.slice(0, 2).map((nav) => {
+        nav.setAttribute("dir", "rtl");
+        const { scale } = getComputedStyle(nav.querySelectorAll("li")[1]!, "::before");
+        nav.removeAttribute("dir");
+        return scale;
+      }),
+    );
+    expect(turned).toEqual(["-1 1", "none"]);
     // breadcrumbs-end lines the trail up on the end side, from left to right and from right to left.
     for (const dir of ["ltr", "rtl"]) {
       await page.evaluate((d) => {

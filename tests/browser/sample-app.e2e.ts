@@ -260,9 +260,9 @@ test("Settings switch the look, the theme, the language and the motion, and keep
   await expect(html).toHaveAttribute("dir", "rtl");
   await expect(page.locator("#settings-title")).toHaveText("تنظیمات");
   await expect(tab(page, "امروز")).toBeVisible();
-  await expect(page.locator("#today-badge")).toHaveText("۳");
+  await expect(page.locator("#today-badge")).toHaveText("3");
   await expect(page.locator("#plant-search .search-input")).toHaveAttribute("aria-label", "جستجوی گیاهان");
-  await expect(page.locator('#time-picker input[name="minute"][value="5"] + span')).toHaveText("۰۵");
+  await expect(page.locator('#time-picker input[name="minute"][value="5"] + span')).toHaveText("05");
 
   await page.reload();
   await page.locator("html[data-ready]").waitFor({ state: "attached" });

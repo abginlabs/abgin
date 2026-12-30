@@ -119,19 +119,16 @@ test("the words of the field replace the browser's", async ({ page }) => {
   expect(await words()).toBe("Type the 16 digits.");
 });
 
-test("Persian and Arabic digits are read everywhere, and data-digits=native shows them", async ({ page }) => {
+test("Persian and Arabic digits are read everywhere, and shown as 0 to 9", async ({ page }) => {
   await open(
     page,
     SHEETS,
-    `<form lang="fa-IR"><input class="input input-format" id="a" aria-label="a" data-format="number"><input class="input input-format" id="b" aria-label="b" data-format="number" data-digits="native"></form>`,
+    `<form lang="fa-IR"><input class="input input-format" id="a" aria-label="a" data-format="number"></form>`,
   );
   await mount(page);
   await enter(page.locator("#a"), "۱۲۳۴٥");
   await expect(page.locator("#a")).toHaveValue("12,345");
   expect(await plain(page.locator("#a"))).toBe("12345");
-  await enter(page.locator("#b"), "2450000");
-  await expect(page.locator("#b")).toHaveValue("۲٬۴۵۰٬۰۰۰");
-  expect(await plain(page.locator("#b"))).toBe("2450000");
 });
 
 test("a pattern of your own adds its fixed characters, and an unfinished one is wrong", async ({ page }) => {

@@ -26,6 +26,7 @@ import {
   toggleOf,
   type SortDirection,
 } from "./data-table-parts.ts";
+import { written } from "./number.ts";
 import { together } from "./together.ts";
 
 /** Set on each mounted data table: "fits", "scrolls" or "stacked". */
@@ -259,10 +260,8 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       if (bar) {
         const label = bar.querySelector(classOf(element, "-count"));
         const number = label?.querySelector("output, b, strong, span");
-        const language = element.closest<HTMLElement>("[lang]")?.lang;
         // With nothing checked the bar goes away as it is: it shouldn't say "0 selected" on its way out.
-        if (number && checked.length)
-          number.textContent = checked.length.toLocaleString(language ? [language] : undefined);
+        if (number && checked.length) number.textContent = written(element, checked.length);
         bar.hidden = checked.length === 0;
         if (tell && label && checked.length && checked.length !== count) announcer.announce(label.textContent.trim());
       }

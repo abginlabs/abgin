@@ -39,8 +39,19 @@ export const digitalClock: DigitalClock = {
     const note = element.querySelector<HTMLElement>(".widget-note");
     const { timeZone } = element.dataset;
     const zone = timeZone ? { timeZone } : {};
-    const time = new Intl.DateTimeFormat(lang, { ...zone, hour: "2-digit", minute: "2-digit" });
-    const day = new Intl.DateTimeFormat(lang, { ...zone, weekday: "short", day: "numeric", month: "short" });
+    const time = new Intl.DateTimeFormat(lang, {
+      ...zone,
+      numberingSystem: "latn",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const day = new Intl.DateTimeFormat(lang, {
+      ...zone,
+      numberingSystem: "latn",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    });
     const hours = new Intl.DateTimeFormat("en", { ...zone, hour: "numeric", hourCycle: "h23" });
 
     every("minute", (date) => {

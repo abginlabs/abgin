@@ -75,9 +75,9 @@ export const PERSIAN: Readonly<Record<string, string>> = {
   "This sample keeps the reminder with the plant but does not send it.":
     "این نمونه یادآوری را کنار گیاه نگه می‌دارد، اما آن را نمی‌فرستد.",
   Tips: "نکته‌ها",
-  "Tip 1 of 3": "نکته‌ی ۱ از ۳",
-  "Tip 2 of 3": "نکته‌ی ۲ از ۳",
-  "Tip 3 of 3": "نکته‌ی ۳ از ۳",
+  "Tip 1 of 3": "نکته‌ی 1 از 3",
+  "Tip 2 of 3": "نکته‌ی 2 از 3",
+  "Tip 3 of 3": "نکته‌ی 3 از 3",
   "Water when the top two centimeters of soil feel dry, not by the calendar alone.":
     "وقتی دو سانتی‌متر بالای خاک خشک شد آب بدهید، نه فقط به حساب تقویم.",
   "Pour until water runs out of the bottom, then empty the saucer.":
@@ -92,7 +92,7 @@ export const PERSIAN: Readonly<Record<string, string>> = {
   // Settings
   Household: "اهل خانه",
   "Our home": "خانه‌ی ما",
-  "3 people share these plants": "۳ نفر در این گیاه‌ها شریک‌اند",
+  "3 people share these plants": "3 نفر در این گیاه‌ها شریک‌اند",
   Style: "سبک",
   Standard: "استاندارد",
   Glass: "شیشه‌ای",

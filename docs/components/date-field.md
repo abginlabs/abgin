@@ -119,8 +119,8 @@ Every word the field writes can be set on the `date-field`, for pages in other l
 
 ## Languages and calendars
 
-The field speaks the language of the page, from the nearest `lang`. A Persian page types and shows the Persian calendar
-with Persian digits, and the week starts on Saturday. The values stay ordinary `yyyy-mm-dd` dates.
+The field speaks the language of the page, from the nearest `lang`. A Persian page types and shows the Persian calendar,
+and the week starts on Saturday. The values stay ordinary `yyyy-mm-dd` dates.
 
 ```html
 <div class="field" dir="rtl" lang="fa">

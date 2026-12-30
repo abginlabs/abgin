@@ -9,7 +9,7 @@ const trail = (names: string, last = "Buttons") => `<nav class="breadcrumbs ${na
 </nav>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Breadcrumbs",
   lead: "The way from the first page to this one.",
   tile: {
@@ -84,6 +84,6 @@ ${trail("[[breadcrumbs-dot]]", "Dots")}
         "The separators are only drawn. Nobody hears them.",
       ],
     },
-    { title: "Right-to-left", text: "The way starts on the right, and the arrows turn around." },
+    { title: "Right-to-left", text: "The way starts on the right, and the arrows turn around. A slash stays a slash." },
   ],
 };

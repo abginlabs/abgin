@@ -47,7 +47,12 @@ export const sunMoon: SunMoon = {
       hour: "2-digit",
       minute: "2-digit",
     });
-    const time = new Intl.DateTimeFormat(lang, { timeZone: "UTC", hour: "numeric", minute: "2-digit" });
+    const time = new Intl.DateTimeFormat(lang, {
+      timeZone: "UTC",
+      numberingSystem: "latn",
+      hour: "numeric",
+      minute: "2-digit",
+    });
     /** Minutes from one time of the day to the next other one. */
     const between = (from: number, to: number): number => (to - from + DAY) % DAY;
 

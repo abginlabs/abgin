@@ -2,12 +2,13 @@
 // one track. Each stays an ordinary range, with its own label, keys and value in a form. This fills the band between the
 // handles, keeps the first at or below the second, writes each value over its handle, and moves the nearer handle where
 // you press the track. `data-label="{value} €"` on the pair writes the values with a unit, for the eye and for screen
-// readers; numbers take the digits of the page's language.
+// readers.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { enter } from "./enter.ts";
+import { written } from "./number.ts";
 
 /** On the pair while the script runs: `first` when the first handle is on top, `near` when the two share one label. */
 export const RANGE_PAIR_ATTRIBUTE = "data-abgin-range-pair";
@@ -29,9 +30,8 @@ export const rangePair: Behavior = /* @__PURE__ */ defineBehavior({
     const prefix = readPrefix(doc.documentElement);
     const [low, high] = element.querySelectorAll<HTMLInputElement>(":scope > input[type=range]");
     if (!element.classList.contains(`${prefix}range-pair`) || !low || !high) return;
-    const lang = element.closest("[lang]")?.getAttribute("lang") || undefined;
     const label = element.dataset["label"] ?? "{value}";
-    const say = (input: HTMLInputElement): string => label.replace("{value}", Number(input.value).toLocaleString(lang));
+    const say = (input: HTMLInputElement): string => label.replace("{value}", written(element, Number(input.value)));
     const bubbles = [low, high].map(() => {
       const bubble = doc.createElement("span");
       bubble.className = `${prefix}range-bubble`;

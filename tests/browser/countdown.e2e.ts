@@ -206,17 +206,15 @@ test.describe("countdown", () => {
     expect(tree).toContain("42 seconds");
   });
 
-  test("in Persian the words and the wheels are Persian, the units right to left, each number left to right", async ({
-    page,
-  }) => {
+  test("in Persian the units run right to left, each number left to right, in the digits 0 to 9", async ({ page }) => {
     await open(page, [CSS.all, ...SHEETS], CLOCK(LATER, 'dir="rtl" lang="fa"'));
     await mount(page);
-    expect((await shown(page))["minutes"]).toEqual({ wheels: "17", words: "۱۷" });
+    expect((await shown(page))["minutes"]).toEqual({ wheels: "17", words: "17" });
     const digit = await page
       .locator('[data-unit="minutes"] .countdown-digit')
       .first()
       .evaluate((el) => getComputedStyle(el, "::before").content);
-    expect(digit).toContain("۰");
+    expect(digit).toContain("0");
     const boxes = await page
       .locator(".countdown-unit")
       .evaluateAll((units) => units.map((u) => u.getBoundingClientRect().left));

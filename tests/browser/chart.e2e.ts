@@ -407,7 +407,7 @@ test("role=img makes it one picture with one name", async ({ page }) => {
   await expect(page.locator(".tooltip")).toHaveCount(0);
 });
 
-test("from right to left the first bar and the first day are on the right, and the numbers are Persian", async ({
+test("from right to left the first bar and the first day are on the right, and the numbers keep the digits 0 to 9", async ({
   page,
 }) => {
   await show(page, `<div dir="rtl" lang="fa">${BARS}${LINE}</div>`);
@@ -416,7 +416,7 @@ test("from right to left the first bar and the first day are on the right, and t
     const all = await one.locator("> i").evaluateAll((marks) => marks.map((mark) => mark.getBoundingClientRect().x));
     expect(all).toEqual([...all].sort((a, b) => b - a));
   }
-  await expect(bars.locator(".chart-scale > span").nth(1)).toHaveText("۱۰۰");
+  await expect(bars.locator(".chart-scale > span").nth(1)).toHaveText("100");
   // The scale stands at the end side.
   const box = (await bars.boundingBox())!;
   const last = (await bars.locator("> i").last().boundingBox())!;

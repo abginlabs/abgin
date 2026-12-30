@@ -80,6 +80,10 @@ Coming from 0.8.0, update the versions. Pure glass is clear now: add `data-glass
 
 ### Changed
 
+- Abgin writes the digits 0 to 9 on every page: in the calendar, the date field, the countdown, charts, tables, counters,
+  file sizes and widgets. It turned them into Persian or Arabic digits by itself before. That is the work of the font: one
+  with Persian digits shows 1405 as ۱۴۰۵. The calendar, the names of the months and the direction still follow the
+  language, and digits people type as ۱۲۳ are still understood. `data-digits="native"` of `input-format` is gone.
 - `tile` and `badge` bend the photo behind them at their rim in pure glass, with the glass engine, as cards and lists do.
 - In pure glass a colored button, tile, badge or chip keeps more of its color in a dark theme, where a dark photo made it
   dull, and quiet words (`--ab-color-muted`) are 88% of the text color.
@@ -104,6 +108,13 @@ Coming from 0.8.0, update the versions. Pure glass is clear now: add `data-glass
 
 ### Fixed
 
+- `input-group`: the buttons for a password, for clearing and for copying stay when a server draws the form anew, as
+  Livewire does when it comes back with errors. The number of letters and the gap for a label stay right too.
+- `widget-breakdown-donut`: in the medium size the names stand under the title, also when it takes two lines. With little
+  room their lines move closer, so a fifth name fits.
+- `breadcrumbs-slash`: from right to left the slash stays a slash. It was turned into a backslash with the chevron.
+- `calendar`: a Persian title has the month first, then the year, as people write it. So has what a screen reader says for a
+  day.
 - `tabbar`: the mark stands on the right tab when a bar mixes links and buttons. Each kind was counted on its own. The same
   for the names around a `knob-menu`. A button in either has no box of the browser around it anymore.
 - `tabbar`: in Skeuo the raised key moves with the current tab again. It had stayed on the first one.

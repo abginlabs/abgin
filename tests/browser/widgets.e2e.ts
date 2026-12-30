@@ -105,19 +105,19 @@ test.describe("analog clock", () => {
     await expect(clock).not.toHaveAttribute("data-night");
   });
 
-  test("writes its numbers in the language of the page, and begins again when an option changes", async ({ page }) => {
+  test("writes 0 to 9 in every language, and begins again when an option changes", async ({ page }) => {
     await open(page, [CSS.all, ...SHEETS], CLOCK({ attributes: 'lang="fa" data-time-zone="UTC" data-face="numbers"' }));
     await run(page);
     const clock = page.locator(".widget");
     const numbers = clock.locator(".widget-dial-numbers b");
-    await expect(numbers).toHaveText(["۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۱۰", "۱۱", "۱۲"]);
-    await expect(clock.locator(".widget-value")).toHaveText("۱۰:۰۸");
+    await expect(numbers).toHaveText(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
+    await expect(clock.locator(".widget-value")).toHaveText("10:08");
     await clock.evaluate((el) => {
       el.dataset["face"] = "roman";
       el.dataset["timeZone"] = "Asia/Tokyo";
     });
     await expect(numbers).toHaveText(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]);
-    await expect(clock.locator(".widget-value")).toHaveText("۱۹:۰۸");
+    await expect(clock.locator(".widget-value")).toHaveText("19:08");
   });
 
   test("moves once a minute without a second hand", async ({ page }) => {

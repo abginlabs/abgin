@@ -35,7 +35,6 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
     const count = element.querySelector<HTMLElement>(part("count"));
     const reveal = element.querySelector<HTMLButtonElement>(part("reveal"));
     const limit = "maxLength" in control ? control.maxLength : -1;
-    const lang = element.closest("[lang]")?.getAttribute("lang") ?? undefined;
     const grows =
       element.matches(part("group-grow")) &&
       control.localName === "textarea" &&
@@ -43,10 +42,9 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
     let near = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const say = (key: string, words: string): void => {
-      announcer.announce(element.dataset[key] ?? words);
+    const say = (key: string, words: string, left = ""): void => {
+      announcer.announce((element.dataset[key] ?? words).replace("{left}", left));
     };
-    const number = (value: number): string => value.toLocaleString(lang);
 
     const update = (): void => {
       const { length } = control.value;
@@ -57,14 +55,14 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
         control.style.blockSize = `${String(control.scrollHeight)}px`;
       }
       if (!count) return;
-      count.textContent = limit < 0 ? number(length) : `${number(length)} / ${number(limit)}`;
+      count.textContent = String(length) + (limit < 0 ? "" : ` / ${String(limit)}`);
       const left = limit - length;
       const now = limit > 0 && length >= limit * 0.9;
       if (now) count.dataset["left"] = String(left);
       else delete count.dataset["left"];
       // Heard when the end comes near, and at the end, but not at every letter.
       if (now && (!near || left === 0) && doc.activeElement === control)
-        announcer.announce((element.dataset["left"] ?? "{left} characters left").replace("{left}", number(left)));
+        say("left", "{left} characters left", String(left));
       near = now;
     };
 
@@ -133,27 +131,38 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
     const label = element.querySelector<HTMLElement>(`:scope > ${part("float")} > span`);
     if (label) {
       let first = true;
-      const observer = new ResizeObserver(() => {
-        const size = label.offsetWidth * 0.8;
-        const start =
-          getComputedStyle(element).direction === "rtl"
-            ? label.offsetLeft + label.offsetWidth - size
-            : label.offsetLeft;
-        element.style.setProperty("--ab-input-label-size", `${String(size)}px`);
-        element.style.setProperty("--ab-input-label-start", `${String(start)}px`);
-        // The gap first opens because this script runs, not because of a person: it is there at once.
-        if (first)
-          for (const move of element.getAnimations({ subtree: true })) if (move instanceof CSSTransition) move.finish();
-        first = false;
-      });
+      const observer = scope.track(
+        new ResizeObserver(() => {
+          const size = label.offsetWidth * 0.8;
+          const start =
+            getComputedStyle(element).direction === "rtl"
+              ? label.offsetLeft + label.offsetWidth - size
+              : label.offsetLeft;
+          element.style.setProperty("--ab-input-label-size", `${String(size)}px`);
+          element.style.setProperty("--ab-input-label-start", `${String(start)}px`);
+          // The gap first opens because this script runs, not because of a person: it is there at once.
+          if (first)
+            for (const move of element.getAnimations({ subtree: true }))
+              if (move instanceof CSSTransition) move.finish();
+          first = false;
+        }),
+      );
       observer.observe(label);
       observer.observe(element);
-      scope.onDispose(() => {
-        observer.disconnect();
-      });
     }
     show(false);
     update();
+    // A server that draws the form anew (a Livewire morph) takes away what is not in its HTML: the mark on the group, the
+    // state of the button, the number of letters. The group starts again then.
+    scope
+      .track(
+        new MutationObserver(() => {
+          if (element.hasAttribute(INPUT_GROUP_ATTRIBUTE)) return;
+          inputGroup.unmount(element);
+          inputGroup.mount(element);
+        }),
+      )
+      .observe(element, { attributeFilter: [INPUT_GROUP_ATTRIBUTE] });
     scope.onDispose(() => {
       clearTimeout(timer);
       show(false);

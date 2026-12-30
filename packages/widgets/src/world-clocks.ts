@@ -47,8 +47,8 @@ export const worldClocks: WorldClocks = {
   now: (date) => date,
 
   setup(element: HTMLElement, { every, lang }: WidgetTools) {
-    const two = new Intl.NumberFormat(lang, { minimumIntegerDigits: 2 });
-    const one = new Intl.NumberFormat(lang, { signDisplay: "always" });
+    const two = new Intl.NumberFormat(lang, { numberingSystem: "latn", minimumIntegerDigits: 2 });
+    const one = new Intl.NumberFormat(lang, { numberingSystem: "latn", signDisplay: "always" });
     const away = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
 
     every("minute", (date) => {
@@ -62,7 +62,12 @@ export const worldClocks: WorldClocks = {
 
         const time = row.querySelector("time");
         time?.replaceChildren(
-          ...new Intl.DateTimeFormat(lang, { ...(timeZone ? { timeZone } : {}), hour: "numeric", minute: "2-digit" })
+          ...new Intl.DateTimeFormat(lang, {
+            ...(timeZone ? { timeZone } : {}),
+            hour: "numeric",
+            minute: "2-digit",
+            numberingSystem: "latn",
+          })
             .formatToParts(shown)
             .filter((piece) => piece.value.trim())
             .map((piece) => {

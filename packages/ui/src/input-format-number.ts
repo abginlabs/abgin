@@ -10,15 +10,21 @@ const decimalsOf = (value: string | null): number | undefined =>
   value && value !== "any" ? (value.split(".")[1]?.length ?? 0) : undefined;
 
 export function numberShape(context: Context): Shape {
-  const { input, kind, group, prefix, lang, native } = context;
+  const { input, kind, group, prefix, lang } = context;
   const { currency, decimals: own } = input.dataset;
   const money = kind === "money";
-  const system = native ? {} : { numberingSystem: "latn" };
-  const whole = new Intl.NumberFormat(lang, { ...system, maximumFractionDigits: 0 });
+  const whole = new Intl.NumberFormat(lang, { numberingSystem: "latn", maximumFractionDigits: 0 });
   const priced = currency
-    ? new Intl.NumberFormat(lang, { ...system, style: "currency", currency, currencyDisplay: "narrowSymbol" })
+    ? new Intl.NumberFormat(lang, {
+        numberingSystem: "latn",
+        style: "currency",
+        currency,
+        currencyDisplay: "narrowSymbol",
+      })
     : undefined;
-  const sample = new Intl.NumberFormat(lang, { ...system, minimumFractionDigits: 1 }).formatToParts(1234567.5);
+  const sample = new Intl.NumberFormat(lang, { numberingSystem: "latn", minimumFractionDigits: 1 }).formatToParts(
+    1234567.5,
+  );
   const mark = (type: string): string => sample.find((part) => part.type === type)?.value ?? "";
   const point = mark("decimal") || ".";
   const comma = mark("group");
@@ -62,9 +68,7 @@ export function numberShape(context: Context): Shape {
     return [sign, digits, rest];
   };
   const join = (sign: string, digits: string, rest: string | undefined): string =>
-    sign +
-    (digits && whole.format(BigInt(digits)).replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 15))) +
-    (rest === undefined ? "" : point + rest);
+    sign + (digits && whole.format(BigInt(digits))) + (rest === undefined ? "" : point + rest);
   const plain = (text: string): string => {
     const [sign, digits, rest] = read(text);
     return digits || rest ? `${sign}${digits ? String(BigInt(digits)) : "0"}${rest ? `.${rest}` : ""}` : "";

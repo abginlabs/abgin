@@ -1,5 +1,6 @@
 /* Breadcrumbs: <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li> ... The last link has
-   aria-current="page". The separators are drawn, so they are never read, and mirror with the direction.
+   aria-current="page". The separators are drawn, so they are never read, and mirror with the direction,
+   all but the slash.
    - An icon before the words: <a href="/"><svg class="icon" …></svg><span>Home</span></a>. An icon alone names its
      link with aria-label: <a href="/" aria-label="Home"><svg class="icon" …></svg></a>.
    - Another separator: breadcrumbs-slash or breadcrumbs-dot, any picture in --ab-breadcrumbs-separator (a url() of an
@@ -55,6 +56,10 @@
   /* @include chevron {.breadcrumbs > :where(ol, ul) > :where(li + li)::before} */
   .breadcrumbs-slash {
     --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 2.5 6 13.5' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  /* People write a slash the same way in both directions. */
+  .breadcrumbs-slash ::before {
+    scale: none;
   }
   .breadcrumbs-dot {
     --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='1.75'/%3E%3C/svg%3E");
