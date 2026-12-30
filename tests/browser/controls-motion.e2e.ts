@@ -65,13 +65,16 @@ test("with reduced motion the box doesn't move, but still checks", async ({ page
 test("in glass the range thumb turns into a lens while you drag it; standard keeps its thumb", async ({ page: p }) => {
   await open(p, [CSS.all], page("glass"));
   const rest = await thumbSize(p);
-  const lens = await held(p, "r", async () => ({ size: await thumbSize(p), filter: await lensFilter(p) }));
+  const lens = await held(p, "r", async () => {
+    // On a busy computer WebKit draws the press a moment after the mouse went down.
+    await expect.poll(() => thumbSize(p), "it grows").toBeGreaterThan(rest);
+    return { size: await thumbSize(p), filter: await lensFilter(p) };
+  });
   const input = (await p.locator("#r").boundingBox())!;
   // It grows, but never past the input, which clips it.
-  expect(lens.size).toBeGreaterThan(rest);
   expect(lens.size).toBeLessThanOrEqual(input.height + 0.5);
   expect(lens.filter).toContain("saturate");
-  expect(await thumbSize(p)).toBeCloseTo(rest, 1);
+  await expect.poll(() => thumbSize(p), "and gets its size back").toBeCloseTo(rest, 1);
 
   await open(p, [CSS.all], page("standard"));
   const standard = await thumbSize(p);

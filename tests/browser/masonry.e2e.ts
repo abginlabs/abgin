@@ -76,12 +76,18 @@ test("a wide item takes two columns or all of them, and one where there is only 
 test("items that come, go or are hidden make room, and the places survive a new drawing", async ({ page }) => {
   await show(page, HEIGHTS.map((height, i) => item(height, i)).join(""));
   const before = await places(page);
-  const moving = await page.locator("#wall").evaluate(async (wall) => {
+  // Counted as they begin: on a busy computer a glide can be over before the next look at the page.
+  await page.locator("#wall").evaluate((wall) => {
+    for (const item of wall.children) {
+      const animate = item.animate.bind(item);
+      item.animate = (...options) => {
+        wall.setAttribute("data-glides", "");
+        return animate(...options);
+      };
+    }
     for (const id of ["i1", "i4"]) wall.querySelector<HTMLElement>(`#${id}`)?.toggleAttribute("hidden", true);
-    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-    return wall.getAnimations({ subtree: true }).length;
   });
-  expect(moving, "what stays glides").toBeGreaterThan(0);
+  await expect(page.locator("#wall"), "what stays glides").toHaveAttribute("data-glides");
   await settled(page);
   expect((await places(page)).slice(0, 4)).toEqual(["i0 0 0", "i2 216 0", "i3 432 0", "i5 0 76"]);
 
