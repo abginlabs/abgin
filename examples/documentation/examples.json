@@ -45,6 +45,10 @@
         "timeline": {
           "anchor": "timeline",
           "interaction": "static"
+        },
+        "toc": {
+          "anchor": "toc",
+          "interaction": "native"
         }
       },
       "features": {

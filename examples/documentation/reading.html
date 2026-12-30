@@ -12,13 +12,22 @@
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
     <link rel="stylesheet" href="@abgin/css/components/timeline.css" />
+    <link rel="stylesheet" href="@abgin/css/components/toc.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
   <body>
     <main>
       <p><a class="link" href="./index.html">All examples</a></p>
       <h1>Reading and layout</h1>
-      <nav id="menu" aria-label="On this page">
+      <nav class="toc" id="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">On this page</p>
+        <ol class="toc-list">
+          <li><a class="toc-part" href="#prose">Preview the release</a></li>
+          <li><a class="toc-part" href="#timeline-title">Release history</a></li>
+          <li><a class="toc-part" href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+      <nav id="menu" aria-label="Release">
         <ul class="menu menu-sm">
           <li><a class="menu-item" href="#prose">Preview the release</a></li>
           <li>
@@ -126,7 +135,7 @@
           </ol>
         </div>
         <hr class="divider" id="divider" />
-        <h2>Common questions</h2>
+        <h2 id="questions">Common questions</h2>
         <div class="prose-exclude">
           <div class="accordion" id="accordion">
             <details class="accordion-item" name="reading-release-faq" open>

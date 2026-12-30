@@ -3121,6 +3121,23 @@ ul[aria-label="Team"] li > span {
   inset: 8% 50% 45% 5%;
 }`,
   },
+  toc: {
+    hint: "On your page the mark follows the reading.",
+    html: `<nav class="toc" aria-labelledby="toc-title">
+  <p class="toc-title" id="toc-title">On this page</p>
+  <ol class="toc-list">
+    <li><a class="toc-part" href="#">The night ferry</a></li>
+    <li>
+      <a class="toc-part" href="#">What to bring</a>
+      <ol class="toc-list">
+        <li><a class="toc-part" href="#" aria-current="location">Something warm</a></li>
+        <li><a class="toc-part" href="#">Something to read</a></li>
+      </ol>
+    </li>
+    <li><a class="toc-part" href="#">The morning</a></li>
+  </ol>
+</nav>`,
+  },
   handwriting: {
     hint: "Change the words in the code, and the hand writes the new ones.",
     html: `<p class="handwriting">Good morning</p>`,

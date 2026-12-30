@@ -158,6 +158,7 @@
         "tabbar",
         "tabs",
         "to-top",
+        ["toc", "Contents list"],
         "toolbar"
       ]
     },
@@ -269,6 +270,7 @@
         "benchmarks",
         ["write-a-style", "Write a style"],
         ["tailwind", "Tailwind"],
+        ["beside", "Beside another library"],
         "use-with-ai"
       ]
     },

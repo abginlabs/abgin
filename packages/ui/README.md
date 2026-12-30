@@ -37,6 +37,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/beads` | Lets the [beads](../../docs/components/beads.md) on a string swing and be pulled. `hangBead(item, from)` lets a new one fly there, `swingBeads(list, force)` gives a push, and `abgin:bead` tells of one that comes off | a `beads` element |
 | `@abgin/ui/composer` | Sends a [composer](../../docs/components/composer.md) with Enter, lists chosen, pasted and dropped files as chips, and turns its round button to stop while the form has `aria-busy="true"`, with `abgin:stop` | a `composer` form |
 | `@abgin/ui/sidebar-parts` | Marks the part of the page that is being read in a [sidebar](../../docs/components/sidebar.md#the-parts-of-a-page) | a `sidebar-parts` list |
+| `@abgin/ui/toc` | Marks the part of an article that is being read in its [contents list](../../docs/components/toc.md), and writes the list from the titles with `data-toc` | a `toc` element |
 | `@abgin/ui/masonry` | Lays out a [masonry](../../docs/components/masonry.md) in browsers without grid lanes, and lets its items glide when some come, go or are hidden | a `masonry` |
 | `@abgin/ui/split` | Puts lines between the panes of a [split](../../docs/components/split.md) that people drag or move with keys, and sends `abgin:split`. `toggleSplit(pane)` opens or closes one, `splitTo(pane, size)` gives it a size, and `setSplit(split, sizes, closed)` puts all of them back | a `split` element |
 | `@abgin/ui/tour` | Leads people through a page: lights up one part after another, with [five ways to travel](../../docs/components/tour.md). `tourStart(element, step)` and `tourEnd(element)`, or `startTour(list)` without HTML, and it sends `abgin:tour` | a `tour` element |
@@ -45,7 +46,8 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/glass-tint` | Tints all the glass in a part of the page with that part's own color or the main color of its picture ([data-glass-tint](../css/README.md)) | an element with `data-glass-tint="auto"` |
 | `@abgin/ui/theme-behind` | Dark or white words by [the photo, the video or the color behind them](../../docs/THEMES.md#words-on-a-photo) | an element with `data-theme-behind` |
 | `@abgin/ui/window-bar` | Gives the [window bars](../../docs/components/window-bar.md) in a part of the page the layout of the visitor's computer: beads on a Mac, flat keys on Windows | an element with `data-window-bar="auto"` |
-| `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
+| `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them. `only` names the ones it may load | the document, once |
+| `@abgin/ui/auto-mount` | `autoMount(scope, behaviors)`: the same for [the behaviors you give it](#only-the-behaviors-you-want), so your build holds no others | the document, once |
 
 ```ts
 import { modal } from "@abgin/ui/modal";
@@ -72,6 +74,28 @@ await auto.ready; // what the page contained at the start is mounted
 await auto.refresh(host.shadowRoot!); // a shadow root
 scope.dispose();
 ```
+
+### Only the behaviors you want
+
+`autoInit()` loads a behavior when the page needs it, so people download no others. Your build still writes a file for each.
+Two ways to have fewer:
+
+```ts
+// Loads these and no others. The build stays as it is.
+autoInit(scope, document, { only: ["modal", "tooltip"] });
+```
+
+```ts
+// Only what you import is in the build. A pair with a name and an import loads the first time a page needs it.
+import { autoMount } from "@abgin/ui/auto-mount";
+import { modal } from "@abgin/ui/modal";
+import { tooltip } from "@abgin/ui/tooltip";
+
+autoMount(scope, [modal, tooltip, ["chart", async () => (await import("@abgin/ui/chart")).chart]]);
+```
+
+It follows the page as `autoInit()` does, and gives back the same `ready` and `refresh()`. With Vite the plugin makes the list
+from your files: `import behaviors from "virtual:abgin/behaviors"` ([@abgin/css/vite](../css/README.md#with-vite)).
 
 For components of your own: `@abgin/ui/overlay` (`watchOverlays(root, scope, { selector, open(session) {} })`), `@abgin/ui/position`
 (`anchorTo()`, `computePosition()`), and `@abgin/ui/menu` (`menuNavigation()`).

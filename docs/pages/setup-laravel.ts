@@ -1,7 +1,7 @@
 import { setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "laravel",
   title: "Laravel",
   source: "examples/laravel/README.md",
@@ -44,10 +44,11 @@ cd shop
 composer run dev`,
   tailwind: {
     title: "Without Tailwind",
-    text: "Install @abgin/css in the place of @abgin/tailwind. This is the whole of resources/css/app.css then.",
+    text: "Install @abgin/css in the place of @abgin/tailwind. This is the whole of resources/css/app.css then. The plugin on the page for Vite keeps only what your views use.",
     code: `@import "[[@abgin/css]]";`,
   },
   points: [
+    "With daisyUI or MaryUI in the same app, read Beside another library first.",
     "You need no PHP package. Abgin is CSS and a little JavaScript, and Vite puts both into your app.",
     "Livewire needs nothing more. Its guide shows a switch that saves and tabs that stay open.",
     "With Inertia the two files stay the same. The guides for React and Vue show the components.",

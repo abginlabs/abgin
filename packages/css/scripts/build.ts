@@ -613,7 +613,8 @@ ${presets
       ", ",
     )}, [data-style]:not([data-style="glass"]) { --ab-private-if-clear: initial; --ab-private-sheen: initial; --ab-private-clear-halo: initial; --ab-private-clear-glyph: initial; --ab-private-clear-pill: initial; --ab-private-clear-pane: initial; --ab-private-clear-rim: initial; --ab-private-clear-filter: initial; --ab-private-clear-tint: initial; --ab-private-clear-quiet: initial; --ab-private-clear-floor: initial; --ab-private-clear-floor-text: initial; --ab-private-clear-floor-soft: initial; }
   [data-material="clear"] {
-    --ab-private-if-clear: ;
+    /* Only in Glass: a clear card in another style keeps the parts of that style. */
+    --ab-private-if-clear: var(--ab-private-if-glass);
     /* The sheen: light on the edge facing the light, a fainter one opposite, a glow in the lower rim, a thick slab's lift. */
     --ab-private-sheen: inset 1.5px 2px 1px -1px oklch(100% 0 0 / 0.95), inset -1.5px -2px 1.5px -1px oklch(100% 0 0 / 0.45), inset 0 -8px 16px -12px oklch(100% 0 0 / 0.15), 0 12px 32px -10px oklch(15% 0.02 255 / 0.45);
     /* A thicker slab: a wider rim that bends further, a stronger lens, a color fringe. */
@@ -1110,6 +1111,7 @@ export function buildCss(): BuildOutput {
   );
   // The theme file's schema and the ready-made theme files, as they are: what a theme file may extend or start from.
   files.set("theme.schema.json", readFileSync(join(ROOT, "theme.schema.json"), "utf8"));
+  files.set("vite-client.d.ts", readFileSync(join(SRC, "vite-client.d.ts"), "utf8"));
   for (const name of readdirSync(join(ROOT, "themes")).filter((n) => n.endsWith(".theme.json")))
     files.set(`themes/${name}`, readFileSync(join(ROOT, "themes", name), "utf8"));
   files.set(

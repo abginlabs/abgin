@@ -288,6 +288,10 @@
           "types": "./dist/theme.d.ts",
           "default": "./dist/theme.js"
         },
+        "./theme-build": {
+          "types": "./dist/theme-build.d.ts",
+          "default": "./dist/theme-build.js"
+        },
         "./theme-file": {
           "types": "./dist/theme-file.d.ts",
           "default": "./dist/theme-file.js"
@@ -299,7 +303,12 @@
         "./tokens.css": "./dist/tokens.css",
         "./tokens.json": "./dist/tokens.json",
         "./type.css": "./dist/type.css",
-        "./utilities.css": "./dist/utilities.css"
+        "./utilities.css": "./dist/utilities.css",
+        "./vite": {
+          "types": "./dist/vite.d.ts",
+          "default": "./dist/vite.js"
+        },
+        "./vite-client": "./dist/vite-client.d.ts"
       },
       "declarations": {
         "./select": [
@@ -369,6 +378,12 @@
           "writeColor",
           "writeCssColors"
         ],
+        "./theme-build": [
+          "ThemeFileError",
+          "buildTheme",
+          "readyThemes",
+          "tokenData"
+        ],
         "./theme-file": [
           "ApplyThemeOptions",
           "COLOR_KEYS",
@@ -406,6 +421,12 @@
           "themeFileIn",
           "themeFromFile",
           "writeThemeFile"
+        ],
+        "./vite": [
+          "AbginViteOptions",
+          "AbginVitePlugin",
+          "classText",
+          "default"
         ]
       }
     },
@@ -914,6 +935,14 @@
           "types": "./dist/auto.d.ts",
           "default": "./dist/auto.js"
         },
+        "./auto-mount": {
+          "types": "./dist/auto-mount.d.ts",
+          "default": "./dist/auto-mount.js"
+        },
+        "./auto-where": {
+          "types": "./dist/auto-where.d.ts",
+          "default": "./dist/auto-where.js"
+        },
         "./beads": {
           "types": "./dist/beads.d.ts",
           "default": "./dist/beads.js"
@@ -1195,6 +1224,10 @@
           "types": "./dist/toast.d.ts",
           "default": "./dist/toast.js"
         },
+        "./toc": {
+          "types": "./dist/toc.d.ts",
+          "default": "./dist/toc.js"
+        },
         "./toggle": {
           "types": "./dist/toggle.d.ts",
           "default": "./dist/toggle.js"
@@ -1239,8 +1272,22 @@
         ],
         "./auto": [
           "Auto",
+          "AutoInitOptions",
+          "AutoName",
           "AutoOptions",
           "autoInit"
+        ],
+        "./auto-mount": [
+          "Auto",
+          "AutoBehavior",
+          "AutoName",
+          "AutoOptions",
+          "autoMount"
+        ],
+        "./auto-where": [
+          "AutoName",
+          "PAGES",
+          "PARTS"
         ],
         "./beads": [
           "BEADS_ATTRIBUTE",
@@ -1685,6 +1732,9 @@
           "Toaster",
           "ToasterOptions",
           "createToaster"
+        ],
+        "./toc": [
+          "toc"
         ],
         "./toggle": [
           "TOGGLE_ATTRIBUTE",
@@ -3319,6 +3369,26 @@
       "toast-xl",
       "toast-xs"
     ],
+    "toc": [
+      "toc",
+      "toc-accent",
+      "toc-error",
+      "toc-info",
+      "toc-lg",
+      "toc-list",
+      "toc-md",
+      "toc-neutral",
+      "toc-part",
+      "toc-primary",
+      "toc-secondary",
+      "toc-sm",
+      "toc-sticky",
+      "toc-success",
+      "toc-title",
+      "toc-warning",
+      "toc-xl",
+      "toc-xs"
+    ],
     "toggle": [
       "toggle",
       "toggle-accent",
@@ -3431,7 +3501,10 @@
     "prose.css": [
       "prose",
       "prose-exclude",
-      "prose-reading"
+      "prose-lg",
+      "prose-reading",
+      "prose-sm",
+      "prose-xl"
     ],
     "type.css": [
       "type-body",
@@ -4646,6 +4719,8 @@
     "--ab-progress-value-depth",
     "--ab-progress-value-face",
     "--ab-progress-value-motion",
+    "--ab-prose-leading",
+    "--ab-prose-scale",
     "--ab-radio-before-depth",
     "--ab-radio-before-face",
     "--ab-radio-before-ink",
@@ -5143,6 +5218,17 @@
     "--ab-toast-room",
     "--ab-toast-shadow",
     "--ab-toast-text",
+    "--ab-toc",
+    "--ab-toc-color",
+    "--ab-toc-fg",
+    "--ab-toc-font-size",
+    "--ab-toc-height",
+    "--ab-toc-indent",
+    "--ab-toc-line",
+    "--ab-toc-mark",
+    "--ab-toc-muted",
+    "--ab-toc-top",
+    "--ab-toc-track",
     "--ab-toggle-before-depth",
     "--ab-toggle-before-face",
     "--ab-toggle-before-fill",

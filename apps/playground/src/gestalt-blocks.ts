@@ -163,6 +163,9 @@ const HERE = `<div class="stack">
     <li><a class="sidebar-item" href="#blocks" aria-current="page"><span class="sidebar-label">Albums</span></a></li>
     <li><a class="sidebar-item" href="#blocks"><span class="sidebar-label">Artists</span></a></li>
   </ul></nav>
+  <nav class="toc" aria-label="On this page"><ol class="toc-list">
+    <li><a class="toc-part" href="#blocks" aria-current="location">Water</a></li>
+    <li><a class="toc-part" href="#blocks">Light</a></li></ol></nav>
   <ul class="tree" aria-label="Files">
     <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
     <li><button type="button" class="tree-item">main.ts</button></li></ul>

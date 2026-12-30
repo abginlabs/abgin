@@ -2254,6 +2254,18 @@ Deviations from D-33 and their reasons:
 - The room of the scrollbar is two values on the page while a dialog is open, `--ab-scroll-room-start` and `-end`. The page
   keeps them as padding, and what is fixed to the window, which padding doesn't reach, keeps them itself.
 
+### D-142 One plugin for Vite, and behaviors you choose (Accepted, 2026-12-30)
+
+- `@abgin/css/vite` is the scan of D-86 with files, imports and a dev server around it. It has no dependency: Vite brings
+  Lightning CSS, and the types of Vite aren't needed for it. A scan of whole files took words for classes ("table",
+  `import list`), so the plugin takes tag names, imports, calls and plain text out first. A word too many costs bytes, a
+  class too few breaks a page, so quoted text and unknown syntax stay in.
+- `autoInit()` stays the one line for everybody. `autoMount()` is its engine with a list you give it, because a bundler writes a
+  file for every import it can see, also for those that never load. `only` is for people who can't change their build.
+- `toc` and `sidebar-parts` read the page with the same code (`reading.ts`). A contents list has no surface: it stands beside
+  text, and a box would make it a second article.
+- `prose` sizes are one number, `--ab-prose-scale`, so titles and gaps keep their measure to the text.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

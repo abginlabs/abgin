@@ -1,0 +1,21 @@
+{
+  "name": "toc",
+  "base": "toc",
+  "category": "navigation",
+  "native": "<nav> with a list of links to the parts of the page",
+  "optional": true,
+  "parts": ["title", "list", "part"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["sticky"]
+  },
+  "defaults": { "color": "primary" },
+  "color": ["ink"],
+  "javascript": "optional",
+  "module": "toc",
+  "created": {
+    "toc": ["toc-list", "toc-part"]
+  },
+  "surfaces": []
+}

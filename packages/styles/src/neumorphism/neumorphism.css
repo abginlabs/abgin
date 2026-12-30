@@ -50,9 +50,19 @@
     --nm-strength: clamp(0.4, var(--ab-theme-depth, 1), 2);
     /* The light: the page color nearly three quarters of the way to white, with more of its color than the page, so
        on a pink page the lit side is a light pink and never reads as white. It is less bright than white, so the shade
-       is a little deeper, to keep the edge between them as strong as it was. */
+       is a little deeper, to keep the edge between them as strong as it was. A screen has hardly any light blue this
+       bright: it would show mint. Around blue (245 degrees) the light is a little deeper, with no more color than there is. */
     --nm-hi: light-dark(
-      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.72) calc(c * 1.7) h / var(--nm-strength)),
+      oklch(
+        from var(--ab-color-base-300)
+          calc(l + 0.017 + (0.983 - l) * 0.72 - clamp(0, (cos((h - 245) * 1deg) - 0.75) * 6, 1) * min(0.015, c * 0.5))
+          min(
+            c * 1.7,
+            ((0.983 - l) * 0.28 + clamp(0, (cos((h - 245) * 1deg) - 0.75) * 6, 1) * min(0.015, c * 0.5)) *
+              (10.5 - clamp(0, (cos((h - 245) * 1deg) - 0.75) * 6, 1) * 10)
+          )
+          h / var(--nm-strength)
+      ),
       oklch(from var(--nm-seed-dark) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
     );
     --nm-lo: light-dark(

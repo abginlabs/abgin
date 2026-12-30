@@ -1,39 +1,69 @@
 /* Keep inherited typography on content elements. The scope and exclusion wrappers leave preview inheritance alone. */
 @layer abgin.base {
+  /* The size of the text. Titles and the room between the parts grow with it: --ab-prose-scale, or one of the classes. */
+  :where(.prose) {
+    --ab-private-prose-leading: var(--ab-prose-leading, var(--ab-leading-relaxed));
+    --ab-private-prose-title-leading: var(--ab-leading-tight);
+
+    font-size: calc(1em * var(--ab-prose-scale, 1));
+  }
+  :where(.prose-sm) {
+    --ab-prose-scale: 0.875;
+  }
+  :where(.prose-lg) {
+    --ab-prose-scale: 1.125;
+  }
+  :where(.prose-xl) {
+    --ab-prose-scale: 1.25;
+  }
+  /* An article in an article has the size of the outer one already, and what is left out of it keeps the size around it. */
+  :where(.prose .prose:not(.prose-sm, .prose-lg, .prose-xl)) {
+    font-size: 1em;
+  }
+  :where(.prose .prose-exclude) {
+    font-size: calc(1em / var(--ab-prose-scale, 1));
+  }
+  /* The letters of Arabic, Persian, Urdu and Kurdish reach higher and lower, with marks above and below. */
+  :where(.prose, .prose *):where(:lang(ar), :lang(fa), :lang(ur), :lang(ckb), :lang(ps), :lang(sd), :lang(ug)) {
+    --ab-private-prose-leading: var(--ab-prose-leading, calc(var(--ab-leading-relaxed) * 1.15));
+    --ab-private-prose-title-leading: var(--ab-leading-normal);
+  }
+
   :where(.prose.prose-reading):not(:where(.prose-exclude, .prose-exclude *)) {
     max-inline-size: 68ch;
   }
 
   :where(.prose) :where(:not(.prose-exclude, .prose-exclude *)) {
     &:where(h1, h2, h3, h4, h5, h6) {
-      margin-block: var(--ab-gap-section) var(--ab-gap-related);
+      margin-block: calc(var(--ab-gap-section) * var(--ab-prose-scale, 1))
+        calc(var(--ab-gap-related) * var(--ab-prose-scale, 1));
       font-weight: var(--ab-weight-semibold);
-      line-height: var(--ab-leading-tight);
+      line-height: var(--ab-private-prose-title-leading);
       overflow-wrap: anywhere;
     }
 
     &:where(h1) {
-      font-size: calc(var(--ab-text-2xl) * 1.25);
+      font-size: calc(var(--ab-text-2xl) * 1.25 * var(--ab-prose-scale, 1));
     }
 
     &:where(h2) {
-      font-size: var(--ab-text-2xl);
+      font-size: calc(var(--ab-text-2xl) * var(--ab-prose-scale, 1));
     }
 
     &:where(h3) {
-      font-size: var(--ab-text-xl);
+      font-size: calc(var(--ab-text-xl) * var(--ab-prose-scale, 1));
     }
 
     &:where(h4, h5, h6) {
-      font-size: var(--ab-text-lg);
+      font-size: calc(var(--ab-text-lg) * var(--ab-prose-scale, 1));
     }
 
     &:where(p, ul, ol, dl, blockquote, pre, figure, table, hr, details) {
-      margin-block: var(--ab-gap-group);
+      margin-block: calc(var(--ab-gap-group) * var(--ab-prose-scale, 1));
     }
 
     &:where(p, li, dd, blockquote) {
-      line-height: var(--ab-leading-relaxed);
+      line-height: var(--ab-private-prose-leading);
       overflow-wrap: anywhere;
     }
 
@@ -115,14 +145,18 @@
       margin-inline: 0;
     }
 
-    &:where(figure :is(img, video, svg)):not(:where(.code-block *)) {
+    /* An editor puts a picture right in a paragraph, with its own size in pixels. Small icons in a sentence keep theirs. */
+    &:where(img, video, iframe, figure svg):not(:where(.code-block *)) {
       max-inline-size: 100%;
+    }
+
+    &:where(img, video, figure svg):not(:where(.code-block *, [height]:not([width]))) {
       block-size: auto;
     }
 
     &:where(figcaption:not(.code-caption), caption) {
       padding-block: var(--ab-space);
-      font-size: var(--ab-text-sm);
+      font-size: calc(var(--ab-text-sm) * var(--ab-prose-scale, 1));
       text-align: start;
     }
 

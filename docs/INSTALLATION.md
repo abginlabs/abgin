@@ -107,9 +107,27 @@ Install `@abgin/abgin` and copy its entire `node_modules/@abgin/abgin/dist/` dir
 HTML. If you built from source, copy `packages/abgin/dist/`. Use `./abgin/css/standard.css` in a stylesheet link.
 Serve the page over HTTP to use `./abgin/abgin.js` and keep its `chunks/` directory beside the module.
 
+### Vite
+
+The plugin finds the components your files use and gives you only those, with your theme file:
+
+```js
+// vite.config.js
+import abgin from "@abgin/css/vite";
+
+export default { plugins: [abgin({ theme: "brand.theme.json" })] };
+```
+
+```css
+/* app.css */
+@import "virtual:abgin.css";
+```
+
+See [all of its options](../packages/css/README.md#with-vite).
+
 ### Selective CSS with a bundler
 
-For a smaller import set, load the layer order, tokens, base, and the components you need.
+For a smaller import set without the plugin, load the layer order, tokens, base, and the components you need.
 
 ```js
 import "@abgin/css/layers.css";
@@ -135,7 +153,8 @@ Abgin's colors use `light-dark()`. Vite's default build target, and Lightning CS
 targets, rewrite it into helper variables that are set only where the CSS they saw sets `color-scheme`. Modes that
 `data-theme` sets in Abgin's stylesheets keep working. A theme put on the page while it runs (`applyTheme()`, the
 theme builder) sets the helper variables itself. A `color-scheme` from an inline style or a script of your own does
-not, and dark colors then come out light. Build for browsers that have `light-dark()`, as the starters do:
+not, and dark colors then come out light. The [plugin for Vite](#vite) builds for browsers that have
+`light-dark()`. Without it, do as the starters do:
 
 ```js
 // vite.config.js
@@ -219,6 +238,8 @@ await app.ready;
 // Call scope.dispose() during application teardown.
 ```
 
+- **Fewer behaviors:** `autoInit(scope, document, { only: ["modal", "tooltip"] })` loads no others, and `autoMount(scope, [modal, tooltip])`
+  from `@abgin/ui/auto-mount` also keeps them [out of your build](../packages/ui/README.md#only-the-behaviors-you-want).
 - **Pages that change:** automatic mounting follows inserted and removed content and class changes, so Livewire morphs,
   `wire:navigate`, Turbo, htmx, and framework re-renders need no call. Call `refresh(node)` for a shadow root, or after replacing
   the inner parts of a mounted component.
@@ -290,8 +311,8 @@ Use the [Background guide](BACKGROUND.md#using-the-image-with-optical-glass) and
 ## 6. Prefix
 
 With another library's classes on the page, a prefix isolates Abgin's: `.ab-btn`, `[data-ab-theme]`. It is a build-time option
-(the plugin's `prefix: "ab-"`, or the prefix transform of `@abgin/css`, BUILD_AND_DISTRIBUTION.md section 5); behaviors read it
-from the CSS. Ordinary words are class names (`table`, `link`, `join`, `select`); Tailwind's `table` utility sets `display: table`,
+(`prefix: "ab-"` in the plugin for Tailwind or for Vite); behaviors read it from the CSS. See
+[Abgin beside another library](spec/BUILD_AND_DISTRIBUTION.md#51-beside-another-library) for daisyUI and maryUI. Ordinary words are class names (`table`, `link`, `join`, `select`); Tailwind's `table` utility sets `display: table`,
 which a `<table>` has anyway.
 
 ## Browser support and accessibility
@@ -328,7 +349,8 @@ devices the application supports.
 | A replaced component loses its keyboard behavior | Call `refresh(node)` when replacing the internal parts of a mounted component. Pass the shadow root explicitly when the component is inside one. |
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
 | Dark mode shows light colors, or Neumorphism glows, after a build | Build with a `cssTarget` that keeps `light-dark()` ([how](#keep-light-dark-in-the-build)), and switch modes with `data-theme`, not an inline `color-scheme`. |
-| Dynamic classes are missing | Include complete component names in `selectCss`, or write out the names you put together in code with Tailwind's `@source inline()`. |
+| Buttons look like two libraries at once | daisyUI and maryUI use the same names. Give Abgin a [prefix](spec/BUILD_AND_DISTRIBUTION.md#51-beside-another-library), or each part of the app one stylesheet. |
+| Dynamic classes are missing | Include complete component names in `selectCss` or the Vite plugin's `include`, or write out the names you put together in code with Tailwind's `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
 
 ## Quick Start with the private candidate

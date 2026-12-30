@@ -402,6 +402,7 @@ const CONTENT: Record<string, string> = {
   table: "content",
   loader: "a cover with a logo; there is nothing to press",
   "to-top": "it holds a link to a place on the page, which is always there to go to",
+  toc: "links to the parts of the page, which are always there to go to",
   toast: "content; its actions are buttons",
   "button-extra": "parts inside a button, which has its own",
   "fab-openings": "other ways a speed dial opens; its buttons are buttons, which have their own",

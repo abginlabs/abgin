@@ -151,13 +151,17 @@ and @abgin/styles when the package is built, so it has no run-time dependency bu
 
 ### 4.2 Without Tailwind (standalone CSS)
 
+With Vite, the plugin `@abgin/css/vite` does the scan, the imports and the theme file
+([its options](../../packages/css/README.md#with-vite), D-142). It is mode 2 below with a filter in front: tag names, imports, calls,
+and plain text between tags don't count as a use.
+
 Two supported modes:
 
 1. **Import by component.** The application imports `tokens.css`, `base.css`, and the component
    stylesheets it uses. This is exact and needs no scanning.
 2. **Scan and select (D-86).** `selectCss()` of `@abgin/css/select` takes the text of templates and scripts
    and returns the components they use and the entry points to import. It has no dependencies and reads no files, so
-   any build script can call it. The function is the integration point, and the
+   any build script can call it. The Vite plugin is built on it, and the
    examples import by component instead.
 
 ```js
@@ -221,6 +225,21 @@ keep their order in every selection, because every entry point starts with the s
 - The prefixed stylesheet declares `--ab-prefix: "ab-"` on `:root`. `@abgin/core` reads it by default.
   If the application supplies an explicit JavaScript prefix, use the same value as the stylesheet.
 - Custom properties always use `--ab-` and are not affected by the prefix.
+- Vite: `abgin({ prefix: "ab-" })` applies the same rewrite to the sheets it adds, theme files included.
+
+### 5.1 Beside another library
+
+daisyUI and maryUI use the same short names as Abgin (`btn`, `card`, `badge`, `modal`), and two sheets with a `.btn` on one page
+give a button that is neither. Three ways, the smallest first:
+
+1. **Two parts of an app, one sheet each.** The admin loads one, the shop the other. Going from one to the other must load a new
+   page: Livewire's `wire:navigate` adds the stylesheets of the next page and never takes the old ones away.
+2. **A prefix for Abgin**, for both on one page. Classes become `ab-btn`, attributes `data-ab-theme`.
+3. **A prefix for the other one**, such as daisyUI's `prefix: "d-"`. maryUI writes daisyUI's classes itself, so there it is
+   Abgin that takes the prefix. maryUI's own `prefix` setting names its Blade tags, not the classes.
+
+With both as plugins of one Tailwind sheet, the names of the colors meet too (`bg-base-200`): the plugin that comes last sets
+them. Abgin's reset and page font apply to the whole page.
 
 ## 6. Theme distribution
 

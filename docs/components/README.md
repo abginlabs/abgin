@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 79 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 80 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -106,6 +106,7 @@ is `@abgin/css/components.json`.
 | [Color well](color-well.md) | `color-well` | `@abgin/css/components/color-well.css` |
 | [Compare](compare.md) | `compare` | `@abgin/css/components/compare.css`, `@abgin/styles/glass/compare.css`, and `@abgin/ui/compare` to move the line |
 | [Composer](composer.md) | `composer`, with `input-group`, `chip` and `swap` | `@abgin/css/components/composer.css`, and `@abgin/ui/composer` to send with Enter, list the files and stop an answer |
+| [Contents list](toc.md) | `toc` | `@abgin/css/components/toc.css`, and `@abgin/ui/toc`, which marks the part people read and writes the list |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/styles/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Countdown](countdown.md) | `countdown` | `@abgin/css/components/countdown.css`, and `@abgin/ui/countdown` to count |
 | [Data table](data-table.md) | `data-table` | `@abgin/css/components/data-table.css`, and `@abgin/ui/data-table` to sort, choose, search, and page |

@@ -4,6 +4,16 @@
 
 ### Added
 
+- `toc`: the contents list of an article, with a mark that glides to the part people read. With `data-toc="<id>"` it writes
+  itself from the titles, and `toc-sticky` keeps it in view. Load `@abgin/css/components/toc.css` with `@abgin/ui/toc`.
+- `@abgin/css/vite`: a plugin for Vite. `@import "virtual:abgin.css"` holds the components, styles and themes your files use and
+  your theme file, `virtual:abgin/behaviors` the behaviors they need, with a prefix if you like. It also keeps `light-dark()`.
+- `autoInit(scope, root, { only })` loads just the behaviors you name, and `autoMount()` of `@abgin/ui/auto-mount` also keeps the
+  others out of your build.
+- `prose-sm`, `prose-lg`, `prose-xl` and `--ab-prose-scale`: a whole article smaller or larger. `--ab-prose-leading` sets its lines,
+  and languages in Arabic script have taller ones.
+- `@abgin/css/theme-build`: the stylesheet of a theme file, for a build script.
+- A page about Abgin [beside daisyUI or maryUI](docs/spec/BUILD_AND_DISTRIBUTION.md#51-beside-another-library).
 - `fog`: a photo behind a cold window. The pointer or a finger wipes the glass clear and it fogs up again, drops run down, a
   finger writes the words of `fog-words`, `fog-clear` is a place a hand has wiped, and another photo comes with a breath.
   `fog-page` puts it behind the page. `wipeFog()` and `breatheOn()` do it from your code. It draws with WebGL 2 while people
@@ -91,6 +101,11 @@
 
 ### Fixed
 
+- Pictures, videos and frames in `prose` stay inside the article and keep their shape, also without a `<figure>`.
+- `navbar-toggle` inside `navbar-end` shows only where the links of the bar have no room.
+- `data-material="clear"` changes nothing outside Glass: the knob of a switch in such a card had nearly vanished.
+- In Neumorphism with a blue theme, the lit side of things is light blue. The browser had turned it to mint.
+- The README of `@abgin/css` names the ready-made themes, no longer styles.
 - `drawer`, `sheet`, `command`: the page jumped to the side by the width of its scrollbar. It keeps the room, as with a
   modal, and so does what Abgin fixes to the window: `navbar-fixed`, `dock-fixed`, `toolbar-fixed`, `tabbar-fixed`, `fab`,
   `to-top` and toasts, which jumped with a modal too.

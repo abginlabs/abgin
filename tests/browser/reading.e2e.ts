@@ -172,6 +172,33 @@ test("Prose isolates nested component styles and inherited typography in a neutr
   }
 });
 
+test("Prose keeps pictures inside with their shape, has sizes, and gives Persian taller lines", async ({ page }) => {
+  await open(
+    page,
+    ["/packages/css/dist/standard.css", "/packages/css/dist/prose.css"],
+    `<div style="inline-size: 400px"><article class="prose" id="normal"><p>Text</p><img id="photo" width="1600" height="800" alt="">
+     <video id="film" width="1280" height="720"></video></article>
+     <article class="prose prose-lg" id="large"><h2>Title</h2><p>Text</p></article>
+     <article class="prose" lang="fa" dir="rtl" id="persian"><p>متن</p></article></div>`,
+  );
+  const size = (id: string) => page.locator(id).evaluate((el) => [el.clientWidth, el.clientHeight]);
+  await page.locator("#photo").evaluate(async (img: HTMLImageElement) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1600, height: 800 });
+    img.src = canvas.toDataURL();
+    await img.decode();
+  });
+  expect(await size("#photo")).toEqual([400, 200]);
+  expect((await size("#film"))[0]).toBe(400);
+  const type = (id: string) =>
+    page.locator(`${id} p`).evaluate((el) => {
+      const { fontSize, lineHeight } = getComputedStyle(el);
+      return [parseFloat(fontSize), parseFloat(lineHeight)] as const;
+    });
+  const [normal, large, persian] = [await type("#normal"), await type("#large"), await type("#persian")];
+  expect(large[0] / normal[0]).toBeCloseTo(1.125, 2);
+  expect(persian[1] / normal[1]).toBeCloseTo(1.15, 2);
+});
+
 test("Prose reflows long links, tables, and disclosures at 200% text size and prints code legibly", async ({
   page,
 }) => {

@@ -32,6 +32,14 @@
       "types": "./dist/appbar.d.ts",
       "default": "./dist/appbar.js"
     },
+    "./auto-mount": {
+      "types": "./dist/auto-mount.d.ts",
+      "default": "./dist/auto-mount.js"
+    },
+    "./auto-where": {
+      "types": "./dist/auto-where.d.ts",
+      "default": "./dist/auto-where.js"
+    },
     "./auto": {
       "types": "./dist/auto.d.ts",
       "default": "./dist/auto.js"
@@ -323,6 +331,10 @@
     "./to-top": {
       "types": "./dist/to-top.d.ts",
       "default": "./dist/to-top.js"
+    },
+    "./toc": {
+      "types": "./dist/toc.d.ts",
+      "default": "./dist/toc.js"
     },
     "./toggle": {
       "types": "./dist/toggle.d.ts",

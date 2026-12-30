@@ -8,6 +8,7 @@
     "isolatedDeclarations": true,
     "sourceMap": true,
     "rootDir": "src",
+    "types": ["node"],
     "outDir": "dist"
   },
   "include": ["src"]

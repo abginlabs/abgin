@@ -48,6 +48,15 @@
       "types": "./dist/theme-file.d.ts",
       "default": "./dist/theme-file.js"
     },
+    "./theme-build": {
+      "types": "./dist/theme-build.d.ts",
+      "default": "./dist/theme-build.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./vite-client": "./dist/vite-client.d.ts",
     "./theme.schema.json": "./dist/theme.schema.json",
     "./classes.json": "./dist/classes.json",
     "./components.json": "./dist/components.json",

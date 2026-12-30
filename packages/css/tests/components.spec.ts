@@ -133,6 +133,7 @@ const OPTIONAL = [
   "tile",
   "timeline",
   "to-top",
+  "toc",
   "tour",
   "tree",
   "voice",
@@ -924,6 +925,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "components/tabbar.css": ["block-size", "inline-size", "flex-grow", "min-block-size"],
     // The indicator floats over the tabs and glides to the selected one.
     "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
+    // The mark floats on the line beside the links and glides to the part that is read.
+    "components/toc.css": ["inset-block"],
     // The thumb grows into a lens while you drag it (glass), inside the input, which clips it.
     "components/range.css": ["inline-size", "block-size", "margin-block-start"],
     // The mark under an icon turns from a dot into a line, in the empty strip below the names.

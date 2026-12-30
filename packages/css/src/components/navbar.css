@@ -79,7 +79,7 @@
     min-inline-size: 0;
     margin-inline-start: auto;
   }
-  .navbar > .navbar-toggle {
+  .navbar .navbar-toggle {
     display: none;
   }
 
@@ -162,7 +162,7 @@
     overscroll-behavior: contain;
   }
   @container ab-navbar (inline-size < 40rem) {
-    .navbar > .navbar-toggle {
+    .navbar .navbar-toggle {
       display: inline-flex;
     }
     .navbar-items:where([popover]:not(:popover-open)) {

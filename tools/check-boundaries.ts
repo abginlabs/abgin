@@ -69,6 +69,8 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
 };
 /** Command line packages: they run in Node.js and may use its built-ins (D-111). Everything else runs in browsers. */
 export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create"]);
+/** Build tools inside a browser package: the plugin for Vite and what it makes a theme with (D-142). No page loads them. */
+export const NODE_FILES: ReadonlySet<string> = new Set(["packages/css/src/vite.ts", "packages/css/src/theme-build.ts"]);
 /** Packages whose build output contains the Abgin packages they import (D-100). */
 export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
@@ -187,7 +189,7 @@ export function checkBoundaries(root: string): BoundaryReport {
           continue;
         }
         if (specifier.startsWith("node:")) {
-          if (NODE_PACKAGES.has(name)) continue;
+          if (NODE_PACKAGES.has(name) || NODE_FILES.has(where.replaceAll("\\", "/"))) continue;
           violations.push(`${where}: imports ${specifier} (browser packages must not depend on Node.js built-ins)`);
           continue;
         }

@@ -13,7 +13,7 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/layers.css` | The cascade-layer order statement only |
 | `@abgin/css/tokens.css` | System tokens, light and dark themes, direction and motion tokens |
 | `@abgin/css/themes/light.css`, `themes/dark.css` | One built-in theme each |
-| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `clay`, `jelly`, `skeuo`; and the list of them |
+| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `sadaf`, `nilufar`, `simin`, `yalda` and more; and the list of them |
 | `@abgin/css/base.css` | Reset, typography defaults, focus indicator |
 | `@abgin/css/prose.css` | Optional [scoped article typography](../../docs/PROSE.md) |
 | `@abgin/css/type.css` | Optional [text classes](../../docs/TYPE.md) for the named text styles |
@@ -21,6 +21,8 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/utilities.css` | `visually-hidden`, `skip-link`, `mirror-rtl`, `responsive` (also part of `standard.css`) |
 | `@abgin/css/components/<name>.css` | One component, including opt-in `code.css` and `kbd.css` |
 | `@abgin/css/select`, `@abgin/css/classes.json` | Build-time component selection and its class manifest |
+| `@abgin/css/vite` | [The plugin for Vite](#with-vite): only what your files use, and your theme file |
+| `@abgin/css/theme-build` | `buildTheme(file)`: the stylesheet of a [theme file](../../docs/THEMES.md) for a build script |
 | `@abgin/css/theme` | [Makes a light and dark theme](../../docs/THEMES.md) from a few choices and checks its contrast |
 | `@abgin/css/surfaces.json` | Surface manifest (component selectors and their surface roles) |
 | `@abgin/css/components.json` | Component registry: classes, modifier families, elements, roles, files |
@@ -65,6 +67,47 @@ rendered pages is the check that nothing is missing. Contract and limits:
 
 Either `code-inline` or `code-block` selects Code. The default bundles omit Code, Kbd, Prose, and Background.
 Import Prose and Background explicitly even when a build script selects component styles.
+
+### With Vite
+
+The plugin does all of this for you, and follows your files while the dev server runs:
+
+```js
+// vite.config.js
+import abgin from "@abgin/css/vite";
+
+export default { plugins: [abgin({ theme: "brand.theme.json" })] };
+```
+
+```css
+/* app.css */
+@import "virtual:abgin.css";
+```
+
+```js
+// main.js
+import { createScope } from "@abgin/core/lifecycle";
+import { autoMount } from "@abgin/ui/auto-mount";
+import behaviors from "virtual:abgin/behaviors";
+
+autoMount(createScope(), behaviors);
+```
+
+It reads the markup and scripts of your project, and gives you the components, styles and themes they name, your theme file,
+and the behaviors they need. All options have a default:
+
+| Option | What it does |
+|---|---|
+| `theme` | Your own theme files, from the root of the project |
+| `content` | The folders to read. Default: the project, without packages, builds and hidden folders |
+| `include`, `exclude` | Components to add, such as those from a database, and to leave out |
+| `add` | More sheets: `"prose"`, `"type"`, `"background"` |
+| `styles`, `themes` | The styles and themes to add. Default: those your files name. Name them when people choose one |
+| `fixed` | The one style of an app that never switches. The page needs no `data-style` |
+| `prefix` | A word before every class, such as `"ab-"` for `.ab-btn`, [beside another library](../../docs/spec/BUILD_AND_DISTRIBUTION.md#51-beside-another-library) |
+
+It also sets `build.cssTarget`, unless you do, so the build keeps `light-dark()`. For TypeScript, add
+`/// <reference types="@abgin/css/vite-client" />` to a file of types.
 
 ## Themes, appearance, and direction
 

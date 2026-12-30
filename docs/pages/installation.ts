@@ -3,7 +3,7 @@ import { type Page, versionPlace } from "./kit/page.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page: Page = {
-  since: "0.6.0",
+  since: "next",
   title: "Installation",
   route: "/docs/installation/",
   source: "docs/INSTALLATION.md",
@@ -46,6 +46,7 @@ npm run dev`,
       codeOnly: true,
       code: `npm install [[@abgin/css]]`,
       next: [`@import "[[@abgin/css]]";`],
+      more: ["With Vite: only what you use", "/docs/installation/vite/"],
     },
     {
       title: "Tailwind",

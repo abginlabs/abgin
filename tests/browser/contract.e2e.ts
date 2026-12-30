@@ -168,6 +168,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}" popover="manual"><div><p class="probe">x</p></div></div>`;
     case "loader":
       return `<div class="${cls}" role="status"><span class="probe">x</span></div>`;
+    case "toc":
+      return `<nav class="${cls}" aria-label="x"><p class="toc-title probe">x</p><ol class="toc-list"><li><a class="toc-part probe" href="#x" aria-current="location">x</a></li><li><a class="toc-part probe" href="#y">y</a></li></ol></nav>`;
     case "to-top":
       return `<div class="${cls}" data-abgin-to-top data-seen="true"><a class="btn probe" href="#x">x</a></div>`;
     case "dock":

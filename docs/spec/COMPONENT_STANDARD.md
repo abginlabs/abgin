@@ -121,7 +121,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree, chart, app-icon | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree, chart, app-icon, toc | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `success` | status | Someone who is there is green almost everywhere people show who is online; busy, away and offline bring their own color and shape, so they are told apart without color too |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
@@ -1079,6 +1079,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Countdown | `countdown`, `countdown-unit`, `countdown-value`, `countdown-digit`, `countdown-text`, `countdown-label` | `<div role="timer">` with a part for each unit: its number and its word | Optional (counts down every second, rolls the digits, says the numbers to a screen reader) | none | size | Implemented optional |
 | Compare | `compare`, `compare-item`, `compare-range`, `compare-handle`, `compare-label`, `compare-vertical` | `<input type="range">` beside the two versions | Required (moves the line, adds the handle) | none | none | Implemented optional |
 | Mockup | `mockup`, `mockup-phone`, `mockup-tablet`, `mockup-laptop`, `mockup-window`, `mockup-browser`, `mockup-hole`, `mockup-long`, `mockup-signs`, `mockup-landscape`, `mockup-bare`, `mockup-full`, `mockup-desktop`, `mockup-silver`, `mockup-material`, `mockup-screen`, `mockup-status`, `mockup-bar`, `mockup-title`, `mockup-address` | <div> around the content, or around an <iframe> | None | container, bar | none | Implemented optional |
+| Contents list | `toc`, `toc-title`, `toc-list`, `toc-part`, `toc-sticky` | `<nav>` with an `<ol>` of links | Optional (marks the part that is read, writes the list) | none | color, size | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
 | Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |

@@ -1,0 +1,180 @@
+/* Contents list: <nav class="toc" aria-labelledby="…"> with a .toc-title and a <ol class="toc-list"> of .toc-part links to
+   the parts of an article; a list in a list holds the smaller parts. The links stand on a line, and one mark glides along it
+   to the part that is read, the link with aria-current="location". @abgin/ui/toc sets that while the page scrolls, and with
+   data-toc="<id>" it writes the list from the titles of that article. Without it the links go to their parts. */
+
+@layer abgin.components {
+  .toc {
+    --ab-toc-font-size: var(--ab-text-sm);
+    --ab-toc-height: max(2rem, var(--ab-target-min));
+    --ab-toc-fg: var(--ab-color-base-content);
+    --ab-toc-muted: var(--ab-text-bare-muted, var(--ab-color-muted));
+    --ab-toc-color: var(--ab-color-primary);
+    --ab-toc-track: var(--ab-connector-color);
+    --ab-toc-line: var(--ab-connector-width);
+    --ab-toc-mark: calc(var(--ab-toc-line) + 1px);
+    /* How far a smaller part stands in, and where a list that stays in view stops below the top of the window. */
+    --ab-toc-indent: 1em;
+    --ab-toc-top: var(--ab-gap-group);
+    /* The mark keeps 3:1 against the page for light colors too. */
+    --ab-private-toc-mark: color-mix(
+      in oklab,
+      var(--ab-color-base-content)
+        calc(var(--ab-private-toc-ink, var(--ab-private-ink-primary)) * var(--ab-style-mark-ink, 1)),
+      var(--ab-toc-color)
+    );
+
+    box-sizing: border-box;
+    min-inline-size: 0;
+    color: var(--ab-toc-fg);
+    font-size: var(--ab-toc-font-size);
+    line-height: var(--ab-leading-tight);
+    anchor-scope: --ab-toc;
+  }
+  .toc-title {
+    margin: 0;
+    margin-block-end: var(--ab-gap-related);
+    font-size: inherit;
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+  }
+  .toc-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border-inline-start: var(--ab-toc-line) solid var(--ab-toc-track);
+    list-style: none;
+  }
+  /* One line for all of them: a list in a list only stands in. */
+  .toc-list .toc-list {
+    --ab-private-toc-depth: 1;
+
+    position: static;
+    border: 0;
+  }
+  .toc-list .toc-list .toc-list {
+    --ab-private-toc-depth: 2;
+  }
+  .toc-list > li {
+    display: block;
+    margin: 0;
+  }
+  .toc-part {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--ab-toc-height);
+    padding-block: var(--ab-space);
+    padding-inline: calc(var(--ab-gap-related) * 1.5 + var(--ab-toc-indent) * var(--ab-private-toc-depth, 0))
+      var(--ab-gap-related);
+    border-start-end-radius: var(--ab-radius-indicator);
+    border-end-end-radius: var(--ab-radius-indicator);
+    color: var(--ab-toc-muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .toc-part:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  @media (hover: hover) {
+    .toc-part:where(:hover) {
+      color: var(--ab-toc-fg);
+    }
+  }
+  .toc-part:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-toc-fg);
+    font-weight: var(--ab-weight-medium);
+  }
+
+  /* The mark: each link has its own piece, which grows out of its middle. */
+  .toc-part::before,
+  .toc-list::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc((var(--ab-toc-line) + var(--ab-toc-mark)) / -2);
+    inline-size: var(--ab-toc-mark);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-private-toc-mark);
+  }
+  .toc-part::before {
+    scale: 1 0;
+    transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  .toc-part:where([aria-current]:not([aria-current="false"]))::before {
+    scale: 1;
+  }
+  .toc-list::after {
+    content: none;
+  }
+  /* Where the browser can tie a box to a link, one mark glides from part to part. */
+  @supports (anchor-scope: --ab-toc) {
+    .toc-part::before {
+      content: none;
+    }
+    .toc-part:where([aria-current]:not([aria-current="false"])) {
+      anchor-name: --ab-toc;
+    }
+    .toc-list:not(.toc-list .toc-list)::after {
+      content: "";
+      position-anchor: --ab-toc;
+      inset-block: anchor(start, 0%) anchor(end, 100%);
+      opacity: 0;
+      transition:
+        inset-block calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+        opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    }
+    .toc-list:has(.toc-part[aria-current]:not([aria-current="false"]))::after {
+      opacity: 1;
+    }
+  }
+
+  /* It stays in view beside a long article, and a long list scrolls in itself. */
+  .toc-sticky {
+    position: sticky;
+    inset-block-start: var(--ab-toc-top);
+    align-self: start;
+    max-block-size: calc(100dvb - var(--ab-toc-top) * 2);
+    padding-inline-start: var(--ab-toc-mark);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .toc-xs {
+    --ab-toc-font-size: var(--ab-text-xs);
+    --ab-toc-height: max(1.5rem, var(--ab-target-min));
+  }
+  .toc-sm {
+    --ab-toc-height: max(1.75rem, var(--ab-target-min));
+  }
+  .toc-md {
+    --ab-toc-font-size: var(--ab-text-sm);
+    --ab-toc-height: max(2rem, var(--ab-target-min));
+  }
+  .toc-lg {
+    --ab-toc-font-size: var(--ab-text-md);
+    --ab-toc-height: max(2.25rem, var(--ab-target-min));
+  }
+  .toc-xl {
+    --ab-toc-font-size: var(--ab-text-lg);
+    --ab-toc-height: max(2.5rem, var(--ab-target-min));
+  }
+
+  /* @colors */
+
+  @media (forced-colors: active) {
+    .toc-part::before,
+    .toc-list::after {
+      background-color: Highlight;
+    }
+  }
+  @media print {
+    .toc-sticky {
+      position: static;
+      max-block-size: none;
+    }
+  }
+}

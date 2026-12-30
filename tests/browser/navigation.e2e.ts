@@ -479,6 +479,11 @@ test.describe("navbar", () => {
       await expect(page.locator("#l1")).toBeVisible();
       expect(await page.locator("#bar").evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(70);
     }
+    // Also as one of the buttons at the end.
+    await page.evaluate(() => {
+      document.querySelector(".navbar-end")!.append(document.getElementById("toggle")!);
+    });
+    await expect(page.locator("#toggle")).toBeHidden();
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("list")).toBeVisible();
     await expect(page.getByRole("link", { name: "Docs" })).toHaveAttribute("aria-current", "page");
   });

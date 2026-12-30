@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Article text",
   route: "/docs/styling/prose/",
   source: "docs/PROSE.md",
@@ -33,6 +33,28 @@ export const page: Page = {
     people here still set their clocks by its horn. In winter it
     waits for the wind, and nobody minds.
   </p>
+</article>`,
+    },
+    {
+      title: "Sizes",
+      note: "Text, titles and gaps grow together.",
+      wide: true,
+      code: `<article class="prose [[prose-lg]]">
+  <h3>The last lighthouse</h3>
+  <p>After it the wind comes up, and everyone goes inside.</p>
+</article>
+<article class="prose [[prose-sm]]">
+  <h3>The last lighthouse</h3>
+  <p>After it the wind comes up, and everyone goes inside.</p>
+</article>`,
+    },
+    {
+      title: "Pictures",
+      note: "A large one is as wide as the text and keeps its shape.",
+      wide: true,
+      code: `<article class="prose">
+  <p>The harbor at six in the morning.</p>
+  <img src="/lake.jpg" alt="Still water between hills" />
 </article>`,
     },
     {
@@ -69,11 +91,16 @@ export const page: Page = {
 </article>`,
     },
   ],
-  classes: [["All", "prose-reading prose-exclude"]],
+  classes: [
+    ["All", "prose-reading prose-exclude"],
+    ["Size", "prose-sm prose-lg prose-xl"],
+  ],
   rows: [
     {
       title: "Good to know",
       points: [
+        "A long article can have a contents list, which writes itself from the titles.",
+        "Persian, Arabic and Urdu get taller lines by the lang of the article.",
         "Put prose-exclude right inside the article, not in a paragraph or a list.",
         "A wide table needs a box that scrolls, as on the page of the table.",
         "On paper the article takes the whole width.",

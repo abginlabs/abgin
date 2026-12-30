@@ -15,6 +15,36 @@ It works with Standard and Glass themes and uses the background of the surroundi
 Open the [release notes example](../examples/documentation/reading.html#prose) to see a list, quotation, native
 table, and mixed-direction shortcuts alongside a live component. The component retains its own spacing inside the article.
 
+## Size
+
+`prose-sm`, `prose-lg` and `prose-xl` make the whole article smaller or larger: text, titles, gaps, tables and captions
+keep their measure to each other. For a size between them, set `--ab-prose-scale`.
+
+| Class | Text |
+|---|---|
+| `prose-sm` | 0.875 of the page's |
+| none | The size of the page |
+| `prose-lg` | 1.125 |
+| `prose-xl` | 1.25 |
+
+```html
+<article class="prose prose-reading prose-lg">…</article>
+```
+
+Persian, Arabic, Urdu, Kurdish, Pashto, Sindhi and Uyghur get taller lines by their `lang`, so marks above and below the
+letters don't touch. Set `--ab-prose-leading` for lines of your own.
+
+What stands in `prose-exclude` keeps its own size.
+
+## Pictures and videos
+
+A picture, a video or an `<iframe>` is never wider than the article, and a picture keeps its shape, inside a `<figure>` and
+outside of one. A small one keeps its size.
+
+## Contents
+
+A long article reads better with a [contents list](components/toc.md). It can write itself from the titles.
+
 ## Keep examples isolated
 
 Use a neutral `div`, `section`, or `article` for both the Prose scope and the preview wrapper. Put

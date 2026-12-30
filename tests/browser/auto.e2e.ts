@@ -88,6 +88,41 @@ test.describe("automatic mounting of changing pages", () => {
     await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("`only` and autoMount() start the behaviors that are named, and load no others", async ({ page }) => {
+    const requests = await start(page, "");
+    const mounted = await page.evaluate(
+      async ({ tabs }) => {
+        window.scope.dispose();
+        const app = document.getElementById("app")!;
+        const { createScope } = await import("@abgin/core/lifecycle");
+        const { autoInit } = await import("@abgin/ui/auto");
+        const { autoMount } = await import("@abgin/ui/auto-mount");
+        const count = async (begin: (scope: ReturnType<typeof createScope>) => Auto) => {
+          app.innerHTML = `${tabs}<div class="toolbar" role="toolbar" aria-label="x"><button>a</button><button>b</button></div>`;
+          const scope = createScope();
+          await begin(scope).ready;
+          const found = [
+            app.querySelectorAll(".tabs-indicator").length,
+            app.querySelectorAll('[tabindex="-1"]').length,
+          ];
+          scope.dispose();
+          return found;
+        };
+        return [
+          await count((scope) => autoInit(scope, document, { only: ["tabs"] })),
+          await count((scope) => autoMount(scope, [["tabs", async () => (await import("@abgin/ui/tabs")).tabs]])),
+        ];
+      },
+      { tabs: TABS() },
+    );
+    // The second tab is out of the Tab order, the second button of the toolbar isn't.
+    expect(mounted).toEqual([
+      [1, 1],
+      [1, 1],
+    ]);
+    expect(requests.filter((path) => path.endsWith("/toolbar.js"))).toEqual([]);
+  });
+
   test("content morphed in place (as Livewire does) keeps one mount and follows the new markup", async ({ page }) => {
     const errors = pageErrors(page);
     await start(page, TABS());
