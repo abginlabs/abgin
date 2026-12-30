@@ -49,6 +49,8 @@ The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire
 
 ## Requirements
 
+An app with Abgin needs only what its bundler needs. To work on this repository you need:
+
 - Node.js 24.15 or later (development uses Node.js 26).
 - pnpm 12.21.0, the version pinned in `package.json` (`packageManager`). Use Corepack
   (`corepack enable`) or run pnpm through npx without a global installation: `npx pnpm@12.21.0 <command>`.

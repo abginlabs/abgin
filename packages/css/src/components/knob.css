@@ -282,13 +282,13 @@
 
       margin: var(--ab-private-knob-name) var(--ab-knob-room) 0;
     }
-    .knob-menu:where(:has(> .knob-stop:nth-of-type(3))) {
+    .knob-menu:where(:has(> :nth-child(3 of .knob-stop))) {
       --ab-private-knob-stops: 3;
     }
-    .knob-menu:where(:has(> .knob-stop:nth-of-type(4))) {
+    .knob-menu:where(:has(> :nth-child(4 of .knob-stop))) {
       --ab-private-knob-stops: 4;
     }
-    .knob-menu:where(:has(> .knob-stop:nth-of-type(5))) {
+    .knob-menu:where(:has(> :nth-child(5 of .knob-stop))) {
       --ab-private-knob-stops: 5;
     }
     .knob-stop {
@@ -309,24 +309,27 @@
       min-block-size: var(--ab-private-knob-name);
       margin-inline: auto;
       padding-inline: var(--ab-gap-related);
+      border: 0;
       border-radius: var(--ab-radius-pill);
+      background: none;
       color: var(--ab-color-muted);
+      font: inherit;
       text-decoration: none;
       cursor: pointer;
       /* Its near edge lies on the circle around the knob, whichever way it stands. */
       translate: calc(sin(var(--ab-private-knob-way)) * (var(--ab-private-knob-out) + 50%))
         calc(cos(var(--ab-private-knob-way)) * -1 * (var(--ab-private-knob-out) + 50%) - 50%);
     }
-    .knob-stop:nth-of-type(2) {
+    .knob-stop:where(:nth-child(2 of .knob-stop)) {
       --ab-private-knob-stop: 1;
     }
-    .knob-stop:nth-of-type(3) {
+    .knob-stop:where(:nth-child(3 of .knob-stop)) {
       --ab-private-knob-stop: 2;
     }
-    .knob-stop:nth-of-type(4) {
+    .knob-stop:where(:nth-child(4 of .knob-stop)) {
       --ab-private-knob-stop: 3;
     }
-    .knob-stop:nth-of-type(5) {
+    .knob-stop:where(:nth-child(5 of .knob-stop)) {
       --ab-private-knob-stop: 4;
     }
     .knob-stop:where(:hover, [aria-current]:not([aria-current="false"]), [data-abgin-knob-stop]) {

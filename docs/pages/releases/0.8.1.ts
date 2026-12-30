@@ -73,6 +73,11 @@ export const release: Release = {
     ["composer", "It stays white in use, also with a main color close to black."],
     ["combobox", "A closing list stays at its field. It blinked in a corner of the window."],
     ["date-field", "A closing calendar stays at its field and keeps its shape."],
+    ["tabbar", "The mark stands on the right tab when a bar mixes links and buttons."],
+    ["tabbar", "In Skeuo the key moves with the current tab again. It had stayed on the first one."],
+    ["knob", "A `knob-menu` can mix links and buttons too."],
+    ["modal", "In a `space-y-4` block of Tailwind a dialog stays in the middle, and a sheet at its edge."],
+    ["installation", "One Node.js version for everything: 22.12 or newer."],
     ["knob", "Long names around a `knob-menu` stand in the middle of their place."],
     ["shell", "The fold button no longer shows up while the panel of a phone slides out."],
     ["sidebar", "The parts of the open page fade when the bar folds."],
@@ -80,5 +85,5 @@ export const release: Release = {
     ["meter", "In Skeuo the lamps of an upright meter all have the same light."],
   ],
   quiet:
-    "alert chip color-field command dock dropdown fab gallery input-group menu modal move sheet sortable tabbar table tabs to-top toggle toolbar window-bar",
+    "alert chip color-field command dock dropdown fab gallery input-group menu move sheet sortable table tabs to-top toggle toolbar window-bar",
 };

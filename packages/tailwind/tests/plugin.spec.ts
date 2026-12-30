@@ -102,6 +102,12 @@ describe("@abgin/tailwind", () => {
     expect(utilities).toMatch(/^ {2}\.p-4 \{/m);
   });
 
+  it("keeps the margins of dialogs and panels from space-y, which has no specificity", async () => {
+    const out = await build(css('prefix: "ab-";'), ["ab-modal", "ab-drawer", "ab-popover", "space-y-4"]);
+    for (const name of ["modal", "drawer", "popover"])
+      expect(out).toMatch(new RegExp(`^ {2}html :where\\(\\.ab-${name}\\) \\{\\s*margin: revert-layer;`, "m"));
+  });
+
   it("supports variants on component classes", async () => {
     const out = await build(css(), ["btn", "md:btn-lg", "hover:btn-primary"]);
     expect(out).toMatch(/@media \(width >= 48rem\) \{[\s\S]*\.md\\:btn-lg/);

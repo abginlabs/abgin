@@ -24,7 +24,7 @@ of a new app holds.
 ## Quick Start
 
 To add Abgin to a page by hand instead, start here. This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
-24.15 or later and npm. Create a directory outside an Abgin checkout and save the complete
+22.12 or later and npm. Create a directory outside an Abgin checkout and save the complete
 [package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
 there. The manifest also pins Vite for the local server and build.

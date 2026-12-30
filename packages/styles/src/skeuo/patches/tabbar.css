@@ -9,7 +9,11 @@
       --ab-tabbar-before-fill: transparent;
       --ab-tabbar-before-face: var(--sk-face);
       --ab-tabbar-before-depth: var(--sk-object);
-      --ab-tabbar-before-translate: 0 var(--sk-travel);
+      --ab-tabbar-before-translate: calc(
+          min(var(--ab-private-tabbar-lead), var(--ab-private-tabbar-tail)) * 100% /
+            (1 + var(--ab-private-tabbar-span)) * var(--ab-direction-sign)
+        )
+        var(--sk-travel);
     }
   }
   /* The current tab keeps its color: it takes less of the ink than small colored text does. */
@@ -77,7 +81,6 @@
       --ab-private-tabbar-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       --ab-private-tabbar-tail calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       --ab-private-tabbar-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       box-shadow calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 }

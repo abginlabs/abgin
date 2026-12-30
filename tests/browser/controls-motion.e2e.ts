@@ -359,3 +359,21 @@ test("every button gives way under a press; in glass, one with its own glass als
   const flat = await look(p, "n");
   expect(lightness((await held(p, "n", () => look(p, "n"))).fill)).toBeLessThan(lightness(flat.fill));
 });
+
+for (const design of ["standard", "skeuo"])
+  test(`the mark of a tab bar counts links and buttons together (${design})`, async ({ page: p }) => {
+    const tabs = ["a", "button", "a", "button"].map(
+      (tag, i) => `<${tag} class="tabbar-item"${i === 3 ? ' aria-current="page"' : ""}><span>Tab</span></${tag}>`,
+    );
+    const html = `<style>*, *::before { transition: none !important }</style>
+    <div class="tabbar-dock" data-style="${design}"><nav class="tabbar" id="t">${tabs.join("")}</nav></div>`;
+    await open(p, [CSS.all, ...SELECTION, "/packages/styles/dist/skeuo.css"], html);
+    const { mark, moved, wide } = await p.locator("#t").evaluate((bar) => {
+      const { width, translate } = getComputedStyle(bar, "::before");
+      const wide = [...bar.children].map((tab) => tab.getBoundingClientRect().width);
+      return { mark: Number.parseFloat(width), moved: translate, wide };
+    });
+    // Every tab is as wide as the mark, which has moved on by three tabs. A button brings no box of its own.
+    for (const each of wide) expect(each).toBeCloseTo(mark, 1);
+    expect(moved).toMatch(/^300%/);
+  });

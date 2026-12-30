@@ -539,6 +539,25 @@ const needs = (name: string, list: readonly Placed[]): number[] =>
 type Compact = [selector: string, level: number, conditions: string[], declarations: CssObject];
 const compact = (list: readonly Entry[]): Compact[] =>
   list.map((e) => [e.selector, levelOf.get(e) ?? 0, [...e.conditions], declarations(e.declarations)]);
+/**
+ * Parts that leave the flow: dialogs, panels in the top layer, and bars fixed to the window. Their margins
+ * place them there, and Tailwind's `space-y-4` on the block they are written in must not move them. It gives its
+ * children a margin with no specificity at all, in the layer above the components. One rule beside it, with the
+ * specificity of one element, goes back to the margin of the component; `mt-4` on the part itself still wins.
+ */
+const FREE = [
+  ...["modal", "sheet", "drawer", "command", "popover", "dropdown-menu", "context-menu"],
+  ...["tabbar-fixed", "toolbar-fixed", "dock-fixed"],
+];
+/** The level of a rule that stands in no layer of Abgin (src/index.ts). */
+const UNLAYERED = -1;
+const free = (list: readonly Entry[]): Compact[] =>
+  FREE.filter((name) => list.some((e) => e.key === name)).map((name) => [
+    `html :where(.${PREFIX}${name})`,
+    UNLAYERED,
+    [],
+    { margin: "revert-layer" },
+  ]);
 type CompactGlobal = [...Compact, keyed: boolean];
 const compactGlobal = (list: readonly Placed[]): CompactGlobal[] =>
   compact(list).map((rule, index) => [...rule, list[index]?.keyed ?? false]);
@@ -610,7 +629,7 @@ const data = {
         base: c.meta.base,
         requires: c.meta.requires ?? [],
         defs: c.defs,
-        standard: compact([...c.rules, ...again(c.meta, rulesIn(standard))]),
+        standard: [...free(c.rules), ...compact([...c.rules, ...again(c.meta, rulesIn(standard))])],
         glass: compact([...(glass[index]?.rules ?? []), ...again(c.meta, rulesIn(glass))]),
         anchors: anchorsOf(c.meta),
         needs: needs(c.meta.name, glassAnchored),

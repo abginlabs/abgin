@@ -100,34 +100,34 @@
   .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"]):active))::before {
     --ab-private-tabbar-held: 1;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(2):last-of-type)) {
+  .tabbar:where(:has(> :nth-child(2 of .tabbar-item))) {
     --ab-private-tabbar-count: 2;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(3):last-of-type)) {
+  .tabbar:where(:has(> :nth-child(3 of .tabbar-item))) {
     --ab-private-tabbar-count: 3;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(4):last-of-type)) {
+  .tabbar:where(:has(> :nth-child(4 of .tabbar-item))) {
     --ab-private-tabbar-count: 4;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(5):last-of-type)) {
+  .tabbar:where(:has(> :nth-child(5 of .tabbar-item))) {
     --ab-private-tabbar-count: 5;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(6):last-of-type)) {
+  .tabbar:where(:has(> :nth-child(6 of .tabbar-item))) {
     --ab-private-tabbar-count: 6;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(2)[aria-current]:not([aria-current="false"]))) {
+  .tabbar:where(:has(> :nth-child(2 of .tabbar-item)[aria-current]:not([aria-current="false"]))) {
     --ab-private-tabbar-index: 1;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(3)[aria-current]:not([aria-current="false"]))) {
+  .tabbar:where(:has(> :nth-child(3 of .tabbar-item)[aria-current]:not([aria-current="false"]))) {
     --ab-private-tabbar-index: 2;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(4)[aria-current]:not([aria-current="false"]))) {
+  .tabbar:where(:has(> :nth-child(4 of .tabbar-item)[aria-current]:not([aria-current="false"]))) {
     --ab-private-tabbar-index: 3;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(5)[aria-current]:not([aria-current="false"]))) {
+  .tabbar:where(:has(> :nth-child(5 of .tabbar-item)[aria-current]:not([aria-current="false"]))) {
     --ab-private-tabbar-index: 4;
   }
-  .tabbar:where(:has(> .tabbar-item:nth-of-type(6)[aria-current]:not([aria-current="false"]))) {
+  .tabbar:where(:has(> :nth-child(6 of .tabbar-item)[aria-current]:not([aria-current="false"]))) {
     --ab-private-tabbar-index: 5;
   }
 
@@ -144,8 +144,11 @@
     gap: calc(var(--ab-space) * 0.5);
     min-inline-size: 0;
     padding-inline: 0.25rem;
+    border: 0;
     border-radius: var(--ab-radius-pill);
+    background: none;
     color: inherit;
+    font: inherit;
     text-decoration: none;
     transition:
       flex-grow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),

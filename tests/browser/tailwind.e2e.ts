@@ -148,3 +148,32 @@ for (const condition of CONDITIONS)
     await open(page, [`${GENERATED}/tailwind.min.css`], html);
     expect(differences(expected, await computed(page, "", custom))).toEqual([]);
   });
+
+test("space-y on the block around them moves no dialog and no menu, and a margin of their own does", async ({
+  page,
+}) => {
+  const parts = (around: string, own = "") => `<div class="${around}"><p>First</p>
+    <dialog class="modal ${own}"><div class="modal-box">Saved</div></dialog><dialog class="drawer">Menu</dialog>
+    <dialog class="sheet"><div class="sheet-body">Share</div></dialog><p>Last</p></div>`;
+  const names = "modal modal-box drawer sheet sheet-body space-y-4 mt-10".split(" ");
+  const css = await build(
+    `@layer theme, base, components, utilities; @import "tailwindcss/theme.css" layer(theme);
+     @import "tailwindcss/utilities.css" layer(utilities); @plugin "@abgin/tailwind";`,
+    names,
+  );
+  writeFileSync(new URL("./.generated/tailwind-space.css", import.meta.url), css);
+  const places = async (html: string) => {
+    await open(page, [`${GENERATED}/tailwind-space.css`], `<style>* { transition: none !important }</style>${html}`);
+    return page.locator("dialog").evaluateAll((dialogs) =>
+      dialogs.map((dialog) => {
+        (dialog as HTMLDialogElement).showModal();
+        const { x, y, width, height } = dialog.getBoundingClientRect();
+        (dialog as HTMLDialogElement).close();
+        return [x, y, width, height].map(Math.round);
+      }),
+    );
+  };
+  const plain = await places(parts(""));
+  expect(await places(parts("space-y-4"))).toEqual(plain);
+  expect((await places(parts("space-y-4", "mt-10")))[0]?.[1]).toBe(40);
+});

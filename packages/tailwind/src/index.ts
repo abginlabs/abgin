@@ -72,14 +72,16 @@ function prefixed<T>(value: T, prefix: string): T {
 /**
  * The rules, each inside the layer `abgin` of Tailwind's utilities layer and one `lower` layer deeper for every level
  * below the highest: a deeper layer loses to its parent whatever the order (scripts/convert.ts). Only the levels of the
- * rules written count, so a build without the styles nests no deeper for them.
+ * rules written count, so a build without the styles nests no deeper for them. A rule of level -1 stands in no layer of
+ * Abgin: it wins over a utility that has no specificity (scripts/build.ts, FREE).
  */
 function rules(entries: readonly Entry[]): CssObject[] {
-  const used = [...new Set(entries.map(([, level]) => level))].sort((a, b) => a - b);
+  const used = [...new Set(entries.map(([, level]) => level))].filter((level) => level >= 0).sort((a, b) => a - b);
   const rank = new Map(used.map((level, index) => [level, index]));
   return entries.map(([selector, level, conditions, declarations]) => {
     let body: CssObject = declarations;
     for (const condition of [...conditions].reverse()) body = { [condition]: body };
+    if (level < 0) return { [selector]: body };
     for (let i = rank.get(level) ?? 0; i < used.length - 1; i++) body = { "@layer lower": body };
     return { [selector]: { "@layer abgin": body } };
   });

@@ -104,6 +104,12 @@ Coming from 0.8.0, update the versions. Pure glass is clear now: add `data-glass
 
 ### Fixed
 
+- `tabbar`: the mark stands on the right tab when a bar mixes links and buttons. Each kind was counted on its own. The same
+  for the names around a `knob-menu`. A button in either has no box of the browser around it anymore.
+- `tabbar`: in Skeuo the raised key moves with the current tab again. It had stayed on the first one.
+- With the Tailwind plugin a dialog inside a block with `space-y-4` stays in the middle. A sheet, a drawer, `command`, a
+  popover, a menu and a bar fixed to the bottom keep their place too. `mt-4` on the part itself still moves it.
+- The guide to add Abgin by hand asks for Node.js 22.12, as the starters do. Only work on Abgin itself needs 24.15.
 - Pictures, videos and frames in `prose` stay inside the article and keep their shape, also without a `<figure>`.
 - `navbar-toggle` inside `navbar-end` shows only where the links of the bar have no room.
 - `data-material="clear"` changes nothing outside Glass: the knob of a switch in such a card had nearly vanished.
