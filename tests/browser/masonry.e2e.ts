@@ -19,6 +19,8 @@ async function show(page: Page, items: string, cls = "", width = 632): Promise<v
     const { masonry } = await import("@abgin/ui/masonry");
     masonry.mount(document.querySelector<HTMLElement>("#wall") as HTMLElement);
   });
+  // It measures in the next frame, and that can take a while on a busy computer. What changes before that doesn't glide.
+  await expect(page.locator("#wall")).toHaveAttribute("style", /--ab-private-masonry-two/);
   await settled(page);
 }
 /** Every item that can be seen: its name, its distance from the side where the text starts, and from the top. */
@@ -69,8 +71,8 @@ test("a wide item takes two columns or all of them, and one where there is only 
   const width = (id: string): Promise<number> => page.locator(id).evaluate((each) => (each as HTMLElement).offsetWidth);
   expect([await width("#i2"), await width("#i4")]).toEqual([416, 632]);
   await page.locator("#wall").evaluate((wall) => (wall.style.inlineSize = "300px"));
-  await expect.poll(() => width("#i2")).toBe(300);
-  expect(await places(page)).toEqual(["i0 0 0", "i1 0 76", "i2 0 192", "i3 0 288", "i4 0 354", "i5 0 410"]);
+  await expect.poll(() => places(page)).toEqual(["i0 0 0", "i1 0 76", "i2 0 192", "i3 0 288", "i4 0 354", "i5 0 410"]);
+  expect(await width("#i2")).toBe(300);
 });
 
 test("items that come, go or are hidden make room, and the places survive a new drawing", async ({ page }) => {
