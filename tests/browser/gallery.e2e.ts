@@ -8,6 +8,8 @@ import registry from "../../packages/css/dist/components.json" with { type: "jso
 import { pageErrors } from "./helpers.ts";
 
 const PAGE = "/apps/playground/dist/gallery.html";
+// The page holds every component, so it alone takes about ten seconds to open.
+test.describe.configure({ timeout: 120_000 });
 
 async function open(page: Page, query = ""): Promise<string[]> {
   const errors = pageErrors(page);
@@ -51,8 +53,6 @@ test("the field look is offered on the cards whose component it changes, found f
 });
 
 test("a setting changes the card and the address, a link opens it so, and Reset puts it back", async ({ page }) => {
-  // The page opens more than once here, and it holds every component.
-  test.setTimeout(120_000);
   await open(page, "?theme=light");
   const button = card(page, "button");
   await button.locator('input[value="error"]').check();
@@ -77,8 +77,6 @@ test("a setting changes the card and the address, a link opens it so, and Reset 
 });
 
 test("a card's field look and theme are its own: the page's dials change the others", async ({ page }) => {
-  // The page opens more than once here, and it holds every component.
-  test.setTimeout(120_000);
   await open(page, "?field=underline");
   const input = card(page, "input");
   await input.locator("select[aria-label='Field look']").selectOption("outline");
@@ -130,7 +128,6 @@ for (const width of [1440, 390])
   for (const design of ["standard", "skeuo"])
     for (const dir of ["ltr", "rtl"])
       test(`every specimen fits its column: ${design}, ${String(width)} px, ${dir}`, async ({ page }) => {
-        test.setTimeout(120_000);
         await page.setViewportSize({ width, height: 900 });
         // Menus, popovers and dialogs shown open in place, so what they hold is checked too.
         await open(page, `?theme=both&design=${design}&dir=${dir}&open=on`);
@@ -177,7 +174,6 @@ for (const width of [1440, 390])
 for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])
   test(`${design}: no text is under 11 px, every component at its smallest size`, async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "the sizes are the same CSS in every browser");
-    test.setTimeout(120_000);
     const errors = await open(page, `?design=${design}&theme=light`);
     await page.locator('[data-key="size"] input[value="xs"]').evaluateAll((inputs) => {
       for (const input of inputs) (input as HTMLInputElement).click();

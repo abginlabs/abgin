@@ -28,7 +28,7 @@ async function contrast(page: Page, x: number, y: number): Promise<number> {
   const shot = await page.screenshot({ clip: { x: box.x + x, y: box.y + y, width: 40, height: 16 } });
   return page.evaluate(async (data) => {
     const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
-    const canvas = new OffscreenCanvas(picture.width, picture.height);
+    const canvas = Object.assign(document.createElement("canvas"), { width: picture.width, height: picture.height });
     const pen = canvas.getContext("2d")!;
     pen.drawImage(picture, 0, 0);
     const { data: all } = pen.getImageData(0, 0, picture.width, picture.height);
