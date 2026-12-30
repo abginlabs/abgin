@@ -8,7 +8,7 @@ and [release-readiness summary](RELEASE_READINESS.md).
 ## Configure Trusted Publishing
 
 After merging the workflow into `abginlabs/abgin`, use **Settings → Trusted Publisher → GitHub Actions** on
-each of the twelve npm package pages. Configure the following values for each package.
+each of the thirteen npm package pages. Configure the following values for each package.
 
 | Setting | Value |
 |---|---|
@@ -29,7 +29,7 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 
 npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. Nine
 packages are on npm since 0.3.0, and `@abgin/widgets` (D-115) and `@abgin/move` (D-116) since 0.5.0. `@abgin/taste`
-(D-119) comes next and has its placeholder. A package added later needs a placeholder published by hand once, before the
+(D-119) followed. `@abgin/mcp` (D-143) comes next and still needs its placeholder. A package added later needs a placeholder published by hand once, before the
 first release that includes it. In an empty folder, write a `package.json` with its name, such as
 `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
@@ -48,7 +48,7 @@ Set the next version once from the repository root.
 pnpm run release:version 0.8.1
 ```
 
-The command updates all twelve distribution manifests and the exact npm dependency pins in the example projects. It also
+The command updates all thirteen distribution manifests and the exact npm dependency pins in the example projects. It also
 gives the version to every page in `docs/pages` that is new or changed since the last release
 ([the version of a page](pages/README.md#the-version-of-a-page)), and the version and the day to the
 [changelog of the website](pages/README.md#the-changelog). Read `docs/pages/releases/<version>.ts` once more: its first
@@ -93,6 +93,7 @@ this order.
 | 10 | `@abgin/icons` | SVG rendering and icon set adapters |
 | 11 | `@abgin/abgin` | Bundled standalone runtime and CSS |
 | 12 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
+| 13 | `@abgin/mcp` | The server for AI assistants, with the documentation of this version in it |
 
 The workflow publishes to `next` and waits for npm to serve each new version, up to 45 minutes for all of them. The
 test install and the move to `latest` are tried again in that time too, since npm can be a moment behind itself.

@@ -49,12 +49,13 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 | Tailwind integration | Tailwind CSS v4 plugin and theme bridge | `@abgin/tailwind` |
 | Distribution bundle | Prebuilt CDN files and a lazy loader | `@abgin/abgin` |
 | Starters | `npm create @abgin`: a new Vite app from a phone app, dashboard, or landing page starter (D-111) | `@abgin/create` (Node.js only) |
+| Help for AI assistants | An MCP server that finds, reads and checks (D-143) | `@abgin/mcp` (Node.js only) |
 | Documentation | Guides, component reference, and specifications | `docs/` |
 | Playground | Reference pages, demos, browser fixtures, and rendering diagnostics | `apps/playground` |
 
 ## 3. Packages
 
-The twelve distribution packages follow the [release procedure](../RELEASING.md).
+The thirteen distribution packages follow the [release procedure](../RELEASING.md).
 
 | Package | Contents | Depends on | Side effects | Why a separate package |
 |---|---|---|---|---|
@@ -70,6 +71,7 @@ The twelve distribution packages follow the [release procedure](../RELEASING.md)
 | `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
 | `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, Glass, and the Glass CSS of `@abgin/styles` at build time | CSS files only | Prebuilt files for use without a build step |
 | `@abgin/create` | The `npm create @abgin` command and `createApp()`, with three starters built from the example pages (D-111) | `@abgin/css` (for `--color`) | none on import; the command writes files | Runs in Node.js only, never in a browser |
+| `@abgin/mcp` | An MCP server for AI assistants, with the documentation pages, classes and themes of its version (D-143) | none (its data is generated when it is built); outside Abgin: `@modelcontextprotocol/server` | the command starts the server | Runs in Node.js only, and no app has to install it |
 
 Notes:
 

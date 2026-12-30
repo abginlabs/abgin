@@ -2266,6 +2266,19 @@ Deviations from D-33 and their reasons:
   text, and a box would make it a second article.
 - `prose` sizes are one number, `--ab-prose-scale`, so titles and gaps keep their measure to the text.
 
+### D-143 A server for AI assistants, with everything in the package (Accepted, 2026-12-30)
+
+- `@abgin/mcp` is a package of its own, because an app never needs it and it has the only dependency from outside: the SDK of
+  the protocol. It runs on the developer's computer over standard input and output, so there is no service to pay for, no
+  key, and nothing leaves the computer.
+- Its answers come from `docs/pages` and from the built packages. The build writes them into `dist/knowledge.json`, so the
+  server always speaks about its own version, and nobody keeps a second text up to date.
+- Five tools and no more: start, find, read, look and check. Every tool costs an assistant attention on every question.
+- The check calls something a mistake only when it can't be right: a class, a property or a setting that doesn't exist, or a
+  field without a name. Colors, gaps and a second filled button are things to look at, because people may have asked for
+  them. A check that cries wolf is one that assistants learn to ignore.
+- It reads code and never writes it. The assistant and the person decide what to change.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

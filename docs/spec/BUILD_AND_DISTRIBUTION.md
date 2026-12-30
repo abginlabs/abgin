@@ -16,6 +16,7 @@ boundaries are defined in [ARCHITECTURE.md](ARCHITECTURE.md); class names in
 | `@abgin/abgin` package files on public CDNs | Plain HTML, Blade, Django, prototypes | Prebuilt CSS, ES module bundles with lazy chunks |
 | `@abgin/tailwind` | Tailwind CSS v4 projects | Plugin that generates only the Abgin classes found in sources |
 | `@abgin/create` | People starting a new app | `npm create @abgin` writes a Vite project from a starter (D-111) |
+| `@abgin/mcp` | People who build with an AI assistant | `npx -y @abgin/mcp` answers the assistant's questions about Abgin and checks its pages (D-143) |
 
 All JavaScript output is ESM (D-25). Node.js versions that `@abgin/tailwind`
 supports can load ES modules from CommonJS through `require(esm)`. The packed-consumer check verifies this path.

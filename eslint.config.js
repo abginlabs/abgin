@@ -96,8 +96,8 @@ export default defineConfig(
     ]),
   },
   {
-    // A command line tool: it runs in Node.js, never in a browser (D-111).
-    files: ["packages/create/src/**/*.ts"],
+    // They run in Node.js, never in a browser (D-111, D-143).
+    files: ["packages/create/src/**/*.ts", "packages/mcp/src/**/*.ts"],
     languageOptions: { globals: globals.node },
     rules: restrict([internal, frameworks]),
   },

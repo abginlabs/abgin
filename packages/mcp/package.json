@@ -1,0 +1,56 @@
+{
+  "name": "@abgin/mcp",
+  "version": "0.8.1",
+  "description": "Lets an AI assistant look up Abgin while it builds a page, and check the page at the end. A free MCP server that runs on your computer.",
+  "keywords": [
+    "abgin",
+    "mcp",
+    "mcp-server",
+    "ai",
+    "components"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/mcp"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/cli.js"
+  ],
+  "bin": {
+    "abgin-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@abgin/css": "workspace:*",
+    "@abgin/move": "workspace:*",
+    "@abgin/styles": "workspace:*",
+    "@abgin/taste": "workspace:*",
+    "@abgin/widgets": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

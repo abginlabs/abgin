@@ -91,6 +91,7 @@ packages/tailwind/   @abgin/tailwind: the Tailwind CSS 4 plugin
 packages/icons/      @abgin/icons: accessible SVG rendering and icon set adapters
 packages/abgin/      @abgin/abgin: standalone style sheets and browser module, for pages without a build step
 packages/create/     @abgin/create: `npm create @abgin`, a new app from a starter (runs in Node.js)
+packages/mcp/        @abgin/mcp: the server that lets AI assistants ask Abgin (runs in Node.js)
 examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
 docs/components/     one page per component
 docs/widgets/        one page per widget of @abgin/widgets
@@ -112,7 +113,7 @@ docs/                project brief, roadmap, decisions, specifications
 `@abgin/core` imports nothing from the monorepo. `@abgin/ui`, `@abgin/glass`, `@abgin/widgets` and `@abgin/taste` depend on
 `@abgin/core` only and never on each other. `@abgin/css` has no JavaScript dependency and works without JavaScript. No package depends on
 an application framework. `@abgin/tailwind` has `tailwindcss` as its only peer. `@abgin/abgin` bundles Core, CSS, UI,
-and Glass. `@abgin/move` depends on Core and UI. `@abgin/create` depends on CSS only, and it is the one package that runs in Node.js. ESLint,
+and Glass. `@abgin/move` depends on Core and UI. `@abgin/create` depends on CSS only, and `@abgin/mcp` on none. These two run in Node.js. ESLint,
 `pnpm run check:boundaries`, and the size fixtures enforce these rules
 ([ARCHITECTURE.md](docs/spec/ARCHITECTURE.md#5-prohibited-dependencies)).
 

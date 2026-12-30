@@ -11,4 +11,5 @@ export const releasePackages = [
   { directory: "icons", name: "@abgin/icons" },
   { directory: "abgin", name: "@abgin/abgin" },
   { directory: "create", name: "@abgin/create" },
+  { directory: "mcp", name: "@abgin/mcp" },
 ] as const;

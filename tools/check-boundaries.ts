@@ -1,7 +1,7 @@
 // Package-boundary check (ARCHITECTURE.md sections 4 and 5). Reads every workspace package manifest and every
 // import in packages/*/src (static, re-export, and dynamic), and fails on a prohibited dependency, an import of
 // an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code (only the
-// command line package @abgin/create may use them), a framework dependency, or an export that points outside the build
+// packages that run in Node.js, @abgin/create and @abgin/mcp, may use them), a framework dependency, or an export that points outside the build
 // output. A bundling package (`@abgin/abgin`, D-100) declares the Abgin packages its build output contains as
 // devDependencies and must not depend on them at run time. A behavior never knows the style (LOOK_CONTRACT.md section
 // 7, rule 1): code in @abgin/ui, @abgin/widgets, @abgin/move and @abgin/core reads no data-style, data-design or data-material, names no style, and
@@ -66,9 +66,11 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/tailwind": ["@abgin/css"],
   "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/styles", "@abgin/ui", "@abgin/glass"],
   "@abgin/create": ["@abgin/css"],
+  // What it knows is written into its build (D-143).
+  "@abgin/mcp": [],
 };
-/** Command line packages: they run in Node.js and may use its built-ins (D-111). Everything else runs in browsers. */
-export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create"]);
+/** Packages that run in Node.js and may use its built-ins (D-111, D-143). Everything else runs in browsers. */
+export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create", "@abgin/mcp"]);
 /** Build tools inside a browser package: the plugin for Vite and what it makes a theme with (D-142). No page loads them. */
 export const NODE_FILES: ReadonlySet<string> = new Set(["packages/css/src/vite.ts", "packages/css/src/theme-build.ts"]);
 /** Packages whose build output contains the Abgin packages they import (D-100). */

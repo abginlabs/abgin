@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `@abgin/mcp`: a server your AI assistant can ask. It finds the component for a wish, gives its exact code, helps to choose a
+  style and a theme, and checks the page for classes that don't exist and labels that are missing. It runs on your computer:
+  `claude mcp add abgin -- npx -y @abgin/mcp`, and the same command for [other assistants](packages/mcp/README.md).
+
 ## [0.8.1] - 2026-12-30
 
 Fogged glass, handwriting, a masonry grid, a menu bar, a Vite plugin and many repairs.
