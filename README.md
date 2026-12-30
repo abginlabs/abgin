@@ -126,32 +126,32 @@ A candy shop, a DJ deck, a whole desktop. All of them are made of the same compo
 <table>
   <tr>
     <td width="50%">
-      <a href="https://abgin.dev/showcase/lollop/"><img src=".github/readme/lollop.webp" alt="The Lollop website. The name stands there in large red jelly letters with jelly rabbits on them."></a><br>
-      <a href="https://abgin.dev/showcase/lollop/"><b>Lollop</b></a>, a candy maker, in Jelly
+      <a href="https://abgin.dev/demo/lollop/"><img src=".github/readme/lollop.webp" alt="The Lollop website. The name stands there in large red jelly letters with jelly rabbits on them."></a><br>
+      <a href="https://abgin.dev/demo/lollop/"><b>Lollop</b></a>, a candy maker, in Jelly
     </td>
     <td width="50%">
-      <a href="https://abgin.dev/showcase/lacquer/"><img src=".github/readme/lacquer.webp" alt="The Lacquer DJ deck, with two wheels, a mixer and orange lights."></a><br>
-      <a href="https://abgin.dev/showcase/lacquer/"><b>Lacquer</b></a>, a DJ deck, in Skeuo
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://abgin.dev/showcase/madder/"><img src=".github/readme/madder.webp" alt="The Madder shop. A woman wears a red lipstick, with its shades to choose from beside her."></a><br>
-      <a href="https://abgin.dev/showcase/madder/"><b>Madder</b></a>, a cosmetics shop, in Glass
-    </td>
-    <td width="50%">
-      <a href="https://abgin.dev/showcase/orosi/"><img src=".github/readme/orosi.webp" alt="The Orosi dashboard, with colorful cards for sales, orders and people at work."></a><br>
-      <a href="https://abgin.dev/showcase/orosi/"><b>Orosi</b></a>, a dashboard, in all six styles
+      <a href="https://abgin.dev/demo/lacquer/"><img src=".github/readme/lacquer.webp" alt="The Lacquer DJ deck, with two wheels, a mixer and orange lights."></a><br>
+      <a href="https://abgin.dev/demo/lacquer/"><b>Lacquer</b></a>, a DJ deck, in Skeuo
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <a href="https://abgin.dev/showcase/hormoz/"><img src=".github/readme/hormoz.webp" alt="The Hormoz desktop. A music window stands over a photo of red hills, with a dock below it."></a><br>
-      <a href="https://abgin.dev/showcase/hormoz/"><b>Hormoz</b></a>, a desktop, in Glass
+      <a href="https://abgin.dev/demo/madder/"><img src=".github/readme/madder.webp" alt="The Madder shop. A woman wears a red lipstick, with its shades to choose from beside her."></a><br>
+      <a href="https://abgin.dev/demo/madder/"><b>Madder</b></a>, a cosmetics shop, in Glass
     </td>
     <td width="50%">
-      <a href="https://abgin.dev/showcase/reshteh/"><img src=".github/readme/reshteh.webp" alt="Seven strings of colorful glass beads hang from the top of a dark green screen, one for each person."></a><br>
-      <a href="https://abgin.dev/showcase/reshteh/"><b>Reshteh</b></a>, a messenger, in Jelly
+      <a href="https://abgin.dev/demo/orosi/"><img src=".github/readme/orosi.webp" alt="The Orosi dashboard, with colorful cards for sales, orders and people at work."></a><br>
+      <a href="https://abgin.dev/demo/orosi/"><b>Orosi</b></a>, a dashboard, in all six styles
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://abgin.dev/demo/hormoz/"><img src=".github/readme/hormoz.webp" alt="The Hormoz desktop. A music window stands over a photo of red hills, with a dock below it."></a><br>
+      <a href="https://abgin.dev/demo/hormoz/"><b>Hormoz</b></a>, a desktop, in Glass
+    </td>
+    <td width="50%">
+      <a href="https://abgin.dev/demo/reshteh/"><img src=".github/readme/reshteh.webp" alt="Seven strings of colorful glass beads hang from the top of a dark green screen, one for each person."></a><br>
+      <a href="https://abgin.dev/demo/reshteh/"><b>Reshteh</b></a>, a messenger, in Jelly
     </td>
   </tr>
 </table>
