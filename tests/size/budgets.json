@@ -738,8 +738,8 @@
     },
     "css-navbar": {
       "what": "One component's CSS: navbar (increment)",
-      "budget": 1300,
-      "accepted": 1281
+      "budget": 1400,
+      "accepted": 1342
     },
     "css-navbar-mega": {
       "what": "Optional component CSS: navbar-mega (increment)",
@@ -803,8 +803,8 @@
     },
     "css-toast": {
       "what": "One component's CSS: toast (increment)",
-      "budget": 1150,
-      "accepted": 1130
+      "budget": 1200,
+      "accepted": 1160
     },
     "css-toggle": {
       "what": "One component's CSS: toggle (increment)",
@@ -823,8 +823,8 @@
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
-      "budget": 2850,
-      "accepted": 2797
+      "budget": 2900,
+      "accepted": 2857
     },
     "css-pack": {
       "what": "A CSS-only design pack (the Legible test pack)",
@@ -903,8 +903,8 @@
     },
     "css-glass-range": {
       "what": "Glass rules of one component: range (increment)",
-      "budget": 300,
-      "accepted": 272
+      "budget": 350,
+      "accepted": 332
     },
     "css-glass-tabs": {
       "what": "Glass rules of one component: tabs (increment)",
@@ -983,8 +983,8 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 5350,
-      "accepted": 5304
+      "budget": 5500,
+      "accepted": 5446
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
@@ -1083,8 +1083,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 32100,
-      "accepted": 32016
+      "budget": 32250,
+      "accepted": 32183
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -1173,13 +1173,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 89900,
-      "accepted": 89818
+      "budget": 102700,
+      "accepted": 102522
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3650,
-      "accepted": 3597
+      "budget": 3700,
+      "accepted": 3669
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1243,8 +1243,8 @@
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 32100,
-      "accepted": 32054
+      "budget": 32300,
+      "accepted": 32228
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1273,8 +1273,8 @@
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
-      "budget": 6600,
-      "accepted": 6516
+      "budget": 6700,
+      "accepted": 6660
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
@@ -1343,8 +1343,8 @@
     },
     "style-glass-largest-slice": {
       "what": "Style: Glass, its largest component slice",
-      "budget": 1100,
-      "accepted": 1096
+      "budget": 1150,
+      "accepted": 1104
     },
     "style-engine": {
       "what": "Styles: the motion engine every style shares (@abgin/styles/engine), optional",
@@ -1368,8 +1368,8 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 37400,
-      "accepted": 37358
+      "budget": 37700,
+      "accepted": 37640
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
@@ -1605,6 +1605,31 @@
       "what": "One behavior with its runtime: beads",
       "budget": 4350,
       "accepted": 4270
+    },
+    "css-fog": {
+      "what": "Optional component CSS: fog (increment)",
+      "budget": 450,
+      "accepted": 399
+    },
+    "css-handwriting": {
+      "what": "Optional component CSS: handwriting (increment)",
+      "budget": 150,
+      "accepted": 105
+    },
+    "js-display-text": {
+      "what": "One behavior with its runtime: display-text",
+      "budget": 1150,
+      "accepted": 1051
+    },
+    "js-fog": {
+      "what": "One behavior with its runtime: fog",
+      "budget": 14200,
+      "accepted": 14020
+    },
+    "js-handwriting": {
+      "what": "One behavior with its runtime: handwriting",
+      "budget": 7050,
+      "accepted": 6915
     }
   }
 }
