@@ -27,6 +27,13 @@ test("words write themselves, stay text, and new ones are written too", async ({
   expect(first.strokes).toBeGreaterThan(5);
   // It begins once the browser has seen that the line is on the screen.
   await expect.poll(async () => (await ink(page)).done).toBe(false);
+  // Printed in the middle of it, all the words are on the paper.
+  const hidden = await page.locator("#line").evaluate((element) => {
+    dispatchEvent(new Event("beforeprint"));
+    const strokes = Array.from(element.shadowRoot!.querySelectorAll("path"));
+    return strokes.filter((path) => getComputedStyle(path).visibility === "hidden").length;
+  });
+  expect(hidden).toBe(0);
   await expect(page.locator("#line")).toHaveText("Olá Zoë");
   await expect(page.getByText("Olá Zoë")).toHaveCount(1);
   await expect.poll(async () => (await ink(page)).done, { timeout: 15_000 }).toBe(true);

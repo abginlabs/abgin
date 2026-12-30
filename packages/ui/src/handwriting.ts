@@ -98,21 +98,22 @@ export const handwriting: Behavior = /* @__PURE__ */ defineBehavior({
       const speed = Number.parseFloat(view.getComputedStyle(element).getPropertyValue("--ab-handwriting-speed")) || 12;
       if (strokes) {
         let at = 0;
-        playing = strokes.map(([path, length]) => {
+        for (const [path, length] of strokes) {
           const gap = String(Math.ceil(length) + 2);
           const duration = Math.max(40, (length / SIZE / speed) * 1000) * slow;
-          const each = path.animate(
-            [
-              { strokeDasharray: `${gap} ${gap}`, strokeDashoffset: gap, visibility: "visible" },
-              { strokeDasharray: `${gap} ${gap}`, strokeDashoffset: "0", visibility: "visible" },
-            ],
-            { duration, delay: at, easing: "cubic-bezier(0.4, 0.1, 0.5, 1)" },
+          playing.push(
+            path.animate(
+              [
+                { strokeDasharray: `${gap} ${gap}`, strokeDashoffset: gap, visibility: "visible" },
+                { strokeDasharray: `${gap} ${gap}`, strokeDashoffset: "0", visibility: "visible" },
+              ],
+              { duration, delay: at, easing: "cubic-bezier(0.4, 0.1, 0.5, 1)" },
+            ),
+            // Nothing shows before its turn, not even the round end of the pen.
+            path.animate({ visibility: ["hidden", "hidden"] }, { duration: Math.max(1, at) }),
           );
-          // Nothing shows before its turn, not even the round end of the pen.
-          playing.push(path.animate({ visibility: ["hidden", "hidden"] }, { duration: Math.max(1, at) }));
           at += duration + LIFT * slow;
-          return each;
-        });
+        }
       } else {
         // Letters of another script keep their font, and a hand passes over them from their start.
         const from = inlineSign(directionOf(element)) > 0 ? "inset(-50% 100% -50% -20%)" : "inset(-50% -20% -50% 100%)";
