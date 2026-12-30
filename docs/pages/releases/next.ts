@@ -14,6 +14,7 @@ export const release: Release = {
     ["list", "A select, a switch or a button in a pane of pure glass no longer turns gray."],
     ["list", "The title of a row has the text font, also in a theme with a font for titles."],
     ["display-text", "In Glass a new text shows at once. The old letters stayed."],
+    ["taste", "It has a part of its own in the documentation, with every setting to try."],
     ["taste", "The cat of Halloween is whole, and each figure sits right on the edge of its card."],
     ["chat", "Each person in a group has a color of their own, with `data-person`."],
     ["chat", "Reactions, a quote of the message it answers, and a line for the day."],

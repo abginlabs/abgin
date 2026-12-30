@@ -104,6 +104,12 @@ widget that is empty until its script runs needs `still`, its picture for the pa
 You write what differs, and one or two samples of what only this framework has. Try the code in a new app before you
 finish. The Installation page finds the guide by itself; its place is in the group Frameworks of `map.json`.
 
+### Taste
+
+`taste.ts` and `taste-<name>.ts` say how to use, set and switch a taste. They never list the tastes or describe one by
+one: the website shows those on `/taste/`, and reads them from the package. So a new taste needs no change here. Nowruz is
+the example on all of these pages.
+
 ### Rules
 
 - **Minimal.** A page is about its component and nothing else. Leave out what a sample already shows.

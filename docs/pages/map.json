@@ -9,7 +9,6 @@
         ["installation", "Installation"],
         ["styles", "Styles and themes"],
         ["themes", "Customize"],
-        "taste",
         "right-to-left",
         "accessibility",
         "contribute"
@@ -248,6 +247,17 @@
         ["widget-quick-actions", "Quick actions"],
         ["widget-switches", "Switches"],
         ["widget-people", "People"]
+      ]
+    },
+    {
+      "title": "Taste",
+      "part": "components",
+      "places": [
+        ["taste", "Overview"],
+        ["taste-settings", "Settings"],
+        ["taste-template", "Template"],
+        ["taste-pictures", "Pictures"],
+        ["taste-effects", "Effects"]
       ]
     },
     {

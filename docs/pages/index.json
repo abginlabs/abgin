@@ -662,9 +662,29 @@
       "first": "0.4.0"
     },
     "taste": {
-      "since": "0.8.0",
-      "hash": "eddb2dcae9da492e",
+      "since": "next",
+      "hash": "5aa823c7552aed2c",
       "first": "0.6.0"
+    },
+    "taste-effects": {
+      "since": "next",
+      "hash": "2296c41a7e22dc3e",
+      "first": "next"
+    },
+    "taste-pictures": {
+      "since": "next",
+      "hash": "5f49e00107f96c9a",
+      "first": "next"
+    },
+    "taste-settings": {
+      "since": "next",
+      "hash": "831a033582062960",
+      "first": "next"
+    },
+    "taste-template": {
+      "since": "next",
+      "hash": "5c0998d32339dfca",
+      "first": "next"
     },
     "testing": {
       "since": "0.4.0",
