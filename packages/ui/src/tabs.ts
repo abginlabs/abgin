@@ -60,7 +60,7 @@ function setup(element: HTMLElement, scope: Scope): void {
   indicator.className = `${prefix}tabs-indicator`;
   indicator.setAttribute("aria-hidden", "true");
   indicator.setAttribute("data-sort-ignore", "");
-  let measured = "";
+  let measured: number[] = [];
   /** Measures where the mark belongs, and returns the change that puts it there, if it has to move. */
   const placed = (move: boolean): (() => void) | undefined => {
     if (!current?.isConnected) return undefined;
@@ -87,11 +87,11 @@ function setup(element: HTMLElement, scope: Scope): void {
             block: current.offsetTop,
             "block-size": current.offsetHeight,
           };
-    const key = Object.values(values).join(" ");
-    // Nothing moved: a mark that is on its way goes on.
-    if (key === measured) return undefined;
+    // Nothing moved: a mark that is on its way goes on. A tab that still springs back measures a hair off.
+    const now = Object.values(values);
+    if (now.every((value, k) => Math.abs(value - (measured[k] ?? NaN)) < 0.1)) return undefined;
     return () => {
-      measured = key;
+      measured = now;
       indicator.toggleAttribute("data-moving", move);
       for (const [name, value] of Object.entries(values))
         indicator.style.setProperty(`--ab-private-tab-${name}`, `${String(value)}px`);

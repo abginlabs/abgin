@@ -241,6 +241,8 @@ for (const design of ["standard", "glass", ...STYLES])
 
 for (const name of ["gallery", "gestalt"])
   test(`the ${name} page shows each field once, in the look of its Field look dial`, async ({ page }) => {
+    // The page draws thirteen thousand elements anew for each of the looks, which takes half a minute without a GPU.
+    test.setTimeout(90_000);
     await page.goto(`/apps/playground/dist/${name}.html?field=outline${name === "gallery" ? "&only=input" : ""}`);
     const dial = page.locator("#dial-field");
     await expect(dial).toHaveValue("outline");

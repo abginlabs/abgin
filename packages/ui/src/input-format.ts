@@ -69,16 +69,12 @@ const latin = (text: string): string => text.replace(NATIVE, (digit) => String(d
 
 interface Mounted {
   read(): string;
-  write(value: string): void;
-  /** The text on show, where its caret is, and the text at the last `change`. */
-  readonly typing: Typing;
-  /** Takes up what someone was typing. */
-  resume(typing: Typing): void;
+  /** With `typing` it takes up what someone was typing, if that is the same value. */
+  write(value: string, typing?: boolean): void;
 }
-type Typing = readonly [text: string, caret: number, settled: string];
 const mounted = new WeakMap<HTMLInputElement, Mounted>();
 /** What a field held when it stopped, in case it starts again while someone types. */
-const left = new WeakMap<HTMLInputElement, Typing>();
+const left = new WeakMap<HTMLInputElement, readonly [text: string, caret: number, settled: string]>();
 
 /** The plain value: `1234.5` for "1,234.50". */
 export const readValue = (input: HTMLInputElement): string => mounted.get(input)?.read() ?? input.value;
@@ -183,9 +179,15 @@ function start(context: Context, shape: Shape): void {
   const settle = (): void => {
     if (now !== settled) input.dispatchEvent(new Event("change", { bubbles: true }));
   };
-  const show = (value: string): void => {
-    put(value ? shape.show(latin(value)) : "");
-    settled = now;
+  const show = (value: string, typing = false): void => {
+    const held = typing ? left.get(input) : undefined;
+    if (held && shape.plain(held[0]) === value) {
+      put(held[0], held[1]);
+      settled = held[2];
+    } else {
+      put(value ? shape.show(latin(value)) : "");
+      settled = now;
+    }
   };
 
   // First, so everyone else who listens finds the text done.
@@ -243,15 +245,9 @@ function start(context: Context, shape: Shape): void {
   mounted.set(input, {
     read: () => plain,
     write: show,
-    get typing() {
-      return [now, at, settled] as const;
-    },
-    resume([text, caret, before]) {
-      put(text, caret);
-      settled = before;
-    },
   });
   scope.onDispose(() => {
+    left.set(input, [now, at, settled]);
     mounted.delete(input);
     if (told && input.validationMessage === told) input.setCustomValidity("");
   });
@@ -298,19 +294,13 @@ export const inputFormat: Behavior = /* @__PURE__ */ defineBehavior({
         const focused = doc.activeElement === input;
         input.type = context.kind === "phone" ? "tel" : "text";
         start(context, shape);
-        writeValue(input, value);
-        if (focused) {
-          input.focus();
-          const typing = left.get(input);
-          if (typing && shape.plain(typing[0]) === value) mounted.get(input)?.resume(typing);
-        }
+        if (focused) input.focus();
+        mounted.get(input)?.write(value, focused);
         const shown = input.type;
         scope.onDispose(() => {
-          const own = mounted.get(input);
-          if (own) left.set(input, own.typing);
           // A server that drew the field anew gave it its own type back, and the browser threw the text away.
           const lost = !input.value && input.type !== shown;
-          const plain = lost ? (own?.read() ?? "") : shape.plain(latin(input.value));
+          const plain = lost ? readValue(input) : shape.plain(latin(input.value));
           if (type === null) input.removeAttribute("type");
           else input.type = type;
           input.value = plain;
