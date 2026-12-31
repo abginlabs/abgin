@@ -21,7 +21,7 @@ const link = (icon: string, text: string, more = "") =>
 const screen = { width: 46, tall: true, room: true } as const;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Command palette",
   lead: "Type a few letters, and go to any page or do anything in an app.",
   tile: {

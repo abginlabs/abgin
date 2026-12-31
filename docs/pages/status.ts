@@ -6,7 +6,7 @@ const dot = (names: string, text: string, around = "status-label") => `<span cla
 </span>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Status dot",
   lead: "A small dot that says whether someone is there, or how something is going.",
   tile: {

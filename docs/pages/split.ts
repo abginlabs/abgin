@@ -22,7 +22,7 @@ const mail = (from: string, about: string, first = "") =>
   `<li><a class="menu-item" href="#mail"${first}><span><b>${from}</b><br />${about}</span></a></li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Split panes",
   lead: "Areas with a line between them. People drag the line and choose how large each area is.",
   tile: {

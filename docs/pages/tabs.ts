@@ -30,7 +30,7 @@ ${list
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Tabs",
   lead: "Several panels in one place. People see one at a time.",
   tile: {

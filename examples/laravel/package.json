@@ -7,7 +7,7 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@abgin/abgin": "0.9.0"
+    "@abgin/abgin": "0.10.0"
   },
   "devDependencies": {
     "laravel-vite-plugin": "3.2.1",

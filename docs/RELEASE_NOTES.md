@@ -1,5 +1,31 @@
 # Abgin release notes
 
+## 0.10.0
+
+With Abgin 0.10.0 one install brings everything: the components, the styles, the widgets, the moving windows and the tastes.
+
+### What's new in 0.10.0
+
+- **One install.** `npm install @abgin/abgin` is all of Abgin. One line brings the styles, `@import "@abgin/abgin/css";`, and one
+  the behaviors, `import { start, tabs } from "@abgin/abgin"`. Visitors get only what you import.
+- **Every part has its path.** What `@abgin/styles/clay.css` has is at `@abgin/abgin/styles/clay.css`. The same goes for `css`,
+  `widgets`, `move`, `taste`, `icons`, `glass` and `tailwind`.
+- **A quick start with everything.** `@abgin/abgin/css/all.css` has all components in one stylesheet. It is about three times as
+  large as the standard one, so take the parts you need when the page is ready for visitors.
+- **New apps are simpler.** `npm create @abgin` installs the one package, and the assistant that asks `@abgin/mcp` hears the same.
+- **A repair.** The phone app of `npm create @abgin` builds again.
+
+The full list is in the [changelog](../CHANGELOG.md#0100---2026-12-31).
+
+### Upgrading to 0.10.0
+
+Update every `@abgin` package to 0.10.0 together. No name changed, and the small packages stay. An app that uses them can stay as
+it is.
+
+- To move to the one install, remove the small packages, run `npm install @abgin/abgin`, and write `@abgin/abgin/` in place of
+  `@abgin/` in your imports. What came from `@abgin/ui` or `@abgin/core` comes from `@abgin/abgin` itself.
+- `@abgin/abgin` doesn't bring Tailwind. An app that uses `@abgin/abgin/tailwind` needs `tailwindcss` in its own `package.json`.
+
 ## 0.9.0
 
 With Abgin 0.9.0 your AI assistant can ask Abgin by itself, and components stay whole while a server updates the page.

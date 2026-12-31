@@ -29,7 +29,7 @@ const photos = ["field", "waves", "window", "lake", "field", "waves"]
   .join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Tab bar",
   lead: "The three to five parts of a phone app, at the bottom, where the thumb is.",
   tile: {

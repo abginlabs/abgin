@@ -3,7 +3,7 @@ import type { Page } from "./kit/page.ts";
 const words = "position: absolute; inset: 10% 45% 40% 5%";
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Fog",
   lead: "A photo behind a cold window. Wipe the glass clear with the pointer or a finger.",
   tile: {

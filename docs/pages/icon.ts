@@ -8,7 +8,7 @@ const leaf = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Icon",
   lead: "Makes any icon fit the text beside it. Abgin brings no icons of its own, so you take the set you like.",
   tile: {

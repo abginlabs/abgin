@@ -16,7 +16,7 @@ const edit = (id: string) =>
 const help = (id: string) => menu(id, "Help", [item("Keys"), item("About Notes")]);
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Menu bar",
   lead: "The menus of an app in a row, such as File, Edit and View.",
   tile: {

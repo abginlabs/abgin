@@ -47,7 +47,7 @@ const months = [
 ];
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Picker",
   lead: "Wheels to turn, for a time, a date or a short list with an order.",
   tile: {

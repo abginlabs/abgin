@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Beside another library",
   route: "/docs/integrations/beside/",
   source: "docs/spec/BUILD_AND_DISTRIBUTION.md",

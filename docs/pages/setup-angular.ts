@@ -1,7 +1,7 @@
 import { importStart, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "next",
+  since: "0.10.0",
   name: "angular",
   title: "Angular",
   source: "examples/README.md",

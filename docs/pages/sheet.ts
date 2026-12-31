@@ -8,7 +8,7 @@ const row = (icon: string, title: string) => `      <li>
       </li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Sheet",
   lead: "A card that slides up from the bottom of a phone. On a wide screen it stands in the middle.",
   tile: {

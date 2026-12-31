@@ -10,7 +10,7 @@ const file = (id: string, title: string, menu: string) => `  <li>
   </li>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Context menu",
   lead: "What people can do with one thing, right where it is. A right click opens it, or a long press.",
   tile: {

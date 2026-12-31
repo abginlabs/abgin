@@ -32,7 +32,7 @@ const row = (names: readonly Photo[], caption = false) =>
 const all = Object.keys(photos) as Photo[];
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Gallery",
   lead: "Press a photo and it opens large. Then swipe, zoom, and pull it down to put it back.",
   tile: {

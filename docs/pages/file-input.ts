@@ -10,7 +10,7 @@ const zone = (id: string, icon: string, strong: string, extra = "") => `<div>
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "File input",
   lead: "Picks files from the device, or takes them when people drop them.",
   tile: {

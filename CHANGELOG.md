@@ -1,8 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.10.0] - 2026-12-31
 
-All of Abgin in one install.
+All of Abgin in one install. Coming from 0.9.0, update the versions. The packages you have go on working, and no name changed.
 
 ### Added
 

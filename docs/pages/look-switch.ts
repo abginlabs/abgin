@@ -21,7 +21,7 @@ const themes = [
 ] as const;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Look switcher",
   lead: "Lets visitors choose the style, the colors, and light or dark. Your site remembers it.",
   tile: {

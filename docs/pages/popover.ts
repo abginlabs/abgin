@@ -11,7 +11,7 @@ const small = (
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Popover",
   lead: "A small panel next to a button, with something more to read or to do.",
   tile: {

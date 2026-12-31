@@ -12,7 +12,7 @@ const colors = [
 ];
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Button",
   lead: "Starts an action, like sending an invoice or saving a change.",
   tile: {

@@ -8,7 +8,7 @@ const units = ["days", "hours", "minutes", "seconds"]
   .join("\n  ");
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.10.0",
   title: "Countdown widget",
   name: "countdown",
   lead: "The time left until something starts.",

@@ -3,7 +3,7 @@ import type { Page } from "./kit/page.ts";
 const row = (...names: string[]) => names.map((name) => `{{${name}.icon icon-lg}}`).join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Icons",
   route: "/docs/styling/icons/",
   source: "packages/icons/README.md",

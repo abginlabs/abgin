@@ -27,7 +27,7 @@ const small = (names: string, middle: string, more = "") =>
 const image = `<img class="[[loader-breathe]]" src="/logo.svg" alt="Loading" width="96" height="96" />`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Page loader",
   lead: "A cover with your logo while the page loads. It opens when everything is there.",
   tile: {

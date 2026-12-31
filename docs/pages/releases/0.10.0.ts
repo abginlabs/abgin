@@ -1,7 +1,7 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
+  date: "2026-12-31",
   lead: "All of Abgin in one install.",
   improved: [
     ["installation", "`@abgin/abgin` has every component, style and widget. Visitors get only what you import."],

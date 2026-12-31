@@ -8,7 +8,7 @@ const toaster = `  import { createScope, createToaster } from "@abgin/abgin";
 `;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Toast",
   lead: "A short message that floats above the page and goes away by itself.",
   tile: {

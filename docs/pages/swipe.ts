@@ -14,7 +14,7 @@ ${buttons.map(([color, text]) => `      <button class="btn btn-${color}">${text}
     </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Swipe actions",
   lead: "Swipe a row to the side, and its buttons appear. Best on phones.",
   tile: {

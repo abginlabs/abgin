@@ -35,7 +35,7 @@ const part = (id: string, title: string, text: string, picture: string) => `  <s
 const stops = ["glide", "brake", "float", "spring", "magnet"] as const;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Smooth scroll",
   route: "/docs/styling/smooth-scroll/",
   source: "docs/SMOOTH_SCROLL.md",

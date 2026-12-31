@@ -38,7 +38,7 @@ const row = (shape: string, all: readonly (readonly [string, string])[], colored
   all.map(([title, parts], index) => tiny(shape, title, parts, colored ? tint(index) : "")).join("\n");
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Tiny widgets",
   route: "/docs/widgets/tiny/",
   source: "docs/widgets/tiny.md",

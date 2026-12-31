@@ -12,7 +12,7 @@ const storage = (id: string, value: string, text: string) => `<div class="stack 
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Meter",
   lead: "Shows how much of something there is, such as the space left on a phone.",
   tile: {

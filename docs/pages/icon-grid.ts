@@ -32,7 +32,7 @@ const inside = (id: string, name: string, files: string): string =>
 const all = Object.keys(apps) as App[];
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Icon grid",
   lead: "Apps, folders and widgets that stand in order, as on a phone or a desktop, and move by hand.",
   tile: {

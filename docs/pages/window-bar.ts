@@ -35,7 +35,7 @@ const window = (
 </section>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Window bar",
   lead: "The top of a window or a dialog: its title, and the buttons to put it away.",
   tile: {

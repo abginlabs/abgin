@@ -1,6 +1,6 @@
 {
   "name": "@abgin/mcp",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "mcpName": "io.github.abginlabs/abgin",
   "description": "Lets an AI assistant look up Abgin while it builds a page, and check the page at the end. A free MCP server that runs on your computer.",
   "keywords": [

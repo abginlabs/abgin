@@ -1,6 +1,6 @@
 {
   "name": "@abgin/abgin",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "All of Abgin in one package: the CSS, every style and theme, the behaviors, widgets, Move, Taste, icons, glass and the Tailwind plugin. For a bundler, or for pages without a build step.",
   "keywords": [
     "abgin",

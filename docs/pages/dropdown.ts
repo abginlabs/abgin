@@ -14,7 +14,7 @@ const small = (id: string, text: string, names = "", place = "") => `<div class=
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "Dropdown",
   lead: "A button that opens a small menu next to it.",
   tile: {

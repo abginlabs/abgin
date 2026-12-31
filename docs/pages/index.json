@@ -2,7 +2,7 @@
   "format": 1,
   "pages": {
     "accessibility": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "fc057800639718bc",
       "first": "0.4.0"
     },
@@ -17,7 +17,7 @@
       "first": "0.4.0"
     },
     "app-icon": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "86bd17e09111ed61",
       "first": "0.8.0"
     },
@@ -42,7 +42,7 @@
       "first": "0.4.0"
     },
     "beads": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2c5cfcbf2558ee66",
       "first": "0.8.1"
     },
@@ -52,7 +52,7 @@
       "first": "0.4.0"
     },
     "beside": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "50af3043ae15de01",
       "first": "0.8.1"
     },
@@ -62,7 +62,7 @@
       "first": "0.4.0"
     },
     "button": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "05a27b024bdeffce",
       "first": "0.4.0"
     },
@@ -82,7 +82,7 @@
       "first": "0.4.0"
     },
     "chart": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "ade91251bd284cdd",
       "first": "0.5.0"
     },
@@ -102,7 +102,7 @@
       "first": "0.4.0"
     },
     "code": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2fca559e78c2517c",
       "first": "0.4.0"
     },
@@ -132,7 +132,7 @@
       "first": "0.4.0"
     },
     "command": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "cd07c88ee008e8e9",
       "first": "0.4.0"
     },
@@ -147,7 +147,7 @@
       "first": "0.8.0"
     },
     "context-menu": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "0ea73f0d52fc1483",
       "first": "0.4.0"
     },
@@ -167,7 +167,7 @@
       "first": "0.4.0"
     },
     "data-table": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "b7241dd9971a9eb1",
       "first": "0.4.0"
     },
@@ -187,17 +187,17 @@
       "first": "0.4.0"
     },
     "dock": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "0d50639637b57a29",
       "first": "0.7.0"
     },
     "drawer": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2c0ffeb5e2e54dce",
       "first": "0.4.0"
     },
     "dropdown": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "fafd05675f565298",
       "first": "0.4.0"
     },
@@ -217,17 +217,17 @@
       "first": "0.4.0"
     },
     "file-input": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "6ef80a37cc4c3c4d",
       "first": "0.4.0"
     },
     "file-tabs": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "e1a243ff48303cfa",
       "first": "0.8.1"
     },
     "fog": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "3f38be67af7323e1",
       "first": "0.8.1"
     },
@@ -237,7 +237,7 @@
       "first": "0.4.0"
     },
     "gallery": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "21c70dd1a96a07e6",
       "first": "0.7.0"
     },
@@ -247,7 +247,7 @@
       "first": "0.4.0"
     },
     "handwriting": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "aa8c70894816d3a6",
       "first": "0.8.1"
     },
@@ -257,22 +257,22 @@
       "first": "0.4.0"
     },
     "how-its-built": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2d2d1a00e6bd6725",
       "first": "0.4.0"
     },
     "icon": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "a3ff9f3a540b2d26",
       "first": "0.4.0"
     },
     "icon-grid": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "54be319af0b07a20",
       "first": "0.8.0"
     },
     "icons": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "44eafb56504b1c5c",
       "first": "0.4.0"
     },
@@ -297,7 +297,7 @@
       "first": "0.4.0"
     },
     "installation": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "8375aedcbdeaabf8",
       "first": "0.4.0"
     },
@@ -327,32 +327,32 @@
       "first": "0.4.0"
     },
     "loader": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "d5c1f7bf9d8094a4",
       "first": "0.7.0"
     },
     "look-switch": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "a15397c89f5a523e",
       "first": "0.4.0"
     },
     "masonry": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "811391bd432ba23e",
       "first": "0.8.1"
     },
     "menu": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2df8b333ff0d969b",
       "first": "0.4.0"
     },
     "menubar": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "97f55718ea644628",
       "first": "0.8.1"
     },
     "meter": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "cf98e31bb5192fbe",
       "first": "0.4.0"
     },
@@ -362,47 +362,47 @@
       "first": "0.7.0"
     },
     "modal": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "826e567aad505ec7",
       "first": "0.4.0"
     },
     "motion": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "32392e2dd32498c6",
       "first": "0.4.0"
     },
     "move": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "c96d082dfddc1be0",
       "first": "0.5.0"
     },
     "move-areas": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "2b5d1464baf356e2",
       "first": "0.5.0"
     },
     "move-drop": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "c90d43793a276088",
       "first": "0.5.0"
     },
     "move-menu": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "ed32d75f1df58aa5",
       "first": "0.5.0"
     },
     "move-resize": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "638693692f1b7ba9",
       "first": "0.5.0"
     },
     "move-save": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "c3149fce37ccdc2a",
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "f46520a5ca524d72",
       "first": "0.5.0"
     },
@@ -427,12 +427,12 @@
       "first": "0.4.0"
     },
     "picker": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "e15e94d576d89ab1",
       "first": "0.4.0"
     },
     "popover": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "40362bfbcec01bb4",
       "first": "0.4.0"
     },
@@ -462,22 +462,22 @@
       "first": "0.4.0"
     },
     "refresh": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "0e2ce12e60413872",
       "first": "0.4.0"
     },
     "renderer": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "3598eff08493df74",
       "first": "0.4.0"
     },
     "right-to-left": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "9977b1a9b064298d",
       "first": "0.4.0"
     },
     "screen": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "11647ae379272d0f",
       "first": "0.4.0"
     },
@@ -497,62 +497,62 @@
       "first": "0.4.0"
     },
     "setup-angular": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "9783857a28722165",
       "first": "0.6.0"
     },
     "setup-astro": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "d9c04d05dcde34fe",
       "first": "0.6.0"
     },
     "setup-django": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "84f568df65390f56",
       "first": "0.6.0"
     },
     "setup-html": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "f1c49e0c5e31ce42",
       "first": "0.6.0"
     },
     "setup-laravel": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "7e935785c143774e",
       "first": "0.6.0"
     },
     "setup-livewire": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "ebe88e157df696ee",
       "first": "0.6.0"
     },
     "setup-nextjs": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4711ccc835250858",
       "first": "0.6.0"
     },
     "setup-nuxt": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "d0c6d581ab01ef3d",
       "first": "0.6.0"
     },
     "setup-react": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "0b256e8f231e398e",
       "first": "0.6.0"
     },
     "setup-svelte": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4cfb4e2a383a7802",
       "first": "0.6.0"
     },
     "setup-vite": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "cb56bf8440a92813",
       "first": "0.6.0"
     },
     "setup-vue": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "dcc569025d30d379",
       "first": "0.6.0"
     },
@@ -562,7 +562,7 @@
       "first": "0.4.0"
     },
     "sheet": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "ecc1218e952b2917",
       "first": "0.4.0"
     },
@@ -572,7 +572,7 @@
       "first": "0.4.0"
     },
     "sidebar": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4b05791dfee0331f",
       "first": "0.4.0"
     },
@@ -582,12 +582,12 @@
       "first": "0.4.0"
     },
     "smooth-scroll": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "37c525290f29d0f2",
       "first": "0.7.0"
     },
     "sortable": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "fe9c1706fcd4d61a",
       "first": "0.7.0"
     },
@@ -597,7 +597,7 @@
       "first": "0.4.0"
     },
     "split": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "98c4f3bc2cdb3587",
       "first": "0.7.0"
     },
@@ -617,7 +617,7 @@
       "first": "0.4.0"
     },
     "status": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "59dd0bb9f4ab7bb5",
       "first": "0.4.0"
     },
@@ -632,22 +632,22 @@
       "first": "0.4.0"
     },
     "styles": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "724c93122ce0c543",
       "first": "0.4.0"
     },
     "swap": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "6bd4bf08d60a6f4d",
       "first": "0.4.0"
     },
     "swipe": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "3edcfec117eae4fb",
       "first": "0.4.0"
     },
     "tabbar": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4135014f3942e72e",
       "first": "0.4.0"
     },
@@ -657,22 +657,22 @@
       "first": "0.4.0"
     },
     "tabs": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4430967fdf840e28",
       "first": "0.4.0"
     },
     "tailwind": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "94102abd8a210a7d",
       "first": "0.4.0"
     },
     "taste": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "7047070b519f1124",
       "first": "0.6.0"
     },
     "taste-effects": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "6097522b34c23ae5",
       "first": "0.8.1"
     },
@@ -682,17 +682,17 @@
       "first": "0.8.1"
     },
     "taste-settings": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4842c18eb4bc1a5e",
       "first": "0.8.1"
     },
     "taste-template": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "93a29a7a3a7ce50f",
       "first": "0.8.1"
     },
     "testing": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "54391091d1a7af38",
       "first": "0.4.0"
     },
@@ -707,7 +707,7 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "da0030db1d5bf377",
       "first": "0.4.0"
     },
@@ -722,17 +722,17 @@
       "first": "0.4.0"
     },
     "to-top": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "7a660a7401b38f52",
       "first": "0.7.0"
     },
     "toast": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "556484910c572275",
       "first": "0.4.0"
     },
     "toc": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "a41122d51e971f18",
       "first": "0.8.1"
     },
@@ -752,7 +752,7 @@
       "first": "0.4.0"
     },
     "tour": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "07ba039bb8c5d1db",
       "first": "0.7.0"
     },
@@ -762,12 +762,12 @@
       "first": "0.4.0"
     },
     "use-with-ai": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "1471f33513159702",
       "first": "0.4.0"
     },
     "voice": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "f15145cdda977476",
       "first": "0.8.1"
     },
@@ -787,7 +787,7 @@
       "first": "0.5.0"
     },
     "widget-analog-clock": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "3827b0e68f02e274",
       "first": "0.5.0"
     },
@@ -807,12 +807,12 @@
       "first": "0.5.0"
     },
     "widget-countdown": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "d41a79788c4492d1",
       "first": "0.5.0"
     },
     "widget-digital-clock": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "6a7265abf97c98bc",
       "first": "0.5.0"
     },
@@ -857,7 +857,7 @@
       "first": "0.5.0"
     },
     "widget-month": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "0f4cd827c4bdc181",
       "first": "0.5.0"
     },
@@ -902,7 +902,7 @@
       "first": "0.5.0"
     },
     "widget-stack": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "c1fa37247eb0ed5d",
       "first": "0.8.0"
     },
@@ -912,7 +912,7 @@
       "first": "0.5.0"
     },
     "widget-sun-moon": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "4f050ec6fab65fae",
       "first": "0.5.0"
     },
@@ -922,7 +922,7 @@
       "first": "0.5.0"
     },
     "widget-tiny": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "ec946225ee437713",
       "first": "0.8.0"
     },
@@ -942,17 +942,17 @@
       "first": "0.5.0"
     },
     "widget-world-clocks": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "a4157c0621be1c97",
       "first": "0.5.0"
     },
     "widgets": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "f7209e06809a8e06",
       "first": "0.5.0"
     },
     "window-bar": {
-      "since": "next",
+      "since": "0.10.0",
       "hash": "a24d8b6d10da012b",
       "first": "0.8.0"
     },

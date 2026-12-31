@@ -71,7 +71,7 @@ ${inside}
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.10.0",
   title: "App icon",
   lead: "Apps, folders and files, as on a phone or a desktop.",
   tile: {
