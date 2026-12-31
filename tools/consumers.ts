@@ -294,8 +294,16 @@ for (const name of names) {
   for (const [key, target] of Object.entries(manifest.exports)) {
     const specifier = key === "." ? name : name + key.slice(1);
     if (typeof target === "object" && target.default.endsWith(".js")) {
-      await import(specifier);
-      modules++;
+      const [folder, after] = target.default.split("*");
+      const found = key.includes("*")
+        ? readdirSync(join(dirname(manifestPath), folder))
+            .filter((file) => file.endsWith(after) && file !== "index.js")
+            .map((file) => specifier.replace("*", file.slice(0, -after.length)))
+        : [specifier];
+      for (const subpath of found) {
+        await import(subpath);
+        modules++;
+      }
     } else if (typeof target === "string") {
       const specifiers = [specifier];
       if (key.includes("*")) {
@@ -331,6 +339,7 @@ const compiler = await compile('@import "tailwindcss/utilities.css" layer(utilit
 const css = compiler.build(["btn", "btn-primary"]);
 if (!css.includes(".btn-primary")) throw new Error("the Tailwind plugin emitted no .btn-primary");
 // CommonJS configurations load the ES module through require(esm).
+if (typeof require("@abgin/abgin/tailwind").default !== "function") throw new Error("require(\\"@abgin/abgin/tailwind\\") failed");
 if (typeof require("@abgin/tailwind").default !== "function") throw new Error("require(\\"@abgin/tailwind\\") failed");
 console.log(modules + " modules imported, " + styles + " CSS and " + metadata + " metadata entry points resolved, no globals added; the Tailwind plugin loads from node_modules");
 `;

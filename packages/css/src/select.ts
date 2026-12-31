@@ -280,10 +280,14 @@ export function selectCss(options: SelectOptions): Selection {
 
 /**
  * A stylesheet that imports the selection, for any bundler that follows `@import`. A file of @abgin/css is relative to
- * it; a file of a pack from another package is already a full import path.
+ * it; a file of a pack from another package is already a full import path. With `@abgin/abgin` as the second argument the
+ * paths are those of the one package, for a project that installs nothing else.
  */
-export function importCss(selection: Selection): string {
-  return selection.files.map((file) => `@import "${file.startsWith("@") ? file : `@abgin/css/${file}`}";\n`).join("");
+export function importCss(selection: Selection, from?: "@abgin/abgin"): string {
+  return selection.files
+    .map((file) => (file.startsWith("@") ? file : `@abgin/css/${file}`))
+    .map((path) => `@import "${from ? path.replace("@abgin/", `${from}/`) : path}";\n`)
+    .join("");
 }
 
 export interface CheckOptions {

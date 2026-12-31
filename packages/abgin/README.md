@@ -1,42 +1,62 @@
 # @abgin/abgin
 
-Use `@abgin/abgin` to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes
-minified stylesheets, a browser-ready ES module, and the chunks it loads on demand.
+All of [Abgin](https://abgin.dev/) in one install: the components, every style and theme, the behaviors, widgets, Move,
+Taste, icons, the glass engine and the plugins for Tailwind and Vite. Your visitors get only what you import.
 
-Install the package with `npm install @abgin/abgin` and copy its `dist/` directory to an `abgin/` directory
-beside your page. For a build from source, use `packages/abgin/dist/`. Serve both over HTTP.
+```sh
+npm install @abgin/abgin
+```
 
-## Stylesheets
+```css
+@import "@abgin/abgin/css";
+```
 
-The copied `css/` directory contains the minified stylesheets from `@abgin/css`.
+```js
+import { start } from "@abgin/abgin";
 
-| File | Contents | Brotli |
-|---|---|---:|
-| `css/standard.css` | Tokens, themes, base, 31 required components, utilities | about 14 KB |
-| `css/abgin.css` | The same with the glass appearance (CSS only) | about 17 KB |
-| `css/components/<name>.css`, `css/glass/<name>.css` | One component; `tokens.css` and `base.css` first | |
-| `css/prose.css` | Optional scoped article typography | |
-| `css/type.css` | Optional text classes for the named text styles | |
-| `css/background.css` | Optional decorative scene backgrounds | |
+start();
+```
+
+`start()` finds the components on the page, now and later, and loads the script of each when it is needed. The
+[installation page](https://abgin.dev/docs/installation/) has the steps for React, Vue, Laravel and others.
+
+## Import what you need
+
+| Path | What it has |
+|---|---|
+| `@abgin/abgin` | `start()`, and every name of `@abgin/core` and `@abgin/ui`: `import { tabs, createToaster } from "@abgin/abgin"` |
+| `@abgin/abgin/css` | The 31 components most pages need, in Standard (about 27 KB with Brotli) |
+| `@abgin/abgin/css/all.css` | All 111 components (about 88 KB) |
+| `@abgin/abgin/css/components/chart.css` | One component |
+| `@abgin/abgin/css/themes/sadaf.css` | One theme |
+| `@abgin/abgin/css/vite` | The plugin for Vite, which finds the components you use |
+| `@abgin/abgin/styles/clay.css` | One style: `glass`, `clay`, `jelly`, `neumorphism` or `skeuo` |
+| `@abgin/abgin/styles/glass/all.css` | Glass for all components. `glass.css` has it for those of `@abgin/abgin/css` |
+| `@abgin/abgin/widgets`, `@abgin/abgin/widgets/gauge.css` | Widgets |
+| `@abgin/abgin/move`, `@abgin/abgin/move/move.css` | Objects that people move and resize |
+| `@abgin/abgin/taste/nowruz` | An app dressed for a day or a season |
+| `@abgin/abgin/icons` | Icons from any icon set |
+| `@abgin/abgin/glass` | The glass engine, for code that runs it by itself |
+| `@abgin/abgin/tailwind` | The plugin for Tailwind CSS 4: `@plugin "@abgin/abgin/tailwind";` |
+
+The paths follow one rule: what the package `@abgin/<name>` has is at `@abgin/abgin/<name>`. Those small packages are for
+projects that want a single part. The build of an app comes out the same size either way.
+
+A single behavior, without the others:
+
+```js
+import { tabs } from "@abgin/abgin";
+
+tabs.mount(document.querySelector(".tabs"));
+```
+
+## Without a build step
+
+The package also has everything as finished files. Copy its `dist/` directory to an `abgin/` directory beside your page, or
+link the files from a CDN. Serve the page over HTTP.
 
 ```html
 <link rel="stylesheet" href="./abgin/css/standard.css" />
-```
-
-The CSS styles native elements such as popovers and dialogs. Use the
-[component examples](https://abgin.dev/docs/components/) for the markup and add the module for keyboard
-behaviors, compatibility helpers, and toasts.
-
-Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, `css/type.css`, or `css/background.css` to
-opt in to those styles. The package exports the same files as `@abgin/abgin/components/code.css`,
-`@abgin/abgin/components/kbd.css`, `@abgin/abgin/prose.css`, `@abgin/abgin/type.css`, and `@abgin/abgin/background.css`.
-
-## The module
-
-`abgin.js` (about 7.5 KB minified and 2.8 KB Brotli) mounts behaviors for the components it finds. It loads
-the code for each behavior from the neighboring `chunks/` directory when the page first needs it.
-
-```html
 <script type="module">
   import { start } from "./abgin/abgin.js";
 
@@ -46,18 +66,31 @@ the code for each behavior from the neighboring `chunks/` directory when the pag
 </script>
 ```
 
-- The module mounts behaviors on `start()`. Repeated calls for the same document reuse the active instance.
-- Automatic mounting follows insertions, removals, and class changes, including those made by Livewire, htmx, and
-  Turbo. Call `app.refresh(node)` for a shadow root or after replacing the internal parts of a mounted component.
-- **`app.stop()`** releases every behavior, observer, toaster, and the glass engine.
-- For CSS Glass, load `css/abgin.css` and set `data-style="glass"`. To opt in to optical rendering, use
-  `start({ glass: true })`. The engine starts when a visible surface and the device meet its loading conditions.
-  Tests can opt in to software rendering with `start({ glass: { allowSoftware: true } })`.
-- A local [Background scene](https://abgin.dev/docs/glass/background/) can use its visible image
-  or picture as a backdrop source. Load `@abgin/abgin/background.css` explicitly and put `data-backdrop-source` on the
-  media. Unsupported compositions use CSS Glass.
-- Keep `chunks/` beside `abgin.js` when copying or serving the distribution.
+| File | Contents | Brotli |
+|---|---|---:|
+| `css/standard.css` | Tokens, themes, base, 31 components, utilities | about 27 KB |
+| `css/abgin.css` | The same with Glass (CSS only) | about 32 KB |
+| `css/all.css` | All 111 components | about 88 KB |
+| `css/components/<name>.css` | One component; `css/tokens.css` and `css/base.css` first | |
+| `styles/<name>.css` | One style, after `standard.css` | |
+| `css/prose.css`, `css/type.css`, `css/background.css` | Typography for articles, text classes, backgrounds | |
+| `abgin.js` | `start()`, with the behaviors in `chunks/` beside it | about 5 KB |
 
-`manifest.json` records file sizes (minified, gzip, Brotli) and SHA-256 digests and lists the modules in each
-chunk. The public entry point exposes `start`, `version`, and their types. The short bindings used by the chunks
-are internal. `THIRD-PARTY-NOTICES.txt` covers the bundled Rolldown runtime helpers.
+Keep `chunks/` beside `abgin.js` when you copy or serve the files.
+
+## start()
+
+- Repeated calls for the same document give back the running instance.
+- It follows insertions, removals and class changes, including those made by Livewire, htmx and Turbo. Call
+  `app.refresh(node)` for a shadow root, or after replacing the inner parts of a component.
+- **`app.toaster()`** loads the toasts and gives you their `show()`.
+- **`app.stop()`** releases every behavior, observer, toaster and the glass engine. Call it in the cleanup of a React effect
+  or a Vue component.
+- For Glass, load its stylesheet and set `data-style="glass"`. `start({ glass: true })` also bends the light, on devices that
+  can. The engine starts when a visible surface and the device meet its loading conditions. Tests can use software
+  rendering with `start({ glass: { allowSoftware: true } })`.
+- A local [Background scene](https://abgin.dev/docs/glass/background/) can be the picture behind the glass. Load
+  `background.css` and put `data-backdrop-source` on the image. Other compositions use CSS Glass.
+
+`dist/manifest.json` records the size (minified, gzip, Brotli) and SHA-256 digest of each file and lists the modules in each
+chunk. `THIRD-PARTY-NOTICES.txt` covers the bundled Rolldown runtime helpers.

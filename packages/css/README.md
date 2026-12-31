@@ -3,6 +3,9 @@
 Design tokens, themes, base styles, component CSS in the Standard style, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
+This package is also part of [`@abgin/abgin`](https://github.com/abginlabs/abgin/tree/main/packages/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/css`.
+
 See the [component reference](https://abgin.dev/docs/components/) for bundled and selectable components.
 
 ## Entry points
@@ -56,6 +59,7 @@ import { checkMarkup, importCss, selectCss } from "@abgin/css/select";
 
 const selection = selectCss({ manifest, sources: [{ name: "page.blade.php", text }], include: ["card"] });
 importCss(selection); // @import "@abgin/css/tokens.css"; ...
+importCss(selection, "@abgin/abgin"); // @import "@abgin/abgin/css/tokens.css"; ... when that is what you installed
 checkMarkup({ manifest, css, markup: [{ name: "/", text: html }] }); // classes a rendered page uses and `css` lacks
 ```
 

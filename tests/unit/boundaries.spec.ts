@@ -100,17 +100,14 @@ describe("tools/check-boundaries.ts", () => {
     expect(checkBoundaries(root2).violations.join("\n")).toMatch(/sideEffects is not declared/);
   });
 
-  it("lets the bundle import what it bundles, as build inputs only", () => {
-    const src = 'import { createScope } from "@abgin/core/lifecycle";\n';
-    const build = { "@abgin/core": "workspace:*" };
-    expect(checkBoundaries(workspace(core, { name: "@abgin/abgin", devDependencies: build, src })).violations).toEqual(
-      [],
-    );
-    const dependent = workspace(core, { name: "@abgin/abgin", dependencies: build, devDependencies: build, src });
-    expect(checkBoundaries(dependent).violations.join("\n")).toMatch(/must not depend on @abgin\/core at run time/);
-    // Only the bundle may import a package it declares for the build alone.
-    const ui = workspace(core, { name: "@abgin/ui", devDependencies: build, src });
-    expect(checkBoundaries(ui).violations.join("\n")).toMatch(/does not declare as a dependency/);
+  it("lets @abgin/abgin pass on the others, and none of them depend on it", () => {
+    const src = 'export * from "@abgin/core/lifecycle";\n';
+    const dependencies = { "@abgin/core": "workspace:*" };
+    expect(checkBoundaries(workspace(core, { name: "@abgin/abgin", dependencies, src })).violations).toEqual([]);
+    const build = workspace(core, { name: "@abgin/abgin", devDependencies: dependencies, src });
+    expect(checkBoundaries(build).violations.join("\n")).toMatch(/does not declare as a dependency/);
+    const back = workspace(core, { name: "@abgin/ui", dependencies: { "@abgin/abgin": "workspace:*" } });
+    expect(checkBoundaries(back).violations.join("\n")).toMatch(/must not depend on @abgin\/abgin/);
   });
 
   it("accepts a subpath import only when the package's imports field declares it", () => {

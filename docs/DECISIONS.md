@@ -1465,7 +1465,7 @@ Deviations from D-33 and their reasons:
   glass never requests its chunk (consumer smoke test). A second, standard-only entry would add a file without removing a byte from a
   standard page. The build fails if the entry contains a glass module or imports a chunk statically.
 - **Bundled, not dependent:** the packages it contains are build inputs (devDependencies); the published package has no dependencies, so it
-  cannot load a second copy of `@abgin/core`. `tools/check-boundaries.ts` treats it as a bundle (`BUNDLES`).
+  cannot load a second copy of `@abgin/core`. Changed by D-145: the package now depends on the others, and `abgin.js` alone is a bundle.
 - **The entry also exports the shared modules to its chunks** under short internal names (`preserveEntrySignatures: "allow-extension"`), so a
   page loads one file before it needs a behavior. These exports are not API; the declarations list `start`, `version`, and the types only.
 
@@ -1501,7 +1501,7 @@ Deviations from D-33 and their reasons:
 
 ### D-102 No React or Vue adapter, no server-side component package (Proposed, Phase 12; resolves D-35 and D-37)
 
-- **React and Vue:** markup with classes and one effect at the root (`createScope()`, `autoInit(scope)`, `scope.dispose()` on cleanup) is the
+- **React and Vue:** markup with classes and one effect at the root (`start()`, and `stop()` on cleanup) is the
   integration; elements that the framework adds, changes, or removes are followed by the observer. The examples test server rendering,
   hydration without warnings, React Strict Mode (the effect runs twice; behaviors are mounted once), and components that mount and unmount
   repeatedly. An adapter would wrap ten lines or duplicate 31 components; neither adds value. `@abgin/react` and `@abgin/vue` are not created.
@@ -2287,6 +2287,23 @@ Deviations from D-33 and their reasons:
   size and corners of the drawn shape throws the same shadow meanwhile. The canvas can't, because its bitmap would be made anew in
   every frame, and `drop-shadow()` knows no spread. It exists only while the shape differs from the box.
 - A morph and a merged group have no shadow, as before. In focus the element keeps its own, so there isn't a second one.
+
+### D-145 One install for all of Abgin (Accepted, 2026-12-31; refines D-100)
+
+- People asked why Abgin takes several install lines when a library such as Swiper takes one. `@abgin/abgin` is now the whole of it.
+  npm doesn't give out the plain name `abgin`, so the scope stays.
+- **One rule for the paths:** what `@abgin/<package>/<path>` has is at `@abgin/abgin/<package>/<path>`. Everything of `@abgin/core` and
+  `@abgin/ui` also comes from `@abgin/abgin` itself, because those are the names people import most: `import { start, tabs } from "@abgin/abgin"`.
+- **Re-exports, no copies.** Its modules only point to the small packages, which it depends on at the same version. An app that mixes
+  both has one `@abgin/core` and one registry of mounted behaviors. CSS, JSON, drawings and fonts are copied, because a `<link>` and
+  pnpm can't follow a dependency.
+- **Nothing extra reaches visitors.** Every module is its own file and `sideEffects` names the few that do something when imported, so
+  the build of an app is the same to the byte as with `@abgin/ui/tabs`. It costs disk space in `node_modules`, about 38 MB.
+- **The small packages stay.** Packages built on Abgin depend on them, and an app may want one part alone.
+- **`tailwindcss` is an optional peer,** here and in `@abgin/tailwind`. Otherwise npm would install Tailwind for everybody.
+- **Two sheets for people who want everything:** `css/all.css` and `styles/glass/all.css`. `css/standard.css` keeps its 31 components,
+  because most pages need no more.
+- `abgin.js` and its chunks stay a bundle of their own, for pages without a build step (D-100).
 
 ## Licensing and naming review
 

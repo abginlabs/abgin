@@ -1,6 +1,9 @@
-// Builds the standalone distribution (BUILD_AND_DISTRIBUTION.md section 5, D-100): one browser-ready ES module whose
-// behaviors, toaster, and glass parts are lazy chunks next to it, minified copies of the @abgin/css style sheets, and a
-// manifest with the size and SHA-256 digest of every file. Run after the other packages are built (`tsc -b` first).
+// Builds @abgin/abgin, which is two things in one package (BUILD_AND_DISTRIBUTION.md section 5):
+// - All of Abgin for a bundler (D-145): `dist/index.js`, and a folder for each package, whose modules pass on what that
+//   package has. `@abgin/ui/tabs` is `@abgin/abgin/ui/tabs`, and so on, without an exception.
+// - The standalone distribution (D-100): one browser-ready ES module whose behaviors, toaster, and glass parts are lazy
+//   chunks next to it. The style sheets serve both: minified copies, so a page can link to them and a build can import them.
+// A manifest lists the size and SHA-256 digest of every file. Run after the other packages are built (`tsc -b` first).
 // Usage: node scripts/build.ts (from packages/abgin).
 
 import { createHash } from "node:crypto";
@@ -24,12 +27,15 @@ import { rolldown } from "rolldown";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { name: string; version: string };
+const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
+  name: string;
+  version: string;
+  sideEffects: string[];
+};
 const BANNER = `/*! ${pkg.name} ${pkg.version} | MIT License */`;
 const require = createRequire(import.meta.url);
-const CSS = join(dirname(require.resolve("@abgin/css/package.json")), "dist");
-/** Glass comes from @abgin/styles: its files keep the names they had here (glass.css, glass/<component>.css). */
-const STYLES = join(dirname(require.resolve("@abgin/styles/package.json")), "dist");
+/** The packages people reach through this one, each in a folder of its name. */
+const PARTS = ["core", "css", "glass", "icons", "move", "styles", "tailwind", "taste", "ui", "widgets"] as const;
 const TARGETS = browserslistToTargets(browserslist("baseline widely available with downstream"));
 const WORKSPACE = join(ROOT, "..", "..");
 
@@ -55,7 +61,7 @@ for (const name of readdirSync(DIST, { withFileTypes: true }))
 // configuration), so that a page loads one file before it needs a behavior; it exports them under short internal names
 // for those chunks ("allow-extension"), which are not API.
 const bundle = await rolldown({
-  input: { abgin: join(ROOT, "src", "index.ts") },
+  input: { abgin: join(ROOT, "src", "start.ts") },
   platform: "browser",
   logLevel: "warn",
   preserveEntrySignatures: "allow-extension",
@@ -101,22 +107,106 @@ if (chunks.some((chunk) => chunk.modules.includes("rolldown:rolldown/runtime.js"
   writeFileSync(join(DIST, "THIRD-PARTY-NOTICES.txt"), `Rolldown runtime helpers\n\n${license}`);
 }
 
-// Declarations: the entry's, which name no other package.
-const types = readFileSync(join(DIST, "types", "index.d.ts"), "utf8");
-if (/from\s+["']@abgin\//.test(types)) throw new Error("dist/types/index.d.ts imports another package");
-copyFileSync(join(DIST, "types", "index.d.ts"), join(DIST, "index.d.ts"));
+// For a bundler: the entry and `start()`, which take everything else from the packages, so a build holds one copy of each.
+const modules = await rolldown({
+  input: join(ROOT, "src", "index.ts"),
+  external: (id) => id.startsWith("@abgin/") && !id.endsWith(".json"),
+  platform: "neutral",
+  logLevel: "warn",
+});
+await modules.write({
+  dir: DIST,
+  format: "esm",
+  banner: BANNER,
+  preserveModules: true,
+  preserveModulesRoot: join(ROOT, "src"),
+  entryFileNames: "[name].js",
+});
+await modules.close();
 
-// Style sheets: every file of @abgin/css and of Glass, minified, under the same names. The minifier shortens the layer order statement
+// Declarations: those of `start()` serve the standalone module too, and name no other package.
+for (const name of ["index", "start"]) copyFileSync(join(DIST, "types", `${name}.d.ts`), join(DIST, `${name}.d.ts`));
+if (/from\s+["']@abgin\//.test(readFileSync(join(DIST, "start.d.ts"), "utf8")))
+  throw new Error("dist/start.d.ts imports another package");
+
+// Every module of every package under its own path. A module with an effect, such as a taste, keeps it.
+interface PartManifest {
+  exports: Record<string, string | { types: string; node?: string; default: string }>;
+  sideEffects: false | string[];
+}
+const folderOf = (part: string): string => dirname(require.resolve(`@abgin/${part}/package.json`));
+const uiModules: string[] = [];
+for (const part of PARTS) {
+  const manifest = JSON.parse(readFileSync(join(folderOf(part), "package.json"), "utf8")) as PartManifest;
+  mkdirSync(join(DIST, part), { recursive: true });
+  for (const [key, target] of Object.entries(manifest.exports)) {
+    if (typeof target === "string") {
+      if (key === "./vite-client") copyFileSync(join(folderOf(part), target), join(DIST, part, "vite-client.d.ts"));
+      continue;
+    }
+    const name = key === "." ? "index" : key.slice(2);
+    const from = `@abgin/${part}${key.slice(1)}`;
+    if (part === "ui") uiModules.push(from);
+    const hasDefault = /export\s+(?:default\b|\{[^}]*\bdefault\b)/.test(
+      readFileSync(join(folderOf(part), target.default), "utf8"),
+    );
+    const code = `export * from "${from}";\n${hasDefault ? `export { default } from "${from}";\n` : ""}`;
+    writeFileSync(join(DIST, part, `${name}.js`), `${BANNER}\n${code}`);
+    writeFileSync(join(DIST, part, `${name}.d.ts`), code);
+    const effect = manifest.sideEffects !== false && manifest.sideEffects.includes(target.default);
+    if (effect && !pkg.sideEffects.includes(`./dist/${part}/${name}.js`))
+      throw new Error(`"sideEffects" of ${pkg.name} doesn't name ./dist/${part}/${name}.js`);
+  }
+}
+writeFileSync(join(DIST, "css", "index.d.ts"), "export {};\n");
+const entryCode = readFileSync(join(ROOT, "src", "index.ts"), "utf8");
+for (const from of uiModules)
+  if (!entryCode.includes(`export * from "${from}";`)) throw new Error(`src/index.ts doesn't pass on ${from}`);
+
+// Style sheets: every file of the packages, minified, under the same names. Glass is in css/ too, for pages that copy only
+// that folder. The minifier shortens the layer order statement
 // to the layers a file defines later; the whole statement is restored, so that the order is the same whichever file a page
 // loads first and whatever layers the page declares in between (BUILD_AND_DISTRIBUTION.md section 4).
 const ORDER = "@layer abgin.reset,abgin.tokens,abgin.base,abgin.components,abgin.design,abgin.utilities;";
-/** Every style sheet of the bundle by its name: @abgin/css, Glass, and abgin.css, which is Standard and Glass in one. */
+/** Every style sheet by its place in dist/. */
 const sheets = new Map<string, string>();
-for (const source of files(CSS).filter((f) => f.endsWith(".css")))
-  sheets.set(relative(CSS, source).replaceAll("\\", "/"), readFileSync(source, "utf8"));
-for (const source of [join(STYLES, "glass.css"), ...files(join(STYLES, "glass"))].filter((f) => f.endsWith(".css")))
-  sheets.set(relative(STYLES, source).replaceAll("\\", "/"), readFileSync(source, "utf8"));
-sheets.set("abgin.css", `${sheets.get("standard.css") ?? ""}\n${sheets.get("glass.css") ?? ""}`);
+const read = (part: string, file: string): string => readFileSync(join(folderOf(part), "dist", file), "utf8");
+for (const part of PARTS) {
+  const dist = join(folderOf(part), "dist");
+  for (const path of files(dist)) {
+    const file = relative(dist, path).replaceAll("\\", "/");
+    if (file.endsWith(".css")) sheets.set(`${part}/${file}`, readFileSync(path, "utf8"));
+    // What the style sheets and the people need beside them: pictures, letters with their license, and the lists.
+    else if (/\.(?:svg|woff2|json)$/.test(file) || file === "fonts/OFL.txt") {
+      if (part === "tailwind") continue;
+      mkdirSync(dirname(join(DIST, part, file)), { recursive: true });
+      copyFileSync(path, join(DIST, part, file));
+    }
+  }
+}
+for (const [name, css] of [...sheets])
+  if (/^styles\/glass(?:\.css$|\/)/.test(name)) sheets.set(name.replace("styles/", "css/"), css);
+// abgin.css is Standard and Glass in one, and all.css is every component, also those standard.css leaves out.
+const registry = JSON.parse(read("css", "components.json")) as {
+  components: { name: string; css: string; module: string | null; optional?: boolean }[];
+};
+sheets.set("css/abgin.css", `${read("css", "standard.css")}\n${read("styles", "glass.css")}`);
+sheets.set(
+  "css/all.css",
+  [read("css", "standard.css"), ...registry.components.filter((c) => c.optional).map((c) => read("css", c.css))].join(
+    "\n",
+  ),
+);
+// The same for Glass, whose file has the components of standard.css. The other styles have all of theirs in one file.
+sheets.set(
+  "styles/glass/all.css",
+  [
+    read("styles", "glass.css"),
+    ...registry.components
+      .filter((c) => c.optional && sheets.has(`styles/glass/${c.name}.css`))
+      .map((c) => read("styles", `glass/${c.name}.css`)),
+  ].join("\n"),
+);
 for (const [name, original] of sheets) {
   const { code } = transform({ filename: name, code: Buffer.from(original), minify: true, targets: TARGETS });
   let css = code.toString();
@@ -125,17 +215,14 @@ for (const [name, original] of sheets) {
     const statement = /^@layer abgin\.reset[^{;]*;/.exec(css);
     css = ORDER + css.slice(statement ? statement[0].length : 0);
   }
-  mkdirSync(dirname(join(DIST, "css", name)), { recursive: true });
-  writeFileSync(join(DIST, "css", name), `/*! ${pkg.name} ${pkg.version} | MIT License | ${name} */\n${css}`);
+  mkdirSync(dirname(join(DIST, name)), { recursive: true });
+  writeFileSync(join(DIST, name), `/*! ${pkg.name} ${pkg.version} | MIT License | ${name} */\n${css}`);
 }
 
 // Checked against the registry and the tokens: every style sheet and behavior of a component is here, and minification
 // dropped no custom property.
-const registry = JSON.parse(readFileSync(join(CSS, "components.json"), "utf8")) as {
-  components: { name: string; css: string; module: string | null }[];
-};
 const glassPatches = (
-  JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as {
+  JSON.parse(read("styles", "styles.json")) as {
     designs: Record<string, { patches: Record<string, string> }>;
   }
 ).designs["glass"]?.patches;
@@ -149,9 +236,9 @@ for (const component of registry.components) {
 }
 const declared = (css: string): Set<string> => new Set([...css.matchAll(/(--ab-[\w-]+)\s*:/g)].map((m) => m[1] ?? ""));
 for (const [name, original] of sheets) {
-  const kept = declared(readFileSync(join(DIST, "css", name), "utf8"));
+  const kept = declared(readFileSync(join(DIST, name), "utf8"));
   const lost = [...declared(original)].filter((p) => !kept.has(p));
-  if (lost.length) throw new Error(`css/${name} lost ${lost.join(", ")}`);
+  if (lost.length) throw new Error(`${name} lost ${lost.join(", ")}`);
 }
 
 // Manifest: every published file of dist/, its sizes and digest, and the modules of every chunk.

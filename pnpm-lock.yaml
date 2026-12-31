@@ -341,7 +341,7 @@ importers:
         version: 8.3.8(@types/node@26.6.6)
 
   packages/abgin:
-    devDependencies:
+    dependencies:
       '@abgin/core':
         specifier: workspace:*
         version: link:../core
@@ -351,12 +351,31 @@ importers:
       '@abgin/glass':
         specifier: workspace:*
         version: link:../glass
+      '@abgin/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@abgin/move':
+        specifier: workspace:*
+        version: link:../move
       '@abgin/styles':
         specifier: workspace:*
         version: link:../styles
+      '@abgin/tailwind':
+        specifier: workspace:*
+        version: link:../tailwind
+      '@abgin/taste':
+        specifier: workspace:*
+        version: link:../taste
       '@abgin/ui':
         specifier: workspace:*
         version: link:../ui
+      '@abgin/widgets':
+        specifier: workspace:*
+        version: link:../widgets
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+    devDependencies:
       browserslist:
         specifier: 'catalog:'
         version: 4.29.6

@@ -151,15 +151,26 @@ export default function abgin(options: AbginViteOptions = {}): AbginVitePlugin {
     }
   };
 
-  /** A module of another package, as the project has it. */
+  const resolveFrom = (from: string, name: string): string | undefined => {
+    try {
+      return createRequire(from).resolve(name);
+    } catch {
+      return undefined;
+    }
+  };
+  /** A module of another package, as the project has it, by itself or inside `@abgin/abgin`. */
   const find = (name: string): string | undefined => {
-    for (const from of [join(root, "package.json"), join(HERE, "package.json")])
-      try {
-        return createRequire(from).resolve(name);
-      } catch {
-        // The next place may have it.
-      }
-    return undefined;
+    const project = join(root, "package.json");
+    const whole = resolveFrom(project, "@abgin/abgin/package.json");
+    return (
+      resolveFrom(project, name) ?? resolveFrom(join(HERE, "package.json"), name) ?? (whole && resolveFrom(whole, name))
+    );
+  };
+  /** The name the project can import it by: pnpm shows a project with `@abgin/abgin` alone no other package. */
+  const nameOf = (name: string): string => {
+    const project = join(root, "package.json");
+    const inWhole = name.replace(/^@abgin\//, "@abgin/abgin/");
+    return !resolveFrom(project, name) && resolveFrom(project, inWhole) ? inWhole : name;
   };
   const lightning = async (): Promise<Transform> => {
     const vite = find("vite/package.json");
@@ -205,7 +216,7 @@ export default function abgin(options: AbginViteOptions = {}): AbginVitePlugin {
     return `export default [\n${needed
       .map(
         ([name]) =>
-          `  ["${name}", async () => (await import(${JSON.stringify(`@abgin/ui/${name}`)})).${camel(name)}],\n`,
+          `  ["${name}", async () => (await import(${JSON.stringify(nameOf(`@abgin/ui/${name}`))})).${camel(name)}],\n`,
       )
       .join("")}];\n`;
   };
@@ -229,7 +240,7 @@ export default function abgin(options: AbginViteOptions = {}): AbginVitePlugin {
       }
       for (const file of themes()) css += `${prefixCss(buildTheme(file), prefix, transform, basename(file))}\n`;
     } else {
-      css = files.map((file) => `@import "${file.startsWith("@") ? file : `@abgin/css/${file}`}";\n`).join("");
+      css = files.map((file) => `@import "${nameOf(file.startsWith("@") ? file : `@abgin/css/${file}`)}";\n`).join("");
       for (const file of themes()) {
         const name = `${basename(file, extname(file)).replace(/\.theme$/, "")}.css`;
         writeFileSync(join(cache, name), buildTheme(file));

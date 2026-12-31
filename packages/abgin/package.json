@@ -1,7 +1,7 @@
 {
   "name": "@abgin/abgin",
   "version": "0.9.0",
-  "description": "Abgin for pages without a build step: prebuilt CSS and a browser-ready ES module that starts behaviors and, when asked, the glass engine.",
+  "description": "All of Abgin in one package: the CSS, every style and theme, the behaviors, widgets, Move, Taste, icons, glass and the Tailwind plugin. For a bundler, or for pages without a build step.",
   "keywords": [
     "abgin",
     "ui",
@@ -23,11 +23,103 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/taste/halloween.js",
+    "./dist/taste/midsummer.js",
+    "./dist/taste/nowruz.js",
+    "./dist/taste/orange.js",
+    "./dist/taste/petals.js",
+    "./dist/taste/rain.js",
+    "./dist/taste/snow.js",
+    "./dist/taste/stars.js",
+    "./dist/taste/valentine.js",
+    "./dist/taste/winter.js",
+    "./dist/taste/yalda.js"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./css": {
+      "types": "./dist/css/index.d.ts",
+      "default": "./dist/css/standard.css"
+    },
+    "./css/*.css": "./dist/css/*.css",
+    "./css/*.json": "./dist/css/*.json",
+    "./css/vite-client": "./dist/css/vite-client.d.ts",
+    "./css/*": {
+      "types": "./dist/css/*.d.ts",
+      "default": "./dist/css/*.js"
+    },
+    "./styles/*.css": "./dist/styles/*.css",
+    "./styles/*.json": "./dist/styles/*.json",
+    "./styles/*": {
+      "types": "./dist/styles/*.d.ts",
+      "default": "./dist/styles/*.js"
+    },
+    "./ui/*": {
+      "types": "./dist/ui/*.d.ts",
+      "default": "./dist/ui/*.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./core/*": {
+      "types": "./dist/core/*.d.ts",
+      "default": "./dist/core/*.js"
+    },
+    "./glass": {
+      "types": "./dist/glass/index.d.ts",
+      "default": "./dist/glass/index.js"
+    },
+    "./glass/*": {
+      "types": "./dist/glass/*.d.ts",
+      "default": "./dist/glass/*.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./move/*.css": "./dist/move/*.css",
+    "./move": {
+      "types": "./dist/move/index.d.ts",
+      "default": "./dist/move/index.js"
+    },
+    "./move/*": {
+      "types": "./dist/move/*.d.ts",
+      "default": "./dist/move/*.js"
+    },
+    "./taste/*.css": "./dist/taste/*.css",
+    "./taste/tastes.json": "./dist/taste/tastes.json",
+    "./taste": {
+      "types": "./dist/taste/index.d.ts",
+      "default": "./dist/taste/index.js"
+    },
+    "./taste/*": {
+      "types": "./dist/taste/*.d.ts",
+      "default": "./dist/taste/*.js"
+    },
+    "./widgets/*.css": "./dist/widgets/*.css",
+    "./widgets": {
+      "types": "./dist/widgets/index.d.ts",
+      "default": "./dist/widgets/index.js"
+    },
+    "./widgets/*": {
+      "types": "./dist/widgets/*.d.ts",
+      "default": "./dist/widgets/*.js"
+    },
+    "./tailwind": {
+      "types": "./dist/tailwind/index.d.ts",
+      "default": "./dist/tailwind/index.js"
+    },
+    "./abgin.js": {
+      "types": "./dist/start.d.ts",
       "default": "./dist/abgin.js"
     },
     "./abgin.css": "./dist/css/abgin.css",
@@ -47,25 +139,35 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist/abgin.js",
-    "dist/abgin.js.map",
-    "dist/index.d.ts",
-    "dist/chunks",
-    "dist/css",
-    "dist/manifest.json",
-    "dist/THIRD-PARTY-NOTICES.txt",
+    "dist",
+    "!dist/types",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "build": "tsc -b && node scripts/build.ts"
   },
-  "devDependencies": {
+  "dependencies": {
     "@abgin/core": "workspace:*",
     "@abgin/css": "workspace:*",
     "@abgin/glass": "workspace:*",
+    "@abgin/icons": "workspace:*",
+    "@abgin/move": "workspace:*",
     "@abgin/styles": "workspace:*",
+    "@abgin/tailwind": "workspace:*",
+    "@abgin/taste": "workspace:*",
     "@abgin/ui": "workspace:*",
+    "@abgin/widgets": "workspace:*"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
     "browserslist": "catalog:",
     "lightningcss": "catalog:",
     "rolldown": "catalog:",

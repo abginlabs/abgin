@@ -47,7 +47,7 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 | Theme making | A light and dark theme from a few choices, checked for contrast (D-110) | `@abgin/css/theme` (no dependencies, runs in browsers and Node.js) |
 | Renderer backends | WebGL 2 optical rendering and a non-optical diagnostic backend | `@abgin/glass/webgl`, `@abgin/glass/diagnostic` |
 | Tailwind integration | Tailwind CSS v4 plugin and theme bridge | `@abgin/tailwind` |
-| Distribution bundle | Prebuilt CDN files and a lazy loader | `@abgin/abgin` |
+| The one install | Every part above under one name, and prebuilt files for pages without a build step (D-145) | `@abgin/abgin` |
 | Starters | `npm create @abgin`: a new Vite app from a phone app, dashboard, or landing page starter (D-111) | `@abgin/create` (Node.js only) |
 | Help for AI assistants | An MCP server that finds, reads and checks (D-143) | `@abgin/mcp` (Node.js only) |
 | Documentation | Guides, component reference, and specifications | `docs/` |
@@ -69,7 +69,7 @@ The thirteen distribution packages follow the [release procedure](../RELEASING.m
 | `@abgin/taste` | Tastes: a template, pictures and an effect that dress a whole app for a day or a season, and the engine that puts them on and takes them off (D-119) | `@abgin/core` | none, except that importing a taste puts it on | An app wears one for a few weeks and loads only that one |
 | `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` and `@abgin/styles` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
 | `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
-| `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, Glass, and the Glass CSS of `@abgin/styles` at build time | CSS files only | Prebuilt files for use without a build step |
+| `@abgin/abgin` | All of Abgin: the modules of the ten packages above under its own paths, their CSS, and a standalone browser module with lazy behaviors and glass (D-145) | the ten packages above; optional peer: `tailwindcss` | CSS files, and importing a taste puts it on | One install for an app, and prebuilt files for use without a build step |
 | `@abgin/create` | The `npm create @abgin` command and `createApp()`, with three starters built from the example pages (D-111) | `@abgin/css` (for `--color`) | none on import; the command writes files | Runs in Node.js only, never in a browser |
 | `@abgin/mcp` | An MCP server for AI assistants, with the documentation pages, classes and themes of its version (D-143) | none (its data is generated when it is built); outside Abgin: `@modelcontextprotocol/server` | the command starts the server | Runs in Node.js only, and no app has to install it |
 
@@ -96,9 +96,16 @@ graph TD
   move --> core
   taste["@abgin/taste"] --> core
   tw["@abgin/tailwind"] -. build time .-> css
-  dist["abgin (bundle)"] -. build time .-> ui
-  dist -. build time .-> glass
-  dist -. build time .-> css
+  all["@abgin/abgin"] --> ui
+  all --> glass
+  all --> css
+  all --> widgets
+  all --> move
+  all --> taste
+  all --> tw
+  all --> styles["@abgin/styles"]
+  all --> icons["@abgin/icons"]
+  styles --> core
 ```
 
 `glass` receives the surface manifest from `css` as data supplied by its caller (the `@abgin/abgin` bundle,
@@ -177,11 +184,11 @@ automatic mounting through `@abgin/ui/auto`. Glass provides `createGlassLoader()
 | Environment | Integration | Package needed |
 |---|---|---|
 | Plain HTML and JavaScript | `<link>` to CSS; optional `<script type="module">` from the `@abgin/abgin` bundle | `@abgin/abgin` or CDN files |
-| TypeScript and bundlers | Import CSS entry points and behavior modules | `@abgin/css`, `@abgin/ui`, optionally `@abgin/glass` |
+| TypeScript and bundlers | Import CSS entry points and behaviors by name | `@abgin/abgin`, or the small packages |
 | Laravel Blade and Livewire | Server-rendered markup with classes; auto-init survives Livewire DOM morphing and `wire:navigate` because state is in attributes and mounting is observation-based | none beyond the above (D-102; `examples/laravel`) |
 | Django templates | Same as Blade; the `@abgin/abgin` package's files as static files | none (`examples/django`) |
-| React, Vue | Use classes directly; one effect or composable calls `autoInit()` and disposes its scope, or `mount`/`unmount` per element | none (D-102; `examples/react`, `examples/vue`) |
-| Tailwind CSS v4 | `@plugin "@abgin/tailwind"`; component classes become variant-capable | `@abgin/tailwind` |
+| React, Vue | Use classes directly; one effect or composable calls `start()` and `stop()`, or `mount`/`unmount` per element | none (D-102; `examples/react`, `examples/vue`) |
+| Tailwind CSS v4 | `@plugin "@abgin/abgin/tailwind"`; component classes become variant-capable | `@abgin/abgin`, or `@abgin/tailwind` |
 
 Server rendering rule: importing any entry point in Node must not throw or touch `window`, `document`,
 or `navigator`.

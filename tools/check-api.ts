@@ -46,10 +46,11 @@ const packages = readdirSync(join(root, "packages"))
   .map((directory) => {
     const path = join(root, "packages", directory);
     const manifest = JSON.parse(readFileSync(join(path, "package.json"), "utf8")) as Manifest;
+    // A path with a star (`@abgin/abgin/ui/*`) passes on another package, whose names are listed there.
     const entries = Object.entries(manifest.exports).sort(([a], [b]) => (a < b ? -1 : 1));
     const declarations = Object.fromEntries(
       entries.flatMap(([entry, target]) =>
-        typeof target !== "string" && target.types ? [[entry, join(path, target.types)]] : [],
+        typeof target !== "string" && target.types && !entry.includes("*") ? [[entry, join(path, target.types)]] : [],
       ),
     );
     return { name: manifest.name, entries, declarations };

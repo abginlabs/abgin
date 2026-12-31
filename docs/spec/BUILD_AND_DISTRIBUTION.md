@@ -12,7 +12,8 @@ boundaries are defined in [ARCHITECTURE.md](ARCHITECTURE.md); class names in
 
 | Channel | Audience | Contents |
 |---|---|---|
-| npm packages (`@abgin/*`) | Projects with a bundler | ESM JavaScript, type declarations, CSS entry points |
+| `@abgin/abgin` | Projects with a bundler | All of Abgin in one install: ESM JavaScript, type declarations, CSS entry points, the Tailwind and Vite plugins (D-145) |
+| The small packages (`@abgin/css`, `@abgin/ui`, …) | Projects that want one part, and packages built on Abgin | The same modules, each part on its own |
 | `@abgin/abgin` package files on public CDNs | Plain HTML, Blade, Django, prototypes | Prebuilt CSS, ES module bundles with lazy chunks |
 | `@abgin/tailwind` | Tailwind CSS v4 projects | Plugin that generates only the Abgin classes found in sources |
 | `@abgin/create` | People starting a new app | `npm create @abgin` writes a Vite project from a starter (D-111) |
@@ -168,13 +169,13 @@ Two supported modes:
 ```js
 // build-css.mjs: writes app.css with the imports the application needs; a bundler then resolves them.
 import { globSync, readFileSync, writeFileSync } from "node:fs";
-import manifest from "@abgin/css/classes.json" with { type: "json" };
-import { importCss, selectCss } from "@abgin/css/select";
+import manifest from "@abgin/abgin/css/classes.json" with { type: "json" };
+import { importCss, selectCss } from "@abgin/abgin/css/select";
 
 const files = globSync(["resources/views/**/*.blade.php", "app/**/*.php", "resources/js/**/*.{js,ts,vue}"]);
 const sources = files.map((name) => ({ name, text: readFileSync(name, "utf8") }));
 const selection = selectCss({ manifest, sources, include: ["card"] });
-writeFileSync("resources/css/abgin.css", importCss(selection));
+writeFileSync("resources/css/abgin.css", importCss(selection, "@abgin/abgin"));
 for (const { token, source } of selection.unknown) console.warn(`${source}: "${token}" is no Abgin class`);
 ```
 
@@ -276,7 +277,7 @@ source observation, and rendering resources.
 - The loader entry point `@abgin/glass/loader` depends only on `@abgin/core`. It imports the engine dynamically.
   Applications that manage the controller directly can import `@abgin/glass` themselves.
 - Standard-only builds import nothing from `@abgin/glass`. `@abgin/ui`, including `@abgin/ui/auto`, never
-  references it. The `@abgin/abgin` package has one entry, `abgin.js`, which contains no glass module and imports the glass chunk only
+  references it. The standalone file `abgin.js` of `@abgin/abgin` contains no glass module and imports the glass chunk only
   when `start({ glass })` asks for it (D-100).
 - CI asserts that the module graph of every standard-only fixture contains no `@abgin/glass` module.
 

@@ -32,6 +32,8 @@ function entries(): { name: string; file: string; types?: string }[] {
     };
     for (const [key, target] of Object.entries(manifest.exports)) {
       if (typeof target === "string" || !target.default?.endsWith(".js")) continue;
+      // The paths of `@abgin/abgin` with a star pass on these same modules (one-package.spec.ts).
+      if (key.includes("*")) continue;
       list.push({
         name: `${manifest.name}${key === "." ? "" : key.slice(1)}`,
         file: join(PACKAGES, dir, target.node ?? target.default),
@@ -76,6 +78,14 @@ describe("SSR-safe imports", () => {
   it("finds the JavaScript entry points of every package", () => {
     expect(list.map((e) => e.name).sort()).toEqual([
       "@abgin/abgin",
+      "@abgin/abgin/abgin.js",
+      "@abgin/abgin/core",
+      "@abgin/abgin/glass",
+      "@abgin/abgin/icons",
+      "@abgin/abgin/move",
+      "@abgin/abgin/tailwind",
+      "@abgin/abgin/taste",
+      "@abgin/abgin/widgets",
       "@abgin/core",
       "@abgin/core/config",
       "@abgin/core/features",

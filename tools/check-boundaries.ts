@@ -2,8 +2,8 @@
 // import in packages/*/src (static, re-export, and dynamic), and fails on a prohibited dependency, an import of
 // an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code (only the
 // packages that run in Node.js, @abgin/create and @abgin/mcp, may use them), a framework dependency, or an export that points outside the build
-// output. A bundling package (`@abgin/abgin`, D-100) declares the Abgin packages its build output contains as
-// devDependencies and must not depend on them at run time. A behavior never knows the style (LOOK_CONTRACT.md section
+// output. `@abgin/abgin` may depend on every package people import, because it passes them on (D-145), and none may depend
+// on it. A behavior never knows the style (LOOK_CONTRACT.md section
 // 7, rule 1): code in @abgin/ui, @abgin/widgets, @abgin/move and @abgin/core reads no data-style, data-design or data-material, names no style, and
 // takes from @abgin/core/config only what has nothing to do with the style. configure() and resolve() in core's own
 // config.ts are the one place that reads them, for the page to set.
@@ -30,7 +30,7 @@ interface Manifest {
 export interface Edge {
   from: string;
   to: string;
-  kind: "dependency" | "bundled" | "import";
+  kind: "dependency" | "import";
   file?: string;
   specifier?: string;
 }
@@ -44,7 +44,6 @@ export interface BoundaryReport {
     sideEffects: boolean | string[] | null;
     exports: string[];
     dependencies: string[];
-    bundles: string[];
     allowedAbginDependencies: readonly string[] | null;
   }[];
   edges: Edge[];
@@ -64,7 +63,18 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/move": ["@abgin/core", "@abgin/ui"],
   "@abgin/taste": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],
-  "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/styles", "@abgin/ui", "@abgin/glass"],
+  "@abgin/abgin": [
+    "@abgin/core",
+    "@abgin/css",
+    "@abgin/glass",
+    "@abgin/icons",
+    "@abgin/move",
+    "@abgin/styles",
+    "@abgin/tailwind",
+    "@abgin/taste",
+    "@abgin/ui",
+    "@abgin/widgets",
+  ],
   "@abgin/create": ["@abgin/css"],
   // What it knows is written into its build (D-143).
   "@abgin/mcp": [],
@@ -73,8 +83,6 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
 export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create", "@abgin/mcp"]);
 /** Build tools inside a browser package: the plugin for Vite and what it makes a theme with (D-142). No page loads them. */
 export const NODE_FILES: ReadonlySet<string> = new Set(["packages/css/src/vite.ts", "packages/css/src/theme-build.ts"]);
-/** Packages whose build output contains the Abgin packages they import (D-100). */
-export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
 /** The packages of behaviors, which show state with native attributes and ARIA and never read the style. */
 const BEHAVIOR_PACKAGES: ReadonlySet<string> = new Set(["@abgin/ui", "@abgin/widgets", "@abgin/move", "@abgin/core"]);
@@ -139,18 +147,6 @@ export function checkBoundaries(root: string): BoundaryReport {
       continue;
     }
     const runtime = { ...manifest.dependencies, ...manifest.peerDependencies, ...manifest.optionalDependencies };
-    const bundled = BUNDLES.has(name)
-      ? Object.keys(manifest.devDependencies ?? {}).filter((dep) => dep.startsWith("@abgin/"))
-      : [];
-    for (const dep of bundled) {
-      edges.push({ from: name, to: dep, kind: "bundled" });
-      if (!allowed.includes(dep)) violations.push(`${name}: must not bundle ${dep}`);
-    }
-    if (bundled.length) {
-      for (const dep of Object.keys(runtime))
-        if (dep.startsWith("@abgin/"))
-          violations.push(`${name}: bundles the Abgin packages it uses and must not depend on ${dep} at run time`);
-    }
     for (const dep of Object.keys(runtime)) {
       if (FRAMEWORKS.test(dep)) violations.push(`${name}: depends on the framework ${dep}`);
       if (dep.startsWith("@abgin/") || dep === "abgin") {
@@ -200,7 +196,7 @@ export function checkBoundaries(root: string): BoundaryReport {
           : (specifier.split("/")[0] ?? "");
         edges.push({ from: name, to: target, kind: "import", file: where, specifier });
         if (FRAMEWORKS.test(target)) violations.push(`${where}: imports the framework ${target}`);
-        if (!(target in runtime) && !bundled.includes(target))
+        if (!(target in runtime))
           violations.push(`${where}: imports ${target}, which ${name} does not declare as a dependency`);
         if ((target.startsWith("@abgin/") || target === "abgin") && !allowed.includes(target)) {
           violations.push(`${where}: ${name} must not import ${target}`);
@@ -222,9 +218,6 @@ export function checkBoundaries(root: string): BoundaryReport {
       sideEffects: manifest.sideEffects ?? null,
       exports: Object.keys(manifest.exports ?? {}),
       dependencies: Object.keys(manifest.dependencies ?? {}),
-      bundles: BUNDLES.has(manifest.name)
-        ? Object.keys(manifest.devDependencies ?? {}).filter((dep) => dep.startsWith("@abgin/"))
-        : [],
       allowedAbginDependencies: ALLOWED[manifest.name] ?? null,
     })),
     edges,
@@ -239,9 +232,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   mkdirSync(REPORT_DIR, { recursive: true });
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   const lines = report.packages.map(
-    (p) =>
-      `  ${p.name} -> ${p.dependencies.filter((d) => d.startsWith("@abgin/")).join(", ") || "(none)"}` +
-      (p.bundles.length ? ` (bundles ${p.bundles.join(", ")})` : ""),
+    (p) => `  ${p.name} -> ${p.dependencies.filter((d) => d.startsWith("@abgin/")).join(", ") || "(none)"}`,
   );
   console.log(
     `Package graph (${report.packages.length} packages; not yet scaffolded: ${report.notScaffolded.join(", ") || "none"}):`,

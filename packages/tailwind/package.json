@@ -50,6 +50,11 @@
   "peerDependencies": {
     "tailwindcss": "^4.3.5"
   },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@abgin/css": "workspace:*",
     "@abgin/styles": "workspace:*",

@@ -197,7 +197,7 @@ for (const { directory, name } of releasePackages) {
   for (const [key, target] of Object.entries({ ...manifest.exports, ...manifest.imports })) {
     for (const path of typeof target === "string" ? [target] : Object.values(target)) {
       const relative = path.replace(/^\.\//, "");
-      const pattern = new RegExp(`^${relative.replace(/[.]/g, "\\.").replace("*", "[^/]+")}$`);
+      const pattern = new RegExp(`^${relative.replace(/[.]/g, "\\.").replace("*", ".+")}$`);
       if (![...files.keys()].some((f) => pattern.test(f))) missing.push(`${key} -> ${path}`);
     }
   }
@@ -219,9 +219,17 @@ for (const { directory, name } of releasePackages) {
 
   let types: unknown = "not applicable (no JavaScript entry points)";
   // Stylesheets and JSON data have no types: only the JavaScript entry points are checked.
-  const scripts = Object.entries(manifest.exports).flatMap(([key, t]) =>
-    typeof t !== "string" && "types" in t ? [key] : [],
-  );
+  const scripts = Object.entries(manifest.exports).flatMap(([key, t]) => {
+    if (typeof t === "string" || !("types" in t)) return [];
+    if (!key.includes("*")) return [key];
+    // A path with a star stands for every module in its folder.
+    const [before = "", after = ""] = t["types"].replace("./", "").split("*");
+    return [...files.keys()]
+      .filter((file) => file.startsWith(before) && file.endsWith(after))
+      .map((file) => file.slice(before.length, -after.length))
+      .filter((name) => name !== "index" && !name.includes("/") && files.has(`${before}${name}.js`))
+      .map((name) => key.replace("*", name));
+  });
   const hasJs = scripts.length > 0;
   if (hasJs) {
     // attw applies the profile to its exit status; its JSON lists every problem, including those of

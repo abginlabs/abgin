@@ -1,140 +1,96 @@
-// `@abgin/abgin`: the standalone distribution (D-100). One function starts the behaviors for the components a page
-// contains, each loaded the first time it is needed, and, only when `glass` is set, the glass loader, which imports the engine
-// only where a glass surface needs it. Importing this module does nothing. The types are declared here, so the bundle needs
-// no other package.
+// `@abgin/abgin`: all of Abgin from one package (D-145). Here are `start()`, which runs everything a page needs, and every
+// name of @abgin/core and @abgin/ui, for people who start the parts themselves: `import { tabs } from "@abgin/abgin"`.
+// This module only passes names on, so a bundler keeps the ones that are used. What isn't here has a path of its own, the
+// name of its package: `@abgin/abgin/move`, `@abgin/abgin/taste/winter`. The build checks that no module of @abgin/ui is
+// missing.
 
-import packageManifest from "../package.json" with { type: "json" };
-import { readPrefix } from "@abgin/core/config";
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
-
-export interface GlassStartOptions {
-  /** Accepts software WebGL renderers, which are slow; for tests and continuous integration. */
-  readonly allowSoftware?: boolean;
-  /** Moves the mark of tabs and expands panels on the GPU where the engine draws them (default `true`). */
-  readonly componentMotion?: boolean;
-}
-
-export interface StartOptions {
-  /** Where components are: the document, or a shadow root (default: the document). */
-  readonly root?: Document | ShadowRoot;
-  /** Loads the GPU glass engine where a glass surface needs it. CSS glass (`data-style="glass"`) needs none of this. */
-  readonly glass?: boolean | GlassStartOptions;
-  /** Receives errors of loading and starting; by default they are logged. */
-  readonly onError?: (error: unknown) => void;
-}
-
-export type ToastColor = "neutral" | "info" | "success" | "warning" | "error";
-
-export interface ToastOptions {
-  readonly message: string;
-  readonly title?: string;
-  readonly color?: ToastColor;
-  /** Milliseconds it stays, or `Infinity`. Default: 6000, and `Infinity` with an action. */
-  readonly duration?: number;
-  /** A button; it closes the toast unless the handler returns `false`. */
-  readonly action?: { readonly label: string; readonly onClick: () => unknown };
-  /** Label of the button that closes it; `null` for none (only with a duration). */
-  readonly dismissLabel?: string | null;
-  /** Interrupts assistive technology; errors do by default. */
-  readonly assertive?: boolean;
-  readonly onClose?: () => void;
-}
-
-export interface ToasterOptions {
-  /** `<block side> <inline alignment>`, default `block-end end`. */
-  readonly placement?: string;
-  /** Toasts shown at once; the others wait (default 3). */
-  readonly max?: number;
-  readonly label?: string;
-  readonly dismissLabel?: string;
-  readonly duration?: number;
-  /** The element the region is in, for its theme, design, and direction (default: the body). */
-  readonly container?: HTMLElement;
-}
-
-export interface Toast {
-  readonly element: HTMLElement | null;
-  readonly closed: boolean;
-  close(): void;
-}
-
-export interface Toaster {
-  show(options: ToastOptions | string): Toast;
-  clear(): void;
-  readonly shown: number;
-  readonly waiting: number;
-}
-
-export interface Abgin {
-  /** Resolves when the behaviors of what the page contained at the start are mounted. */
-  readonly ready: Promise<void>;
-  /** Mounts what a part of the page contains and releases what left it (see `@abgin/ui/auto`). */
-  refresh(node?: ParentNode): Promise<void>;
-  /** A toaster that is closed with the rest; its module is loaded on the first call. */
-  toaster(options?: ToasterOptions): Promise<Toaster>;
-  /** Releases every behavior, observer, toaster, and the glass engine. Idempotent. */
-  stop(): void;
-}
-
-export const version: string = packageManifest.version;
-
-/** Starts Abgin for a document. Calling it again for the same root returns the running instance. */
-export function start(options: StartOptions = {}): Abgin {
-  const root = options.root ?? document;
-  const running = instances.get(root);
-  if (running) return running;
-  const scope = createScope();
-  const report =
-    options.onError ??
-    ((error: unknown) => {
-      console.error("Abgin:", error);
-    });
-  const auto = autoInit(scope, root, { onError: report });
-  // The look switchers on the page (@abgin/styles/look), loaded the first time one is there.
-  const page = (root.ownerDocument ?? root).documentElement;
-  const looks = root.querySelectorAll<HTMLFormElement>(`form.${readPrefix(page)}look-switch`);
-  if (looks.length)
-    void scope
-      .settle(import("@abgin/styles/look"))
-      .then(({ startLook }) => {
-        for (const form of looks) {
-          const look = startLook(form);
-          scope.onDispose(() => {
-            look.stop();
-          });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!scope.disposed) report(error);
-      });
-  const glass = options.glass;
-  if (glass) {
-    const settings: GlassStartOptions = glass === true ? {} : glass;
-    void scope
-      .settle(import("./glass.ts"))
-      .then(({ startGlass }) => {
-        startGlass(scope, root, settings, report);
-      })
-      .catch((error: unknown) => {
-        if (!scope.disposed) report(error);
-      });
-  }
-  const app: Abgin = {
-    ready: auto.ready,
-    refresh: (node) => auto.refresh(node),
-    async toaster(toasterOptions = {}) {
-      const { createToaster } = await scope.settle(import("@abgin/ui/toast"));
-      const doc = root.ownerDocument ?? root;
-      return createToaster(scope, { ...toasterOptions, document: doc });
-    },
-    stop() {
-      if (instances.get(root) === app) instances.delete(root);
-      scope.dispose();
-    },
-  };
-  instances.set(root, app);
-  return app;
-}
-
-const instances = new WeakMap<Document | ShadowRoot, Abgin>();
+export * from "./start.ts";
+export * from "@abgin/core";
+// Names that two modules have. The other ones are at the paths of their own.
+export type { Direction, Shape } from "@abgin/core";
+export { colorOf } from "@abgin/ui/color-field";
+export type { Toast, ToastColor, Toaster, ToasterOptions, ToastOptions } from "@abgin/ui/toast";
+export * from "@abgin/ui/announce";
+export * from "@abgin/ui/appbar";
+export * from "@abgin/ui/auto";
+export * from "@abgin/ui/auto-mount";
+export * from "@abgin/ui/auto-where";
+export * from "@abgin/ui/beads";
+export * from "@abgin/ui/behavior";
+export * from "@abgin/ui/button";
+export * from "@abgin/ui/calendar";
+export * from "@abgin/ui/carousel";
+export * from "@abgin/ui/chart";
+export * from "@abgin/ui/chip-filter";
+export * from "@abgin/ui/clipboard";
+export * from "@abgin/ui/code-entry";
+export * from "@abgin/ui/color-field";
+export * from "@abgin/ui/combobox";
+export * from "@abgin/ui/command";
+export * from "@abgin/ui/compare";
+export * from "@abgin/ui/composer";
+export * from "@abgin/ui/context-menu";
+export * from "@abgin/ui/countdown";
+export * from "@abgin/ui/data-table";
+export * from "@abgin/ui/date-field";
+export * from "@abgin/ui/direction";
+export * from "@abgin/ui/display-text";
+export * from "@abgin/ui/dock";
+export * from "@abgin/ui/drawer";
+export * from "@abgin/ui/dropdown";
+export * from "@abgin/ui/events";
+export * from "@abgin/ui/field";
+export * from "@abgin/ui/file-input";
+export * from "@abgin/ui/file-tabs";
+export * from "@abgin/ui/focus";
+export * from "@abgin/ui/fog";
+export * from "@abgin/ui/gallery";
+export * from "@abgin/ui/glass-tint";
+export * from "@abgin/ui/handwriting";
+export * from "@abgin/ui/icon-grid";
+export * from "@abgin/ui/input-format";
+export * from "@abgin/ui/input-group";
+export * from "@abgin/ui/input-rules";
+export * from "@abgin/ui/keyboard";
+export * from "@abgin/ui/knob";
+export * from "@abgin/ui/knob-menu";
+export * from "@abgin/ui/loader";
+export * from "@abgin/ui/masonry";
+export * from "@abgin/ui/menu";
+export * from "@abgin/ui/menubar";
+export * from "@abgin/ui/meter";
+export * from "@abgin/ui/modal";
+export * from "@abgin/ui/overlay";
+export * from "@abgin/ui/page-control";
+export * from "@abgin/ui/picker";
+export * from "@abgin/ui/popover";
+export * from "@abgin/ui/position";
+export * from "@abgin/ui/range-lens";
+export * from "@abgin/ui/range-pair";
+export * from "@abgin/ui/refresh";
+export * from "@abgin/ui/screen";
+export * from "@abgin/ui/sheet";
+export * from "@abgin/ui/show-after";
+export * from "@abgin/ui/sidebar";
+export * from "@abgin/ui/sidebar-parts";
+export * from "@abgin/ui/smooth-scroll";
+export * from "@abgin/ui/sortable";
+export * from "@abgin/ui/split";
+export * from "@abgin/ui/status";
+export * from "@abgin/ui/stepper";
+export * from "@abgin/ui/swipe";
+export * from "@abgin/ui/tabbar";
+export * from "@abgin/ui/tabs";
+export * from "@abgin/ui/theme-behind";
+export * from "@abgin/ui/theme-switch";
+export * from "@abgin/ui/to-top";
+export * from "@abgin/ui/toast";
+export * from "@abgin/ui/toc";
+export * from "@abgin/ui/toggle";
+export * from "@abgin/ui/toolbar";
+export * from "@abgin/ui/tooltip";
+export * from "@abgin/ui/tour";
+export * from "@abgin/ui/tree";
+export * from "@abgin/ui/voice";
+export * from "@abgin/ui/voice-recorder";
+export * from "@abgin/ui/window-bar";
