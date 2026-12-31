@@ -586,7 +586,7 @@ export function startTour(list: readonly TourStep[], look = ""): HTMLElement {
   document.body.append(card);
   card.addEventListener("abgin:tour", (event) => {
     // It was made for this one time.
-    if (!(event as CustomEvent<TourDetail>).detail.open)
+    if (!event.detail.open)
       setTimeout(() => {
         tour.unmount(card);
         card.remove();

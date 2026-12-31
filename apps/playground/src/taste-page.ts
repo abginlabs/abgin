@@ -5,7 +5,7 @@ import { wear, type Worn } from "@abgin/taste";
 import { configure } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
-import { startRefresh, type RefreshDetail } from "@abgin/ui/refresh";
+import { startRefresh } from "@abgin/ui/refresh";
 import { createToaster } from "@abgin/ui/toast";
 import { drawHugeicons } from "./hugeicons.ts";
 
@@ -89,7 +89,7 @@ byId("news").addEventListener("click", () => {
   startRefresh(byId("news-list"));
 });
 byId("news-list").addEventListener("abgin:refresh", (event) => {
-  (event as CustomEvent<RefreshDetail>).detail.waitUntil(new Promise((done) => setTimeout(done, 2500)));
+  event.detail.waitUntil(new Promise((done) => setTimeout(done, 2500)));
 });
 document.querySelector("form")?.addEventListener("submit", (event) => {
   event.preventDefault();

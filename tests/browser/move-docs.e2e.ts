@@ -1,6 +1,7 @@
 // The examples of the Move docs (docs/move/*.md) run as they are written. Each ```html block that holds a move-area is
 // put on a page with Abgin's CSS and both Move sheets, and every ```js block after it, up to the next such block, runs
 // there as a module of its own, in order. Nothing may throw, and when there was a script, every area is mounted after it.
+// They import @abgin/abgin, as people do; the test page's import map points at its built files.
 // Imports of @abgin/icons and @hugeicons/core-free-icons, which the test page's import map doesn't have, are pointed
 // at the files in the repository: one file for each icon, which exports it as its default.
 
