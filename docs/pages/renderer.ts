@@ -9,7 +9,7 @@ const crystal =
   "color: light-dark(oklch(0% 0 0), oklch(100% 0 0)); --ab-material-adaptivity: 0; --ab-material-saturation: 1; --ab-optics-blur: 0px; --ab-optics-tint: 0; --ab-optics-ior: 1.5; --ab-optics-bevel: 64px; --ab-optics-thickness: 30px; --ab-optics-max-shift: 64px; --ab-optics-lens: 0.9; --ab-optics-dispersion: 0.6; --ab-optics-specular: 0.9";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Glass engine",
   route: "/docs/glass/renderer/",
   source: "packages/glass/README.md",
@@ -30,10 +30,10 @@ export const page: Page = {
 </section>
 
 <script type="module">
-  import "@abgin/css/background.css";
-  import surfaces from "@abgin/css/surfaces.json" with { type: "json" };
-  import { createGlassLoader } from "@abgin/glass/loader";
-  import { webglBackend } from "@abgin/glass/webgl";
+  import "@abgin/abgin/css/background.css";
+  import surfaces from "@abgin/abgin/css/surfaces.json" with { type: "json" };
+  import { createGlassLoader } from "@abgin/abgin/glass/loader";
+  import { webglBackend } from "@abgin/abgin/glass/webgl";
 
   const loader = [[createGlassLoader]]({
     surfaces: surfaces.surfaces,

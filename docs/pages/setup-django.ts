@@ -4,7 +4,7 @@ import { setupPage } from "./kit/setup.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "django",
   title: "Django",
   source: "examples/django/README.md",
@@ -48,10 +48,7 @@ class OrderForm(forms.Form):
 </div>`,
     },
   ],
-  look: [
-    `<link rel="stylesheet" href="${cdn.replace("/abgin@", "/styles@")}/[[clay.css]]">`,
-    `<html lang="en" [[data-style="clay"]]>`,
-  ],
+  look: [`<link rel="stylesheet" href="${cdn}/styles/[[clay.css]]">`, `<html lang="en" [[data-style="clay"]]>`],
   tailwind: {
     title: "Serve the files yourself",
     text: "Copy the folder dist of the package @abgin/abgin to static/abgin.",

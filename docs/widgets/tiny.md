@@ -4,7 +4,7 @@ One fact in a very small place: a bar at the top, a side menu, the head of a pag
 strip. Read [Widgets](README.md) first for how to load them, then add one file for both:
 
 ```css
-@import "@abgin/widgets/tiny.css";
+@import "@abgin/abgin/widgets/tiny.css";
 ```
 
 They need no script. They take the style, the theme and [the color](README.md#colors) of any other widget.

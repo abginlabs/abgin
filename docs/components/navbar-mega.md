@@ -48,7 +48,7 @@ as wide as the bar, a gap below it, and its groups sit side by side, as many as 
 opened list, as one column. Where the browser can't place it by the bar, it opens under the top of the screen, as wide
 as the screen less a gap.
 
-Import `@abgin/css/components/navbar-mega.css` after the navbar. A plain bar doesn't need it.
+Import `@abgin/abgin/css/components/navbar-mega.css` after the navbar. A plain bar doesn't need it.
 
 ## Classes
 

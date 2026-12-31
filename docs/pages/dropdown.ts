@@ -14,7 +14,7 @@ const small = (id: string, text: string, names = "", place = "") => `<div class=
 </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Dropdown",
   lead: "A button that opens a small menu next to it.",
   tile: {
@@ -129,7 +129,7 @@ export const page: Page = {
     {
       title: "The script",
       text: "A menu of links needs none. With it, a menu of commands gets its arrow keys, and closes when people choose.",
-      code: `import { dropdown } from "@abgin/ui/dropdown";
+      code: `import { dropdown } from "@abgin/abgin";
 
 dropdown.mount(document);`,
     },

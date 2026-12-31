@@ -1,7 +1,7 @@
 import { classesOf, each, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Modal",
   lead: "A box above the page. People answer it before they go on.",
   tile: {
@@ -180,7 +180,7 @@ dialog.addEventListener("submit", ({ submitter }) => {
     {
       title: "Older browsers",
       text: "The browser opens and closes a modal by itself. This script does it where a browser can’t yet, and keeps the page still when its scroll bar goes.",
-      code: `import { modal } from "@abgin/ui/modal";
+      code: `import { modal } from "@abgin/abgin";
 
 modal.mount(document);`,
     },

@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.9.0",
+  since: "next",
   title: "Use with AI",
   route: "/docs/use-with-ai/",
   source: "packages/mcp/README.md",
@@ -62,7 +62,7 @@ args = ["-y", "[[@abgin/mcp]]"]`,
       code: `## User interface
 
 - The interface is built with Abgin. Use its components before you write your own.
-- Every class that exists is in node_modules/@abgin/css/dist/classes.json.
+- Every class that exists is in node_modules/@abgin/abgin/dist/css/classes.json.
   Never make one up.
 - Colors come from the theme: btn-primary, var(--ab-color-primary).
   Never write a color by hand.
@@ -82,8 +82,8 @@ change the address, or cancel it. It must work on a phone and in the dark.`,
       note: "This names the classes that look like Abgin’s and don’t exist.",
       codeOnly: true,
       code: `import { readFileSync } from "node:fs";
-import manifest from "@abgin/css/classes.json" with { type: "json" };
-import { [[selectCss]] } from "@abgin/css/select";
+import manifest from "@abgin/abgin/css/classes.json" with { type: "json" };
+import { [[selectCss]] } from "@abgin/abgin/css/select";
 
 const text = readFileSync("index.html", "utf8");
 const { [[unknown]] } = selectCss({ manifest, sources: [{ name: "index.html", text }] });

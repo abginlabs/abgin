@@ -10,7 +10,7 @@ const zone = (id: string, icon: string, strong: string, extra = "") => `<div>
 </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "File input",
   lead: "Picks files from the device, or takes them when people drop them.",
   tile: {
@@ -62,7 +62,7 @@ export const page: Page = {
       code: `${zone("sending", "cloud", "Drop files to send them")}
 
 <script type="module">
-  import { [[setFileState]] } from "@abgin/ui/file-input";
+  import { [[setFileState]] } from "@abgin/abgin";
 
   sending.onchange = async () => {
     for (const file of sending.files) {

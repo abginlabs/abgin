@@ -7,7 +7,7 @@ people set once and read at a glance, a range is plainer.
 **Any screen.** A knob is turned by dragging up and down, so it works with a finger as with a mouse.
 
 **A dial from the first moment.** The stylesheet draws the dial, so the page never shows a slider first, and nothing
-moves when the script arrives. `@abgin/ui/knob` turns it. In a browser with scripts switched off the knob is a plain
+moves when the script arrives. `@abgin/abgin/ui/knob` turns it. In a browser with scripts switched off the knob is a plain
 slider that works with the mouse, touch and the keyboard.
 
 ```html
@@ -19,10 +19,10 @@ slider that works with the mouse, touch and the keyboard.
 ```
 
 ```js
-import { knob } from "@abgin/ui/knob";
+import { knob } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".knob")) knob.mount(element);
-// or let @abgin/ui/auto mount every knob, now and later
+// or let start() mount every knob, now and later
 ```
 
 Write `--ab-knob-value` in your HTML, as above, and the needle and the arc are right before the script has loaded. It is
@@ -33,7 +33,7 @@ arc and no needle until the script reads the input. From then on the script keep
 
 ## Classes
 
-Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript: `@abgin/ui/knob` turns it.
+Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript: `@abgin/abgin/ui/knob` turns it.
 
 | Class | Meaning |
 |---|---|
@@ -91,13 +91,12 @@ the name it points at lights up, and letting go opens that place.
 ```
 
 ```js
-import { knob } from "@abgin/ui/knob";
-import { knobMenu } from "@abgin/ui/knob-menu";
+import { knob, knobMenu } from "@abgin/abgin";
 
 const menu = document.querySelector(".knob-menu");
 knob.mount(menu);
 knobMenu.mount(menu);
-// or let @abgin/ui/auto do both
+// or let start() do both
 ```
 
 The knob points at the link with `aria-current`, and follows when your router moves it. Letting go clicks the link, so a

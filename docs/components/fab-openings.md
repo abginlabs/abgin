@@ -19,7 +19,7 @@ small panel of its actions. Without them a speed dial opens as a column.
 [Try it in the playground](../../examples/documentation/playground.html?component=fab-openings), with its code for
 HTML, React, and Vue.
 
-Import `@abgin/css/components/fab-openings.css` next to `fab.css`.
+Import `@abgin/abgin/css/components/fab-openings.css` next to `fab.css`.
 
 ## Classes
 

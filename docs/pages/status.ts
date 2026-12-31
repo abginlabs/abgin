@@ -6,7 +6,7 @@ const dot = (names: string, text: string, around = "status-label") => `<span cla
 </span>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Status dot",
   lead: "A small dot that says whether someone is there, or how something is going.",
   tile: {
@@ -96,7 +96,7 @@ export const page: Page = {
     {
       title: "When it changes",
       text: "The color flows to the new one. With this script a ring goes out of the dot once, so people see the change.",
-      code: `import { status } from "@abgin/ui/status";
+      code: `import { status } from "@abgin/abgin";
 
 status.mount(document);`,
     },

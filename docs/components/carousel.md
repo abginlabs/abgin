@@ -20,7 +20,7 @@ its sides. Show only a few items this way: what people must see belongs in a lis
 ```
 
 ```js
-import { carousel } from "@abgin/ui/carousel";
+import { carousel } from "@abgin/abgin";
 
 carousel.mount(document.querySelector(".carousel"));
 ```
@@ -34,7 +34,7 @@ the buttons beside its title and a [page control](page-control.md) under it.
 ## Classes
 
 Element: a `<section>` (or any element with `role="region"`) around a row of items and two buttons. JavaScript:
-optional, `@abgin/ui/carousel`, which `@abgin/ui/auto` mounts on every `carousel`.
+optional, `@abgin/abgin/ui/carousel`, which `start()` mounts on every `carousel`.
 
 | Class | Meaning |
 |---|---|

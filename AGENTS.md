@@ -30,6 +30,10 @@ Read [how to write one](docs/pages/README.md#write-a-page) first; the rules ther
 
 A component without a page, a class that is missing on it, or a page with the wrong version fails CI.
 
+People install one package, `@abgin/abgin` (D-145). So the documentation writes `@abgin/abgin/css/components/<name>.css` and
+`import { <name> } from "@abgin/abgin"`. A new behavior needs its line in `packages/abgin/src/index.ts`; the build says so
+when it is missing. Inside `packages/` the small packages import each other, as before.
+
 ## Every change has its line in the changelog
 
 The changelog of the website comes from [docs/pages/releases](docs/pages/README.md#the-changelog). When people can

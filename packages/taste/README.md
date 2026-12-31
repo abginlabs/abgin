@@ -26,6 +26,9 @@ There are four effects of their own too: snow, rain, stars and petals. The packa
 npm install @abgin/css @abgin/core @abgin/taste
 ```
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/taste`.
+
 ```js
 import "@abgin/taste/nowruz"; // or winter, valentine, midsummer, halloween, yalda, orange
 ```

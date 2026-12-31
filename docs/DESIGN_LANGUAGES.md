@@ -26,7 +26,7 @@ components, not only the surfaces, and switch the same way (`data-style="clay"`)
 Set `data-style` on the root element, or call `configure()`:
 
 ```js
-import { configure } from "@abgin/core/config";
+import { configure } from "@abgin/abgin";
 
 configure({ style: "glass" });
 ```
@@ -75,18 +75,18 @@ A language may come with its own starting point for the dials. What you set alwa
 Standard needs nothing extra. Every other language is one more stylesheet, plus small patches for the few components
 that really look different in it.
 
-- With the full stylesheets, `@abgin/css/standard.css` holds Standard, and `@abgin/styles/glass.css` adds Glass.
-- With `@abgin/css/select`, give it the styles of `@abgin/styles`. It adds the ones your pages set
+- With the full stylesheets, `@abgin/abgin/css/standard.css` holds Standard, and `@abgin/abgin/styles/glass.css` adds Glass.
+- With `@abgin/abgin/css/select`, give it the styles of `@abgin/styles`. It adds the ones your pages set
   (`data-style="glass"`); name the ones a page picks at run time in `languages`, or pass an empty list for Standard
   only. A style set from a value it can't read (`data-style="{{ $style }}"`, `configure({ style: choice })`) is left
   out unless you name it; `selection.unread` lists those places:
 
   ```js
-  import { selectCss, importCss } from "@abgin/css/select";
-  import styles from "@abgin/styles/styles.json" with { type: "json" };
+  import { selectCss, importCss } from "@abgin/abgin/css/select";
+  import styles from "@abgin/abgin/styles/styles.json" with { type: "json" };
 
   const selection = selectCss({ manifest, sources, designs: styles.designs, languages: ["glass"] });
-  writeFileSync("abgin-selected.css", importCss(selection));
+  writeFileSync("abgin-selected.css", importCss(selection, "@abgin/abgin"));
   ```
 
 - With Tailwind, add `languages: glass` to the plugin's options.

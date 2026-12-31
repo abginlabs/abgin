@@ -18,19 +18,18 @@ element, and a small script draws them in the look of the page.
 [Try it in the playground](../../examples/documentation/playground.html?component=chart), with every shape, color and
 size, and its code for HTML, React, and Vue.
 
-`autoInit()` draws every chart on the page, also one that comes in later:
+`start()` draws every chart on the page, also one that comes in later:
 
 ```ts
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
+import { start } from "@abgin/abgin";
 
-autoInit(createScope());
+start();
 ```
 
 Or draw it yourself:
 
 ```ts
-import { chart } from "@abgin/ui/chart";
+import { chart } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll<HTMLElement>(".chart")) chart.mount(element);
 ```
@@ -39,7 +38,7 @@ The [dashboard starter](../../examples/documentation/dashboard.html#chart) shows
 
 ## Classes
 
-Element: a `<div>` with a name in `aria-label` or `aria-labelledby`. JavaScript: `@abgin/ui/chart` draws the numbers.
+Element: a `<div>` with a name in `aria-label` or `aria-labelledby`. JavaScript: `@abgin/abgin/ui/chart` draws the numbers.
 [Without a script](#without-a-script) you write the marks yourself.
 
 | Class | Meaning |
@@ -72,7 +71,7 @@ Element: a `<div>` with a name in `aria-label` or `aria-labelledby`. JavaScript:
 When an attribute changes, the chart moves to the new numbers. From a script, `setChart` does it in one line:
 
 ```ts
-import { setChart } from "@abgin/ui/chart";
+import { setChart } from "@abgin/abgin";
 
 setChart(document.querySelector("#orders"), [240, 310, 180]);
 setChart(document.querySelector("#orders"), [240, 310], ["Mon", "Tue"]);
@@ -201,7 +200,7 @@ each number with its value in `--ab-chart-value`, and the biggest number in `--a
 </div>
 ```
 
-A line needs the script. `linePath` from `@abgin/ui/chart` gives you its SVG path when you draw one on a server.
+A line needs the script. `linePath` from `@abgin/abgin/ui/chart` gives you its SVG path when you draw one on a server.
 
 ## How it moves
 

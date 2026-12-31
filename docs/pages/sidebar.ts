@@ -13,7 +13,7 @@ ${item("folder", "Projects")}
 const count = (number: number) => ` <span class="badge badge-sm [[sidebar-badge]]">${number}</span>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Sidebar",
   lead: "The main links of an app, at its side.",
   tile: {
@@ -167,7 +167,7 @@ ${item("folder", "Tools")}
     {
       title: "From your own code",
       text: "data-persist keeps the choice for the next visit. The sidebar tells you when it changes.",
-      code: `import { setCollapsed } from "@abgin/ui/sidebar";
+      code: `import { setCollapsed } from "@abgin/abgin";
 
 setCollapsed(sidebar, true);
 sidebar.addEventListener("abgin:sidebar", ({ detail }) => console.log(detail.collapsed));`,

@@ -93,7 +93,7 @@ A menu's items come in one after another in a blink. When you remove rows from a
 the rest close the gap:
 
 ```js
-import { leaveTogether } from "@abgin/core/motion";
+import { leaveTogether } from "@abgin/abgin/core/motion";
 
 await leaveTogether(document.querySelectorAll(".list > .done"));
 ```

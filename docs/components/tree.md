@@ -24,7 +24,7 @@ finger-sized, but a deep tree gets narrow there: for more than two or three leve
 ```
 
 ```js
-import { tree } from "@abgin/ui/tree";
+import { tree } from "@abgin/abgin";
 
 tree.mount(document.querySelector(".tree"));
 ```
@@ -39,7 +39,7 @@ for files and a line under the tree that says which one is open.
 
 Element: a `<ul>` of `<li>`s. A folder is a `<details>` with a `<summary>` and a `<ul>` of its own rows; a file is a
 link, or a button when it changes something on the page instead of going somewhere. JavaScript: optional,
-`@abgin/ui/tree`, which `@abgin/ui/auto` mounts on every `tree`.
+`@abgin/abgin/ui/tree`, which `start()` mounts on every `tree`.
 
 | Class | Meaning |
 |---|---|
@@ -137,13 +137,13 @@ and the lines run on the right. Left opens a folder and Right closes it.
 ## Standard and glass
 
 A tree is content, and in Glass it sits on the glass of the sidebar around it. On the page itself it gets the fill of a
-region there, so its rows can be read over artwork: also import `@abgin/styles/glass/tree.css`. In pure glass
+region there, so its rows can be read over artwork: also import `@abgin/abgin/styles/glass/tree.css`. In pure glass
 (`data-material="clear"`) that region is a pane of clear glass.
 
 ## Disabled
 
 A row people can't use yet takes `aria-disabled="true"`. It fades to half and loses its hover and press. A link or a
-folder then can't be followed or opened with the pointer, and `@abgin/ui/auto` stops Enter too, as for any
+folder then can't be followed or opened with the pointer, and `start()` stops Enter too, as for any
 [link](link.md). On a button row, ignore the click in your handler. The row stays in the list and in the arrow-key order,
 so people know it is there.
 

@@ -1,16 +1,16 @@
 import { setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.8.1",
+  since: "next",
   name: "laravel",
   title: "Laravel",
   source: "examples/laravel/README.md",
   lead: "Blade and Livewire write the HTML, Abgin gives it its look. One command and two files.",
-  install: "npm install [[@abgin/tailwind @abgin/core @abgin/ui]]",
-  installNote: "A new Laravel app comes with Tailwind, so Abgin joins it as a plugin.",
+  install: "npm install [[@abgin/abgin]]",
+  installNote: "A new Laravel app comes with Tailwind, and Abgin has a plugin for it.",
   styles: `/* resources/css/app.css */
 @import 'tailwindcss';
-[[@plugin '@abgin/tailwind';]]`,
+[[@plugin '@abgin/abgin/tailwind';]]`,
   script: `// resources/js/app.js
 ${start}`,
   where: "a view, such as resources/views/welcome.blade.php",
@@ -44,8 +44,8 @@ cd shop
 composer run dev`,
   tailwind: {
     title: "Without Tailwind",
-    text: "Install @abgin/css in the place of @abgin/tailwind. This is the whole of resources/css/app.css then. The plugin on the page for Vite keeps only what your views use.",
-    code: `@import "[[@abgin/css]]";`,
+    text: "This is the whole of resources/css/app.css then. The plugin on the page for Vite keeps only what your views use.",
+    code: `@import "[[@abgin/abgin/css]]";`,
   },
   points: [
     "With daisyUI or MaryUI in the same app, read Beside another library first.",

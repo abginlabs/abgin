@@ -10,6 +10,9 @@ The package is new, and names may still change.
 npm install @abgin/css @abgin/core @abgin/ui @abgin/move
 ```
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/move`.
+
 ```css
 @import "@abgin/css";
 @import "@abgin/move/move.css";

@@ -9,7 +9,7 @@ export interface SetupPage extends Pick<Page, "since" | "lead" | "source"> {
   name: string;
   /** What people call it: `Next.js`. */
   title: string;
-  /** What to install, unless it is the usual three packages. */
+  /** What to install, unless it is Abgin alone. */
   install?: string;
   installNote?: string;
   /** Each piece of code begins with the name of its file. */
@@ -32,12 +32,11 @@ export interface SetupPage extends Pick<Page, "since" | "lead" | "source"> {
 }
 
 /** What starts the behaviors, the same everywhere. */
-export const imports = `import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";`;
+export const importStart = `import { start } from "@abgin/abgin";`;
 
-export const start = `${imports}
+export const start = `${importStart}
 
-[[autoInit(createScope());]]`;
+[[start();]]`;
 
 const tabs = `<div class="tabs">
   <div class="tabs-list" role="tablist" aria-label="Orders">
@@ -57,9 +56,9 @@ export const jsx = (html: string) => html.replaceAll(" class=", " className=");
 
 const withTailwind: GuideRow = {
   title: "With Tailwind",
-  text: "Install @abgin/tailwind in the place of @abgin/css, and write this line under the one of Tailwind.",
+  text: "Write this line under the one of Tailwind, in the place of @abgin/abgin/css. There is nothing more to install.",
   code: `@import "tailwindcss";
-@plugin "[[@abgin/tailwind]]";`,
+@plugin "[[@abgin/abgin/tailwind]]";`,
 };
 
 const pieces = (code: string | readonly [string, ...string[]]) => {
@@ -74,7 +73,7 @@ export function setupPage({
   title,
   lead,
   source,
-  install = "npm install [[@abgin/css @abgin/core @abgin/ui]]",
+  install = "npm install [[@abgin/abgin]]",
   installNote,
   styles,
   stylesNote,
@@ -83,7 +82,7 @@ export function setupPage({
   check,
   where,
   samples = [],
-  look = ["npm install [[@abgin/styles]]", `@import "[[@abgin/styles/clay.css]]";`, `<html [[data-style="clay"]]>`],
+  look = [`@import "[[@abgin/abgin/styles/clay.css]]";`, `<html [[data-style="clay"]]>`],
   app,
   tailwind = withTailwind,
   points,

@@ -6,7 +6,7 @@ const panel = (id: string, words: string, hidden = true) =>
   `<div class="tabs-panel" role="tabpanel" id="${id}"${hidden ? " hidden" : ""} style="padding: 1rem">${words}</div>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "File tabs",
   lead: "Tabs of open files. People close them, sort them, and drag one to another pane.",
   tile: {
@@ -82,7 +82,7 @@ export const page: Page = {
     {
       title: "From a button or a menu",
       codeOnly: true,
-      code: `import { [[closeTab]], [[splitTab]] } from "@abgin/ui/file-tabs";
+      code: `import { [[closeTab]], [[splitTab]] } from "@abgin/abgin";
 
 closeTab(tab); // as its cross does
 splitTab(tab, "end"); // a new pane beside this one: start, end, top or bottom`,
@@ -92,7 +92,7 @@ splitTab(tab, "end"); // a new pane beside this one: start, end, top or bottom`,
       note: "Cancel the events and change your state. The tabs and the panes still glide.",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { [[fileTabs]] } from "@abgin/ui/file-tabs";
+import { [[fileTabs]] } from "@abgin/abgin";
 
 export function Files({ files, open, onOpen, onClose, onSort }) {
   const root = useRef(null);
@@ -152,8 +152,8 @@ export function Files({ files, open, onOpen, onClose, onSort }) {
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. It starts the tabs and the sorting of the list too. To start it yourself:",
-      code: `import { fileTabs } from "@abgin/ui/file-tabs";
+      text: "`start()` finds it. It starts the tabs and the sorting of the list too. To start it yourself:",
+      code: `import { fileTabs } from "@abgin/abgin";
 
 fileTabs.mount(document.querySelector(".file-tabs"));`,
     },

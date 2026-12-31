@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Taste effects",
   route: "/docs/taste/effects/",
   source: "packages/taste/README.md",
@@ -19,7 +19,7 @@ export const page: Page = {
         plain: true,
         opens: "#fall",
       },
-      code: `import nowruz from "@abgin/taste/nowruz";
+      code: `import nowruz from "@abgin/abgin/taste/nowruz";
 
 nowruz.[[play]]();`,
       live: `<div data-taste-try style="display: grid; place-items: center; block-size: 100dvh; padding: var(--ab-gap-section)">
@@ -45,12 +45,12 @@ nowruz.[[play]]();`,
       title: "Only an effect",
       note: "No colors and no pictures. Next to a taste it takes the place of its own.",
       codeOnly: true,
-      code: `import "@abgin/taste/[[snow]]"; // Or rain, stars, petals.`,
+      code: `import "@abgin/abgin/taste/[[snow]]"; // Or rain, stars, petals.`,
     },
     {
       title: "Let nothing fall",
       codeOnly: true,
-      code: `import { configure } from "@abgin/core/config";
+      code: `import { configure } from "@abgin/abgin";
 
 configure({ [[tasteEffect: "off"]] });`,
     },

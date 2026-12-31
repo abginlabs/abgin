@@ -16,10 +16,10 @@ with your logo stands on top of the page, and opens when everything is there.
 ```
 
 ```js
-import { loader } from "@abgin/ui/loader";
+import { loader } from "@abgin/abgin";
 
 loader.mount(document.querySelector(".loader"));
-// or let @abgin/ui/auto mount it
+// or let start() mount it
 ```
 
 Put it first in the body, above the element of your app, so no framework has to start before it is seen. Load its
@@ -30,7 +30,7 @@ stylesheet with a `<link>` in the head, not from a script.
 
 ## Classes
 
-Element: `<div role="status">`. JavaScript: `@abgin/ui/loader` opens it. Without it the loader opens after ten seconds.
+Element: `<div role="status">`. JavaScript: `@abgin/abgin/ui/loader` opens it. Without it the loader opens after ten seconds.
 
 | Class | Meaning |
 |---|---|
@@ -54,7 +54,7 @@ should be one color on nothing.
 4. What your app asks for:
 
 ```js
-import { loaderWait } from "@abgin/ui/loader";
+import { loaderWait } from "@abgin/abgin";
 
 loaderWait(fetch("/api/orders"));
 ```
@@ -78,7 +78,7 @@ script that fails.
 An app that changes its page without loading a new one can cover the change:
 
 ```js
-import { loaderClose, loaderOpen } from "@abgin/ui/loader";
+import { loaderClose, loaderOpen } from "@abgin/abgin";
 
 await loaderClose(cover);
 await showNextPage();

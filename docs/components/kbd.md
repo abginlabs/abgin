@@ -1,6 +1,6 @@
 # Keyboard key
 
-Import `@abgin/css/components/kbd.css` or `abgin/components/kbd.css` alongside the tokens and base stylesheet.
+Import `@abgin/abgin/css/components/kbd.css` alongside the tokens and base stylesheet.
 Use native `kbd` elements for individual keyboard keys.
 
 **Any screen.**
@@ -68,4 +68,4 @@ provide wrapping points in narrow layouts.
 The key face uses the nearest theme in either appearance. Forced colors retain a visible border.
 The native text stays readable without CSS.
 
-In pure glass (`data-material="clear"`) a key is a cap of clear glass with a light edge. Import `@abgin/styles/glass/kbd.css` for it.
+In pure glass (`data-material="clear"`) a key is a cap of clear glass with a light edge. Import `@abgin/abgin/styles/glass/kbd.css` for it.

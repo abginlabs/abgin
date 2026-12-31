@@ -35,7 +35,7 @@ const part = (id: string, title: string, text: string, picture: string) => `  <s
 const stops = ["glide", "brake", "float", "spring", "magnet"] as const;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Smooth scroll",
   route: "/docs/styling/smooth-scroll/",
   source: "docs/SMOOTH_SCROLL.md",
@@ -110,7 +110,7 @@ ${box('id="week" data-smooth-scroll="glide"', "The same week, with a stop you ch
       wide: true,
       code: `<a class="btn" [[href="#lake"]]>The lake</a>`,
       next: [
-        `import { [[smoothScrollTo]] } from "@abgin/ui/smooth-scroll";
+        `import { [[smoothScrollTo]] } from "@abgin/abgin";
 
 [[smoothScrollTo("lake")]];`,
       ],
@@ -168,8 +168,8 @@ ${box('id="week" data-smooth-scroll="glide"', "The same week, with a stop you ch
     },
     {
       title: "Its script",
-      text: "`autoInit` finds the attribute. To mount it yourself:",
-      code: `import { smoothScroll } from "@abgin/ui/smooth-scroll";
+      text: "`start()` finds the attribute. To mount it yourself:",
+      code: `import { smoothScroll } from "@abgin/abgin";
 
 smoothScroll.mount(document.documentElement);`,
     },

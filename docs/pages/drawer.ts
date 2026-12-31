@@ -20,7 +20,7 @@ const choice = (text: string, checked = "") =>
     </label>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Drawer",
   lead: "A panel that slides in from an edge of the screen.",
   tile: {
@@ -119,7 +119,7 @@ ${choice("Dogs are welcome")}
     {
       title: "Older browsers",
       text: "The browser opens and closes a drawer by itself. This script does it where a browser can’t yet.",
-      code: `import { drawer } from "@abgin/ui/drawer";
+      code: `import { drawer } from "@abgin/abgin";
 
 drawer.mount(document);`,
     },

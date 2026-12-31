@@ -13,10 +13,10 @@ is enough. In an app with its own bar at the top, a tap on that bar is what peop
 ```
 
 ```js
-import { toTop } from "@abgin/ui/to-top";
+import { toTop } from "@abgin/abgin";
 
 toTop.mount(document.querySelector(".to-top"));
-// or let @abgin/ui/auto mount it, now and later
+// or let start() mount it, now and later
 ```
 
 It can stand anywhere in the page. `#top` is the top of every page, so you need no element with that id.
@@ -26,7 +26,7 @@ It can stand anywhere in the page. `#top` is the top of every page, so you need 
 
 ## Classes
 
-Element: a `<div>` around an `<a>` that is a [button](button.md). JavaScript: `@abgin/ui/to-top` lets it come and
+Element: a `<div>` around an `<a>` that is a [button](button.md). JavaScript: `@abgin/abgin/ui/to-top` lets it come and
 go. Without it the button is always there.
 
 | Class | Meaning |

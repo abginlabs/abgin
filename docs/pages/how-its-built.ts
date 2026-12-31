@@ -1,12 +1,12 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "How it’s built",
   route: "/docs/how-its-built/",
   source: "docs/spec/ARCHITECTURE.md",
   lead: "Plain HTML and CSS come first. Scripts and the glass engine arrive only where a page needs them.",
-  settingsTitle: "The packages",
+  settingsTitle: "What is in the package",
   samples: [
     {
       title: "A component is a class",
@@ -50,14 +50,12 @@ export const page: Page = {
       title: "Scripts come when they are needed",
       note: "One small script looks at the page, and fetches the one for tabs when it finds tabs.",
       codeOnly: true,
-      code: `import { createScope } from "@abgin/core/lifecycle";
-import { [[autoInit]] } from "@abgin/ui/auto";
+      code: `import { [[start]] } from "@abgin/abgin";
 
-const scope = createScope();
-autoInit(scope);
+const abgin = start();
 
 // Later, to take everything back:
-[[scope.dispose()]];`,
+[[abgin.stop()]];`,
     },
     {
       title: "The glass engine comes last",
@@ -68,6 +66,7 @@ autoInit(scope);
     },
   ],
   settings: [
+    ["@abgin/abgin", "All of the following in one package. This is the one to install."],
     ["@abgin/css", "Every component in Standard, the themes, and the settings. No scripts."],
     ["@abgin/styles", "Glass, Neumorphism, Clay, Jelly and Skeuo."],
     ["@abgin/ui", "The scripts of the components that need one."],
@@ -75,10 +74,18 @@ autoInit(scope);
     ["@abgin/glass", "The engine that bends the picture behind the glass."],
     ["@abgin/icons", "Icons from any set, such as Hugeicons or Font Awesome."],
     ["@abgin/tailwind", "All of Abgin as a plugin for Tailwind."],
-    ["@abgin/abgin", "Everything in ready-made files, for pages without a build."],
+    ["@abgin/widgets", "Clocks, charts, goals and the other widgets."],
+    ["@abgin/move", "Windows and cards that people drag, resize and arrange."],
+    ["@abgin/taste", "Pictures and colors for a season or a holiday."],
     ["@abgin/create", "The command that starts a new app."],
   ],
   rows: [
+    {
+      title: "One package or many",
+      text: "Each part is a package of its own too, for a project that wants no other. A path is the same in both: only abgin/ goes away.",
+      code: `@import "@abgin/[[abgin/]]styles/clay.css"; /* With @abgin/abgin */
+@import "@abgin/styles/clay.css"; /* With @abgin/styles alone */`,
+    },
     {
       title: "What never happens",
       points: [

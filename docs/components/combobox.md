@@ -12,9 +12,9 @@ sends what it always sends, and without the script it is the browser's own.
 
 **Any screen.**
 
-Import `@abgin/css/components/combobox.css` or `abgin/components/combobox.css` alongside the tokens and base
-stylesheet. For the glass look, also import `@abgin/styles/glass/combobox.css`. The list needs `@abgin/ui/combobox`, or
-`@abgin/ui/auto`, which loads it when a page has a combobox.
+Import `@abgin/abgin/css/components/combobox.css` alongside the tokens and base
+stylesheet. For the glass look, also import `@abgin/abgin/styles/glass/combobox.css`. The list needs `@abgin/abgin/ui/combobox`, or
+`start()`, which loads it when a page has a combobox.
 
 ```html
 <label for="city" class="field-label">City</label>
@@ -33,7 +33,7 @@ stylesheet. For the glass look, also import `@abgin/styles/glass/combobox.css`. 
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { combobox } from "@abgin/ui/combobox";
+import { combobox } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".combobox")) combobox.mount(element);
 ```
@@ -239,7 +239,7 @@ and `{item}` take a value.
 ## Classes
 
 Element: a `<div>` around an `<input list>` and its `<datalist>`, a `<select>`, or an `<input data-tags>`. JavaScript:
-optional, `@abgin/ui/combobox`. A select or tags also need the [chip](chip.md) and [button](button.md) stylesheets.
+optional, `@abgin/abgin/ui/combobox`. A select or tags also need the [chip](chip.md) and [button](button.md) stylesheets.
 
 | Class | Use |
 |---|---|

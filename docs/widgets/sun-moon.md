@@ -20,8 +20,8 @@ The sun on its way from sunrise to sunset, and the moon through the night. The s
 ```
 
 ```js
-import { start } from "@abgin/widgets";
-import { sunMoon } from "@abgin/widgets/sun-moon";
+import { start } from "@abgin/abgin/widgets";
+import { sunMoon } from "@abgin/abgin/widgets/sun-moon";
 
 start(sunMoon);
 ```

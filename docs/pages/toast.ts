@@ -4,12 +4,11 @@ const toast = (names: string, text: string) => `<div class="toast ${names}">
   <div class="toast-body">${text}</div>
 </div>`;
 
-const toaster = `  import { createScope } from "@abgin/core/lifecycle";
-  import { createToaster } from "@abgin/ui/toast";
+const toaster = `  import { createScope, createToaster } from "@abgin/abgin";
 `;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Toast",
   lead: "A short message that floats above the page and goes away by itself.",
   tile: {

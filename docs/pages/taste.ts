@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Taste",
   route: "/docs/taste/",
   source: "packages/taste/README.md",
@@ -13,21 +13,21 @@ export const page: Page = {
       note: "Your HTML stays as it is. This page wears Nowruz, the first day of spring.",
       more: ["Choose a taste", "/taste/"],
       wide: true,
-      code: `import "[[@abgin/taste/nowruz]]";`,
+      code: `import "[[@abgin/abgin/taste/nowruz]]";`,
       live: `<img src="/nowruz.jpg" alt="The page of a small hotel. Grass grows on its cards, a branch in blossom hangs under its navbar, and a tree stands in a garden below the headline." style="inline-size: 100%; block-size: auto; border-radius: var(--ab-radius-box)" />`,
     },
     {
       title: "Load it",
       note: "It works with every framework. On a server the import does nothing.",
       codeOnly: true,
-      code: "npm install @abgin/css @abgin/core @abgin/taste",
+      code: "npm install [[@abgin/abgin]]",
     },
     {
       title: "Turn it off",
       note: "Everything, or only the part you don’t want.",
       more: ["See all settings", "/docs/taste/settings/"],
       codeOnly: true,
-      code: `import { configure } from "@abgin/core/config";
+      code: `import { configure } from "@abgin/abgin";
 
 configure({ [[taste: "off"]] });`,
     },
@@ -39,14 +39,14 @@ configure({ [[taste: "off"]] });`,
 const first = new Date(2027, 2, 20); // March 20
 const last = new Date(2027, 3, 3); // Until the night before April 3
 
-if (first <= today && today < last) [[await import("@abgin/taste/nowruz")]];`,
+if (first <= today && today < last) [[await import("@abgin/abgin/taste/nowruz")]];`,
     },
     {
       title: "Only something that falls",
       note: "Your colors stay, and no picture shows.",
       more: ["More about effects", "/docs/taste/effects/"],
       codeOnly: true,
-      code: `import "@abgin/taste/[[snow]]";`,
+      code: `import "@abgin/abgin/taste/[[snow]]";`,
     },
   ],
   settingsTitle: "What a taste brings",

@@ -6,9 +6,9 @@ Rename, or Delete.
 
 **Any screen.** A right click opens it on a desktop, and a long press on a phone.
 
-Import `@abgin/css/components/context-menu.css` or `abgin/components/context-menu.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/styles/glass/context-menu.css`. It needs `@abgin/ui/context-menu`, or
-`@abgin/ui/auto`, which loads it when a page has a context menu.
+Import `@abgin/abgin/css/components/context-menu.css` alongside the tokens and base
+stylesheet. For Glass, also import `@abgin/abgin/styles/glass/context-menu.css`. It needs `@abgin/abgin/ui/context-menu`, or
+`start()`, which loads it when a page has a context menu.
 
 ```html
 <ul class="list" aria-label="Photos">
@@ -31,7 +31,7 @@ stylesheet. For Glass, also import `@abgin/styles/glass/context-menu.css`. It ne
 and look, and its code for HTML, React, and Vue.
 
 ```js
-import { contextMenu } from "@abgin/ui/context-menu";
+import { contextMenu } from "@abgin/abgin";
 
 contextMenu.mount(document);
 ```

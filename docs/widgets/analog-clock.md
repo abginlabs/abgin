@@ -18,8 +18,8 @@ A clock with hands, for the time here or in another city. Read [Widgets](README.
 ```
 
 ```js
-import { start } from "@abgin/widgets";
-import { analogClock } from "@abgin/widgets/analog-clock";
+import { start } from "@abgin/abgin/widgets";
+import { analogClock } from "@abgin/abgin/widgets/analog-clock";
 
 start(analogClock);
 ```

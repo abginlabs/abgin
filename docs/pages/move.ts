@@ -7,7 +7,7 @@ const direction = (name: string, icon: string) =>
   </button>`;
 
 export const page: Page = {
-  since: "0.5.1",
+  since: "next",
   title: "Move",
   route: "/docs/move/",
   source: "docs/move/README.md",
@@ -51,7 +51,7 @@ export const page: Page = {
   </article>
 </div>`,
       next: [
-        `import { moveArea } from "@abgin/move";
+        `import { moveArea } from "@abgin/abgin/move";
 
 moveArea.mount(document.getElementById("desk"));`,
       ],
@@ -59,11 +59,11 @@ moveArea.mount(document.getElementById("desk"));`,
     {
       title: "Load it",
       codeOnly: true,
-      code: "npm install @abgin/css @abgin/core @abgin/ui @abgin/move",
+      code: "npm install [[@abgin/abgin]]",
       next: [
-        `@import "@abgin/css";
-@import "@abgin/move/move.css";
-@import "@abgin/move/window.css"; /* Only for windows. */`,
+        `@import "@abgin/abgin/css";
+@import "@abgin/abgin/move/move.css";
+@import "@abgin/abgin/move/window.css"; /* Only for windows. */`,
       ],
     },
     {
@@ -120,7 +120,7 @@ ${[
     {
       title: "Know what moved",
       codeOnly: true,
-      code: `import { MOVE_EVENT } from "@abgin/move";
+      code: `import { MOVE_EVENT } from "@abgin/abgin/move";
 
 desk.addEventListener([[MOVE_EVENT]], ({ detail }) => {
   for (const { name, x, y } of detail.moved) console.log(name, x, y);
@@ -132,14 +132,14 @@ desk.addEventListener([[MOVE_EVENT]], ({ detail }) => {
       title: "Parts",
       text: "The engine moves, picks and locks. Each part below is mounted on the same area, and you load only those you use.",
       settings: [
-        ["@abgin/move/resize", "Sides and corners to pull."],
-        ["@abgin/move/snap", "Lines and steps to snap to."],
-        ["@abgin/move/menu", "Your menu, on a right click or a long press."],
-        ["@abgin/move/arrange", "Front, back, lock, line up, space evenly, tidy up."],
-        ["@abgin/move/drop", "Into folders and other areas."],
-        ["@abgin/move/history", "Undo and redo."],
-        ["@abgin/move/layout", "All places as JSON, and back."],
-        ["@abgin/move/window", "Windows with a title bar and a dock."],
+        ["@abgin/abgin/move/resize", "Sides and corners to pull."],
+        ["@abgin/abgin/move/snap", "Lines and steps to snap to."],
+        ["@abgin/abgin/move/menu", "Your menu, on a right click or a long press."],
+        ["@abgin/abgin/move/arrange", "Front, back, lock, line up, space evenly, tidy up."],
+        ["@abgin/abgin/move/drop", "Into folders and other areas."],
+        ["@abgin/abgin/move/history", "Undo and redo."],
+        ["@abgin/abgin/move/layout", "All places as JSON, and back."],
+        ["@abgin/abgin/move/window", "Windows with a title bar and a dock."],
       ],
     },
     {
@@ -177,7 +177,7 @@ desk.addEventListener([[MOVE_EVENT]], ({ detail }) => {
     {
       title: "Your words",
       text: "Everything Move says can be yours, for another language too.",
-      code: `import { setMoveWords } from "@abgin/move";
+      code: `import { setMoveWords } from "@abgin/abgin/move";
 
 setMoveWords(document, { pickFirst: "Choose a card first." });`,
     },

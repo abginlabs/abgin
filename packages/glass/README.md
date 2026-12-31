@@ -4,6 +4,9 @@ The optional optical renderer for CSS Glass. It applies WebGL 2 refraction, magn
 over eligible image, video, and canvas sources. The engine tracks visibility, source content, and geometry.
 CSS Glass remains available on surfaces the renderer cannot draw.
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/glass`.
+
 The runtime depends only on `@abgin/core`. The WebGL backend creates a GPU context when an eligible surface needs one.
 The engine adapts material and rendering quality and loads motion only where used.
 

@@ -22,7 +22,7 @@ const mail = (from: string, about: string, first = "") =>
   `<li><a class="menu-item" href="#mail"${first}><span><b>${from}</b><br />${about}</span></a></li>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Split panes",
   lead: "Areas with a line between them. People drag the line and choose how large each area is.",
   tile: {
@@ -160,7 +160,7 @@ Listening on port 4600`)}</section>
       codeOnly: true,
       code: `<div class="split" [[data-persist="mail"]]>…</div>`,
       next: [
-        `import { [[setSplit]] } from "@abgin/ui/split";
+        `import { [[setSplit]] } from "@abgin/abgin";
 
 const panes = document.querySelector(".split");
 
@@ -174,7 +174,7 @@ setSplit(panes, saved.sizes, saved.closed);`,
     {
       title: "Move it from your code",
       codeOnly: true,
-      code: `import { [[splitTo]], [[toggleSplit]] } from "@abgin/ui/split";
+      code: `import { [[splitTo]], [[toggleSplit]] } from "@abgin/abgin";
 
 toggleSplit(files); // open or close
 toggleSplit(files, false); // close
@@ -185,7 +185,7 @@ splitTo(files, null); // back to the size of your CSS`,
       title: "Add a pane, and take one away",
       note: "A new pane takes half of the one before it and slides in. When it goes, that one gets its room back.",
       codeOnly: true,
-      code: `import { [[largePane]], [[removePane]] } from "@abgin/ui/split";
+      code: `import { [[largePane]], [[removePane]] } from "@abgin/abgin";
 
 terminal.before(preview); // slides in, with half of the pane before it
 preview.setAttribute("[[data-split-new]]", "terminal"); // or of the pane with this id
@@ -212,7 +212,7 @@ largePane(editor); // all the room, and back with the next call`,
       title: "In React",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { [[split]] } from "@abgin/ui/split";
+import { [[split]] } from "@abgin/abgin";
 
 export function Workspace({ files, children }) {
   const panes = useRef(null);
@@ -239,7 +239,7 @@ export function Workspace({ files, children }) {
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { [[split]] } from "@abgin/ui/split";
+import { [[split]] } from "@abgin/abgin";
 
 const panes = ref();
 onMounted(() => split.mount(panes.value));
@@ -292,8 +292,8 @@ onBeforeUnmount(() => split.unmount(panes.value));
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. Without the script the panes stand in their sizes, and no line can be moved. To start it yourself:",
-      code: `import { split } from "@abgin/ui/split";
+      text: "`start()` finds it. Without the script the panes stand in their sizes, and no line can be moved. To start it yourself:",
+      code: `import { split } from "@abgin/abgin";
 
 split.mount(document.querySelector(".split"));`,
     },

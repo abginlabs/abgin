@@ -4,6 +4,9 @@ Renders icons from any icon set as accessible SVG for the Abgin [Icon](https://a
 dependencies, touches no DOM, and runs in the browser, in Node, and during server rendering, so icons can be rendered
 at build time and no icon JavaScript reaches the page.
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/icons`.
+
 ## Entry points
 
 | Import | Contents |

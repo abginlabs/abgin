@@ -10,7 +10,7 @@ const file = (id: string, title: string, menu: string) => `  <li>
   </li>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Context menu",
   lead: "What people can do with one thing, right where it is. A right click opens it, or a long press.",
   tile: {
@@ -84,7 +84,7 @@ ${item("{{trash.icon}}Delete")}
     {
       title: "The script",
       text: "Start it once for the whole page.",
-      code: `import { contextMenu } from "@abgin/ui/context-menu";
+      code: `import { contextMenu } from "@abgin/abgin";
 
 contextMenu.mount(document);`,
     },

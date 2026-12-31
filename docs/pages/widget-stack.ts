@@ -55,7 +55,7 @@ const day = (size: "s" | "m") => [
 ];
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Stacks",
   route: "/docs/widgets/stack/",
   source: "docs/widgets/stack.md",
@@ -78,14 +78,14 @@ export const page: Page = {
       title: "Load it",
       note: "A stack is made of the carousel and the page control.",
       codeOnly: true,
-      code: `@import "@abgin/css/components/carousel.css";
-@import "@abgin/css/components/page-control.css";
-@import "@abgin/widgets/stack.css";`,
+      code: `@import "@abgin/abgin/css/components/carousel.css";
+@import "@abgin/abgin/css/components/page-control.css";
+@import "@abgin/abgin/widgets/stack.css";`,
       next: [
         `/* The page control lights the dot, and stack lets a mouse pull the widgets. */
-import { pageControl } from "@abgin/ui/page-control";
-import { start } from "@abgin/widgets";
-import { stack } from "@abgin/widgets/stack";
+import { pageControl } from "@abgin/abgin";
+import { start } from "@abgin/abgin/widgets";
+import { stack } from "@abgin/abgin/widgets/stack";
 
 for (const dots of document.querySelectorAll(".page-control")) pageControl.mount(dots);
 start(stack);`,

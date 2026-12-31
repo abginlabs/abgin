@@ -18,31 +18,31 @@ The quickest way is a new app that opens in the style: `npm create @abgin@latest
 ([@abgin/create](../packages/create/README.md)). In an app you have, install the package next to `@abgin/css`:
 
 ```sh
-npm install @abgin/styles
+npm install @abgin/abgin
 ```
 
 Load the style after Abgin's CSS, then set the attribute:
 
 ```css
-@import "@abgin/css/standard.css";
-@import "@abgin/styles/clay.css";
+@import "@abgin/abgin/css";
+@import "@abgin/abgin/styles/clay.css";
 ```
 
 ```html
 <html data-style="clay">
 ```
 
-`@abgin/styles/clay.css` is the whole style. If your build picks components, use the pieces instead:
-`@abgin/styles/clay/base.css` and one file for each component, such as `@abgin/styles/clay/button.css`.
-`@abgin/styles/styles.json` lists them, in the same format as a pack's manifest, so `selectCss` can pick them for you:
+`@abgin/abgin/styles/clay.css` is the whole style. If your build picks components, use the pieces instead:
+`@abgin/abgin/styles/clay/base.css` and one file for each component, such as `@abgin/abgin/styles/clay/button.css`.
+`@abgin/abgin/styles/styles.json` lists them, in the same format as a pack's manifest, so `selectCss` can pick them for you:
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import { selectCss, importCss } from "@abgin/css/select";
+import { selectCss, importCss } from "@abgin/abgin/css/select";
 
 const styles = JSON.parse(readFileSync("node_modules/@abgin/styles/dist/styles.json", "utf8"));
 const selection = selectCss({ manifest, sources, designs: styles.designs, languages: ["clay"] });
-writeFileSync("abgin-selected.css", importCss(selection));
+writeFileSync("abgin-selected.css", importCss(selection, "@abgin/abgin"));
 ```
 
 `selectCss` adds the styles your pages set. A style set from a value it can't read (`data-style="{{ $style }}"`, a
@@ -94,7 +94,7 @@ count changes, and in Jelly a piece that wobbles after a quick tap. In every sty
 works without it.
 
 ```js
-import { start } from "@abgin/styles/engine";
+import { start } from "@abgin/abgin/styles/engine";
 
 const engine = start(document.documentElement);
 ```
@@ -124,7 +124,7 @@ step can hold the page up for a quarter of a second. Use it on a small page, suc
 Clay and Jelly use Nunito, a rounded typeface, when you load it:
 
 ```css
-@import "@abgin/styles/fonts/nunito.css";
+@import "@abgin/abgin/styles/fonts/nunito.css";
 ```
 
 Without it they use the system's rounded font. The font file is served from your app, never from another site, and
@@ -149,7 +149,7 @@ The Tailwind plugin takes a style by name, the way it takes Glass:
 
 ```css
 @import "tailwindcss";
-@plugin "@abgin/tailwind" {
+@plugin "@abgin/abgin/tailwind" {
   languages: clay; /* or several: glass, clay, jelly */
 }
 ```
@@ -185,14 +185,14 @@ These names are settled. If one has to change, the changelog says so and says wh
 - the names of the styles, as `data-style` values;
 - the files: `@abgin/styles/<style>.css`, `@abgin/styles/<style>/base.css`, one file for each component, the font, and
   the format of `styles.json`;
-- the engine, `@abgin/styles/engine`: `start()` and what it gives back.
+- the engine, `@abgin/abgin/styles/engine`: `start()` and what it gives back.
 
 The look itself may still get better in small ways, such as a shadow or the depth of a color. The tokens a style uses
 inside (`--cl-`, `--jl-`, `--nm-` and `--sk-`) are its own business: read or set the `--ab-` tokens instead.
 
 ## What a style can't do yet
 
-- A Standard region inside a style keeps a theme of your own when `@abgin/css/theme` or the theme builder made it.
+- A Standard region inside a style keeps a theme of your own when `@abgin/abgin/css/theme` or the theme builder made it.
   Under a theme written by hand it takes the colors of the built-in themes, unless it names your theme too
   (`data-theme="brand"`).
 - Nesting works two levels deep in every browser: a style, a region of another style (Standard too) inside it, and

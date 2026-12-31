@@ -3,6 +3,10 @@
 Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on `@abgin/core`.
 Import individual modules during server rendering and mount behaviors in the browser.
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There every name below comes from `@abgin/abgin` itself: `import { tabs } from
+"@abgin/abgin"`.
+
 See the [component reference](https://abgin.dev/docs/components/) and the
 [accessibility guide](https://abgin.dev/docs/accessibility/).
 

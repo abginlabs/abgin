@@ -76,7 +76,7 @@ such as Clay or Skeuo sets them to draw its own.
 - Mark the current page with `aria-current="page"`. The style adds a fill and a heavier font weight.
 - At a boundary, use a `disabled` button or an anchor with `role="link"` and `aria-disabled="true"` without `href`. It
   stays out of the Tab order.
-- After an in-place change, move focus to the results heading or announce the update with `@abgin/ui/announce`.
+- After an in-place change, move focus to the results heading or announce the update with `@abgin/abgin/ui/announce`.
 
 ## Keyboard
 

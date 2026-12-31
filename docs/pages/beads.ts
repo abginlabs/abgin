@@ -9,7 +9,7 @@ const bead = (icon: string, title: string, note: string, color = "", mark = fals
   </li>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Beads on a string",
   lead: "Things that hang on a string. They swing when you pass, and people can pull them.",
   tile: {
@@ -79,7 +79,7 @@ ${bead("heart", "Say thanks", "Always", "btn-accent").replace("<li>", "<li [[dat
       title: "Let one fly there",
       note: "A new item grows on its place. With this it comes from a message, a button, or any other place on the page.",
       codeOnly: true,
-      code: `import { [[hangBead]], [[swingBeads]] } from "@abgin/ui/beads";
+      code: `import { [[hangBead]], [[swingBeads]] } from "@abgin/abgin";
 
 list.append(item);
 hangBead(item, message); // an element, or { x, y } in the window
@@ -91,7 +91,7 @@ swingBeads(list, 6); // a push: 1 is a breath, 10 a gust, below 0 to the left`,
       note: "Cancel the event and change your state. The others move up by themselves.",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { beads } from "@abgin/ui/beads";
+import { beads } from "@abgin/abgin";
 
 export function Beads({ items, onRemove }) {
   const root = useRef(null);
@@ -155,8 +155,8 @@ export function Beads({ items, onRemove }) {
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. Without the script the beads hang still, in the same places. To start it yourself:",
-      code: `import { beads } from "@abgin/ui/beads";
+      text: "`start()` finds it. Without the script the beads hang still, in the same places. To start it yourself:",
+      code: `import { beads } from "@abgin/abgin";
 
 beads.mount(document.querySelector(".beads"));`,
     },

@@ -4,11 +4,11 @@ Use `prose` on a section or article to give native HTML a consistent reading rhy
 maximum width of `68ch`. Without it, the scope follows the surrounding layout.
 
 ```js
-import "@abgin/css/standard.css";
-import "@abgin/css/prose.css";
+import "@abgin/abgin/css";
+import "@abgin/abgin/css/prose.css";
 ```
 
-For selective builds, load `@abgin/css/layers.css`, `@abgin/css/tokens.css`, and `@abgin/css/base.css` before Prose. With the standalone package,
+For selective builds, load `@abgin/abgin/css/layers.css`, `@abgin/abgin/css/tokens.css`, and `@abgin/abgin/css/base.css` before Prose. With the standalone package,
 import `@abgin/abgin/prose.css` or load `css/prose.css` from the copied distribution. Prose is an explicit import.
 It works with Standard and Glass themes and uses the background of the surrounding layout.
 

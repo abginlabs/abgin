@@ -15,9 +15,9 @@ with `split-stack`, or let the extra ones close: a pane that can close does so b
 ```
 
 ```js
-import { split } from "@abgin/ui/split";
+import { split } from "@abgin/abgin";
 
-split.mount(document.querySelector(".split")); // or let @abgin/ui/auto mount it
+split.mount(document.querySelector(".split")); // or let start() mount it
 ```
 
 You write the panes, and the script puts the lines between them. The sizes are plain CSS, so the page stands right before
@@ -29,7 +29,7 @@ without a size takes the rest.
 
 ## Classes
 
-Element: `<div>`, with panes of any element. JavaScript: `@abgin/ui/split`.
+Element: `<div>`, with panes of any element. JavaScript: `@abgin/abgin/ui/split`.
 
 | Class | Meaning |
 |---|---|
@@ -69,7 +69,7 @@ stays where it is.
 ## JavaScript
 
 ```js
-import { largePane, removePane, setSplit, splitTo, toggleSplit } from "@abgin/ui/split";
+import { largePane, removePane, setSplit, splitTo, toggleSplit } from "@abgin/abgin";
 
 toggleSplit(files); // open or close
 toggleSplit(files, true); // open
@@ -106,7 +106,7 @@ Use `removePane()` to close a pane for good. It slides shut with what is in it, 
 draws the page itself says how:
 
 ```js
-import { removePane } from "@abgin/ui/split";
+import { removePane } from "@abgin/abgin";
 
 removePane(element, () => setPanes((panes) => panes.filter((pane) => pane.id !== element.id)));
 ```

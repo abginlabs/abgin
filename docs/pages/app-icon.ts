@@ -71,7 +71,7 @@ ${inside}
 </div>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "App icon",
   lead: "Apps, folders and files, as on a phone or a desktop.",
   tile: {
@@ -297,7 +297,7 @@ ${(["Mail", "Music", "Photos", "Calendar"] as const)
     },
     {
       title: "Drag files onto it",
-      text: "With `@abgin/move`, a folder opens while something it may take hangs over it. It needs nothing more.",
+      text: "With `@abgin/abgin/move`, a folder opens while something it may take hangs over it. It needs nothing more.",
     },
     {
       title: "Customize",

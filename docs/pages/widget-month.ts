@@ -1,7 +1,7 @@
 import { startOf, widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Month widget",
   name: "month",
   lead: "This month, with a dot under the days that have something.",

@@ -5,7 +5,7 @@ const track = (spring: string, name: string) =>
   `<span>${name}</span><div class="docs-track"><i style="transition: translate calc(var(--ab-spring-${spring}-duration) * var(--ab-motion-scale)) var(--ab-spring-${spring})"></i></div>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Motion",
   route: "/docs/styling/motion/",
   source: "docs/spec/DESIGN_TOKENS.md",
@@ -44,7 +44,7 @@ export const page: Page = {
 <ul class="list" id="guests"></ul>
 
 <script type="module">
-  import { [[enterTogether, leaveTogether]] } from "@abgin/core/motion";
+  import { [[enterTogether, leaveTogether]] } from "@abgin/abgin";
 
   const guests = document.querySelector("#guests");
   const row = (name) => {
@@ -84,7 +84,7 @@ export const page: Page = {
 </div>
 
 <script type="module">
-  import { [[moveTogether]] } from "@abgin/core/motion";
+  import { [[moveTogether]] } from "@abgin/abgin";
 
   const letters = document.querySelector(".letters");
 

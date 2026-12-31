@@ -21,9 +21,9 @@ a [dock](dock.md).
 [navigation example](../../examples/documentation/navigation.html#app-icon) has apps, a folder and a file on one shelf.
 
 ```css
-@import "@abgin/css/components/app-icon.css";
+@import "@abgin/abgin/css/components/app-icon.css";
 /* with Glass, too: */
-@import "@abgin/styles/glass/app-icon.css";
+@import "@abgin/abgin/styles/glass/app-icon.css";
 ```
 
 The other styles bring theirs with the style.
@@ -180,7 +180,7 @@ opens a popover that grows out of the middle of the icon.
 </div>
 ```
 
-The browser opens and closes it, with Escape and a press outside, and gives the focus back. `@abgin/ui/popover` or
+The browser opens and closes it, with Escape and a press outside, and gives the focus back. `@abgin/abgin/ui/popover` or
 `autoInit` adds `aria-expanded`, and the place in browsers that can't anchor a popover. There it opens below its icon.
 
 ## File

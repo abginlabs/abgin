@@ -54,7 +54,7 @@ The [form validation example](../../examples/documentation/data-entry.html#field
 
 ## Classes
 
-Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaScript: optional, `@abgin/ui/field`.
+Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaScript: optional, `@abgin/abgin/ui/field`.
 
 | Class | Meaning |
 |---|---|
@@ -140,10 +140,10 @@ stays hidden until someone leaves the control or sends the form with a wrong val
 ```
 
 ```js
-import { field } from "@abgin/ui/field";
+import { field } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".field-validate")) field.mount(element);
-// or let @abgin/ui/auto mount them, now and later
+// or let start() mount them, now and later
 ```
 
 The script writes the message, connects it to the control, and takes it away as soon as the value is right. When a form is
@@ -207,7 +207,7 @@ a look of your own. Without a look class each control keeps the values of the bo
 | `--ab-field-text-halo`, `--ab-field-text-quiet` | none | The halo and the quiet ink of text that stands on the page itself, in a look with no fill |
 | `--ab-field-font` | not set | The font of what is typed in a field. Without it a field takes the theme's text font, then the style's, then `--ab-font-field` |
 | `--ab-field-cell`, `--ab-field-cell-edge`, `--ab-field-cell-sink`, `--ab-field-cell-cast` | the fill, the strong border color, `0px`, none | The boxes of a code entry: their fill, edge, depth, and shadow |
-| `--ab-field-x` | the middle | Where the light starts. `@abgin/ui/field` sets it to the point where the field was touched |
+| `--ab-field-x` | the middle | Where the light starts. `@abgin/abgin/ui/field` sets it to the point where the field was touched |
 
 ## Do and don't
 

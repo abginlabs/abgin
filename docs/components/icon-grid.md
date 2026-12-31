@@ -26,15 +26,15 @@ apps in one bar, use a [dock](dock.md).
 [navigation example](../../examples/documentation/navigation.html#icon-grid) has a small home screen to rearrange.
 
 ```css
-@import "@abgin/css/components/app-icon.css";
-@import "@abgin/css/components/icon-grid.css";
+@import "@abgin/abgin/css/components/app-icon.css";
+@import "@abgin/abgin/css/components/icon-grid.css";
 /* the button that removes an icon, and a count, are in standard.css and */
-@import "@abgin/css/components/indicator.css";
+@import "@abgin/abgin/css/components/indicator.css";
 ```
 
 ## Classes
 
-Element: `<ul>` with an `<li>` for each icon. JavaScript: only where people move things, `@abgin/ui/icon-grid`.
+Element: `<ul>` with an `<li>` for each icon. JavaScript: only where people move things, `@abgin/abgin/ui/icon-grid`.
 
 | Class | Meaning |
 |---|---|
@@ -105,7 +105,7 @@ from 1.
 
 ## Moving things
 
-Put `data-icon-grid` on the grid and mount the script, or let `@abgin/ui/auto` do it.
+Put `data-icon-grid` on the grid and mount the script, or let `start()` do it.
 
 ```html
 <ul class="icon-grid" data-icon-grid aria-label="Apps">
@@ -114,7 +114,7 @@ Put `data-icon-grid` on the grid and mount the script, or let `@abgin/ui/auto` d
 ```
 
 ```js
-import { iconGrid } from "@abgin/ui/icon-grid";
+import { iconGrid } from "@abgin/abgin";
 
 const grid = document.querySelector(".icon-grid");
 iconGrid.mount(grid);
@@ -182,7 +182,7 @@ place, or Escape, ends it.
 ```
 
 ```js
-import { arrangeIcons } from "@abgin/ui/icon-grid";
+import { arrangeIcons } from "@abgin/abgin";
 
 edit.addEventListener("click", () => arrangeIcons(grid)); // arrangeIcons(grid, false) ends it
 ```
@@ -218,7 +218,7 @@ Cancel `remove` to ask first, and call `removeIcon` or remove it yourself when t
 ### From your own code
 
 ```js
-import { joinIcons } from "@abgin/ui/icon-grid";
+import { joinIcons } from "@abgin/abgin";
 
 joinIcons(item, folder); // for a menu: "Move to Travel". True when the folder takes it
 ```

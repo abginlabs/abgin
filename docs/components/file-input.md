@@ -6,8 +6,8 @@ the usual file window.
 
 **Any screen.**
 
-Import `@abgin/css/components/file-input.css` or `abgin/components/file-input.css` alongside the tokens and base
-stylesheet. The list of chosen files needs `@abgin/ui/file-input`, or `@abgin/ui/auto`, which loads it when a page has
+Import `@abgin/abgin/css/components/file-input.css` alongside the tokens and base
+stylesheet. The list of chosen files needs `@abgin/abgin/ui/file-input`, or `start()`, which loads it when a page has
 a drop zone.
 
 ```html
@@ -36,7 +36,7 @@ a line of text.
 ```
 
 ```js
-import { fileInput } from "@abgin/ui/file-input";
+import { fileInput } from "@abgin/abgin";
 
 for (const zone of document.querySelectorAll(".file-input-zone")) fileInput.mount(zone);
 ```
@@ -66,7 +66,7 @@ such as `field-outline` changes its edge and fill. Without a color the button is
 
 ## Classes
 
-Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional, `@abgin/ui/file-input` for the zone.
+Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional, `@abgin/abgin/ui/file-input` for the zone.
 
 | Class | Use |
 |---|---|
@@ -84,11 +84,11 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 ## Files on their way
 
 The framework uploads nothing: your app does, and tells each row how far it is with `setFileState`, from
-`@abgin/ui/file-input`. The row shows a bar and how far it is, such as "40% · 2.4 MB", then a check when it is done, or
+`@abgin/abgin/ui/file-input`. The row shows a bar and how far it is, such as "40% · 2.4 MB", then a check when it is done, or
 what went wrong:
 
 ```js
-import { setFileState } from "@abgin/ui/file-input";
+import { setFileState } from "@abgin/abgin";
 
 setFileState(input, file, { progress: 0.4 });
 setFileState(input, file, { state: "done" });
@@ -177,4 +177,4 @@ The field has the look of an input in both appearances. The zone and the list ar
 they sit on any surface, glass included.
 
 In pure glass (`data-material="clear"`) the field is a pane of clear glass like a text field, its button a pill in it,
-and the drop zone a pane with its dashed edge. Import `@abgin/styles/glass/file-input.css` for it.
+and the drop zone a pane with its dashed edge. Import `@abgin/abgin/styles/glass/file-input.css` for it.

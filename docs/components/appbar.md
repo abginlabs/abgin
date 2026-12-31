@@ -9,8 +9,8 @@ to read.
 
 Use it for the screens of an app. For the header of a website, with a logo and links, use the [Navbar](navbar.md).
 
-Import `@abgin/css/components/appbar.css` or `abgin/components/appbar.css` alongside the tokens and base stylesheet,
-and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/styles/glass/appbar.css`.
+Import `@abgin/abgin/css/components/appbar.css` alongside the tokens and base stylesheet,
+and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/abgin/styles/glass/appbar.css`.
 
 ```html
 <header class="appbar">
@@ -72,13 +72,13 @@ title, and each bar follows the title of its own screen.
 The bar learns that content is under it from a small behavior:
 
 ```js
-import { appbar } from "@abgin/ui/appbar";
+import { appbar } from "@abgin/abgin";
 
 appbar.mount(document.querySelector(".appbar"));
 ```
 
 It adds `appbar-scrolled` to the bar as soon as the page scrolls, or, with a large title, once the title has gone
-under the bar. `@abgin/ui/auto` mounts it for you. You can also set the class yourself, for example in a scrolling
+under the bar. `start()` mounts it for you. You can also set the class yourself, for example in a scrolling
 pane of your own.
 
 ## Classes

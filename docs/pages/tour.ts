@@ -42,7 +42,7 @@ const live = (id: string, steps: readonly string[], names = "", more = "") =>
   `${app(id)}\n${go(id)}\n${box(id, steps, names, more)}`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Tour",
   lead: "A guide that lights up one part of the page after another, and says what it is for.",
   tile: {
@@ -143,7 +143,7 @@ ${live("tour-try", [search("tour-try"), kiln("tour-try"), add("tour-try", ` data
       title: "From a list, without HTML",
       note: "For steps that come from a file or a server.",
       codeOnly: true,
-      code: `import { startTour } from "@abgin/ui/tour";
+      code: `import { startTour } from "@abgin/abgin";
 
 [[startTour]]([
   { for: "#search", title: "Find any piece", text: "Type a name or a shelf." },
@@ -233,8 +233,8 @@ ${live("tour-try", [search("tour-try"), kiln("tour-try"), add("tour-try", ` data
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. To start it yourself:",
-      code: `import { tourStart, tourEnd } from "@abgin/ui/tour";
+      text: "`start()` finds it. To start it yourself:",
+      code: `import { tourStart, tourEnd } from "@abgin/abgin";
 
 tourStart(document.querySelector("#welcome"));`,
     },

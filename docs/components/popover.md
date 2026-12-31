@@ -19,7 +19,7 @@ The [review criteria example](../../examples/documentation/navigation.html#popov
 
 ## Classes
 
-Element: `<div popover>`. JavaScript: optional (`@abgin/ui/popover`).
+Element: `<div popover>`. JavaScript: optional (`@abgin/abgin/ui/popover`).
 
 | Class | Meaning |
 |---|---|
@@ -39,7 +39,7 @@ the page use a [modal](modal.md). For a short control description use a [tooltip
 Optional:
 
 ```js
-import { popover } from "@abgin/ui/popover";
+import { popover } from "@abgin/abgin";
 
 popover.mount(document);
 ```

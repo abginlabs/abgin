@@ -3,7 +3,7 @@ import { type Page, versionPlace } from "./kit/page.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Installation",
   route: "/docs/installation/",
   source: "docs/INSTALLATION.md",
@@ -42,10 +42,17 @@ npm run dev`,
     {
       title: "Vite, webpack or another bundler",
       formerly: ["choose-a-package", "1-css", "selective-css-with-a-bundler"],
-      note: "Install it, then import it in your stylesheet.",
+      note: "One package has all of Abgin. Your visitors get only what you import.",
       codeOnly: true,
-      code: `npm install [[@abgin/css]]`,
-      next: [`@import "[[@abgin/css]]";`],
+      code: `npm install [[@abgin/abgin]]`,
+      next: [
+        `/* Your stylesheet */
+@import "[[@abgin/abgin/css]]";`,
+        `// Your script
+import { [[start]] } from "@abgin/abgin";
+
+start();`,
+      ],
       more: ["With Vite: only what you use", "/docs/installation/vite/"],
     },
     {
@@ -53,28 +60,38 @@ npm run dev`,
       formerly: ["tailwind-css-4"],
       note: "Only the styles you use end up in your file.",
       codeOnly: true,
-      code: `npm install [[@abgin/tailwind]]`,
+      code: `npm install [[@abgin/abgin]]`,
       next: [
         `@import "tailwindcss";
-@plugin "[[@abgin/tailwind]]";`,
+@plugin "[[@abgin/abgin/tailwind]]";`,
       ],
       more: ["More about Tailwind", "/docs/integrations/tailwind/"],
     },
     {
       title: "The script",
       formerly: ["2-components", "3-behaviors"],
-      note: "Most components need none. Tabs, menus and a few more do, and their pages say so.",
+      note: "Most components need none. Tabs, menus and a few more do, and their pages say so. In a page without a build:",
       codeOnly: true,
       code: `<script type="module">
   import { [[start]] } from "${cdn}/abgin.js";
   start();
 </script>`,
-      next: [
-        `npm install [[@abgin/ui]] @abgin/core`,
-        `import { createScope } from "@abgin/core/lifecycle";
-import { [[autoInit]] } from "@abgin/ui/auto";
+    },
+    {
+      title: "Everything, or one part",
+      note: "start() runs whatever is on the page. You can also take one part by its name, and only that one gets into your build.",
+      codeOnly: true,
+      code: `import { [[tabs]] } from "@abgin/abgin";
 
-autoInit(createScope());`,
+tabs.mount(document.querySelector(".tabs"));`,
+      next: [
+        `/* The rest has a path of its own */
+@import "@abgin/abgin/[[styles/clay.css]]";
+@import "@abgin/abgin/[[css/themes/zarin.css]]";
+@import "@abgin/abgin/[[widgets/base.css]]";`,
+        `import { moveArea } from "@abgin/abgin/[[move]]";
+import { createIconSet } from "@abgin/abgin/[[icons]]";
+import "@abgin/abgin/[[taste/nowruz]]";`,
       ],
     },
     {
@@ -108,11 +125,22 @@ export default {
     {
       title: "Only the components you use",
       text: "The layers, the settings and the base come first.",
-      code: `@import "@abgin/css/layers.css";
-@import "@abgin/css/tokens.css";
-@import "@abgin/css/base.css";
-@import "@abgin/css/components/[[button]].css";
-@import "@abgin/css/components/[[modal]].css";`,
+      code: `@import "@abgin/abgin/css/layers.css";
+@import "@abgin/abgin/css/tokens.css";
+@import "@abgin/abgin/css/base.css";
+@import "@abgin/abgin/css/components/[[button]].css";
+@import "@abgin/abgin/css/components/[[modal]].css";`,
+    },
+    {
+      title: "All components in one file",
+      text: "@abgin/abgin/css has the components most pages need, and the page of any other one names its file. This has them all. It is about three times as large, so it is good for a start and for an app people stay in.",
+      code: `@import "@abgin/abgin/css/[[all.css]]";`,
+    },
+    {
+      title: "From several packages to one",
+      text: "The packages from before still work, and each is there on its own. To change, install @abgin/abgin, remove the others, and write abgin/ into the paths.",
+      code: `@import "@abgin/[[abgin/]]css";
+@import "@abgin/[[abgin/]]styles/clay.css";`,
     },
   ],
 };

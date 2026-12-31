@@ -12,7 +12,7 @@ const storage = (id: string, value: string, text: string) => `<div class="stack 
 </div>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Meter",
   lead: "Shows how much of something there is, such as the space left on a phone.",
   tile: {
@@ -123,7 +123,7 @@ ${days
     {
       title: "The ring in Firefox and Safari",
       text: "They don’t tell the stylesheet the value yet. This script passes it on. Without it the ring stays empty there.",
-      code: `import { meter } from "@abgin/ui/meter";
+      code: `import { meter } from "@abgin/abgin";
 
 for (const ring of document.querySelectorAll(".meter-circle")) meter.mount(ring);`,
     },

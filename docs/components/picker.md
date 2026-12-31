@@ -6,8 +6,8 @@ whose choices follow an order. For a long list with no order, a [select](select.
 **Best on phones.** With a keyboard, typing is quicker, so on a desktop a [date or time input](input.md) often fits
 better, or a [calendar](calendar.md) for dates.
 
-Import `@abgin/css/components/picker.css` or `abgin/components/picker.css` alongside the tokens and base stylesheet. It
-works without a script. For the full iPhone feel, mount `@abgin/ui/picker`, or use `@abgin/ui/auto`, which loads it
+Import `@abgin/abgin/css/components/picker.css` alongside the tokens and base stylesheet. It
+works without a script. For the full iPhone feel, mount `@abgin/abgin/ui/picker`, or use `start()`, which loads it
 when a page has a picker.
 
 ```html
@@ -34,7 +34,7 @@ when a page has a picker.
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { picker } from "@abgin/ui/picker";
+import { picker } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".picker")) picker.mount(element);
 ```
@@ -79,7 +79,7 @@ To set a value from your own code, call `turnPicker(input)` with the radio to ch
 events fire, just as when you set `checked` yourself.
 
 ```js
-import { turnPicker } from "@abgin/ui/picker";
+import { turnPicker } from "@abgin/abgin";
 
 turnPicker(form.querySelector("input[name=hour][value='9']"));
 ```

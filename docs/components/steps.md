@@ -104,7 +104,7 @@ right.
 Steps look the same in Standard and in regular Glass. They are content, not glass.
 
 In pure glass (`data-material="clear"`) the circle of a step to come is a pill of clear glass, the circles of the steps
-done are tinted glass with the check cut out of it, and the current step keeps its full color and its ring. Import `@abgin/styles/glass/steps.css` for it.
+done are tinted glass with the check cut out of it, and the current step keeps its full color and its ring. Import `@abgin/abgin/styles/glass/steps.css` for it.
 
 ## Disabled
 

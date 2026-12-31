@@ -1,13 +1,13 @@
 import { indent, jsx, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "react",
   title: "React",
   source: "examples/README.md",
   lead: "Every component is HTML with a class, so you write it as JSX. There is nothing to wrap.",
   styles: `/* src/index.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
   stylesNote: "It takes the place of the styles that a new app comes with.",
   script: `// src/main.jsx, at the end
 ${start}`,

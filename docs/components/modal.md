@@ -29,7 +29,7 @@ button: people stop and read before they delete. See [one main action](../spec/C
 
 ## Classes
 
-Element: `<dialog>`. JavaScript: optional (`@abgin/ui/modal`).
+Element: `<dialog>`. JavaScript: optional (`@abgin/abgin/ui/modal`).
 
 | Class | Meaning |
 |---|---|
@@ -51,7 +51,7 @@ close action.
 
 A dialog people may just leave has its title in a [window bar](window-bar.md), with a close button at its end. The bar
 takes the place of `modal-title`, goes up to the edges of the box, and needs its stylesheet,
-`@abgin/css/components/window-bar.css`.
+`@abgin/abgin/css/components/window-bar.css`.
 
 ```html
 <dialog class="modal" id="album" aria-labelledby="album-title" closedby="any">
@@ -95,7 +95,7 @@ without it.
 `modal-full` makes the box cover the whole screen, from edge to edge, with no corners and no rise; its content keeps
 clear of a notch and of rounded screen corners. `modal-full-phone` does so on a phone only, up to 30 rem (480 px), and is a box
 of its size on a wider screen: a long form that needs all of a phone and only a box on a desk. With
-`@abgin/ui/modal`, it covers the room of the page's scroll bar too; without it, on a screen whose scroll bars take room,
+`@abgin/abgin/ui/modal`, it covers the room of the page's scroll bar too; without it, on a screen whose scroll bars take room,
 that strip stays the dimmed page.
 
 ## Alerts
@@ -161,7 +161,7 @@ The example uses browser invoker commands. In browsers that support `<dialog>` b
 `dialog.showModal()` from an event listener or mount the optional behavior.
 
 ```js
-import { modal } from "@abgin/ui/modal";
+import { modal } from "@abgin/abgin";
 
 modal.mount(document);
 ```

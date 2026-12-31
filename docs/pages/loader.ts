@@ -27,7 +27,7 @@ const small = (names: string, middle: string, more = "") =>
 const image = `<img class="[[loader-breathe]]" src="/logo.svg" alt="Loading" width="96" height="96" />`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Page loader",
   lead: "A cover with your logo while the page loads. It opens when everything is there.",
   tile: {
@@ -176,7 +176,7 @@ ${small("", logo("loader-breathe"), ` id="loader-try" style="--ab-loader-color: 
       title: "Wait for your data",
       note: "The page opens when these are done too, whether they went well or not.",
       codeOnly: true,
-      code: `import { loaderWait } from "@abgin/ui/loader";
+      code: `import { loaderWait } from "@abgin/abgin";
 
 [[loaderWait]](fetch("/api/orders"));`,
       next: [
@@ -198,7 +198,7 @@ ${small("", logo("loader-breathe"), ` id="loader-try" style="--ab-loader-color: 
       title: "Between two pages of an app",
       note: "It closes, you change the page, and it opens again.",
       codeOnly: true,
-      code: `import { loaderClose, loaderOpen } from "@abgin/ui/loader";
+      code: `import { loaderClose, loaderOpen } from "@abgin/abgin";
 
 const cover = document.querySelector(".loader");
 await [[loaderClose]](cover);
@@ -259,8 +259,8 @@ await [[loaderOpen]](cover);`,
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. To mount it yourself, which is a little sooner:",
-      code: `import { loader } from "@abgin/ui/loader";
+      text: "`start()` finds it. To mount it yourself, which is a little sooner:",
+      code: `import { loader } from "@abgin/abgin";
 
 loader.mount(document.querySelector(".loader"));`,
     },

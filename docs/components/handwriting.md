@@ -10,9 +10,9 @@ write themselves, stroke by stroke, once people can see them.
 ```
 
 ```js
-import { handwriting } from "@abgin/ui/handwriting";
+import { handwriting } from "@abgin/abgin";
 
-handwriting.mount(document.querySelector(".handwriting")); // or let @abgin/ui/auto mount it
+handwriting.mount(document.querySelector(".handwriting")); // or let start() mount it
 ```
 
 The text stays in the page as text. Without the script it stands there in a script font of the device.
@@ -22,8 +22,8 @@ The text stays in the page as text. Without the script it stands there in a scri
 
 ## Classes
 
-Element: any element with words, such as `<p>` or `<h2>`. CSS: `@abgin/css/components/handwriting.css`. JavaScript:
-`@abgin/ui/handwriting`.
+Element: any element with words, such as `<p>` or `<h2>`. CSS: `@abgin/abgin/css/components/handwriting.css`. JavaScript:
+`@abgin/abgin/ui/handwriting`.
 
 | Class | Meaning |
 |---|---|
@@ -40,7 +40,7 @@ Element: any element with words, such as `<p>` or `<h2>`. CSS: `@abgin/css/compo
 | `data-handwriting="still"` | All of it is there at once |
 
 ```js
-import { writeAgain } from "@abgin/ui/handwriting";
+import { writeAgain } from "@abgin/abgin";
 
 name.textContent = "Leila"; // it writes the new name by itself
 await writeAgain(name);

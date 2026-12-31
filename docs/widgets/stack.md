@@ -23,9 +23,9 @@ Several widgets in the place of one. People swipe sideways, and the next widget 
 It is Abgin's [carousel](../components/carousel.md) with its [page control](../components/page-control.md):
 
 ```css
-@import "@abgin/css/components/carousel.css";
-@import "@abgin/css/components/page-control.css";
-@import "@abgin/widgets/stack.css";
+@import "@abgin/abgin/css/components/carousel.css";
+@import "@abgin/abgin/css/components/page-control.css";
+@import "@abgin/abgin/widgets/stack.css";
 ```
 
 Give the size, such as `widget-m`, to the stack. All widgets in it are as large as the stack.
@@ -38,11 +38,11 @@ the most important one first, because many people never swipe.
 A finger, a trackpad, the arrow keys and the dots work without a script. Two small ones make it complete:
 
 ```js
-import { pageControl } from "@abgin/ui/page-control";
-import { start } from "@abgin/widgets";
-import { stack } from "@abgin/widgets/stack";
+import { pageControl } from "@abgin/abgin";
+import { start } from "@abgin/abgin/widgets";
+import { stack } from "@abgin/abgin/widgets/stack";
 
-// Lights the dot of the widget on show. autoInit() does it too.
+// Lights the dot of the widget on show. start() of @abgin/abgin does it too.
 for (const dots of document.querySelectorAll(".page-control")) pageControl.mount(dots);
 // Lets a mouse pull the widgets, as a finger does.
 start(stack);

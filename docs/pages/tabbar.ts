@@ -29,7 +29,7 @@ const photos = ["field", "waves", "window", "lake", "field", "waves"]
   .join("\n");
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Tab bar",
   lead: "The three to five parts of a phone app, at the bottom, where the thumb is.",
   tile: {
@@ -120,7 +120,7 @@ ${tab("bell", "News", "", '<span class="[[indicator-item tabbar-badge]]"></span>
     },
     {
       title: "From your own code",
-      code: `import { setMinimized } from "@abgin/ui/tabbar";
+      code: `import { setMinimized } from "@abgin/abgin";
 
 setMinimized(dock, true);
 dock.addEventListener("abgin:tabbar", ({ detail }) => console.log(detail.minimized));`,

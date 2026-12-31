@@ -48,7 +48,7 @@ A fuller file sets more colors and the dials every style follows:
 ```
 
 Your editor checks the file as you type when it names the schema (`$schema`). The schema ships as
-`@abgin/css/theme.schema.json`.
+`@abgin/abgin/css/theme.schema.json`.
 
 ### Simple and Advanced
 
@@ -67,8 +67,8 @@ Open either one in the builder again and you get the theme back.
 |---|---|
 | A command | `npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css`. `--check` only checks the file |
 | A build script | `buildTheme("ocean.theme.json")` from `@abgin/create/theme` returns the CSS |
-| Tailwind | `@import "./ocean.css";` after `@plugin "@abgin/tailwind";`, the CSS the command made |
-| A browser | `applyTheme(file, tokens)` from `@abgin/css/theme-file` puts it on the page |
+| Tailwind | `@import "./ocean.css";` after `@plugin "@abgin/abgin/tailwind";`, the CSS the command made |
+| A browser | `applyTheme(file, tokens)` from `@abgin/abgin/css/theme-file` puts it on the page |
 
 The command and the build call come with `@abgin/create`, the one Abgin package that runs in Node; `@abgin/css` and
 `@abgin/tailwind` read no files, so they work in a browser too.
@@ -82,21 +82,21 @@ writeFileSync("ocean.css", buildTheme("ocean.theme.json"));
 
 ```js
 // A browser, for a theme people pick or make on the page
-import { applyTheme } from "@abgin/css/theme-file";
-import tokens from "@abgin/css/tokens.json" with { type: "json" };
+import { applyTheme } from "@abgin/abgin/css/theme-file";
+import tokens from "@abgin/abgin/css/tokens.json" with { type: "json" };
 applyTheme(await (await fetch("/ocean.theme.json")).json(), tokens);
 document.documentElement.dataset.theme = "ocean";
 ```
 
 In the browser, a theme that `extends` a ready-made one needs it: pass it as `{ themes: { zarin } }`, from
-`@abgin/css/themes/zarin.theme.json`.
+`@abgin/abgin/css/themes/zarin.theme.json`.
 
 In Tailwind with a class prefix, or to build from the JSON without the command, give the plugin the theme file in a
 plugin file of your own:
 
 ```js
 // abgin.js, next to your CSS
-import abgin from "@abgin/tailwind";
+import abgin from "@abgin/abgin/tailwind";
 import ocean from "./ocean.theme.json" with { type: "json" };
 export default abgin({ themeFile: ocean });
 ```
@@ -128,7 +128,7 @@ A theme has three names:
 | `ocean-light` | Always light |
 | `ocean-dark` | Always dark |
 
-The light and dark switch (`@abgin/ui/theme-switch`) and the look switcher keep the theme. Pressing the sun sets
+The light and dark switch (`@abgin/abgin/ui/theme-switch`) and the look switcher keep the theme. Pressing the sun sets
 `ocean-light`, so the page stays light on a device set to dark.
 
 - **`scheme`** sets what the bare name shows: `auto` (the default with both modes), `light`, or `dark`.
@@ -151,12 +151,12 @@ dark photo. Lines, icons and glass follow.
 ```
 
 ```js
-import { themeBehind } from "@abgin/ui/theme-behind";
+import { themeBehind } from "@abgin/abgin";
 
 themeBehind.mount(document.querySelector("[data-theme-behind]"));
 ```
 
-`@abgin/ui/auto` does it for you. It looks again when the page scrolls, when the photo or the size of the part changes,
+`start()` does it for you. It looks again when the page scrolls, when the photo or the size of the part changes,
 and every second while a video plays.
 
 - **What it takes:** the part's own background photo, or the first photo, video or full color below its middle. So a bar
@@ -311,7 +311,7 @@ Only the colors you set are moved; the ones you leave out stay exactly as the bu
 ## Ready-made themes
 
 `@abgin/css` comes with 19 ready-made themes, each a theme file you can read, use, or start from:
-`@abgin/css/themes/<name>.theme.json`, built as `@abgin/css/themes/<name>.css`.
+`@abgin/abgin/css/themes/<name>.theme.json`, built as `@abgin/abgin/css/themes/<name>.css`.
 
 Most themes have a Persian name of their own, apart from the styles. The built-in light and dark are Abgineh (آبگینه).
 `sadaf` (صدف, mother-of-pearl), `nilufar` (نیلوفر, the water lily), and `simin` (سیمین, silvery) are the colors Clay,
@@ -326,7 +326,7 @@ pomegranate, and candle gold.
 Load one after Abgin, and set its name:
 
 ```css
-@import "@abgin/css/themes/sadaf.css";
+@import "@abgin/abgin/css/themes/sadaf.css";
 ```
 
 ```html
@@ -336,7 +336,7 @@ Load one after Abgin, and set its name:
 
 Or start your own from one: `{ "name": "my-sadaf", "extends": "sadaf", "radius": { "box": "1.5rem" } }`.
 
-`@abgin/css/themes.json` lists them, with their labels and files. `selectCss` adds the ones your pages set; a theme
+`@abgin/abgin/css/themes.json` lists them, with their labels and files. `selectCss` adds the ones your pages set; a theme
 set from a value it can't read, such as `data-theme="{{ $theme }}"` or a setting people pick, goes in its `themes`
 option (`selection.unread` lists those places). A style made in one of them wears it by itself where its theme is a
 built-in one, so a Clay region needs no theme file to look like Clay. Each style's own theme reads with every other
@@ -356,11 +356,11 @@ colors are what every other style wears (Sadaf, Nilufar, and Simin do this).
 
 ## The theme maker in JavaScript
 
-`@abgin/css/theme` makes a theme from a few choices in code, without a file:
+`@abgin/abgin/css/theme` makes a theme from a few choices in code, without a file:
 
 ```js
-import { createTheme, themeCss } from "@abgin/css/theme";
-import tokens from "@abgin/css/tokens.json" with { type: "json" };
+import { createTheme, themeCss } from "@abgin/abgin/css/theme";
+import tokens from "@abgin/abgin/css/tokens.json" with { type: "json" };
 
 const theme = createTheme({ primary: "oklch(62% 0.21 255)", grays: "warm", roundness: 1.5 }, tokens);
 if (theme.problems.length) throw new Error(theme.problems.join("\n"));

@@ -20,7 +20,7 @@ first for how to load it.
 ```
 
 ```js
-import { MOVE_EVENT, moveArea } from "@abgin/move";
+import { MOVE_EVENT, moveArea } from "@abgin/abgin/move";
 
 const board = document.getElementById("board");
 moveArea.mount(board);
@@ -79,7 +79,7 @@ The menu actions Bring to front and Send to back are in [Menus](menu.md).
 ## Locking
 
 `data-move-locked` keeps an object where it is. It can't be dragged or moved by a key, and in every rule but
-`overlap` it is a wall for the others. Add or take the attribute, or use `setLocked()` from `@abgin/move/arrange`.
+`overlap` it is a wall for the others. Add or take the attribute, or use `setLocked()` from `@abgin/abgin/move/arrange`.
 
 ## When objects meet
 
@@ -122,7 +122,7 @@ and the outer one leaves the inner one alone. Moving objects from one to the oth
 ## From your own code
 
 ```js
-import { moveArea, moveAreaOf } from "@abgin/move";
+import { moveArea, moveAreaOf } from "@abgin/abgin/move";
 
 const board = document.getElementById("board");
 moveArea.mount(board);
@@ -151,8 +151,8 @@ For a dashboard, let the tiles fill the whole width. Put `data-move-columns` on 
 ```
 
 ```js
-import { moveArea, ORDER_EVENT } from "@abgin/move";
-import { tidy } from "@abgin/move/arrange";
+import { moveArea, ORDER_EVENT } from "@abgin/abgin/move";
+import { tidy } from "@abgin/abgin/move/arrange";
 
 const tiles = document.getElementById("board-tiles");
 moveArea.mount(tiles);

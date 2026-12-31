@@ -6,8 +6,8 @@ screen. Pull it up and it fills the screen. Pull it down, tap outside, or press 
 
 **Any screen.** On a screen wider than `48rem` it becomes a card in the middle, as on iPad.
 
-Import `@abgin/css/components/sheet.css` or `abgin/components/sheet.css` alongside the tokens and base stylesheet.
-For Glass, also import `@abgin/styles/glass/sheet.css`. For the drag, mount `@abgin/ui/sheet`.
+Import `@abgin/abgin/css/components/sheet.css` alongside the tokens and base stylesheet.
+For Glass, also import `@abgin/abgin/styles/glass/sheet.css`. For the drag, mount `@abgin/abgin/ui/sheet`.
 
 ```html
 <button class="btn" type="button" command="show-modal" commandfor="share">Share</button>
@@ -35,7 +35,7 @@ with Escape. `closedby="any"` lets a tap outside close it too.
 ## Heights
 
 - **No modifier:** the sheet is as tall as what is in it, up to nearly the full screen.
-- **`sheet-medium`:** half the screen. With `@abgin/ui/sheet`, pulling the grabber or the header up makes it full
+- **`sheet-medium`:** half the screen. With `@abgin/abgin/ui/sheet`, pulling the grabber or the header up makes it full
   height, and pulling it down brings it back to half.
 - **`sheet-expanded`:** full height, with its sides and bottom against the edges of the screen. The behavior adds and
   removes it, and you can add it yourself to open a sheet at full height.
@@ -48,7 +48,7 @@ form sheet.
 ## Drag to resize and close
 
 ```js
-import { sheet } from "@abgin/ui/sheet";
+import { sheet } from "@abgin/abgin";
 
 sheet.mount(document);
 ```

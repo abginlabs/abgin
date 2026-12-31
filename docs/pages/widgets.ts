@@ -54,7 +54,7 @@ const small = (attributes: string) =>
   `<article class="card widget widget-s widget-number" data-surface="bar" ${attributes}>…</article>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Widgets",
   route: "/docs/widgets/",
   source: "docs/widgets/README.md",
@@ -74,15 +74,15 @@ export const page: Page = {
       title: "Load it",
       note: "Load the parent once, and one file for each widget you use.",
       codeOnly: true,
-      code: "npm install @abgin/css @abgin/core @abgin/widgets",
+      code: "npm install [[@abgin/abgin]]",
       next: [
-        `@import "@abgin/css";
-@import "@abgin/widgets/base.css";
-@import "@abgin/widgets/goal.css";
-@import "@abgin/widgets/analog-clock.css";`,
+        `@import "@abgin/abgin/css";
+@import "@abgin/abgin/widgets/base.css";
+@import "@abgin/abgin/widgets/goal.css";
+@import "@abgin/abgin/widgets/analog-clock.css";`,
         `/* Only for widgets that live, such as a clock. Call it once, in the browser. */
-import { start } from "@abgin/widgets";
-import { analogClock } from "@abgin/widgets/analog-clock";
+import { start } from "@abgin/abgin/widgets";
+import { analogClock } from "@abgin/abgin/widgets/analog-clock";
 
 start(analogClock);`,
       ],
@@ -195,8 +195,8 @@ start(seconds);`,
     {
       title: "Colored widgets in a style",
       text: "In a style, a colored widget is made of its material, such as jelly or clay. Load the file of each style you use.",
-      code: `@import "@abgin/styles/jelly.css";
-@import "@abgin/widgets/materials/jelly.css";`,
+      code: `@import "@abgin/abgin/styles/jelly.css";
+@import "@abgin/abgin/widgets/materials/jelly.css";`,
     },
     {
       title: "Change its script",

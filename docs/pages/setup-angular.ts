@@ -1,21 +1,21 @@
-import { imports, setupPage } from "./kit/setup.ts";
+import { importStart, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "angular",
   title: "Angular",
   source: "examples/README.md",
   lead: "Abgin is classes on the elements you already write. There is no module to import.",
   styles: `/* src/styles.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
   script: `// src/main.ts
 import { bootstrapApplication } from "@angular/platform-browser";
 import { appConfig } from "./app/app.config";
 import { App } from "./app/app";
-${imports}
+${importStart}
 
 bootstrapApplication(App, appConfig)
-  [[.then(() => autoInit(createScope()))]]
+  [[.then(() => start())]]
   .catch((error) => console.error(error));`,
   where: "src/app/app.html",
   check: (tabs) => tabs,

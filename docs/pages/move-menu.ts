@@ -12,7 +12,7 @@ ${items.join("\n")}
 </div>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Menus on objects",
   route: "/docs/move/menu/",
   source: "docs/move/menu.md",
@@ -42,8 +42,8 @@ export const page: Page = {
       ])}
 ${menu("card-menu", "Card", [item("front", "Bring to front"), item("back", "Send to back"), item("lock", "Lock or unlock")])}`,
       next: [
-        `import { bringToFront, sendToBack, setLocked } from "@abgin/move/arrange";
-import { MENU_EVENT, moveMenu } from "@abgin/move/menu";
+        `import { bringToFront, sendToBack, setLocked } from "@abgin/abgin/move/arrange";
+import { MENU_EVENT, moveMenu } from "@abgin/abgin/move/menu";
 
 const desk = document.getElementById("desk");
 moveMenu.mount(desk);
@@ -76,7 +76,7 @@ desk.addEventListener([[MENU_EVENT]], ({ detail: { action, objects } }) => {
 ${menu("many-menu", "Picked cards", [item("top", "Line up their tops"), item("left", "Line up their left sides")])}
 ${menu("board-menu", "Board", [item("tidy", "Tidy up"), item("all", "Pick all")])}`,
       next: [
-        `import { align, pickAll, tidy } from "@abgin/move/arrange";
+        `import { align, pickAll, tidy } from "@abgin/abgin/move/arrange";
 
 board.addEventListener(MENU_EVENT, ({ detail: { action, objects } }) => {
   if (action === "top" || action === "left") align(board, objects, action);
@@ -89,7 +89,7 @@ board.addEventListener(MENU_EVENT, ({ detail: { action, objects } }) => {
   rows: [
     {
       title: "What the items can do",
-      text: "From @abgin/move/arrange. Each one keeps to the rule of the area and glides there.",
+      text: "From @abgin/abgin/move/arrange. Each one keeps to the rule of the area and glides there.",
       settings: [
         ["bringToFront(area, objects)", "Above the others."],
         ["sendToBack(area, objects)", "Below them."],
@@ -113,7 +113,7 @@ board.addEventListener(MENU_EVENT, ({ detail: { action, objects } }) => {
     {
       title: "Before a menu opens",
       text: "Change its words here, such as Lock to Unlock.",
-      code: `import { MENU_OPEN_EVENT } from "@abgin/move/menu";
+      code: `import { MENU_OPEN_EVENT } from "@abgin/abgin/move/menu";
 
 desk.addEventListener(MENU_OPEN_EVENT, ({ detail: { menu, objects } }) => {
   // …

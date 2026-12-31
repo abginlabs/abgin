@@ -1,7 +1,7 @@
 # Dropping
 
 Objects can go into other objects, like a file into a folder, and from one area into another, like out of an open
-folder onto the desk. `@abgin/move/drop` does both. Read [Move](README.md) first.
+folder onto the desk. `@abgin/abgin/move/drop` does both. Read [Move](README.md) first.
 
 ```html
 <div class="move-area" id="desk" aria-label="Desk" data-move-overlap="settle" style="block-size: 18rem">
@@ -21,7 +21,7 @@ folder onto the desk. `@abgin/move/drop` does both. Read [Move](README.md) first
 ```
 
 ```js
-import { DROPPED_EVENT, moveDrop } from "@abgin/move/drop";
+import { DROPPED_EVENT, moveDrop } from "@abgin/abgin/move/drop";
 
 const desk = document.getElementById("desk");
 moveDrop.mount(desk);
@@ -116,7 +116,7 @@ An area that takes objects from other areas has `data-move-accepts` too. An area
 ```
 
 ```js
-import { moveDrop } from "@abgin/move/drop";
+import { moveDrop } from "@abgin/abgin/move/drop";
 
 moveDrop.mount(document.getElementById("home"));
 moveDrop.mount(document.getElementById("drafts"));
@@ -147,7 +147,7 @@ sends it once for each target in a drag.
 ```
 
 ```js
-import { OPEN_EVENT, moveDrop } from "@abgin/move/drop";
+import { OPEN_EVENT, moveDrop } from "@abgin/abgin/move/drop";
 
 const files = document.getElementById("files");
 moveDrop.mount(files);
@@ -164,7 +164,7 @@ Not everyone can drag, so give every drop another way, such as a Move to item in
 functions do what a drag does, with the same events and the same words:
 
 ```js
-import { dropInto, moveOut, outerAreaOf, targetsFor } from "@abgin/move/drop";
+import { dropInto, moveOut, outerAreaOf, targetsFor } from "@abgin/abgin/move/drop";
 
 const old = document.querySelector('[data-move="old-report"]');
 
@@ -192,7 +192,7 @@ object, they shrink into it, as with a drag. `abgin:drop` and `abgin:dropped` sa
 
 | Name | Kind | What it does |
 |---|---|---|
-| `moveDrop` | Behavior, `@abgin/move/drop` | Mount it on each area whose objects can go somewhere else. It mounts the engine too |
+| `moveDrop` | Behavior, `@abgin/abgin/move/drop` | Mount it on each area whose objects can go somewhere else. It mounts the engine too |
 | `data-move-kind` | Attribute, object | What the object is, for the targets to take or not |
 | `data-move-accepts` | Attribute, object or area | The kinds it takes, with spaces between, or `*` for all |
 | `data-move-opens` | Attribute, object | A drag that rests on it opens it, with `abgin:open` |
@@ -203,9 +203,9 @@ object, they shrink into it, as with a drag. `abgin:drop` and `abgin:dropped` sa
 | `abgin:drop` | Event, target | Before the objects go in. Cancel it and they go back |
 | `abgin:dropped` | Event, target | After they went in. Cancel it to say nothing |
 | `abgin:open` | Event, object | A drag rested on it: `detail.target`, `detail.objects` |
-| `DROP_EVENT`, `DROPPED_EVENT`, `OPEN_EVENT` | Constant, `@abgin/move/drop` | The names of the three events |
-| `accepts()` | Function, `@abgin/move/drop` | Whether a target takes every one of some objects |
-| `targetsFor()` | Function, `@abgin/move/drop` | Everything that takes some objects, but not the area they are in |
-| `dropInto()` | Function, `@abgin/move/drop` | Moves or copies objects into a target, without a drag |
-| `outerAreaOf()` | Function, `@abgin/move/drop` | The area around the one some objects are in, or `null` |
-| `moveOut()` | Function, `@abgin/move/drop` | Moves objects out into the area around theirs |
+| `DROP_EVENT`, `DROPPED_EVENT`, `OPEN_EVENT` | Constant, `@abgin/abgin/move/drop` | The names of the three events |
+| `accepts()` | Function, `@abgin/abgin/move/drop` | Whether a target takes every one of some objects |
+| `targetsFor()` | Function, `@abgin/abgin/move/drop` | Everything that takes some objects, but not the area they are in |
+| `dropInto()` | Function, `@abgin/abgin/move/drop` | Moves or copies objects into a target, without a drag |
+| `outerAreaOf()` | Function, `@abgin/abgin/move/drop` | The area around the one some objects are in, or `null` |
+| `moveOut()` | Function, `@abgin/abgin/move/drop` | Moves objects out into the area around theirs |

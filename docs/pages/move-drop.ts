@@ -2,7 +2,7 @@ import { area, board, icon } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Folders and other areas",
   route: "/docs/move/drop/",
   source: "docs/move/drop.md",
@@ -24,7 +24,7 @@ export const page: Page = {
         icon("image", "Sunset", [1, 9.5]),
       ]),
       next: [
-        `import { DROPPED_EVENT, moveDrop } from "@abgin/move/drop";
+        `import { DROPPED_EVENT, moveDrop } from "@abgin/abgin/move/drop";
 
 const desk = document.getElementById("desk");
 moveDrop.mount(desk);
@@ -68,7 +68,7 @@ ${area("Packed", 18, `data-move-overlap="settle" [[data-move-accepts="*"]]`, [ic
     {
       title: "Say no",
       text: "Stop this event, and the objects go back.",
-      code: `import { DROP_EVENT } from "@abgin/move/drop";
+      code: `import { DROP_EVENT } from "@abgin/abgin/move/drop";
 
 desk.addEventListener(DROP_EVENT, (event) => {
   if (full) event.preventDefault();

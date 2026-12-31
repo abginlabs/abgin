@@ -38,7 +38,7 @@ colors, and light, dark, or the setting of their device. It changes the page at 
 ```
 
 ```ts
-import { startLook } from "@abgin/styles/look";
+import { startLook } from "@abgin/abgin/styles/look";
 
 startLook(document.querySelector<HTMLFormElement>(".look-switch")!);
 ```
@@ -49,7 +49,7 @@ startLook(document.querySelector<HTMLFormElement>(".look-switch")!);
 ## Classes
 
 Element: a `<form>` of fieldsets: radio buttons for the style and the colors, and a button and a switch for light and
-dark. JavaScript: `@abgin/styles/look`, which you start yourself, as above. It is in `@abgin/styles`, not in
+dark. JavaScript: `@abgin/abgin/styles/look`, which you start yourself, as above. It is in `@abgin/styles`, not in
 `@abgin/ui`, because it is the one script that knows the names of the styles.
 
 | Class | Meaning |
@@ -91,7 +91,7 @@ The switcher starts after the page is drawn, so a page that was Clay last time w
 
 ```html
 <script type="module">
-  import { restoreLook } from "@abgin/styles/look";
+  import { restoreLook } from "@abgin/abgin/styles/look";
   restoreLook();
 </script>
 ```

@@ -16,7 +16,7 @@ Try the [range in the form example](../../examples/documentation/data-entry.html
 
 ## Classes
 
-Element: `<input type="range">`. JavaScript: optional (`@abgin/ui/range-pair` for a pair, `@abgin/ui/range-lens` for a lens in Firefox).
+Element: `<input type="range">`. JavaScript: optional (`@abgin/abgin/ui/range-pair` for a pair, `@abgin/abgin/ui/range-lens` for a lens in Firefox).
 
 | Class | Meaning |
 |---|---|
@@ -82,8 +82,8 @@ is a magnifier that glides over it:
 - `--ab-range-track` shows past the ends of the picture. Give it the color of the picture there.
 - Say what is chosen in words: write `aria-valuetext` and a visible name with one line of your own script.
 
-Chrome, Edge and Safari move the picture in the lens by themselves. Firefox needs `@abgin/ui/range-lens` (or
-`@abgin/ui/auto`), which writes the place as `--ab-range-at`, from 0 to 1. An app that draws the range itself, such as in
+Chrome, Edge and Safari move the picture in the lens by themselves. Firefox needs `@abgin/abgin/ui/range-lens` (or
+`start()`), which writes the place as `--ab-range-at`, from 0 to 1. An app that draws the range itself, such as in
 React, can write it too.
 
 ## Upright
@@ -108,7 +108,7 @@ range, with its own name in the form, its own label, and its own keys:
 </div>
 ```
 
-`@abgin/ui/range-pair` (or `@abgin/ui/auto`) does the rest:
+`@abgin/abgin/ui/range-pair` (or `start()`) does the rest:
 
 - It fills the band between the handles, and keeps the first at or below the second: a handle stops at the other one.
 - A press on the track moves the handle nearer to it.
@@ -196,7 +196,7 @@ raises it.
 In glass appearance, the thumb uses CSS material. The track stays opaque so the selected value remains visible; in pure
 glass (`data-material="clear"`) it is a clear groove, and what is chosen has its color. While
 you drag, the thumb becomes the same clear lens as the toggle's knob. On iPhone, Safari shows the press only when the page
-listens for touches; `@abgin/ui/auto` does that for you.
+listens for touches; `start()` does that for you.
 
 ## Unsupported
 

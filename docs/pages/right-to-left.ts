@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Right-to-left",
   route: "/docs/right-to-left/",
   source: "docs/spec/ACCESSIBILITY.md",
@@ -48,7 +48,7 @@ export const page: Page = {
       title: "Code stays from left to right",
       wide: true,
       code: `<p dir="rtl" lang="fa">
-  بنویسید <code class="code-inline" [[dir="ltr"]]>npm install @abgin/css</code>
+  بنویسید <code class="code-inline" [[dir="ltr"]]>npm install @abgin/abgin</code>
 </p>`,
     },
     {

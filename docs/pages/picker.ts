@@ -47,7 +47,7 @@ const months = [
 ];
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Picker",
   lead: "Wheels to turn, for a time, a date or a short list with an order.",
   tile: {
@@ -164,7 +164,7 @@ export const page: Page = {
     {
       title: "Set a value from your script",
       text: "The wheel turns to it. No events fire, as when you set checked yourself.",
-      code: `import { turnPicker } from "@abgin/ui/picker";
+      code: `import { turnPicker } from "@abgin/abgin";
 
 turnPicker(form.querySelector("[name=hour][value='9']"));`,
     },

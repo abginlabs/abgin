@@ -22,19 +22,18 @@ number sits on a tile with its word under it, and its digits roll as they change
 </div>
 ```
 
-`autoInit()` starts every countdown on the page, also one that comes in later:
+`start()` starts every countdown on the page, also one that comes in later:
 
 ```ts
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
+import { start } from "@abgin/abgin";
 
-autoInit(createScope());
+start();
 ```
 
 Or start it yourself:
 
 ```ts
-import { countdown } from "@abgin/ui/countdown";
+import { countdown } from "@abgin/abgin";
 
 for (const clock of document.querySelectorAll<HTMLElement>(".countdown")) countdown.mount(clock);
 ```
@@ -45,7 +44,7 @@ English and one in Persian.
 ## Classes
 
 Element: a `<div role="timer">` with a part for each unit, its number and its word. JavaScript:
-`@abgin/ui/countdown`, which `autoInit()` starts by itself, or you start yourself, as above.
+`@abgin/abgin/ui/countdown`, which `start()` starts by itself, or you start yourself, as above.
 
 | Class | Meaning |
 |---|---|
@@ -85,7 +84,7 @@ Set the moment from a script with `countTo` or `countFrom`, with a `Date` or an 
 countdown, or start it again with the new moment:
 
 ```ts
-import { countFrom, countTo } from "@abgin/ui/countdown";
+import { countFrom, countTo } from "@abgin/abgin";
 
 countTo(clock, "2027-01-01", { after: "up" });
 countFrom(onAir, new Date());
@@ -148,7 +147,7 @@ page: from right to left, days are on the right.
 In both, the tiles take the look of a region, which stays opaque in Glass, since they hold numbers.
 
 In pure glass (`data-material="clear"`) each number sits on a pane of clear glass, and with `data-glass-legible` a shade
-behind its digits keeps them at 4.5:1. Import `@abgin/styles/glass/countdown.css` for it.
+behind its digits keeps them at 4.5:1. Import `@abgin/abgin/styles/glass/countdown.css` for it.
 
 ## Unsupported
 

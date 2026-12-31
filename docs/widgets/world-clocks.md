@@ -17,8 +17,8 @@ for how to load it.
 ```
 
 ```js
-import { start } from "@abgin/widgets";
-import { worldClocks } from "@abgin/widgets/world-clocks";
+import { start } from "@abgin/abgin/widgets";
+import { worldClocks } from "@abgin/abgin/widgets/world-clocks";
 
 start(worldClocks);
 ```

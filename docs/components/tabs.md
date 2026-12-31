@@ -22,7 +22,7 @@ In the [release updates example](../../examples/documentation/navigation.html#ta
 
 ## Classes
 
-Element: `<div role="tablist"> of <button role="tab">`. JavaScript: required (`@abgin/ui/tabs`).
+Element: `<div role="tablist"> of <button role="tab">`. JavaScript: required (`@abgin/abgin/ui/tabs`).
 
 | Class | Meaning |
 |---|---|
@@ -42,7 +42,7 @@ the tablist to place it beside the panels.
 ## JavaScript
 
 ```js
-import { tabs, select } from "@abgin/ui/tabs";
+import { tabs, select } from "@abgin/abgin";
 
 const element = document.querySelector(".tabs");
 tabs.mount(element);
@@ -63,7 +63,7 @@ select(document.getElementById("tab-billing"));
 |---|---|
 | Hover | The label of a tab darkens |
 | Press | The tab gives way a little and springs back |
-| Pick another tab | With `@abgin/ui/tabs`, the mark stretches toward it, leading edge first, and the other edge catches up a moment later. It works the same in vertical lists and in right-to-left pages |
+| Pick another tab | With `@abgin/abgin/ui/tabs`, the mark stretches toward it, leading edge first, and the other edge catches up a moment later. It works the same in vertical lists and in right-to-left pages |
 | Keyboard focus | A ring inside the tab |
 | Disabled | Faded to `--ab-state-disabled-opacity`, no press |
 
@@ -131,7 +131,7 @@ The list, the mark, and the arrow keys follow the direction, also when it change
 - In pure glass (`data-material="clear"`) the mark of `tabs-soft` is a bright clear pill, as in the segmented control.
 - `data-surface="container"` on the list takes its material away and gives it to the mark (role `control`): the selection is a piece of
   glass over what is behind the tabs. The labels are then on the page itself: use it over calm backdrops.
-- The mark stretches on two CSS springs (see How it moves). When the engine renders it, `@abgin/glass/components` moves it as one shape.
+- The mark stretches on two CSS springs (see How it moves). When the engine renders it, `@abgin/abgin/glass/components` moves it as one shape.
   Reduced motion moves it into place immediately. See the [rendering strategy](../spec/RENDERING_STRATEGY.md).
 
 ## Limits

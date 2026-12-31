@@ -31,7 +31,7 @@ const article = `<article class="prose" [[id="story"]]>
   </article>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Contents list",
   lead: "The parts of a long article, with a mark at the one people are reading.",
   tile: {
@@ -115,8 +115,8 @@ ${parts}
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. Without the script the links still go to their parts. To start it yourself:",
-      code: `import { toc } from "@abgin/ui/toc";
+      text: "`start()` finds it. Without the script the links still go to their parts. To start it yourself:",
+      code: `import { toc } from "@abgin/abgin";
 
 toc.mount(document.querySelector(".toc"));`,
     },

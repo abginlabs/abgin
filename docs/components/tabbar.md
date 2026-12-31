@@ -7,8 +7,8 @@ as a mini player or a draft in progress, can sit above it.
 
 **Best on phones.** On wide screens, a [sidebar](sidebar.md) usually serves better.
 
-Import `@abgin/css/components/tabbar.css` or `abgin/components/tabbar.css` alongside the tokens and base stylesheet,
-and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/styles/glass/tabbar.css`.
+Import `@abgin/abgin/css/components/tabbar.css` alongside the tokens and base stylesheet,
+and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/abgin/styles/glass/tabbar.css`.
 
 ```html
 <div class="tabbar-dock tabbar-fixed" data-minimize="scroll">
@@ -48,14 +48,14 @@ On iOS the tab bar steps aside when you scroll down into content, and comes back
 the same behavior, add `data-minimize="scroll"` to the dock and mount the behavior:
 
 ```js
-import { tabbar } from "@abgin/ui/tabbar";
+import { tabbar } from "@abgin/abgin";
 
 tabbar.mount(document.querySelector(".tabbar-dock"));
 ```
 
 While it is minimized, the bar shows only the current tab as a small round button, and the accessory moves into the
 row beside it. Tapping the small bar brings the other tabs back. Near the top of the page the bar always shows in
-full. `@abgin/ui/auto` mounts the behavior for you.
+full. `start()` mounts the behavior for you.
 
 The state is the `tabbar-minimized` class on the dock, so you can also set it yourself, for example while a video
 plays. Listen for `abgin:tabbar` on the dock to react when it changes; `setMinimized(dock, force)` from the same
@@ -107,7 +107,7 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | Press a tab | It sinks a little and springs back |
 | Pick another tab | The lens stretches toward it, leading edge first, and the other edge catches up. In Glass it turns into clear glass on the way and grows out of the bar |
 | Hold the current tab | It sinks a little. In Glass its lens also lifts out of the bar as clear glass, and settles when you let go |
-| Scroll, with `@abgin/ui/tabbar` | The bar shrinks to the current tab on a smooth spring, and the accessory moves into the row |
+| Scroll, with `@abgin/abgin/ui/tabbar` | The bar shrinks to the current tab on a smooth spring, and the accessory moves into the row |
 | Disabled | Faded to `--ab-state-disabled-opacity`, doesn't sink |
 
 The lens slides when the page stays and only `aria-current` moves, as in an app that switches views itself. After a full
@@ -179,4 +179,4 @@ the right, and search is on the left.
 In Standard, the bar, the search button, and the accessory are solid rounded surfaces with a soft shadow. With
 `data-style="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. The lens of the
 current tab turns into clear glass with a bright rim while it moves or while you hold it. For the
-see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/styles/glass/vivid.css`.
+see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/abgin/styles/glass/vivid.css`.

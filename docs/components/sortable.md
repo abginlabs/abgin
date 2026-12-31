@@ -20,10 +20,10 @@ still scrolls the page.
 ```
 
 ```js
-import { sortable } from "@abgin/ui/sortable";
+import { sortable } from "@abgin/abgin";
 
 const list = document.querySelector(".sortable");
-sortable.mount(list); // or let @abgin/ui/auto mount it
+sortable.mount(list); // or let start() mount it
 list.addEventListener("abgin:sort", (event) => {
   const { id, index } = event.detail; // save it: item 7 is now at place 3
 });
@@ -37,7 +37,7 @@ pictures, or the `<tbody>` of a [table](table.md). It finds out by itself how th
 
 ## Classes
 
-Element: `<ul>`, `<ol>`, `<div>`, `<tbody>`. JavaScript: `@abgin/ui/sortable`, or the sorting of Livewire or Alpine.
+Element: `<ul>`, `<ol>`, `<div>`, `<tbody>`. JavaScript: `@abgin/abgin/ui/sortable`, or the sorting of Livewire or Alpine.
 
 | Class | Meaning |
 |---|---|
@@ -72,7 +72,7 @@ elements alone, waits for the new ones, and lets everything glide to its place. 
 the item goes back.
 
 ```js
-import { reorder } from "@abgin/ui/sortable";
+import { reorder } from "@abgin/abgin";
 
 list.addEventListener("abgin:sort", (event) => {
   event.preventDefault();
@@ -90,7 +90,7 @@ and only gives the look. For the keyboard and a screen reader, let this script s
 **Move an item yourself,** for a button "Move to the top" or an undo. It glides there, and sends the event too:
 
 ```js
-import { sortTo } from "@abgin/ui/sortable";
+import { sortTo } from "@abgin/abgin";
 
 sortTo(item, 0); // sortTo(item, 0, otherList) moves it to another list
 ```

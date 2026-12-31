@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Styles and themes",
   route: "/docs/styling/styles/",
   source: "docs/STYLES.md",
@@ -20,9 +20,8 @@ export const page: Page = {
       picks: "styles",
       code: `<html [[data-style="clay"]]>`,
       next: [
-        `npm install [[@abgin/styles]]`,
-        `@import "@abgin/css";
-@import "[[@abgin/styles/clay.css]]";`,
+        `@import "@abgin/abgin/css";
+@import "[[@abgin/abgin/styles/clay.css]]";`,
       ],
     },
     {
@@ -30,7 +29,7 @@ export const page: Page = {
       note: "Abgineh is built in. Load any other one after the styles.",
       picks: "themes",
       code: `<html [[data-theme="zarin"]]>`,
-      next: [`@import "[[@abgin/css/themes/zarin.css]]";`],
+      next: [`@import "[[@abgin/abgin/css/themes/zarin.css]]";`],
       more: ["Make your own", "/docs/styling/themes/"],
     },
     {
@@ -65,7 +64,7 @@ export const page: Page = {
       title: "By script",
       formerly: ["a-moving-light"],
       codeOnly: true,
-      code: `import { [[configure]] } from "@abgin/core/config";
+      code: `import { [[configure]] } from "@abgin/abgin";
 
 configure({ style: "clay", theme: "zarin-dark" });`,
     },
@@ -89,12 +88,12 @@ configure({ style: "clay", theme: "zarin-dark" });`,
     {
       title: "The font of Clay and Jelly",
       text: "They look best in Nunito, which comes with the styles and is served from your own app.",
-      code: `@import "[[@abgin/styles/fonts/nunito.css]]";`,
+      code: `@import "[[@abgin/abgin/styles/fonts/nunito.css]]";`,
     },
     {
       title: "A light that moves",
       text: "In four of the styles the light can follow the mouse, or a phone that is turned. It is heavy, so keep it for small pages.",
-      code: `import { start } from "@abgin/styles/engine";
+      code: `import { start } from "@abgin/abgin/styles/engine";
 
 start(document.documentElement, { [[follow: "pointer"]] });`,
     },

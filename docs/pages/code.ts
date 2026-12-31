@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Code",
   lead: "Code to read: a word in a sentence, a few lines, or a command.",
   tile: {
@@ -19,7 +19,7 @@ npm start</code></pre>
       wide: true,
       code: `<figure class="[[code-block]]">
   <figcaption class="[[code-caption]]">theme.ts <span class="[[code-label]]">TypeScript</span></figcaption>
-  <pre class="[[code-scroll]]" dir="ltr" tabindex="0" role="region" aria-label="theme.ts"><code>import "@abgin/css/themes/golab.css";
+  <pre class="[[code-scroll]]" dir="ltr" tabindex="0" role="region" aria-label="theme.ts"><code>import "@abgin/abgin/css/themes/golab.css";
 
 document.body.dataset.theme = "golab-dark";</code></pre>
 </figure>`,
@@ -54,7 +54,7 @@ document.body.dataset.theme = "golab-dark";</code></pre>
       wide: true,
       code: `<figure class="code-block [[code-block-terminal]]">
   <figcaption class="code-caption">Terminal</figcaption>
-  <pre class="code-scroll" dir="ltr"><code>npm install abgin</code></pre>
+  <pre class="code-scroll" dir="ltr"><code>npm install @abgin/abgin</code></pre>
 </figure>`,
     },
   ],

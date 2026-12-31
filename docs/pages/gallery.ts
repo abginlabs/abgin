@@ -32,7 +32,7 @@ const row = (names: readonly Photo[], caption = false) =>
 const all = Object.keys(photos) as Photo[];
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Gallery",
   lead: "Press a photo and it opens large. Then swipe, zoom, and pull it down to put it back.",
   tile: {
@@ -143,7 +143,7 @@ ${(["stars", "poppies", "falls", "tower"] as const).map((name) => `  ${link(name
       title: "Open it from your own button",
       note: "The photos can come from your data. Nothing of them has to be on the page.",
       wide: true,
-      code: `import { [[openGallery]] } from "@abgin/ui/gallery";
+      code: `import { [[openGallery]] } from "@abgin/abgin";
 
 button.addEventListener("click", () => {
   openGallery([
@@ -176,7 +176,7 @@ button.addEventListener("click", () => {
     {
       title: "React",
       codeOnly: true,
-      code: `import { [[gallery]] } from "@abgin/ui/gallery";
+      code: `import { [[gallery]] } from "@abgin/abgin";
 
 const album = useRef(null);
 useEffect(() => {
@@ -202,7 +202,7 @@ return (
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { [[gallery]] } from "@abgin/ui/gallery";
+import { [[gallery]] } from "@abgin/abgin";
 
 const album = ref();
 onMounted(() => gallery.mount(album.value));
@@ -265,8 +265,8 @@ onBeforeUnmount(() => gallery.unmount(album.value));
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. Without the script a press opens the large photo as a page. To start it yourself:",
-      code: `import { gallery } from "@abgin/ui/gallery";
+      text: "`start()` finds it. Without the script a press opens the large photo as a page. To start it yourself:",
+      code: `import { gallery } from "@abgin/abgin";
 
 gallery.mount(document.querySelector(".gallery"));`,
     },

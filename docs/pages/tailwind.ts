@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Tailwind",
   route: "/docs/integrations/tailwind/",
   source: "packages/tailwind/README.md",
@@ -11,10 +11,10 @@ export const page: Page = {
       title: "Add it",
       note: "Only the components you use end up in your file.",
       codeOnly: true,
-      code: `npm install -D tailwindcss @tailwindcss/vite [[@abgin/tailwind]]`,
+      code: `npm install tailwindcss @tailwindcss/vite [[@abgin/abgin]]`,
       next: [
         `@import "tailwindcss";
-@plugin "[[@abgin/tailwind]]";`,
+@plugin "[[@abgin/abgin/tailwind]]";`,
       ],
     },
     {
@@ -49,7 +49,7 @@ export const page: Page = {
     {
       title: "Styles and themes",
       codeOnly: true,
-      code: `@plugin "@abgin/tailwind" {
+      code: `@plugin "@abgin/abgin/tailwind" {
   [[languages: glass, clay]];
   [[themes: zarin, nilufar]];
 }`,
@@ -94,7 +94,7 @@ export const page: Page = {
       points: [
         "Tested with Tailwind CSS 4.3.5. Keep Tailwind and its Vite plugin on the same version.",
         "Tailwind’s own reset sets the font of the page, and wins over Abgin’s.",
-        "Long texts and backgrounds are files of their own: @abgin/css/prose.css and @abgin/css/background.css.",
+        "Long texts and backgrounds are files of their own: @abgin/abgin/css/prose.css and @abgin/abgin/css/background.css.",
         "With scripts or the glass engine, use Abgin’s prefix alone, not the one of Tailwind.",
       ],
     },

@@ -8,7 +8,7 @@ const leaf = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Icon",
   lead: "Makes any icon fit the text beside it. Abgin brings no icons of its own, so you take the set you like.",
   tile: {
@@ -36,9 +36,9 @@ export const page: Page = {
     {
       title: "From any icon set",
       formerly: ["use-the-icons-from-your-set"],
-      note: "@abgin/icons writes the markup for Hugeicons, Font Awesome, Lucide or your own files, while your site is built.",
+      note: "@abgin/abgin/icons writes the markup for Hugeicons, Font Awesome, Lucide or your own files, while your site is built.",
       code: `<script type="module">
-  import { [[createIconSet, hugeicons]] } from "@abgin/icons";
+  import { [[createIconSet, hugeicons]] } from "@abgin/abgin/icons";
   import * as icons from "@hugeicons/core-free-icons";
 
   const icon = createIconSet({ icons, ...hugeicons });

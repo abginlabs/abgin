@@ -16,7 +16,7 @@ The [Tooltip example](../../examples/documentation/overlays.html#tooltip) covers
 
 ## Classes
 
-Element: `<span popover="manual" role="tooltip">`. JavaScript: required (`@abgin/ui/tooltip`).
+Element: `<span popover="manual" role="tooltip">`. JavaScript: required (`@abgin/abgin/ui/tooltip`).
 
 | Class | Meaning |
 |---|---|
@@ -32,7 +32,7 @@ name. `data-placement` uses the [dropdown placement options](dropdown.md#placeme
 ## JavaScript
 
 ```js
-import { tooltip } from "@abgin/ui/tooltip";
+import { tooltip } from "@abgin/abgin";
 
 tooltip.mount(document);
 ```

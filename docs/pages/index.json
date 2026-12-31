@@ -2,8 +2,8 @@
   "format": 1,
   "pages": {
     "accessibility": {
-      "since": "0.4.0",
-      "hash": "cbe4b7c4d723aec5",
+      "since": "next",
+      "hash": "fc057800639718bc",
       "first": "0.4.0"
     },
     "accordion": {
@@ -17,8 +17,8 @@
       "first": "0.4.0"
     },
     "app-icon": {
-      "since": "0.8.0",
-      "hash": "926284b69cc068e9",
+      "since": "next",
+      "hash": "86bd17e09111ed61",
       "first": "0.8.0"
     },
     "appbar": {
@@ -42,8 +42,8 @@
       "first": "0.4.0"
     },
     "beads": {
-      "since": "0.8.1",
-      "hash": "8e1c3ff29566239c",
+      "since": "next",
+      "hash": "2c5cfcbf2558ee66",
       "first": "0.8.1"
     },
     "benchmarks": {
@@ -52,8 +52,8 @@
       "first": "0.4.0"
     },
     "beside": {
-      "since": "0.8.1",
-      "hash": "53ff5575d803e1a1",
+      "since": "next",
+      "hash": "50af3043ae15de01",
       "first": "0.8.1"
     },
     "breadcrumbs": {
@@ -62,8 +62,8 @@
       "first": "0.4.0"
     },
     "button": {
-      "since": "0.8.0",
-      "hash": "3bf09c5c24a55084",
+      "since": "next",
+      "hash": "05a27b024bdeffce",
       "first": "0.4.0"
     },
     "calendar": {
@@ -82,8 +82,8 @@
       "first": "0.4.0"
     },
     "chart": {
-      "since": "0.5.1",
-      "hash": "2e715740b382c9cf",
+      "since": "next",
+      "hash": "ade91251bd284cdd",
       "first": "0.5.0"
     },
     "chat": {
@@ -102,8 +102,8 @@
       "first": "0.4.0"
     },
     "code": {
-      "since": "0.4.0",
-      "hash": "1edab49d465dbc13",
+      "since": "next",
+      "hash": "2fca559e78c2517c",
       "first": "0.4.0"
     },
     "code-entry": {
@@ -132,8 +132,8 @@
       "first": "0.4.0"
     },
     "command": {
-      "since": "0.4.0",
-      "hash": "5a2bcaacba36eae8",
+      "since": "next",
+      "hash": "cd07c88ee008e8e9",
       "first": "0.4.0"
     },
     "compare": {
@@ -147,8 +147,8 @@
       "first": "0.8.0"
     },
     "context-menu": {
-      "since": "0.7.0",
-      "hash": "5c4f36bce7c2380c",
+      "since": "next",
+      "hash": "0ea73f0d52fc1483",
       "first": "0.4.0"
     },
     "contribute": {
@@ -167,8 +167,8 @@
       "first": "0.4.0"
     },
     "data-table": {
-      "since": "0.4.0",
-      "hash": "af924902f9ea197d",
+      "since": "next",
+      "hash": "b7241dd9971a9eb1",
       "first": "0.4.0"
     },
     "date-field": {
@@ -187,18 +187,18 @@
       "first": "0.4.0"
     },
     "dock": {
-      "since": "0.8.0",
-      "hash": "cd387d9b356cc1b0",
+      "since": "next",
+      "hash": "0d50639637b57a29",
       "first": "0.7.0"
     },
     "drawer": {
-      "since": "0.8.0",
-      "hash": "570fffc56f30fd87",
+      "since": "next",
+      "hash": "2c0ffeb5e2e54dce",
       "first": "0.4.0"
     },
     "dropdown": {
-      "since": "0.4.0",
-      "hash": "bb1a7331b536cb10",
+      "since": "next",
+      "hash": "fafd05675f565298",
       "first": "0.4.0"
     },
     "empty-state": {
@@ -217,18 +217,18 @@
       "first": "0.4.0"
     },
     "file-input": {
-      "since": "0.4.0",
-      "hash": "ccfb827dcd05d0e5",
+      "since": "next",
+      "hash": "6ef80a37cc4c3c4d",
       "first": "0.4.0"
     },
     "file-tabs": {
-      "since": "0.8.1",
-      "hash": "fcdc029a8466937c",
+      "since": "next",
+      "hash": "e1a243ff48303cfa",
       "first": "0.8.1"
     },
     "fog": {
-      "since": "0.8.1",
-      "hash": "67b17da24c287b2a",
+      "since": "next",
+      "hash": "3f38be67af7323e1",
       "first": "0.8.1"
     },
     "footer": {
@@ -237,8 +237,8 @@
       "first": "0.4.0"
     },
     "gallery": {
-      "since": "0.7.0",
-      "hash": "bf817a0154ed4041",
+      "since": "next",
+      "hash": "21c70dd1a96a07e6",
       "first": "0.7.0"
     },
     "grouping": {
@@ -247,8 +247,8 @@
       "first": "0.4.0"
     },
     "handwriting": {
-      "since": "0.8.1",
-      "hash": "65f2a3fb7a9b328f",
+      "since": "next",
+      "hash": "aa8c70894816d3a6",
       "first": "0.8.1"
     },
     "hero": {
@@ -257,23 +257,23 @@
       "first": "0.4.0"
     },
     "how-its-built": {
-      "since": "0.4.0",
-      "hash": "6a90a0b5b8ba7bfe",
+      "since": "next",
+      "hash": "2d2d1a00e6bd6725",
       "first": "0.4.0"
     },
     "icon": {
-      "since": "0.4.0",
-      "hash": "bd7700cdd338f3ce",
+      "since": "next",
+      "hash": "a3ff9f3a540b2d26",
       "first": "0.4.0"
     },
     "icon-grid": {
-      "since": "0.9.0",
-      "hash": "d92751c6dd298b61",
+      "since": "next",
+      "hash": "54be319af0b07a20",
       "first": "0.8.0"
     },
     "icons": {
-      "since": "0.8.0",
-      "hash": "c5da252a38c14f4e",
+      "since": "next",
+      "hash": "44eafb56504b1c5c",
       "first": "0.4.0"
     },
     "indicator": {
@@ -297,8 +297,8 @@
       "first": "0.4.0"
     },
     "installation": {
-      "since": "0.8.1",
-      "hash": "01924b3379ce19c5",
+      "since": "next",
+      "hash": "8375aedcbdeaabf8",
       "first": "0.4.0"
     },
     "join": {
@@ -327,33 +327,33 @@
       "first": "0.4.0"
     },
     "loader": {
-      "since": "0.7.0",
-      "hash": "bf37f79191aee642",
+      "since": "next",
+      "hash": "d5c1f7bf9d8094a4",
       "first": "0.7.0"
     },
     "look-switch": {
-      "since": "0.4.0",
-      "hash": "c66a653057654762",
+      "since": "next",
+      "hash": "a15397c89f5a523e",
       "first": "0.4.0"
     },
     "masonry": {
-      "since": "0.8.1",
-      "hash": "962b9fd0123f9cb9",
+      "since": "next",
+      "hash": "811391bd432ba23e",
       "first": "0.8.1"
     },
     "menu": {
-      "since": "0.4.0",
-      "hash": "eaea433ab1f4e5ee",
+      "since": "next",
+      "hash": "2df8b333ff0d969b",
       "first": "0.4.0"
     },
     "menubar": {
-      "since": "0.8.1",
-      "hash": "152e9b644b1139a9",
+      "since": "next",
+      "hash": "97f55718ea644628",
       "first": "0.8.1"
     },
     "meter": {
-      "since": "0.8.1",
-      "hash": "c48cae8aaa8c8c18",
+      "since": "next",
+      "hash": "cf98e31bb5192fbe",
       "first": "0.4.0"
     },
     "mockup": {
@@ -362,48 +362,48 @@
       "first": "0.7.0"
     },
     "modal": {
-      "since": "0.8.0",
-      "hash": "95f779c426b79d75",
+      "since": "next",
+      "hash": "826e567aad505ec7",
       "first": "0.4.0"
     },
     "motion": {
-      "since": "0.7.0",
-      "hash": "32b73886a1ca45b2",
+      "since": "next",
+      "hash": "32392e2dd32498c6",
       "first": "0.4.0"
     },
     "move": {
-      "since": "0.5.1",
-      "hash": "b49bedd108cadc0e",
+      "since": "next",
+      "hash": "c96d082dfddc1be0",
       "first": "0.5.0"
     },
     "move-areas": {
-      "since": "0.7.0",
-      "hash": "07bfc8263a18d95a",
+      "since": "next",
+      "hash": "2b5d1464baf356e2",
       "first": "0.5.0"
     },
     "move-drop": {
-      "since": "0.5.2",
-      "hash": "eade2d6070ff5fa2",
+      "since": "next",
+      "hash": "c90d43793a276088",
       "first": "0.5.0"
     },
     "move-menu": {
-      "since": "0.7.0",
-      "hash": "05f2e94d205c97cb",
+      "since": "next",
+      "hash": "ed32d75f1df58aa5",
       "first": "0.5.0"
     },
     "move-resize": {
-      "since": "0.5.2",
-      "hash": "85037204f15db1d3",
+      "since": "next",
+      "hash": "638693692f1b7ba9",
       "first": "0.5.0"
     },
     "move-save": {
-      "since": "0.5.2",
-      "hash": "30e6c7a9b891af79",
+      "since": "next",
+      "hash": "c3149fce37ccdc2a",
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "0.8.1",
-      "hash": "34af5ae60cbceead",
+      "since": "next",
+      "hash": "f46520a5ca524d72",
       "first": "0.5.0"
     },
     "navbar": {
@@ -427,13 +427,13 @@
       "first": "0.4.0"
     },
     "picker": {
-      "since": "0.4.0",
-      "hash": "46b18d0825d99bf2",
+      "since": "next",
+      "hash": "e15e94d576d89ab1",
       "first": "0.4.0"
     },
     "popover": {
-      "since": "0.4.0",
-      "hash": "b8df90034ef7fa8e",
+      "since": "next",
+      "hash": "40362bfbcec01bb4",
       "first": "0.4.0"
     },
     "progress": {
@@ -462,23 +462,23 @@
       "first": "0.4.0"
     },
     "refresh": {
-      "since": "0.7.0",
-      "hash": "148d1d650cdff31c",
+      "since": "next",
+      "hash": "0e2ce12e60413872",
       "first": "0.4.0"
     },
     "renderer": {
-      "since": "0.8.1",
-      "hash": "eef4b5166d964311",
+      "since": "next",
+      "hash": "3598eff08493df74",
       "first": "0.4.0"
     },
     "right-to-left": {
-      "since": "0.8.1",
-      "hash": "2b3397db186d1680",
+      "since": "next",
+      "hash": "9977b1a9b064298d",
       "first": "0.4.0"
     },
     "screen": {
-      "since": "0.9.0",
-      "hash": "9b2811cd5487741d",
+      "since": "next",
+      "hash": "11647ae379272d0f",
       "first": "0.4.0"
     },
     "search": {
@@ -497,63 +497,63 @@
       "first": "0.4.0"
     },
     "setup-angular": {
-      "since": "0.6.0",
-      "hash": "3b0ad5d199c43912",
+      "since": "next",
+      "hash": "9783857a28722165",
       "first": "0.6.0"
     },
     "setup-astro": {
-      "since": "0.6.0",
-      "hash": "fc722ecee5cf96dc",
+      "since": "next",
+      "hash": "d9c04d05dcde34fe",
       "first": "0.6.0"
     },
     "setup-django": {
-      "since": "0.6.0",
-      "hash": "311855bc11adef5d",
+      "since": "next",
+      "hash": "84f568df65390f56",
       "first": "0.6.0"
     },
     "setup-html": {
-      "since": "0.6.0",
-      "hash": "887af1e68a7115fb",
+      "since": "next",
+      "hash": "f1c49e0c5e31ce42",
       "first": "0.6.0"
     },
     "setup-laravel": {
-      "since": "0.8.1",
-      "hash": "346b9bd76a6c9a9f",
+      "since": "next",
+      "hash": "7e935785c143774e",
       "first": "0.6.0"
     },
     "setup-livewire": {
-      "since": "0.9.0",
-      "hash": "9ac1e755b17a50d2",
+      "since": "next",
+      "hash": "ebe88e157df696ee",
       "first": "0.6.0"
     },
     "setup-nextjs": {
-      "since": "0.6.0",
-      "hash": "850e4dd88b113d33",
+      "since": "next",
+      "hash": "4711ccc835250858",
       "first": "0.6.0"
     },
     "setup-nuxt": {
-      "since": "0.6.0",
-      "hash": "a852e18e7c98d9db",
+      "since": "next",
+      "hash": "d0c6d581ab01ef3d",
       "first": "0.6.0"
     },
     "setup-react": {
-      "since": "0.6.0",
-      "hash": "7595dcf7f2385d3c",
+      "since": "next",
+      "hash": "0b256e8f231e398e",
       "first": "0.6.0"
     },
     "setup-svelte": {
-      "since": "0.6.0",
-      "hash": "d3da3a0559818550",
+      "since": "next",
+      "hash": "4cfb4e2a383a7802",
       "first": "0.6.0"
     },
     "setup-vite": {
-      "since": "0.8.1",
-      "hash": "dcdfa026c934d1a1",
+      "since": "next",
+      "hash": "cb56bf8440a92813",
       "first": "0.6.0"
     },
     "setup-vue": {
-      "since": "0.6.0",
-      "hash": "8f5636087005b96a",
+      "since": "next",
+      "hash": "dcc569025d30d379",
       "first": "0.6.0"
     },
     "shape": {
@@ -562,8 +562,8 @@
       "first": "0.4.0"
     },
     "sheet": {
-      "since": "0.8.0",
-      "hash": "f7bcacd32bd2b733",
+      "since": "next",
+      "hash": "ecc1218e952b2917",
       "first": "0.4.0"
     },
     "shell": {
@@ -572,8 +572,8 @@
       "first": "0.4.0"
     },
     "sidebar": {
-      "since": "0.8.0",
-      "hash": "dec42d382ba5b90f",
+      "since": "next",
+      "hash": "4b05791dfee0331f",
       "first": "0.4.0"
     },
     "skeleton": {
@@ -582,13 +582,13 @@
       "first": "0.4.0"
     },
     "smooth-scroll": {
-      "since": "0.7.0",
-      "hash": "b61deb27245bedde",
+      "since": "next",
+      "hash": "37c525290f29d0f2",
       "first": "0.7.0"
     },
     "sortable": {
-      "since": "0.7.0",
-      "hash": "7a74c024277bb124",
+      "since": "next",
+      "hash": "fe9c1706fcd4d61a",
       "first": "0.7.0"
     },
     "spinner": {
@@ -597,8 +597,8 @@
       "first": "0.4.0"
     },
     "split": {
-      "since": "0.8.1",
-      "hash": "dc9d6b8a79799c23",
+      "since": "next",
+      "hash": "98c4f3bc2cdb3587",
       "first": "0.7.0"
     },
     "stack": {
@@ -617,8 +617,8 @@
       "first": "0.4.0"
     },
     "status": {
-      "since": "0.4.0",
-      "hash": "d6ffef9c807c4aee",
+      "since": "next",
+      "hash": "59dd0bb9f4ab7bb5",
       "first": "0.4.0"
     },
     "stepper": {
@@ -632,23 +632,23 @@
       "first": "0.4.0"
     },
     "styles": {
-      "since": "0.4.0",
-      "hash": "2862fa26d4b845ef",
+      "since": "next",
+      "hash": "724c93122ce0c543",
       "first": "0.4.0"
     },
     "swap": {
-      "since": "0.8.0",
-      "hash": "ff90385170443eed",
+      "since": "next",
+      "hash": "6bd4bf08d60a6f4d",
       "first": "0.4.0"
     },
     "swipe": {
-      "since": "0.7.0",
-      "hash": "263cc0763f0229ba",
+      "since": "next",
+      "hash": "3edcfec117eae4fb",
       "first": "0.4.0"
     },
     "tabbar": {
-      "since": "0.4.0",
-      "hash": "bbd6505d2a4ac2af",
+      "since": "next",
+      "hash": "4135014f3942e72e",
       "first": "0.4.0"
     },
     "table": {
@@ -657,23 +657,23 @@
       "first": "0.4.0"
     },
     "tabs": {
-      "since": "0.4.0",
-      "hash": "ec4bf215a89c610b",
+      "since": "next",
+      "hash": "4430967fdf840e28",
       "first": "0.4.0"
     },
     "tailwind": {
-      "since": "0.8.1",
-      "hash": "5c99fe788436493a",
+      "since": "next",
+      "hash": "94102abd8a210a7d",
       "first": "0.4.0"
     },
     "taste": {
-      "since": "0.8.1",
-      "hash": "5aa823c7552aed2c",
+      "since": "next",
+      "hash": "7047070b519f1124",
       "first": "0.6.0"
     },
     "taste-effects": {
-      "since": "0.8.1",
-      "hash": "2296c41a7e22dc3e",
+      "since": "next",
+      "hash": "6097522b34c23ae5",
       "first": "0.8.1"
     },
     "taste-pictures": {
@@ -682,18 +682,18 @@
       "first": "0.8.1"
     },
     "taste-settings": {
-      "since": "0.8.1",
-      "hash": "831a033582062960",
+      "since": "next",
+      "hash": "4842c18eb4bc1a5e",
       "first": "0.8.1"
     },
     "taste-template": {
-      "since": "0.8.1",
-      "hash": "5c0998d32339dfca",
+      "since": "next",
+      "hash": "93a29a7a3a7ce50f",
       "first": "0.8.1"
     },
     "testing": {
-      "since": "0.4.0",
-      "hash": "dc063715c68c012d",
+      "since": "next",
+      "hash": "54391091d1a7af38",
       "first": "0.4.0"
     },
     "text": {
@@ -707,8 +707,8 @@
       "first": "0.4.0"
     },
     "themes": {
-      "since": "0.9.0",
-      "hash": "9bb370de023b32fa",
+      "since": "next",
+      "hash": "da0030db1d5bf377",
       "first": "0.4.0"
     },
     "tile": {
@@ -722,18 +722,18 @@
       "first": "0.4.0"
     },
     "to-top": {
-      "since": "0.7.0",
-      "hash": "6943ed126a7bdc2d",
+      "since": "next",
+      "hash": "7a660a7401b38f52",
       "first": "0.7.0"
     },
     "toast": {
-      "since": "0.8.1",
-      "hash": "006784cfe946f1b6",
+      "since": "next",
+      "hash": "556484910c572275",
       "first": "0.4.0"
     },
     "toc": {
-      "since": "0.8.1",
-      "hash": "5cb3c4f2b004216e",
+      "since": "next",
+      "hash": "a41122d51e971f18",
       "first": "0.8.1"
     },
     "toggle": {
@@ -752,8 +752,8 @@
       "first": "0.4.0"
     },
     "tour": {
-      "since": "0.7.0",
-      "hash": "b4dfbcb3b67a4991",
+      "since": "next",
+      "hash": "07ba039bb8c5d1db",
       "first": "0.7.0"
     },
     "tree": {
@@ -762,13 +762,13 @@
       "first": "0.4.0"
     },
     "use-with-ai": {
-      "since": "0.9.0",
-      "hash": "1e0a78366c8abc4a",
+      "since": "next",
+      "hash": "1471f33513159702",
       "first": "0.4.0"
     },
     "voice": {
-      "since": "0.8.1",
-      "hash": "d2453187461aa217",
+      "since": "next",
+      "hash": "f15145cdda977476",
       "first": "0.8.1"
     },
     "widget-activity": {
@@ -787,8 +787,8 @@
       "first": "0.5.0"
     },
     "widget-analog-clock": {
-      "since": "0.5.0",
-      "hash": "8667f9371d7ecd19",
+      "since": "next",
+      "hash": "3827b0e68f02e274",
       "first": "0.5.0"
     },
     "widget-bars": {
@@ -807,13 +807,13 @@
       "first": "0.5.0"
     },
     "widget-countdown": {
-      "since": "0.5.0",
-      "hash": "903a25ff1953dd5a",
+      "since": "next",
+      "hash": "d41a79788c4492d1",
       "first": "0.5.0"
     },
     "widget-digital-clock": {
-      "since": "0.5.0",
-      "hash": "7fda6d202317dba8",
+      "since": "next",
+      "hash": "6a7265abf97c98bc",
       "first": "0.5.0"
     },
     "widget-funnel": {
@@ -857,8 +857,8 @@
       "first": "0.5.0"
     },
     "widget-month": {
-      "since": "0.5.0",
-      "hash": "1b04426d03a180a0",
+      "since": "next",
+      "hash": "0f4cd827c4bdc181",
       "first": "0.5.0"
     },
     "widget-number": {
@@ -902,8 +902,8 @@
       "first": "0.5.0"
     },
     "widget-stack": {
-      "since": "0.8.0",
-      "hash": "3d76618dacf4a2ac",
+      "since": "next",
+      "hash": "c1fa37247eb0ed5d",
       "first": "0.8.0"
     },
     "widget-story": {
@@ -912,8 +912,8 @@
       "first": "0.5.0"
     },
     "widget-sun-moon": {
-      "since": "0.5.0",
-      "hash": "82e34b11eb70c171",
+      "since": "next",
+      "hash": "4f050ec6fab65fae",
       "first": "0.5.0"
     },
     "widget-switches": {
@@ -922,8 +922,8 @@
       "first": "0.5.0"
     },
     "widget-tiny": {
-      "since": "0.8.0",
-      "hash": "a11ea1f7acfbdc41",
+      "since": "next",
+      "hash": "ec946225ee437713",
       "first": "0.8.0"
     },
     "widget-tracker": {
@@ -942,18 +942,18 @@
       "first": "0.5.0"
     },
     "widget-world-clocks": {
-      "since": "0.5.0",
-      "hash": "936bda1db00a75ee",
+      "since": "next",
+      "hash": "a4157c0621be1c97",
       "first": "0.5.0"
     },
     "widgets": {
-      "since": "0.8.0",
-      "hash": "17ef0c3af2650c72",
+      "since": "next",
+      "hash": "f7209e06809a8e06",
       "first": "0.5.0"
     },
     "window-bar": {
-      "since": "0.8.0",
-      "hash": "0e2961a9a9ca67c1",
+      "since": "next",
+      "hash": "a24d8b6d10da012b",
       "first": "0.8.0"
     },
     "write-a-style": {

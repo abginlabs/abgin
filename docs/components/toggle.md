@@ -21,7 +21,7 @@ iPhone play its haptic tick when the toggle flips; other browsers ignore it.
 
 ## Classes
 
-Element: `<input type="checkbox" role="switch" switch>`. JavaScript: optional, `@abgin/ui/toggle`.
+Element: `<input type="checkbox" role="switch" switch>`. JavaScript: optional, `@abgin/abgin/ui/toggle`.
 
 | Class | Meaning |
 |---|---|
@@ -70,12 +70,12 @@ With reduced motion, the knob jumps instead of sliding and never stretches. Drag
 ## Drag and spring
 
 ```js
-import { toggle } from "@abgin/ui/toggle";
+import { toggle } from "@abgin/abgin";
 
 for (const el of document.querySelectorAll(".toggle")) toggle.mount(el);
 ```
 
-Or use `@abgin/ui/auto`, which loads it the first time a page has a toggle. Without the script every toggle still works
+Or use `start()`, which loads it the first time a page has a toggle. Without the script every toggle still works
 and still slides; the script adds the drag and lets the knob keep its speed. After a drag the script sets `checked` and
 fires `input` and `change`, the same events a click fires.
 

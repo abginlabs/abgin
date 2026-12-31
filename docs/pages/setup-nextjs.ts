@@ -1,13 +1,13 @@
-import { imports, indent, jsx, setupPage } from "./kit/setup.ts";
+import { importStart, indent, jsx, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "nextjs",
   title: "Next.js",
   source: "examples/README.md",
   lead: "The server sends the finished HTML, and the look is there with the first picture.",
   styles: `/* app/globals.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
   stylesNote: "It takes the place of the styles that a new app comes with.",
   scriptNote: "One small component starts it in the browser. All others can stay on the server.",
   script: [
@@ -15,13 +15,12 @@ export const page = setupPage({
 [["use client";]]
 
 import { useEffect } from "react";
-${imports}
+${importStart}
 
 export function Abgin() {
   useEffect(() => {
-    const scope = createScope();
-    autoInit(scope);
-    return () => scope.dispose();
+    const abgin = start();
+    return () => abgin.stop();
   }, []);
   return null;
 }`,

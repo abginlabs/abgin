@@ -34,8 +34,8 @@ items that are off, and the name of a key at the end ([kbd](kbd.md)).
 
 ## Classes
 
-Element: `<div role="menubar">`. JavaScript: required (`@abgin/ui/menubar`, with `@abgin/ui/dropdown` for the menus).
-Load `@abgin/css/components/menubar.css` with it.
+Element: `<div role="menubar">`. JavaScript: required (`@abgin/abgin/ui/menubar`, with `@abgin/abgin/ui/dropdown` for the menus).
+Load `@abgin/abgin/css/components/menubar.css` with it.
 
 | Class | Meaning |
 |---|---|
@@ -84,14 +84,13 @@ in a `role="group"`. The menu changes the mark, and your app listens to the clic
 ## JavaScript
 
 ```js
-import { dropdown } from "@abgin/ui/dropdown";
-import { menubar } from "@abgin/ui/menubar";
+import { dropdown, menubar } from "@abgin/abgin";
 
 dropdown.mount(document);
 menubar.mount(document.querySelector(".menubar"));
 ```
 
-`@abgin/ui/auto` does both. The menus have to stand in the bar. Menus and items can come, go and change at any time, such
+`start()` does both. The menus have to stand in the bar. Menus and items can come, go and change at any time, such
 as when another window comes to the front.
 
 The bar shows the name of a key, it doesn't listen to it. Do that in your app, and say it in `aria-keyshortcuts` on the

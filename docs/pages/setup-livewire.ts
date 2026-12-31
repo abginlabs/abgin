@@ -1,15 +1,15 @@
 import { indent, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.9.0",
+  since: "next",
   name: "livewire",
   title: "Livewire",
   source: "examples/laravel/README.md",
   lead: "Livewire changes the page, Abgin keeps it in shape. The setup is the one of Laravel, and nothing on top.",
-  install: "composer require livewire/livewire\nnpm install [[@abgin/tailwind @abgin/core @abgin/ui]]",
+  install: "composer require livewire/livewire\nnpm install [[@abgin/abgin]]",
   styles: `/* resources/css/app.css */
 @import 'tailwindcss';
-[[@plugin '@abgin/tailwind';]]`,
+[[@plugin '@abgin/abgin/tailwind';]]`,
   script: `// resources/js/app.js
 ${start}`,
   scriptNote: "Livewire brings its own script by itself. This one is for tabs, menus and a few more.",
@@ -72,8 +72,8 @@ composer require livewire/livewire
 composer run dev`,
   tailwind: {
     title: "Without Tailwind",
-    text: "Install @abgin/css in the place of @abgin/tailwind. This is the whole of resources/css/app.css then.",
-    code: `@import "[[@abgin/css]]";`,
+    text: "This is the whole of resources/css/app.css then.",
+    code: `@import "[[@abgin/abgin/css]]";`,
   },
   points: [
     "Every component works after an update and after wire:navigate. You start nothing again.",

@@ -27,9 +27,9 @@ or in a narrow pane the words get the whole width, and the buttons stand under t
 ```
 
 ```js
-import { composer } from "@abgin/ui/composer";
+import { composer } from "@abgin/abgin";
 
-composer.mount(document.querySelector(".composer")); // or let @abgin/ui/auto mount it
+composer.mount(document.querySelector(".composer")); // or let start() mount it
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=composer), with files, a choice and an
@@ -40,7 +40,7 @@ It is made of parts you know: an [input group](input-group.md), [buttons](button
 
 ## Classes
 
-Element: `<form>` around an input group. JavaScript: `@abgin/ui/composer`, optional.
+Element: `<form>` around an input group. JavaScript: `@abgin/abgin/ui/composer`, optional.
 
 | Class | Meaning |
 |---|---|
@@ -130,7 +130,7 @@ A field stays solid in Glass, as every field does, and the round button is glass
 is carved into the page, like their other fields.
 
 In pure glass (`data-material="clear"`) the composer is a pane of clear glass with the sheen at its rim, so the page
-shows through it, blurred. Import `@abgin/styles/glass/composer.css` for it.
+shows through it, blurred. Import `@abgin/abgin/styles/glass/composer.css` for it.
 
 ## Unsupported
 

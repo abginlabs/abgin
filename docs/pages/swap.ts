@@ -4,7 +4,7 @@ const sky = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{
 const skyAndScreen = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun-rays}}{{moon}}{{computer}}</span>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Swap",
   lead: "One button that turns into another when you press it, like play and pause.",
   tile: {
@@ -60,7 +60,7 @@ export const page: Page = {
 </label>
 
 <script type="module">
-  import { themeSwitch } from "@abgin/ui/theme-switch";
+  import { themeSwitch } from "@abgin/abgin";
   [[themeSwitch.mount(night)]];
 </script>`,
       live: `<label class="btn btn-circle">
@@ -77,7 +77,7 @@ export const page: Page = {
 </button>
 
 <script type="module">
-  import { themeSwitch } from "@abgin/ui/theme-switch";
+  import { themeSwitch } from "@abgin/abgin";
   [[themeSwitch.mount(mode)]];
 </script>`,
       live: `<button class="btn btn-circle" data-demo="three" aria-label="Theme">

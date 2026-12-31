@@ -48,7 +48,7 @@ ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; 
 </div>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
@@ -69,8 +69,8 @@ export const page: Page = {
       wide: true,
       code: desk,
       next: [
-        `import { moveResize } from "@abgin/move/resize";
-import { moveWindows } from "@abgin/move/window";
+        `import { moveResize } from "@abgin/abgin/move/resize";
+import { moveWindows } from "@abgin/abgin/move/window";
 
 const desk = document.getElementById("desk");
 moveWindows.mount(desk);
@@ -83,7 +83,7 @@ moveResize.mount(desk);`,
       wide: true,
       code: layouts,
       next: [
-        `import { moveSnapLayouts } from "@abgin/move/snap-layouts";
+        `import { moveSnapLayouts } from "@abgin/abgin/move/snap-layouts";
 
 [[moveSnapLayouts.mount(office)]];`,
       ],
@@ -94,7 +94,7 @@ moveResize.mount(desk);`,
       wide: true,
       code: start,
       next: [
-        `import { openWindow } from "@abgin/move/window";
+        `import { openWindow } from "@abgin/abgin/move/window";
 
 const photos = document.querySelector('[data-move="photos"]');
 open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
@@ -132,7 +132,7 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
     {
       title: "From your code",
       text: "A zone is a name, such as `end-third`, or four numbers from 0 to 1: its start, top, end and bottom.",
-      code: `import { minimizeWindow, setZone } from "@abgin/move/window";
+      code: `import { minimizeWindow, setZone } from "@abgin/abgin/move/window";
 
 [[setZone(notes, "start-two-thirds")]];
 [[setZone(trip, "0.6 0 1 0.5")]];
@@ -141,7 +141,7 @@ setZone(notes, null); // its own place and size again
     },
     {
       title: "Ask before it closes",
-      code: `import { CLOSE_EVENT } from "@abgin/move/window";
+      code: `import { CLOSE_EVENT } from "@abgin/abgin/move/window";
 
 desk.addEventListener(CLOSE_EVENT, (event) => {
   if (unsaved) event.preventDefault();

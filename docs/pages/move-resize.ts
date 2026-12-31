@@ -5,7 +5,7 @@ const size = (name: string, label: string) =>
   `  <button class="btn join-item" [[data-move-size="${name}" data-move-for="frame"]]>${label}</button>`;
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Resize and snap",
   route: "/docs/move/resize/",
   source: "docs/move/resize-and-snap.md",
@@ -25,7 +25,7 @@ export const page: Page = {
         note("Kitchen", "Pull my corner.", [2, 2, 12], " [[data-move-resize]]", "min-block-size: 7rem"),
       ]),
       next: [
-        `import { moveResize } from "@abgin/move/resize";
+        `import { moveResize } from "@abgin/abgin/move/resize";
 
 moveResize.mount(document.getElementById("plan"));`,
       ],
@@ -60,8 +60,8 @@ moveResize.mount(document.getElementById("plan"));`,
         note("Monday", "Back to work.", [10.5, 8, 9]),
       ]),
       next: [
-        `import { moveArea } from "@abgin/move";
-import { moveSnap } from "@abgin/move/snap";
+        `import { moveArea } from "@abgin/abgin/move";
+import { moveSnap } from "@abgin/abgin/move/snap";
 
 const wall = document.getElementById("wall");
 moveArea.mount(wall);
@@ -108,7 +108,7 @@ ${[size("narrower", "Narrower"), size("wider", "Wider"), size("shorter", "Shorte
     },
     {
       title: "Know the new size",
-      code: `import { RESIZE_EVENT } from "@abgin/move/resize";
+      code: `import { RESIZE_EVENT } from "@abgin/abgin/move/resize";
 
 plan.addEventListener(RESIZE_EVENT, ({ detail }) => {
   for (const { name, width, height } of detail.resized) console.log(name, width, height);

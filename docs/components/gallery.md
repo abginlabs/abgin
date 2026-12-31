@@ -14,9 +14,9 @@ the arrows, the caption and the row of small photos.
 ```
 
 ```js
-import { gallery } from "@abgin/ui/gallery";
+import { gallery } from "@abgin/abgin";
 
-gallery.mount(document.querySelector(".gallery")); // or let @abgin/ui/auto mount it
+gallery.mount(document.querySelector(".gallery")); // or let start() mount it
 ```
 
 Each small photo is a link to the large one. Without the script the link opens the photo as a page of its own.
@@ -27,7 +27,7 @@ Each small photo is a link to the large one. Without the script the link opens t
 ## Classes
 
 Element: any element around links with an `<img>` inside, such as `<div>`, `<ul>` or `<figure>`. JavaScript:
-`@abgin/ui/gallery`.
+`@abgin/abgin/ui/gallery`.
 
 | Class | Meaning |
 |---|---|
@@ -68,7 +68,7 @@ The links are read at the moment of a press. When React, Vue or Livewire draws o
 **Open it yourself,** from a gallery on the page or from your own data:
 
 ```js
-import { closeGallery, openGallery } from "@abgin/ui/gallery";
+import { closeGallery, openGallery } from "@abgin/abgin";
 
 openGallery(document.querySelector(".gallery"), { index: 2 });
 

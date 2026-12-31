@@ -21,7 +21,7 @@ const link = (icon: string, text: string, more = "") =>
 const screen = { width: 46, tall: true, room: true } as const;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Command palette",
   lead: "Type a few letters, and go to any page or do anything in an app.",
   tile: {
@@ -132,7 +132,7 @@ ${palette(
     {
       title: "The script",
       text: "It searches, marks the best row, and opens the palette with the keys.",
-      code: `import { command } from "@abgin/ui/command";
+      code: `import { command } from "@abgin/abgin";
 
 command.mount(document.querySelector(".command"));`,
     },

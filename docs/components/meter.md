@@ -24,7 +24,7 @@ the share of each best seller.
 ## Classes
 
 Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaScript: optional, for the ring
-(`@abgin/ui/meter`).
+(`@abgin/abgin/ui/meter`).
 
 | Class | Meaning |
 |---|---|
@@ -88,12 +88,12 @@ ring, and what is inside stays in its middle. A picture is cut round and fills t
 ```
 
 The ring needs the value as a number in CSS. Chrome and Edge read it from the attributes. Firefox and Safari can't yet,
-so mount `@abgin/ui/meter` on the ring, or let `@abgin/ui/auto` do it. It passes the value on as `--ab-meter-value`,
+so mount `@abgin/abgin/ui/meter` on the ring, or let `start()` do it. It passes the value on as `--ab-meter-value`,
 from 0 to 1, and keeps it up to date. You can also set that property yourself, for example in React:
 `style={{ "--ab-meter-value": 0.72 }}`. Without either, the ring stays empty in those browsers.
 
 ```ts
-import { meter } from "@abgin/ui/meter";
+import { meter } from "@abgin/abgin";
 
 for (const ring of document.querySelectorAll<HTMLElement>(".meter-circle")) meter.mount(ring);
 ```
@@ -162,7 +162,7 @@ Right to left, a bar fills from the right. A ring always fills clockwise from th
 A meter looks the same in Standard and in regular Glass. It is content, not glass.
 
 In pure glass (`data-material="clear"`) the track is a groove of clear glass, as the track of a progress bar is. The
-filled part keeps its color. Import `@abgin/styles/glass/meter.css` for it.
+filled part keeps its color. Import `@abgin/abgin/styles/glass/meter.css` for it.
 
 ## Disabled
 

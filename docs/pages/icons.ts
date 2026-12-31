@@ -3,7 +3,7 @@ import type { Page } from "./kit/page.ts";
 const row = (...names: string[]) => names.map((name) => `{{${name}.icon icon-lg}}`).join("\n");
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Icons",
   route: "/docs/styling/icons/",
   source: "packages/icons/README.md",
@@ -22,7 +22,7 @@ export const page: Page = {
       title: "A whole set",
       formerly: ["use-an-icon-set"],
       note: "Say once which set you use, then call icons by their name. A wrong name stops the build, so no icon is ever missing.",
-      code: `import { [[createIconSet, hugeicons]] } from "@abgin/icons";
+      code: `import { [[createIconSet, hugeicons]] } from "@abgin/abgin/icons";
 import * as icons from "@hugeicons/core-free-icons";
 
 export const icon = [[createIconSet({ icons, ...hugeicons })]];
@@ -34,7 +34,7 @@ icon.render("settings-02");`,
     },
     {
       title: "Your own files",
-      code: `import { createIconSet } from "@abgin/icons";
+      code: `import { createIconSet } from "@abgin/abgin/icons";
 import leaf from "./icons/leaf.svg?raw";
 
 const own = createIconSet({ [[icons: { leaf }]] });
@@ -45,8 +45,8 @@ own.render("leaf");`,
     {
       title: "In React",
       note: "A component for your icons. Name only the ones you use, so no others reach the browser.",
-      code: `import { createIconSet, hugeicons } from "@abgin/icons";
-import { [[iconComponent]] } from "@abgin/icons/react";
+      code: `import { createIconSet, hugeicons } from "@abgin/abgin/icons";
+import { [[iconComponent]] } from "@abgin/abgin/icons/react";
 import { Home01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { createElement } from "react";
 
@@ -63,7 +63,7 @@ export const Icon = [[iconComponent(createElement, createIconSet({ icons, ...hug
       code: `<ab-icon [[name="heart"]]></ab-icon>
 
 <script type="module">
-  import { [[defineIconElement]] } from "@abgin/icons/element";
+  import { [[defineIconElement]] } from "@abgin/abgin/icons/element";
   import { icon } from "./icons.js";
 
   defineIconElement(icon);
@@ -85,7 +85,7 @@ export const Icon = [[iconComponent(createElement, createIconSet({ icons, ...hug
     {
       title: "Font Awesome and Lucide",
       text: "Both work the same way. For another set, say which attributes its icons need and how its names are written.",
-      code: `import { createIconSet, [[fontAwesome, lucide]] } from "@abgin/icons";
+      code: `import { createIconSet, [[fontAwesome, lucide]] } from "@abgin/abgin/icons";
 import * as solid from "@fortawesome/free-solid-svg-icons";
 import * as lines from "lucide";
 

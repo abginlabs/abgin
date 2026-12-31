@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Accessibility",
   route: "/docs/accessibility/",
   source: "docs/spec/ACCESSIBILITY.md",
@@ -46,8 +46,7 @@ export const page: Page = {
       codeOnly: true,
       code: `<p [[role="status"]]>Saved</p>`,
       next: [
-        `import { createScope } from "@abgin/core/lifecycle";
-import { [[createAnnouncer]] } from "@abgin/ui/announce";
+        `import { createScope, [[createAnnouncer]] } from "@abgin/abgin";
 
 createAnnouncer(createScope()).announce("Saved");`,
       ],

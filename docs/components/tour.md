@@ -21,10 +21,10 @@ for. Three or four steps are enough.
 ```
 
 ```js
-import { tour } from "@abgin/ui/tour";
+import { tour } from "@abgin/abgin";
 
 tour.mount(document.querySelector("#welcome"));
-// or let @abgin/ui/auto mount it
+// or let start() mount it
 ```
 
 The steps are plain HTML, so a template of Laravel, a component of React or Vue, or a file writes them in the same way.
@@ -35,7 +35,7 @@ The script adds the light, the buttons and the count.
 
 ## Classes
 
-Element: `<div popover="manual">` with a `<div>` for each step. JavaScript: required (`@abgin/ui/tour`).
+Element: `<div popover="manual">` with a `<div>` for each step. JavaScript: required (`@abgin/abgin/ui/tour`).
 
 | Class | Meaning |
 |---|---|
@@ -78,7 +78,7 @@ A part that never comes is skipped. A part that moves, grows or scrolls keeps it
 ## JavaScript
 
 ```js
-import { startTour, tourEnd, tourStart } from "@abgin/ui/tour";
+import { startTour, tourEnd, tourStart } from "@abgin/abgin";
 
 tourStart(document.querySelector("#welcome")); // tourStart(element, 3) starts at the third step
 tourEnd(document.querySelector("#welcome"));

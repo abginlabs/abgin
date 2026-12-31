@@ -25,7 +25,7 @@ The [reading example](../../examples/documentation/reading.html#menu) uses a nat
 
 ## Classes
 
-Element: `<ul>`, `<ul role="menu">`. JavaScript: optional (`@abgin/ui/menu`).
+Element: `<ul>`, `<ul role="menu">`. JavaScript: optional (`@abgin/abgin/ui/menu`).
 
 | Class | Meaning |
 |---|---|
@@ -96,11 +96,10 @@ Keep navigation links and expandable groups in an ordinary list within a named `
 ## JavaScript
 
 Lists of links and native disclosures work without JavaScript. A menu in a dropdown has its keys from
-`@abgin/ui/dropdown`. For an application menu elsewhere:
+`@abgin/abgin/ui/dropdown`. For an application menu elsewhere:
 
 ```js
-import { menuNavigation } from "@abgin/ui/menu";
-import { createScope } from "@abgin/core/lifecycle";
+import { menuNavigation, createScope } from "@abgin/abgin";
 
 const scope = createScope();
 menuNavigation(document.querySelector("[role=menu]"), scope, { onLeave: () => {} });

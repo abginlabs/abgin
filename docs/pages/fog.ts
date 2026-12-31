@@ -3,7 +3,7 @@ import type { Page } from "./kit/page.ts";
 const words = "position: absolute; inset: 10% 45% 40% 5%";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Fog",
   lead: "A photo behind a cold window. Wipe the glass clear with the pointer or a finger.",
   tile: {
@@ -86,7 +86,7 @@ export const page: Page = {
       title: "Draw on it",
       note: "Breathe on the glass, and there is room to draw. The places are in px from the corner of the pane.",
       codeOnly: true,
-      code: `import { [[breatheOn]], [[wipeFog]] } from "@abgin/ui/fog";
+      code: `import { [[breatheOn]], [[wipeFog]] } from "@abgin/abgin";
 
 breatheOn(pane); // all of it fogs up for 14 seconds
 
@@ -97,7 +97,7 @@ wipeFog(pane, [{ x: 40, y: 60 }, { x: 200, y: 90 }], { radius: 12, stays: true }
       note: "Give the photo another address, and the pane does the rest.",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { fog } from "@abgin/ui/fog";
+import { fog } from "@abgin/abgin";
 
 export function Fog({ photo, alt, children }) {
   const root = useRef(null);
@@ -141,8 +141,8 @@ export function Fog({ photo, alt, children }) {
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. It draws with WebGL 2, only while people can see it. Without the script, or without WebGL, a plain mist lies on the photo, and the words stand in it. To start it yourself:",
-      code: `import { fog } from "@abgin/ui/fog";
+      text: "`start()` finds it. It draws with WebGL 2, only while people can see it. Without the script, or without WebGL, a plain mist lies on the photo, and the words stand in it. To start it yourself:",
+      code: `import { fog } from "@abgin/abgin";
 
 fog.mount(document.querySelector(".fog"));`,
     },

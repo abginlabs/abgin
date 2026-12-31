@@ -18,7 +18,7 @@ The time left until something starts. Read [Widgets](README.md) first for how to
 ```
 
 The numbers are Abgin's [countdown](../components/countdown.md), with all its options. Its script turns them, and
-`autoInit()` starts it. The widget has no script of its own.
+`start()` starts it. The widget has no script of its own.
 
 Small shows the first two units, medium all four in a row, and large in two rows. The note says when it is, for people
 who come back to the page later.

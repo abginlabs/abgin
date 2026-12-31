@@ -6,8 +6,8 @@ tight, people can collapse it to a slim rail of icons and still reach every page
 
 **Any screen.** On a phone, the [application shell](shell.md) slides it in from a menu button.
 
-Import `@abgin/css/components/sidebar.css` or `abgin/components/sidebar.css` alongside the tokens and base stylesheet.
-For Glass, also import `@abgin/styles/glass/sidebar.css`.
+Import `@abgin/abgin/css/components/sidebar.css` alongside the tokens and base stylesheet.
+For Glass, also import `@abgin/abgin/styles/glass/sidebar.css`.
 
 ```html
 <nav class="sidebar sidebar-floating" id="app-sidebar" aria-label="Main" data-persist="app-sidebar">
@@ -89,8 +89,8 @@ Under the item of the open page, a list can show the parts of that page. It come
 </li>
 ```
 
-`@abgin/ui/sidebar-parts` marks the part people are reading with `aria-current="location"` while they scroll, the page or a
-box in it, and keeps the mark in sight in a long list. `@abgin/ui/auto` mounts it for you. Without it the links still work.
+`@abgin/abgin/ui/sidebar-parts` marks the part people are reading with `aria-current="location"` while they scroll, the page or a
+box in it, and keeps the mark in sight in a long list. `start()` mounts it for you. Without it the links still work.
 For an article without a sidebar, use a [contents list](toc.md).
 
 ## Collapse to a rail
@@ -101,7 +101,7 @@ screen readers still announce "Templates", not "link". Badges turn into small do
 To let people switch, import the behavior and mount it on the sidebar:
 
 ```js
-import { sidebar } from "@abgin/ui/sidebar";
+import { sidebar } from "@abgin/abgin";
 
 sidebar.mount(document.querySelector(".sidebar"));
 ```
@@ -109,7 +109,7 @@ sidebar.mount(document.querySelector(".sidebar"));
 With the behavior, the `.sidebar-toggle` button collapses and expands the sidebar and keeps `aria-expanded` up to
 date. A button elsewhere on the page works too if its `aria-controls` names the sidebar's `id`. In the rail, hovering
 or focusing an item shows its label as a tooltip, and clicking a group opens the sidebar on that group. Add
-`data-persist` with a storage key to remember the choice between visits. `@abgin/ui/auto` mounts the behavior for you.
+`data-persist` with a storage key to remember the choice between visits. `start()` mounts the behavior for you.
 
 The state is just the `sidebar-collapsed` class, so you can also set it from your own code, a server template, or a
 framework such as React or Vue. Listen for `abgin:sidebar` on the sidebar to react when it changes; `event.detail`
@@ -219,6 +219,6 @@ In Standard, the sidebar is a solid panel in the theme's base color. With `data-
 surface: CSS glass in the `lite` quality and optical glass in `balanced` and `ultra`, over a declared
 [Background](../BACKGROUND.md). Buttons and badges inside it draw no glass of their own, which avoids glass on glass.
 Large glass panels read best with `data-material="frosted"` on the sidebar. For the see-through look of iOS 27, use
-`data-material="vivid"` and import `@abgin/styles/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
+`data-material="vivid"` and import `@abgin/abgin/styles/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
 and the labels switch to the full text color so they stay as readable as on the other materials. The current item's highlight follows the
 text color, so it adapts to light and dark backdrops along with the labels.

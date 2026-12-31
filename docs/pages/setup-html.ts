@@ -4,7 +4,7 @@ import { indent, setupPage } from "./kit/setup.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "html",
   title: "plain HTML",
   source: "packages/abgin/README.md",
@@ -35,10 +35,7 @@ export const page = setupPage({
     </script>
   </body>
 </html>`,
-  look: [
-    `<link rel="stylesheet" href="${cdn.replace("/abgin@", "/styles@")}/[[clay.css]]">`,
-    `<html lang="en" [[data-style="clay"]]>`,
-  ],
+  look: [`<link rel="stylesheet" href="${cdn}/styles/[[clay.css]]">`, `<html lang="en" [[data-style="clay"]]>`],
   tailwind: {
     title: "Without a CDN",
     text: "Copy the folder dist of the package @abgin/abgin into your project, and link to the file in it.",

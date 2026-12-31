@@ -6,7 +6,7 @@ const choice = (name: string, label: string) => `      <label class="field-inlin
       </label>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Taste settings",
   route: "/docs/taste/settings/",
   source: "packages/taste/README.md",
@@ -25,7 +25,7 @@ export const page: Page = {
         plain: true,
         room: "middle",
       },
-      code: `import { configure } from "@abgin/core/config";
+      code: `import { configure } from "@abgin/abgin";
 
 configure({ [[taste: "off"]] }); // Nothing of it shows.
 configure({ [[tasteTemplate: "off"]] }); // Your own theme, with the pictures.
@@ -89,7 +89,7 @@ ${[choice("taste", "The taste"), choice("taste-template", "Its template"), choic
       title: "Take it off for good",
       note: "Until the next import. `off` only hides it.",
       codeOnly: true,
-      code: `import nowruz from "@abgin/taste/nowruz";
+      code: `import nowruz from "@abgin/abgin/taste/nowruz";
 
 nowruz.[[remove]]();`,
     },

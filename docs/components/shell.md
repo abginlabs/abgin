@@ -7,7 +7,7 @@ row and slides in from a menu button. You write the markup once, and it works at
 
 **Any screen.** It changes its layout by itself, from a phone to a wide desktop.
 
-Import `@abgin/css/components/shell.css` or `abgin/components/shell.css` alongside the tokens and base stylesheet,
+Import `@abgin/abgin/css/components/shell.css` alongside the tokens and base stylesheet,
 together with the [Sidebar](sidebar.md).
 
 ```html
@@ -70,7 +70,7 @@ button. The sidebar's collapse button is hidden in the panel, since the panel cl
 
 ## Collapse to a rail
 
-The shell works with the sidebar's rail. Add `sidebar-collapsed` to the sidebar, or let `@abgin/ui/sidebar` toggle it,
+The shell works with the sidebar's rail. Add `sidebar-collapsed` to the sidebar, or let `@abgin/abgin/ui/sidebar` toggle it,
 and the content column grows into the space.
 
 ## Classes

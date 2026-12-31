@@ -25,7 +25,7 @@ the order minimize, maximize, close.
 [Try it in the playground](../../examples/documentation/playground.html?component=window-bar), with every layout and size.
 The [overlays example](../../examples/documentation/overlays.html#window-bar) has it in a dialog.
 
-Import `@abgin/css/components/window-bar.css`, and for Glass `@abgin/styles/glass/window-bar.css`.
+Import `@abgin/abgin/css/components/window-bar.css`, and for Glass `@abgin/abgin/styles/glass/window-bar.css`.
 
 ## Classes
 
@@ -65,10 +65,10 @@ Use it on the page or on parts beside each other, not on a part inside another o
 ### As on the visitor's computer
 
 `data-window-bar="auto"` gives Mac users beads, Windows users flat keys, and everybody else the plain bar. It needs a
-small script, which `@abgin/ui/auto` loads by itself:
+small script, which `start()` loads by itself:
 
 ```js
-import { windowBar } from "@abgin/ui/window-bar";
+import { windowBar } from "@abgin/abgin";
 
 windowBar.mount(document.documentElement);
 ```
@@ -100,7 +100,7 @@ box. It has no line there, goes up to the edges, and close needs no script:
 
 - In a [modal](modal.md) it is the first child of `modal-box`, in place of `modal-title`. A `modal-body` after it scrolls
   below it.
-- In a [sheet](sheet.md) it stands in place of `sheet-header`, after the grabber. `@abgin/ui/sheet` lets people pull the
+- In a [sheet](sheet.md) it stands in place of `sheet-header`, after the grabber. `@abgin/abgin/ui/sheet` lets people pull the
   sheet by it.
 - In a [drawer](drawer.md) it is the first child.
 - The browser gives the focus to the first button, which is close. Put `autofocus` on the button or the field people came
@@ -109,7 +109,7 @@ box. It has no line there, goes up to the edges, and close needs no script:
 
 ## With windows that move
 
-[`@abgin/move/window`](../move/windows.md) uses this bar. It adds the three buttons, moves the window by the bar, and
+[`@abgin/abgin/move/window`](../move/windows.md) uses this bar. It adds the three buttons, moves the window by the bar, and
 sets everything in the next table by itself, except `data-unsaved`.
 
 ## What a window says
@@ -184,7 +184,7 @@ and `--ab-window-bar-bead-fill`, `--ab-window-bar-bead-face` and `--ab-window-ba
 ## Accessibility
 
 - The title is a heading. Name the window or the dialog by it with `aria-labelledby`.
-- Every button has its name in `aria-label`. With `@abgin/ui/auto` it shows as a tooltip too.
+- Every button has its name in `aria-label`. With `start()` it shows as a tooltip too.
 - A bead is 14 px, but it answers in 24 px around it, and in 44 px on a touch screen, where it is also larger and always
   shows its sign.
 - The beads differ by place and by sign, not only by color. When people ask for more contrast, the signs always show.

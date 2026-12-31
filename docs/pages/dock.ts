@@ -15,7 +15,7 @@ const music = app("Music", "secondary", "music");
 const settings = app("Settings", "neutral", "settings");
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Dock",
   lead: "Your apps in one bar, one click away.",
   tile: {
@@ -104,8 +104,7 @@ export const page: Page = {
   rows: [
     {
       title: "JavaScript",
-      code: `import { dock } from "@abgin/ui/dock";
-import { toolbar } from "@abgin/ui/toolbar";
+      code: `import { dock, toolbar } from "@abgin/abgin";
 
 const apps = document.querySelector(".dock");
 toolbar.mount(apps);

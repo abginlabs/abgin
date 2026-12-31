@@ -21,7 +21,7 @@ desk of icons, a board of notes, a dashboard whose cards each person puts where 
 ```
 
 ```js
-import { moveArea } from "@abgin/move";
+import { moveArea } from "@abgin/abgin/move";
 
 moveArea.mount(document.getElementById("desk"));
 ```
@@ -50,16 +50,16 @@ On a small phone a free layout is often the wrong choice too. See [On a small sc
 ## Install
 
 ```sh
-npm install @abgin/css @abgin/core @abgin/ui @abgin/move
+npm install @abgin/abgin
 ```
 
 ```css
-@import "@abgin/css";
-@import "@abgin/move/move.css";
+@import "@abgin/abgin/css";
+@import "@abgin/abgin/move/move.css";
 ```
 
 `move.css` places the objects and draws what Move shows: a lifted object, a picked one, a guide line. It has no colors
-of its own; they come from your theme. Windows need a second sheet, `@abgin/move/window.css`.
+of its own; they come from your theme. Windows need a second sheet, `@abgin/abgin/move/window.css`.
 
 ## Parts
 
@@ -67,9 +67,9 @@ The engine moves, picks, layers and locks objects, and does the five rules. Ever
 mounted on the same area, so your bundle holds only the parts you import.
 
 ```js
-import { moveArea } from "@abgin/move";
-import { moveResize } from "@abgin/move/resize";
-import { moveSnap } from "@abgin/move/snap";
+import { moveArea } from "@abgin/abgin/move";
+import { moveResize } from "@abgin/abgin/move/resize";
+import { moveSnap } from "@abgin/abgin/move/snap";
 
 const desk = document.getElementById("desk");
 moveArea.mount(desk);
@@ -86,18 +86,18 @@ or 11 kB with what it takes from `@abgin/core` and `@abgin/ui`. A page that alre
 | Import | What it adds | Size |
 |---|---|---|
 | `@abgin/move` | The engine: moving, picking, layers, locks, the five rules, the keyboard | 9 kB |
-| `@abgin/move/resize` | Sides and corners to pull, and Alt with the arrow keys. [Resize and snap](resize-and-snap.md) | 2.5 kB |
-| `@abgin/move/snap` | Snapping to edges, middles and steps. [Resize and snap](resize-and-snap.md) | 1.1 kB |
-| `@abgin/move/menu` | Your context menu on a right click, a long press or Shift+F10. [Menus](menu.md) | 0.7 kB, and 4 kB for the context menu of `@abgin/ui` if the page has none |
-| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up, also as [a grid of tiles](areas.md#a-grid-of-tiles). [Menus](menu.md) | 2.9 kB |
-| `@abgin/move/drop` | Objects into folders and into other areas. [Dropping](drop.md) | 2.3 kB |
-| `@abgin/move/layout` | Where everything is, as JSON, and back. [History and saving](history-and-saving.md) | 1.6 kB |
-| `@abgin/move/history` | Undo and redo, with `/layout` inside. [History and saving](history-and-saving.md) | 2.5 kB |
-| `@abgin/move/window` | Windows with a title bar, halves and a dock. [Windows](windows.md) | 6.4 kB, with the toolbar of `@abgin/ui` for the dock |
-| `@abgin/move/snap-layouts` | A choice of layouts at the maximize button, with `/window` inside. [Windows](windows.md#snap-layouts) | 3.4 kB more |
-| `@abgin/move/move.css` | The look of the area and its objects | 1.3 kB |
-| `@abgin/move/window.css` | The look of windows and the dock | 0.6 kB |
-| `@abgin/move/snap-layouts.css` | The look of the snap layouts | 0.7 kB |
+| `@abgin/abgin/move/resize` | Sides and corners to pull, and Alt with the arrow keys. [Resize and snap](resize-and-snap.md) | 2.5 kB |
+| `@abgin/abgin/move/snap` | Snapping to edges, middles and steps. [Resize and snap](resize-and-snap.md) | 1.1 kB |
+| `@abgin/abgin/move/menu` | Your context menu on a right click, a long press or Shift+F10. [Menus](menu.md) | 0.7 kB, and 4 kB for the context menu of `@abgin/ui` if the page has none |
+| `@abgin/abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up, also as [a grid of tiles](areas.md#a-grid-of-tiles). [Menus](menu.md) | 2.9 kB |
+| `@abgin/abgin/move/drop` | Objects into folders and into other areas. [Dropping](drop.md) | 2.3 kB |
+| `@abgin/abgin/move/layout` | Where everything is, as JSON, and back. [History and saving](history-and-saving.md) | 1.6 kB |
+| `@abgin/abgin/move/history` | Undo and redo, with `/layout` inside. [History and saving](history-and-saving.md) | 2.5 kB |
+| `@abgin/abgin/move/window` | Windows with a title bar, halves and a dock. [Windows](windows.md) | 6.4 kB, with the toolbar of `@abgin/ui` for the dock |
+| `@abgin/abgin/move/snap-layouts` | A choice of layouts at the maximize button, with `/window` inside. [Windows](windows.md#snap-layouts) | 3.4 kB more |
+| `@abgin/abgin/move/move.css` | The look of the area and its objects | 1.3 kB |
+| `@abgin/abgin/move/window.css` | The look of windows and the dock | 0.6 kB |
+| `@abgin/abgin/move/snap-layouts.css` | The look of the snap layouts | 0.7 kB |
 
 Move fetches nothing and saves nothing. Your app keeps the layout wherever it keeps things.
 
@@ -125,7 +125,7 @@ take the class away, and the objects are ordinary elements in the order they are
 ```
 
 ```js
-import { moveArea } from "@abgin/move";
+import { moveArea } from "@abgin/abgin/move";
 
 const board = document.getElementById("board");
 const small = matchMedia("(width < 40rem)");

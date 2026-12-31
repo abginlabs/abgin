@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Testing",
   route: "/docs/testing/",
   source: "docs/spec/QUALITY_STRATEGY.md",
@@ -33,7 +33,7 @@ await expect(page).toHaveScreenshot();`,
       title: "Glass without a graphics card",
       note: "Test machines often have none, and then the glass stays plain CSS. This lets the processor draw it.",
       codeOnly: true,
-      code: `import { [[createWebGLDescriptor]] } from "@abgin/glass/webgl";
+      code: `import { [[createWebGLDescriptor]] } from "@abgin/abgin/glass/webgl";
 
 const backends = [createWebGLDescriptor({ [[allowSoftware: true]] })];`,
     },

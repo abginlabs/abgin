@@ -3,6 +3,9 @@
 Dependency-free configuration, lifecycle, feature detection, frame scheduling, and motion for Abgin. The entry points are
 safe to import during server rendering. Functions check or use browser capabilities when called.
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There every name below comes from `@abgin/abgin` itself.
+
 ## Entry points
 
 | Import | Contents |

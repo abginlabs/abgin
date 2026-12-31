@@ -30,7 +30,7 @@ ${list
 </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Tabs",
   lead: "Several panels in one place. People see one at a time.",
   tile: {
@@ -102,7 +102,7 @@ ${tabs("outline", "Outline", " [[tabs-outline]]")}`,
   rows: [
     {
       title: "From your own code",
-      code: `import { select } from "@abgin/ui/tabs";
+      code: `import { select } from "@abgin/abgin";
 
 select(document.getElementById("billing"));
 tabs.addEventListener("abgin:select", ({ detail }) => console.log(detail.tab, detail.panel));`,

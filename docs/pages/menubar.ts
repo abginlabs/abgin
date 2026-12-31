@@ -16,7 +16,7 @@ const edit = (id: string) =>
 const help = (id: string) => menu(id, "Help", [item("Keys"), item("About Notes")]);
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Menu bar",
   lead: "The menus of an app in a row, such as File, Edit and View.",
   tile: {
@@ -104,9 +104,8 @@ ${menu(`size-${size}-edit`, "Edit", [item("Undo"), item("Redo")])}
   rows: [
     {
       title: "The scripts",
-      text: "`autoInit` finds them. To start them yourself:",
-      code: `import { dropdown } from "@abgin/ui/dropdown";
-import { menubar } from "@abgin/ui/menubar";
+      text: "`start()` finds them. To start them yourself:",
+      code: `import { dropdown, menubar } from "@abgin/abgin";
 
 dropdown.mount(document);
 menubar.mount(document.querySelector(".menubar"));`,

@@ -38,7 +38,7 @@ const row = (shape: string, all: readonly (readonly [string, string])[], colored
   all.map(([title, parts], index) => tiny(shape, title, parts, colored ? tint(index) : "")).join("\n");
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Tiny widgets",
   route: "/docs/widgets/tiny/",
   source: "docs/widgets/tiny.md",
@@ -80,8 +80,8 @@ export const page: Page = {
       title: "Load it",
       note: "One file for both, after the parent of the widgets.",
       codeOnly: true,
-      code: `@import "@abgin/widgets/base.css";
-@import "@abgin/widgets/tiny.css";`,
+      code: `@import "@abgin/abgin/widgets/base.css";
+@import "@abgin/abgin/widgets/tiny.css";`,
     },
   ],
   classes: [

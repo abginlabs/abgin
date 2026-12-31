@@ -1,23 +1,23 @@
-import { imports, setupPage, start } from "./kit/setup.ts";
+import { importStart, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "svelte",
   title: "Svelte",
   source: "examples/README.md",
   lead: "Svelte is HTML that you can bind, so every example in these pages works as it is.",
   styles: `/* src/app.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
   script: `<!-- src/routes/+layout.svelte -->
 <script>
   [[import "../app.css";]]
   import { onMount } from "svelte";
-  ${imports.replace("\n", "\n  ")}
+  ${importStart}
 
   let { children } = $props();
 
   [[onMount(() => {
-    autoInit(createScope());
+    start();
   });]]
 </script>
 

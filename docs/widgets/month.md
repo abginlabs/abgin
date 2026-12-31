@@ -14,9 +14,9 @@ This month, with a dot under the days that have something. Read [Widgets](README
 ```
 
 ```js
-import { autoInit } from "@abgin/ui/auto";
-import { start } from "@abgin/widgets";
-import { month } from "@abgin/widgets/month";
+import { autoInit } from "@abgin/abgin";
+import { start } from "@abgin/abgin/widgets";
+import { month } from "@abgin/abgin/widgets/month";
 
 autoInit(); // draws the calendar
 start(month); // puts the dots and writes today's date

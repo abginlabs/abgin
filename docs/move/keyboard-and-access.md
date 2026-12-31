@@ -16,7 +16,7 @@ This page lists the keys, what Move says, how to give it words of your own, and 
 ```
 
 ```js
-import { moveArea, setMoveWords } from "@abgin/move";
+import { moveArea, setMoveWords } from "@abgin/abgin/move";
 
 const shelf = document.getElementById("shelf");
 setMoveWords(shelf, {

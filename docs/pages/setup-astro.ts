@@ -1,14 +1,14 @@
 import { start, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "astro",
   title: "Astro",
   source: "examples/README.md",
   lead: "Pages without JavaScript stay without it. Our own website is made this way.",
   styles: `---
 // src/layouts/Layout.astro, at the top
-[[import "@abgin/css";]]
+[[import "@abgin/abgin/css";]]
 ---`,
   scriptNote: "Most components need none. For tabs, menus and a few more, the layout starts it.",
   script: `<!-- src/layouts/Layout.astro, at the end of the body -->

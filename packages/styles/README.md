@@ -4,6 +4,9 @@ Design styles for [Abgin](https://abgin.dev/): Neumorphism, Clay, Jelly and Skeu
 Unlike a pack, which only fills in the surface tokens, a style restyles the components themselves. Your markup stays
 the same: you switch a style with one attribute, for the whole page or one part of it.
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There a style is `@abgin/abgin/styles/clay.css`.
+
 ```html
 <html data-style="clay">
 ```

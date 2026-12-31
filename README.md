@@ -50,12 +50,12 @@ npm create @abgin@latest my-app
 Or add Abgin to the app you have:
 
 ```sh
-npm install @abgin/css @abgin/styles
+npm install @abgin/abgin
 ```
 
 ```css
-@import "@abgin/css";
-@import "@abgin/styles/glass.css";
+@import "@abgin/abgin/css";
+@import "@abgin/abgin/styles/glass.css";
 ```
 
 ```html

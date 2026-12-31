@@ -6,7 +6,7 @@ settings, account pages, and any menu of places to go.
 
 **Any screen.**
 
-Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside the tokens and base stylesheet.
+Import `@abgin/abgin/css/components/list.css` alongside the tokens and base stylesheet.
 
 ```html
 <ul class="list">

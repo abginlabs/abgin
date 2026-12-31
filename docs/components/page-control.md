@@ -7,9 +7,9 @@ sideways. For pages of search results, use [pagination](pagination.md); for sect
 **Best on phones.** People swipe the pages with a finger. On a desktop, a mouse can't swipe, so add buttons to go back
 and on, or show the pages side by side when there is room.
 
-Import `@abgin/css/components/page-control.css` or `abgin/components/page-control.css` alongside the tokens and base
-stylesheet. It works without a script. To light the right dot as the pages scroll, mount `@abgin/ui/page-control`, or
-use `@abgin/ui/auto`, which loads it when a page has a page control.
+Import `@abgin/abgin/css/components/page-control.css` alongside the tokens and base
+stylesheet. It works without a script. To light the right dot as the pages scroll, mount `@abgin/abgin/ui/page-control`, or
+use `start()`, which loads it when a page has a page control.
 
 ```html
 <div id="screenshots" aria-label="Screenshots">
@@ -43,7 +43,7 @@ The pages are yours: any row that scrolls sideways and snaps, with one page per 
 ```
 
 ```js
-import { pageControl } from "@abgin/ui/page-control";
+import { pageControl } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".page-control")) pageControl.mount(element);
 ```

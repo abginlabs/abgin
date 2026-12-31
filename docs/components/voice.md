@@ -12,9 +12,9 @@ loud the voice is as bars, plays, and jumps to the place people press. A second 
 ```
 
 ```js
-import { voice } from "@abgin/ui/voice";
+import { voice } from "@abgin/abgin";
 
-voice.mount(document.querySelector(".voice")); // or let @abgin/ui/auto mount it
+voice.mount(document.querySelector(".voice")); // or let start() mount it
 ```
 
 The script adds the button, the bars and the time. The `<audio>` still plays, so your app can use it as any other. Without
@@ -25,8 +25,8 @@ the script it is the player of the browser. It is made for short messages, not f
 
 ## Classes
 
-Element: a `<div>` around an `<audio>`. CSS: `@abgin/css/components/voice.css`. JavaScript: `@abgin/ui/voice`, and
-`@abgin/ui/voice-recorder` to record.
+Element: a `<div>` around an `<audio>`. CSS: `@abgin/abgin/css/components/voice.css`. JavaScript: `@abgin/abgin/ui/voice`, and
+`@abgin/abgin/ui/voice-recorder` to record.
 
 | Class | Meaning |
 |---|---|
@@ -81,7 +81,7 @@ document.addEventListener("abgin:voice", ({ detail }) => {
 
 Nothing leaves the page by itself: your app sends it. The microphone is open only while people record.
 
-For an older recording without bars, `barsOf(blob)` from `@abgin/ui/voice` reads them from the sound. It reads the whole
+For an older recording without bars, `barsOf(blob)` from `@abgin/abgin/ui/voice` reads them from the sound. It reads the whole
 file, so do it once and keep the numbers.
 
 ## Keyboard

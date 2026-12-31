@@ -6,10 +6,10 @@ it. Use it in forms, where a date is one field among others. To keep a month on 
 
 **Any screen.** Beside the field on a wide screen, and as a sheet at the bottom of a phone.
 
-Import `@abgin/css/components/date-field.css` or `abgin/components/date-field.css` with the tokens and base stylesheet,
+Import `@abgin/abgin/css/components/date-field.css` with the tokens and base stylesheet,
 and the stylesheets it uses: [input](input.md), [button](button.md), and [calendar](calendar.md). Mount
-`@abgin/ui/date-field`, or use `@abgin/ui/auto`, which loads it when a page has a date field. For the glass look, also
-import `@abgin/styles/glass/date-field.css`.
+`@abgin/abgin/ui/date-field`, or use `start()`, which loads it when a page has a date field. For the glass look, also
+import `@abgin/abgin/styles/glass/date-field.css`.
 
 ```html
 <div class="field">
@@ -24,7 +24,7 @@ import `@abgin/styles/glass/date-field.css`.
 days you cannot pick, and Persian.
 
 ```js
-import { dateField } from "@abgin/ui/date-field";
+import { dateField } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".date-field")) dateField.mount(element);
 ```
@@ -36,7 +36,7 @@ script, people get the browser's own date and time inputs, which send the same.
 
 - **Typing in your language.** The date is typed in the order of the page's language, `12/24/2026` in the United States
   and `24.12.2026` in Germany, and the slashes or dots come by themselves. It uses the date format of
-  [`@abgin/ui/input-format`](input-group.md#typing-with-a-format). A time is typed the same way.
+  [`@abgin/abgin/ui/input-format`](input-group.md#typing-with-a-format). A time is typed the same way.
 - **A button at the end** with a calendar, or a clock for a time. It opens a panel beside the field, and Alt+Down opens it
   from the keyboard.
 - **The panel**: the [calendar](calendar.md) for a date, two months side by side for a range, and the times of a day for
@@ -212,7 +212,7 @@ from right to left with its arrows trading places.
 ## Standard and glass
 
 The panel is an overlay surface, like a [popover](popover.md): in Standard it floats over the page with a shadow. In
-Glass it is frosted: also import `@abgin/styles/glass/date-field.css`. The calendar inside takes the look of the panel.
+Glass it is frosted: also import `@abgin/abgin/styles/glass/date-field.css`. The calendar inside takes the look of the panel.
 
 ## Disabled
 

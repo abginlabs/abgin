@@ -7,7 +7,7 @@ button, a menu, or a sidebar.
 
 **Any screen.**
 
-Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside the tokens and base stylesheet.
+Import `@abgin/abgin/css/components/icon.css` alongside the tokens and base stylesheet.
 
 ```html
 <button type="button" class="btn btn-primary">
@@ -31,7 +31,7 @@ markup for you, with the right class and accessibility attributes. It runs at bu
 code reaches the browser, and it has no dependencies of its own.
 
 ```js
-import { createIconSet, hugeicons } from "@abgin/icons";
+import { createIconSet, hugeicons } from "@abgin/abgin/icons";
 import * as icons from "@hugeicons/core-free-icons";
 
 export const icon = createIconSet({ icons, ...hugeicons });
@@ -56,9 +56,9 @@ For another package, write a small preset: `svg` holds the attributes every `<sv
 turns a name you write into the name the package exports. You can use two sets on the same page, for example
 Hugeicons for the interface and your own set for product logos.
 
-In React, `iconComponent(createElement, set)` from `@abgin/icons/react` makes an `<Icon name>` component of the set.
+In React, `iconComponent(createElement, set)` from `@abgin/abgin/icons/react` makes an `<Icon name>` component of the set.
 
-On a page without a build step, `defineIconElement(set)` from `@abgin/icons/element` defines an
+On a page without a build step, `defineIconElement(set)` from `@abgin/abgin/icons/element` defines an
 `<ab-icon name="home-01">` element that renders in the browser.
 
 Icon data is turned into markup as it is. Register icons from your dependencies and your own files, never from text

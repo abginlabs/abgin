@@ -23,7 +23,7 @@ In the [review commands example](../../examples/documentation/navigation.html#dr
 
 ## Classes
 
-Element: `<div popover>`, `<ul popover role="menu">`. JavaScript: optional (`@abgin/ui/dropdown`).
+Element: `<div popover>`, `<ul popover role="menu">`. JavaScript: optional (`@abgin/abgin/ui/dropdown`).
 
 | Class | Meaning |
 |---|---|
@@ -74,7 +74,7 @@ viewport. A submenu opens at `inline-end`.
 ## JavaScript
 
 ```js
-import { dropdown } from "@abgin/ui/dropdown";
+import { dropdown } from "@abgin/abgin";
 
 dropdown.mount(document);
 ```
@@ -149,7 +149,7 @@ Placement, submenus, and arrow keys follow the direction, also when it changes w
 | Submenu | Grows out of its item, beside it |
 
 The menu grows from the side it sits on: below the button it grows downward, and when there is no room and it opens above,
-it grows upward. With `@abgin/ui/dropdown` it grows out of the middle of the button, wherever the browser put it. Without
+it grows upward. With `@abgin/abgin/ui/dropdown` it grows out of the middle of the button, wherever the browser put it. Without
 the script it grows from the corner that lines up with the button. With reduced motion it appears in place, at full size.
 Firefox can't keep a closing menu on top of the page yet, so there it disappears at once instead of shrinking.
 
@@ -157,7 +157,7 @@ Firefox can't keep a closing menu on top of the page yet, so there it disappears
 
 The panel uses the `overlay` surface role. In glass appearance the built-in text material targets 4.5:1 for panel text.
 The engine can draw a fixed top-layer panel over a compatible fixed source. Otherwise the panel uses the CSS material.
-With `data-glass-morph` and `@abgin/glass/components`, it opens from the trigger’s shape. See the
+With `data-glass-morph` and `@abgin/abgin/glass/components`, it opens from the trigger’s shape. See the
 [rendering strategy](../spec/RENDERING_STRATEGY.md).
 
 ## Fallbacks

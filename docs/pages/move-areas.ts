@@ -12,7 +12,7 @@ const rule = (title: string, about: string, attribute: string, name: string, obj
 const icons = [icon("mail", "Mail", [1, 1]), icon("calendar", "Calendar", [9.5, 1]), icon("music", "Music", [1, 9.5])];
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "When objects meet",
   route: "/docs/move/areas/",
   source: "docs/move/areas.md",
@@ -75,8 +75,8 @@ ${[
 ].join("\n")}
 </div>`,
       next: [
-        `import { moveArea, ORDER_EVENT } from "@abgin/move";
-import { tidy } from "@abgin/move/arrange";
+        `import { moveArea, ORDER_EVENT } from "@abgin/abgin/move";
+import { tidy } from "@abgin/abgin/move/arrange";
 
 const tiles = document.getElementById("tiles");
 moveArea.mount(tiles);

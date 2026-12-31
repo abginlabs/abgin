@@ -46,7 +46,7 @@ The [release card example](../../examples/documentation/reading.html#button) has
 
 ## Classes
 
-Element: `<button>`, `<a>`. JavaScript: optional, `@abgin/ui/button` for [feedback while work runs](#feedback-while-work-runs).
+Element: `<button>`, `<a>`. JavaScript: optional, `@abgin/abgin/ui/button` for [feedback while work runs](#feedback-while-work-runs).
 The [button extras](button-extra.md) add a second line, a count, a dot, a key hint and a folding label.
 
 | Class | Meaning |
@@ -73,7 +73,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
-| Busy | `aria-busy="true"`, or `busy()` from `@abgin/ui/button` | A spinner in the middle, where the label was. The button keeps its width, and nothing around it moves |
+| Busy | `aria-busy="true"`, or `busy()` from `@abgin/abgin/ui/button` | A spinner in the middle, where the label was. The button keeps its width, and nothing around it moves |
 | Done | `done()` | A tick pops in for a moment, then the label comes back |
 | Failed | `failed()` | A cross, and the button shakes its head once, then the label comes back |
 | Progress | `progress(button, 0.4)` | A fill grows from the start under the label |
@@ -81,14 +81,14 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 ## Feedback while work runs
 
 
-`@abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
+`@abgin/abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
 for a spinner, a tick, or a cross, and the button keeps its size, so nothing around it moves. It only draws: your code
 says when the work starts and how it ended. The look is in the [button extras](button-extra.md) stylesheet,
-`@abgin/css/components/button-extra.css`, so pages without it don't pay for it; without it a busy button still shows its
+`@abgin/abgin/css/components/button-extra.css`, so pages without it don't pay for it; without it a busy button still shows its
 spinner, and done and failed show nothing.
 
 ```js
-import { busy, done, failed, idle, progress } from "@abgin/ui/button";
+import { busy, done, failed, idle, progress } from "@abgin/abgin";
 
 // With a promise: busy now, then done or failed when it settles.
 await busy(save, fetch("/api/profile", { method: "POST", body }));
@@ -104,7 +104,7 @@ progress(upload, 0.4);
 ```
 
 A form with `data-busy-on-submit` makes the button that sent it busy, and a second press does nothing until you call
-`done`, `failed` or `idle` on that button. Load the behavior with `@abgin/ui/auto`, or start it on a root:
+`done`, `failed` or `idle` on that button. Load the behavior with `start()`, or start it on a root:
 
 ```html
 <form data-busy-on-submit>
@@ -113,7 +113,7 @@ A form with `data-busy-on-submit` makes the button that sent it busy, and a seco
 ```
 
 ```js
-import { button } from "@abgin/ui/button";
+import { button } from "@abgin/abgin";
 button.mount(document);
 ```
 

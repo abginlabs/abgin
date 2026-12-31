@@ -21,7 +21,7 @@ menu, and words. The gallery of the development playground has play and pause, s
 ## Classes
 
 Element: two pieces, such as two icons or two words, in a `<span>` inside a `<button>` with `aria-pressed` or
-`aria-expanded`, or beside a checkbox in a `<label>`. JavaScript: none for the swap; `@abgin/ui/theme-switch` for the
+`aria-expanded`, or beside a checkbox in a `<label>`. JavaScript: none for the swap; `@abgin/abgin/ui/theme-switch` for the
 light and dark switch.
 
 | Class | Meaning |
@@ -63,7 +63,7 @@ of your own, an `<img>`, or a word. The swap draws nothing itself; it only moves
 the size of an icon.
 
 ```ts
-import { createIconSet, hugeicons } from "@abgin/icons";
+import { createIconSet, hugeicons } from "@abgin/abgin/icons";
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 
 const icons = createIconSet({ icons: { Sun03Icon, Moon02Icon }, ...hugeicons });
@@ -86,12 +86,12 @@ sun sets and the moon rises.
 ```
 
 ```ts
-import { themeSwitch } from "@abgin/ui/theme-switch";
+import { themeSwitch } from "@abgin/abgin";
 
 themeSwitch.mount(document.querySelector("[data-theme-switch]"));
 ```
 
-[`@abgin/ui/auto`](../../packages/ui/README.md) starts it by itself. A `<button aria-pressed>` with `data-theme-switch` works
+[`start()`](../../packages/ui/README.md) starts it by itself. A `<button aria-pressed>` with `data-theme-switch` works
 the same way as the checkbox.
 
 - **It follows the system until you choose.** A page with `data-theme="auto"`, or none, shows the light or the dark
@@ -148,7 +148,7 @@ small script in the `<head>`, before the stylesheets, and the page is dark from 
 </script>
 ```
 
-It does what `restoreTheme()` from `@abgin/ui/theme-switch` does. A server that knows the choice from a cookie of its
+It does what `restoreTheme()` from `@abgin/abgin/ui/theme-switch` does. A server that knows the choice from a cookie of its
 own can write `data-theme` into the page instead.
 
 ## How it moves
@@ -206,7 +206,7 @@ Right to left, the pieces turn the other way round, so the motion mirrors with t
 ## Standard and glass
 
 In Standard the pieces turn; in Glass they come in and out of focus, and a band of light crosses the swap as it turns
-on. The band stays away with reduced transparency. `@abgin/styles/glass/swap.css` has it.
+on. The band stays away with reduced transparency. `@abgin/abgin/styles/glass/swap.css` has it.
 
 ## Unsupported
 

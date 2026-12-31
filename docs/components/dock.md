@@ -26,13 +26,12 @@ parts of a phone app, use a [tab bar](tabbar.md).
 ```
 
 ```js
-import { dock } from "@abgin/ui/dock";
-import { toolbar } from "@abgin/ui/toolbar";
+import { dock, toolbar } from "@abgin/abgin";
 
 const apps = document.querySelector(".dock");
 toolbar.mount(apps); // one stop for the Tab key, and the arrow keys
 dock.mount(apps); // the wave
-// or let @abgin/ui/auto mount both, now and later
+// or let start() mount both, now and later
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=dock), with the names above the icons
@@ -41,7 +40,7 @@ and every size. The [navigation example](../../examples/documentation/navigation
 ## Classes
 
 Element: `<div role="toolbar">` with the class [`toolbar`](toolbar.md), of [buttons](button.md). JavaScript: optional
-(`@abgin/ui/dock`). Without it, the icon under the pointer grows and the two beside it half as much.
+(`@abgin/abgin/ui/dock`). Without it, the icon under the pointer grows and the two beside it half as much.
 
 | Class | Meaning |
 |---|---|
@@ -187,7 +186,7 @@ the icons lie on it without a second layer of glass. In Neumorphism, Clay, Jelly
 the style's own material.
 
 In pure glass (`data-material="clear"`) each button is clear glass with a trace of its color, and its symbol is a deep
-shade of that color, the same as an app icon there. Import `@abgin/styles/glass/dock.css` for it.
+shade of that color, the same as an app icon there. Import `@abgin/abgin/styles/glass/dock.css` for it.
 
 The dock keeps to the glass of the stylesheet while its icons grow, because the
 [glass engine](../../packages/glass/README.md) draws a surface only while its size rests.

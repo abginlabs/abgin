@@ -1,6 +1,6 @@
 # Resize and snap
 
-Two parts of their own: `@abgin/move/resize` gives objects sides and corners to pull, and `@abgin/move/snap` lines them
+Two parts of their own: `@abgin/abgin/move/resize` gives objects sides and corners to pull, and `@abgin/abgin/move/snap` lines them
 up while they move or change size. Read [Move](README.md) first.
 
 ```html
@@ -17,9 +17,9 @@ up while they move or change size. Read [Move](README.md) first.
 ```
 
 ```js
-import { moveArea } from "@abgin/move";
-import { moveResize } from "@abgin/move/resize";
-import { moveSnap } from "@abgin/move/snap";
+import { moveArea } from "@abgin/abgin/move";
+import { moveResize } from "@abgin/abgin/move/resize";
+import { moveSnap } from "@abgin/abgin/move/snap";
 
 const plan = document.getElementById("plan");
 moveArea.mount(plan);
@@ -84,7 +84,7 @@ isn't shown.
 
 | Name | Kind | What it does |
 |---|---|---|
-| `moveResize` | Behavior, `@abgin/move/resize` | Mount it on the area |
+| `moveResize` | Behavior, `@abgin/abgin/move/resize` | Mount it on the area |
 | `data-move-resize` | Attribute, object | All sides and corners, or a list of them |
 | `data-move-size` | Attribute, button | `wider`, `narrower`, `taller` or `shorter`, for the picked objects |
 | `data-move-for` | Attribute, button | The id of the area the button works on |
@@ -94,6 +94,6 @@ isn't shown.
 | `data-move-grip` | Attribute, set by Move | One of the sides or corners Move draws |
 | `data-move-resizing` | Attribute, area, set by Move | A pull is going on |
 | `abgin:resize` | Event, area | `detail.resized` with `name`, `x`, `y`, `width`, `height`, and `detail.by` |
-| `RESIZE_EVENT` | Constant, `@abgin/move/resize` | The name of that event |
-| `moveSnap` | Behavior, `@abgin/move/snap` | Mount it on the area |
+| `RESIZE_EVENT` | Constant, `@abgin/abgin/move/resize` | The name of that event |
+| `moveSnap` | Behavior, `@abgin/abgin/move/snap` | Mount it on the area |
 | `data-move-snap` | Attribute, area | `edges`, a step in pixels, or `none` |

@@ -1,5 +1,32 @@
 # Changelog
 
+## [Unreleased]
+
+All of Abgin in one install.
+
+### Added
+
+- `@abgin/abgin` has everything now: `npm install @abgin/abgin`, then `@import "@abgin/abgin/css";` and
+  `import { start, tabs } from "@abgin/abgin"`. What `@abgin/styles/clay.css` has is at `@abgin/abgin/styles/clay.css`, and the
+  same goes for `css`, `widgets`, `move`, `taste`, `icons`, `glass` and `tailwind`. Visitors get only what you import. The small
+  packages stay, and nothing in an app has to change.
+- `@abgin/abgin/css/all.css`: all components in one stylesheet, about three times as large as the standard one. For Glass there is
+  `@abgin/abgin/styles/glass/all.css`.
+- `importCss(selection, "@abgin/abgin")` writes the paths of the one package.
+
+### Changed
+
+- `npm create @abgin` makes apps that install `@abgin/abgin` alone.
+- `@abgin/abgin` depends on the small packages now, and no longer has them built in. `dist/abgin.js` and its `chunks/`, for pages
+  without a build step, are as before.
+- `@abgin/tailwind`: `tailwindcss` is an optional peer, so an app that has it only through `@abgin/abgin` doesn't get Tailwind.
+- `@abgin/css/vite` also works when `@abgin/abgin` is the only package that is installed.
+- `@abgin/mcp` answers with the one install, and knows projects that use the small packages.
+
+### Fixed
+
+- `npm create @abgin`: the phone app stopped at `npm run build`, because one setting stood in its code twice.
+
 ## [0.9.0] - 2026-12-30
 
 An MCP server for AI assistants, and components that stay whole while a server draws the page anew.

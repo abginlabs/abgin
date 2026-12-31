@@ -169,7 +169,7 @@ export function widgetPage(parts: WidgetPage): Page {
 }
 
 /** What `start` needs to run one widget. */
-export const startOf = (file: string, name: string) => `import { start } from "@abgin/widgets";
-import { ${name} } from "@abgin/widgets/${file}";
+export const startOf = (file: string, name: string) => `import { start } from "@abgin/abgin/widgets";
+import { ${name} } from "@abgin/abgin/widgets/${file}";
 
 start(${name});`;

@@ -156,5 +156,5 @@ A window and a browser are cards with a bar, in the material of the page's style
 every style, and `mockup-material` makes them of the style itself: a pane of glass, a soft piece of clay, a plate of
 metal.
 
-The glass part is `@abgin/styles/glass/mockup.css`. Load it next to `@abgin/styles/glass.css`; without it the frame is
+The glass part is `@abgin/abgin/styles/glass/mockup.css`. Load it next to `@abgin/abgin/styles/glass.css`; without it the frame is
 a plain card.

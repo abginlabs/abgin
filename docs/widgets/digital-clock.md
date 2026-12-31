@@ -13,8 +13,8 @@ The time in big type, here or in another city. Read [Widgets](README.md) first f
 ```
 
 ```js
-import { start } from "@abgin/widgets";
-import { digitalClock } from "@abgin/widgets/digital-clock";
+import { start } from "@abgin/abgin/widgets";
+import { digitalClock } from "@abgin/abgin/widgets/digital-clock";
 
 start(digitalClock);
 ```

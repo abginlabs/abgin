@@ -15,7 +15,7 @@ that is live. A ring goes out of it, it breathes, it hops, it dims, or it turns 
 [Try it in the playground](../../examples/documentation/playground.html?component=status-motion), with its code for
 HTML, React, and Vue.
 
-Import `@abgin/css/components/status-motion.css` next to `status.css`.
+Import `@abgin/abgin/css/components/status-motion.css` next to `status.css`.
 
 ## Classes
 

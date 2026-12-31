@@ -24,9 +24,9 @@ the page.
 ```
 
 ```js
-import { fog } from "@abgin/ui/fog";
+import { fog } from "@abgin/abgin";
 
-fog.mount(document.querySelector(".fog")); // or let @abgin/ui/auto mount it
+fog.mount(document.querySelector(".fog")); // or let start() mount it
 ```
 
 Without the script, or without WebGL 2, the photo has a plain mist where the words are, and the words stand in it as text.
@@ -36,8 +36,8 @@ Without the script, or without WebGL 2, the photo has a plain mist where the wor
 
 ## Classes
 
-Element: a `<div>` with an `<img>` in it, or a `<picture>`. CSS: `@abgin/css/components/fog.css`. JavaScript:
-`@abgin/ui/fog`.
+Element: a `<div>` with an `<img>` in it, or a `<picture>`. CSS: `@abgin/abgin/css/components/fog.css`. JavaScript:
+`@abgin/abgin/ui/fog`.
 
 | Class | Meaning |
 |---|---|
@@ -80,7 +80,7 @@ document.querySelector(".fog img").src = "/oven.jpg";
 ## Draw on it
 
 ```js
-import { breatheOn, wipeFog } from "@abgin/ui/fog";
+import { breatheOn, wipeFog } from "@abgin/abgin";
 
 breatheOn(pane); // all of it fogs up for 14 seconds, so there is room to draw
 

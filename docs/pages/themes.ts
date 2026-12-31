@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.9.0",
+  since: "next",
   title: "Customize",
   route: "/docs/styling/themes/",
   source: "docs/THEMES.md",
@@ -161,8 +161,8 @@ export const page: Page = {
     },
     {
       title: "Dark or white words by what is behind",
-      text: "It works over photos, videos and colored sections, also for a bar that stays while the page scrolls. `autoInit` finds it.",
-      code: `import { themeBehind } from "@abgin/ui/theme-behind";
+      text: "It works over photos, videos and colored sections, also for a bar that stays while the page scrolls. `start()` finds it.",
+      code: `import { themeBehind } from "@abgin/abgin";
 
 themeBehind.mount(document.querySelector("[[[data-theme-behind]]]"));`,
       settings: [
@@ -172,14 +172,14 @@ themeBehind.mount(document.querySelector("[[[data-theme-behind]]]"));`,
     {
       title: "In Tailwind",
       code: `@import "tailwindcss";
-@plugin "@abgin/tailwind";
+@plugin "@abgin/abgin/tailwind";
 @import "[[./ocean.css]]";`,
     },
     {
       title: "In the browser",
       text: "For a theme that people make themselves.",
-      code: `import { [[applyTheme]] } from "@abgin/css/theme-file";
-import tokens from "@abgin/css/tokens.json" with { type: "json" };
+      code: `import { [[applyTheme]] } from "@abgin/abgin/css/theme-file";
+import tokens from "@abgin/abgin/css/tokens.json" with { type: "json" };
 
 applyTheme({ name: "mine", light: { primary: "oklch(52% 0.12 210)" } }, tokens);
 document.documentElement.dataset.theme = "mine";`,
@@ -187,7 +187,7 @@ document.documentElement.dataset.theme = "mine";`,
     {
       title: "Next to another library",
       text: "A prefix gives every class of Abgin a name of its own, such as ab-btn.",
-      code: `@plugin "@abgin/tailwind" {
+      code: `@plugin "@abgin/abgin/tailwind" {
   [[prefix: "ab-"]];
 }`,
     },

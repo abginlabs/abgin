@@ -8,14 +8,14 @@ const units = ["days", "hours", "minutes", "seconds"]
   .join("\n  ");
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Countdown widget",
   name: "countdown",
   lead: "The time left until something starts.",
   also: "timer launch sale event days",
   sheets: ["countdown"],
   colors: ["oklch(55% 0.2 20)", "oklch(50% 0.17 270)", "oklch(55% 0.16 165)"],
-  note: "autoInit() starts it, like every countdown. Say in the note when it is, for people who come back later.",
+  note: "start() starts it, like every countdown. Say in the note when it is, for people who come back later.",
   more: [
     {
       title: "More about it",

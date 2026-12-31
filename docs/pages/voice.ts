@@ -12,7 +12,7 @@ const message = (bars: string, seconds: string, sound: string, mark = false) =>
     : `<div class="voice" data-bars="${bars}" data-seconds="${seconds}"><audio controls preload="none" src="/${sound}.m4a"></audio></div>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Voice message",
   lead: "A spoken message with bars, and the row that records one.",
   tile: {
@@ -91,7 +91,7 @@ export const page: Page = {
       title: "Bars for an older recording",
       note: "It reads the whole file, so do it once and keep the numbers.",
       codeOnly: true,
-      code: `import { [[barsOf]] } from "@abgin/ui/voice";
+      code: `import { [[barsOf]] } from "@abgin/abgin";
 
 const sound = await (await fetch("/hello.m4a")).blob();
 element.dataset.bars = (await barsOf(sound)).join(" ");`,
@@ -101,8 +101,7 @@ element.dataset.bars = (await barsOf(sound)).join(" ");`,
       note: "Give each message a `key`, so another sound gets an element of its own.",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { voice } from "@abgin/ui/voice";
-import { voiceRecorder } from "@abgin/ui/voice-recorder";
+import { voice, voiceRecorder } from "@abgin/abgin";
 
 export function Voice({ src, seconds, bars }) {
   const root = useRef(null);
@@ -177,9 +176,8 @@ export function Recorder({ id, onVoice }) {
     },
     {
       title: "Its script",
-      text: "`autoInit` finds both. Without the script a message is the player of the browser. To start them yourself:",
-      code: `import { voice } from "@abgin/ui/voice";
-import { voiceRecorder } from "@abgin/ui/voice-recorder";
+      text: "`start()` finds both. Without the script a message is the player of the browser. To start them yourself:",
+      code: `import { voice, voiceRecorder } from "@abgin/abgin";
 
 voice.mount(document.querySelector(".voice"));
 voiceRecorder.mount(document.querySelector(".voice-recorder"));`,

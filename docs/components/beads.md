@@ -18,9 +18,9 @@ a panel.
 ```
 
 ```js
-import { beads } from "@abgin/ui/beads";
+import { beads } from "@abgin/abgin";
 
-beads.mount(document.querySelector(".beads")); // or let @abgin/ui/auto mount it
+beads.mount(document.querySelector(".beads")); // or let start() mount it
 ```
 
 The first thing in an item is the bead: a round [button](button.md), an [avatar](avatar.md), a picture. Without the script
@@ -31,8 +31,8 @@ all of it hangs still in the same places, so nothing jumps when the script comes
 
 ## Classes
 
-Element: a `<ul>` or `<ol>` with an `<li>` for each bead. CSS: `@abgin/css/components/beads.css`. JavaScript:
-`@abgin/ui/beads`.
+Element: a `<ul>` or `<ol>` with an `<li>` for each bead. CSS: `@abgin/abgin/css/components/beads.css`. JavaScript:
+`@abgin/abgin/ui/beads`.
 
 | Class | Meaning |
 |---|---|
@@ -55,7 +55,7 @@ A bead you add grows on its place, and the ones around it make room. `hangBead()
 element or from a place in the window:
 
 ```js
-import { hangBead, swingBeads } from "@abgin/ui/beads";
+import { hangBead, swingBeads } from "@abgin/abgin";
 
 list.append(item);
 hangBead(item, message);

@@ -1,7 +1,7 @@
 # Menus
 
 A right click on an object opens your menu for it. So do a long press on a touch screen, Shift+F10 and the menu key.
-`@abgin/move/menu` opens the menus, and `@abgin/move/arrange` has what their items usually do. Read [Move](README.md)
+`@abgin/abgin/move/menu` opens the menus, and `@abgin/abgin/move/arrange` has what their items usually do. Read [Move](README.md)
 first.
 
 ```html
@@ -39,9 +39,9 @@ first.
 ```
 
 ```js
-import { moveArea } from "@abgin/move";
-import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu } from "@abgin/move/menu";
-import { align, bringToFront, pickAll, sendToBack, setLocked, spaceEvenly, tidy } from "@abgin/move/arrange";
+import { moveArea } from "@abgin/abgin/move";
+import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu } from "@abgin/abgin/move/menu";
+import { align, bringToFront, pickAll, sendToBack, setLocked, spaceEvenly, tidy } from "@abgin/abgin/move/arrange";
 
 const desk = document.getElementById("desk");
 moveArea.mount(desk);
@@ -89,7 +89,7 @@ Shift+F10 or the menu key opens the menu of the focused object, and the focus go
 ## What the items do
 
 Give each item a `data-move-action`. Move sends `abgin:move-menu` with it, and you do the work. These functions from
-`@abgin/move/arrange` do the usual things. Each takes the area and the objects, works under the area's rule, animates,
+`@abgin/abgin/move/arrange` do the usual things. Each takes the area and the objects, works under the area's rule, animates,
 and tells a screen reader what happened:
 
 | Function | What it does |
@@ -132,7 +132,7 @@ Not everyone can drag. Every move has another way (WCAG 2.5.7):
 ```
 
 ```js
-import { moveArea } from "@abgin/move";
+import { moveArea } from "@abgin/abgin/move";
 
 moveArea.mount(document.getElementById("shelf"));
 ```
@@ -143,7 +143,7 @@ With nothing picked, a screen reader hears "Pick an object first."
 
 | Name | Kind | What it does |
 |---|---|---|
-| `moveMenu` | Behavior, `@abgin/move/menu` | Mount it on the area. It mounts Abgin's context menu too |
+| `moveMenu` | Behavior, `@abgin/abgin/move/menu` | Mount it on the area. It mounts Abgin's context menu too |
 | `data-move-menu-object` | Attribute, area | The id of the menu for one object |
 | `data-move-menu-group` | Attribute, area | The id of the menu for several picked objects |
 | `data-move-menu-area` | Attribute, area | The id of the menu for the empty area |
@@ -151,11 +151,11 @@ With nothing picked, a screen reader hears "Pick an object first."
 | `data-move-action` | Attribute, menu item | What the item does, sent with `abgin:move-menu` |
 | `abgin:move-menu-open` | Event, area | Before a menu opens: `detail.kind`, `detail.menu`, `detail.objects` |
 | `abgin:move-menu` | Event, area | An item was chosen: `detail.action`, `detail.kind`, `detail.objects`, `detail.from` |
-| `MENU_OPEN_EVENT`, `MENU_EVENT` | Constant, `@abgin/move/menu` | The names of the two events |
-| `bringToFront()`, `sendToBack()` | Function, `@abgin/move/arrange` | Layers |
-| `setLocked()` | Function, `@abgin/move/arrange` | Locks or unlocks |
-| `align()`, `spaceEvenly()`, `tidy()` | Function, `@abgin/move/arrange` | Arranging |
-| `pickAll()` | Function, `@abgin/move/arrange` | Picks every object |
+| `MENU_OPEN_EVENT`, `MENU_EVENT` | Constant, `@abgin/abgin/move/menu` | The names of the two events |
+| `bringToFront()`, `sendToBack()` | Function, `@abgin/abgin/move/arrange` | Layers |
+| `setLocked()` | Function, `@abgin/abgin/move/arrange` | Locks or unlocks |
+| `align()`, `spaceEvenly()`, `tidy()` | Function, `@abgin/abgin/move/arrange` | Arranging |
+| `pickAll()` | Function, `@abgin/abgin/move/arrange` | Picks every object |
 | `data-move-by` | Attribute, button | `left`, `right`, `up` or `down`, for the picked objects |
 | `data-move-for` | Attribute, button | The id of the area |
 | `data-move-step` | Attribute, button | How far, in pixels. 40 without it |

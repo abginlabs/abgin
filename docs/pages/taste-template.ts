@@ -9,7 +9,7 @@ const card = (title: string, text: string, attributes = "") => `<article class="
 </article>`;
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Taste template",
   route: "/docs/taste/template/",
   source: "packages/taste/README.md",
@@ -20,7 +20,7 @@ export const page: Page = {
       title: "Keep your own theme",
       note: "The pictures stay, and your colors are back.",
       codeOnly: true,
-      code: `import { configure } from "@abgin/core/config";
+      code: `import { configure } from "@abgin/abgin";
 
 configure({ [[tasteTemplate: "off"]] });`,
     },
@@ -50,8 +50,8 @@ ${card("Your invoice", "It keeps its own colors.", ` data-taste="off" data-taste
       title: "From the first frame",
       note: "The script arrives after your page. With its stylesheet and this attribute, the colors are there at once.",
       codeOnly: true,
-      code: `@import "@abgin/css";
-@import "[[@abgin/taste/nowruz.css]]";`,
+      code: `@import "@abgin/abgin/css";
+@import "[[@abgin/abgin/taste/nowruz.css]]";`,
       next: [
         `<html [[data-theme-over="nowruz"]]>`,
         `<script>

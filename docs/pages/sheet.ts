@@ -8,7 +8,7 @@ const row = (icon: string, title: string) => `      <li>
       </li>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Sheet",
   lead: "A card that slides up from the bottom of a phone. On a wide screen it stands in the middle.",
   tile: {
@@ -146,7 +146,7 @@ ${row("book", "The library")}
     {
       title: "Pull it with a finger",
       text: "This script adds the pull. Without it the sheet opens, closes and scrolls all the same.",
-      code: `import { sheet } from "@abgin/ui/sheet";
+      code: `import { sheet } from "@abgin/abgin";
 
 sheet.mount(document);`,
     },

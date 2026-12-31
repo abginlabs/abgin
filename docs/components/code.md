@@ -1,6 +1,6 @@
 # Code
 
-Import `@abgin/css/components/code.css` or `abgin/components/code.css` alongside the tokens and base stylesheet.
+Import `@abgin/abgin/css/components/code.css` alongside the tokens and base stylesheet.
 The same optional sheet styles inline literals, filenames, examples, and commands.
 
 **Any screen.**
@@ -102,4 +102,4 @@ Code uses opaque theme colors in Standard and in regular Glass, and leaves Glass
 markers remain visible in forced colors. Printed lines wrap to fit the page.
 
 In pure glass (`data-material="clear"`) inline code is a small pill of clear glass, and a code block a pane of it with a
-brighter band for its title. With `data-glass-legible` a shade behind the letters keeps them easy to read on a photo. Import `@abgin/styles/glass/code.css` for it.
+brighter band for its title. With `data-glass-legible` a shade behind the letters keeps them easy to read on a photo. Import `@abgin/abgin/styles/glass/code.css` for it.

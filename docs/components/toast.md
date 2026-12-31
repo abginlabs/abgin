@@ -5,8 +5,7 @@ Use a toast for a brief notification that appears above the page without interru
 **Any screen.**
 
 ```js
-import { createToaster } from "@abgin/ui/toast";
-import { createScope } from "@abgin/core/lifecycle";
+import { createToaster, createScope } from "@abgin/abgin";
 
 const toaster = createToaster(createScope(), { placement: "block-end end", max: 3 });
 
@@ -39,7 +38,7 @@ Use the [task feedback example](../../examples/documentation/feedback.html#toast
 
 ## Classes
 
-Element: `<div> in a live region`. JavaScript: required (`@abgin/ui/toast`).
+Element: `<div> in a live region`. JavaScript: required (`@abgin/abgin/ui/toast`).
 
 | Class | Meaning |
 |---|---|

@@ -16,7 +16,7 @@ colors, and the ring stays the spinner without a kind.
 [Try it in the playground](../../examples/documentation/playground.html?component=spinner-kinds), with its code for
 HTML, React, and Vue.
 
-Import `@abgin/css/components/spinner-kinds.css` next to the spinner.
+Import `@abgin/abgin/css/components/spinner-kinds.css` next to the spinner.
 
 ## Classes
 

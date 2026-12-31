@@ -21,7 +21,7 @@ const themes = [
 ] as const;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Look switcher",
   lead: "Lets visitors choose the style, the colors, and light or dark. Your site remembers it.",
   tile: {
@@ -94,7 +94,7 @@ ${themes
     {
       title: "Start it",
       text: "It shows only the styles and themes that your page has loaded.",
-      code: `import { startLook } from "@abgin/styles/look";
+      code: `import { startLook } from "@abgin/abgin/styles/look";
 
 const form = document.querySelector(".look-switch");
 startLook(form);
@@ -106,7 +106,7 @@ form.addEventListener("abgin:look", ({ detail }) => {
       title: "No flash on the next visit",
       text: "Put this in the head, so the page starts in the look people chose.",
       code: `<script type="module">
-  import { restoreLook } from "@abgin/styles/look";
+  import { restoreLook } from "@abgin/abgin/styles/look";
   restoreLook();
 </script>`,
     },

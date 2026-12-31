@@ -10,10 +10,10 @@ there.
 ```
 
 ```js
-import { smoothScroll } from "@abgin/ui/smooth-scroll";
+import { smoothScroll } from "@abgin/abgin";
 
 smoothScroll.mount(document.documentElement);
-// or let @abgin/ui/auto mount it wherever the attribute is, now and later
+// or let start() mount it wherever the attribute is, now and later
 ```
 
 Nothing happens without the attribute. It works on `<html>` for the page, and on any box that scrolls up and down.
@@ -70,7 +70,7 @@ browser's.
 browser goes there at once.
 
 ```js
-import { smoothScrollTo } from "@abgin/ui/smooth-scroll";
+import { smoothScrollTo } from "@abgin/abgin";
 
 smoothScrollTo("garden");
 ```

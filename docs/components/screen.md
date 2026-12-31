@@ -8,8 +8,8 @@ finger. Tap a photo card and the card grows into its screen.
 [shell](shell.md), next to a sidebar, and they slide inside that column. The swipe back needs a touch screen; with a
 mouse, people use the back link or the browser's back button. In a [screen stack](#without-the-address) a mouse pulls too.
 
-Import `@abgin/css/components/screen.css` or `abgin/components/screen.css` alongside the tokens and base stylesheet. It
-works without a script. For the motion, mount `@abgin/ui/screen` on the document, or use `@abgin/ui/auto`, which loads
+Import `@abgin/abgin/css/components/screen.css` alongside the tokens and base stylesheet. It
+works without a script. For the motion, mount `@abgin/abgin/ui/screen` on the document, or use `start()`, which loads
 it when a page has a screen.
 
 ```html
@@ -39,7 +39,7 @@ it when a page has a screen.
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { screen } from "@abgin/ui/screen";
+import { screen } from "@abgin/abgin";
 
 screen.mount(document);
 ```
@@ -126,7 +126,7 @@ other's way. In a `screen-stack` the screens leave both to the router. Keep all 
 shows while the other one slides, and open them from your code:
 
 ```jsx
-import { openScreen } from "@abgin/ui/screen";
+import { openScreen } from "@abgin/abgin";
 
 function Places() {
   const list = useRef(null);
@@ -234,4 +234,4 @@ A screen has no surface of its own; it is the page. The app bars and the tab bar
 and in Glass the tab bar stays frosted over the screens while they slide under it.
 
 In pure glass (`data-material="clear"`) the page of a screen is a pane of clear glass, so the picture behind the app
-shows through it, blurred. Import `@abgin/styles/glass/screen.css` for it.
+shows through it, blurred. Import `@abgin/abgin/styles/glass/screen.css` for it.

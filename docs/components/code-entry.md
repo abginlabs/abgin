@@ -22,7 +22,7 @@ above it. On a computer, people type it or paste it.
 ```
 
 ```js
-import { codeEntry } from "@abgin/ui/code-entry";
+import { codeEntry } from "@abgin/abgin";
 
 codeEntry.mount(document.querySelector(".code-entry"));
 ```
@@ -35,7 +35,7 @@ digit is in, and shakes the boxes when it is wrong.
 
 ## Classes
 
-Element: a `<div>` around one `<input>`. JavaScript: optional, `@abgin/ui/code-entry`, which `@abgin/ui/auto` mounts on
+Element: a `<div>` around one `<input>`. JavaScript: optional, `@abgin/abgin/ui/code-entry`, which `start()` mounts on
 every `code-entry`.
 
 | Class | Meaning |
@@ -127,7 +127,7 @@ Code entry looks the same in Standard and in regular Glass, like the other text 
 characters stay sharp on glass too.
 
 In pure glass (`data-material="clear"`) the boxes are clear glass with a fine edge. They are drawn as copies of one
-shadow, so they have no blur; with `data-glass-legible` a shade behind the characters keeps them easy to read. Import `@abgin/styles/glass/code-entry.css` for it.
+shadow, so they have no blur; with `data-glass-legible` a shade behind the characters keeps them easy to read. Import `@abgin/abgin/styles/glass/code-entry.css` for it.
 
 ## Disabled
 

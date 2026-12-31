@@ -1,13 +1,13 @@
 import { indent, setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "vue",
   title: "Vue",
   source: "examples/README.md",
   lead: "Every example in these pages is already a template. Paste it, and bind what you need.",
   styles: `/* src/style.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
   stylesNote: "It takes the place of the styles that a new app comes with.",
   script: `// src/main.js, at the end
 ${start}`,

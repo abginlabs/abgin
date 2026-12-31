@@ -10,6 +10,9 @@ in more than one design, 71 in all. The package is new, and names may still chan
 npm install @abgin/css @abgin/core @abgin/widgets
 ```
 
+This package is also part of [`@abgin/abgin`](https://www.npmjs.com/package/@abgin/abgin), which has
+all of Abgin in one install. There it is `@abgin/abgin/widgets`.
+
 ```css
 @import "@abgin/css";
 @import "@abgin/widgets/base.css";

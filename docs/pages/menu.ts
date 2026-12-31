@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Menu",
   lead: "A list of places to go, or of things to do.",
   tile: {
@@ -96,8 +96,7 @@ export const page: Page = {
     {
       title: "Keys for commands",
       text: "In a dropdown it has them already. For a menu that stands somewhere else, start them yourself.",
-      code: `import { createScope } from "@abgin/core/lifecycle";
-import { menuNavigation } from "@abgin/ui/menu";
+      code: `import { createScope, menuNavigation } from "@abgin/abgin";
 
 menuNavigation(document.querySelector("[role=menu]"), createScope(), { onLeave() {} });`,
     },

@@ -1,6 +1,6 @@
 # History and saving
 
-People change their minds. `@abgin/move/history` gives an area undo and redo, and `@abgin/move/layout` writes where
+People change their minds. `@abgin/abgin/move/history` gives an area undo and redo, and `@abgin/abgin/move/layout` writes where
 everything is as JSON, and puts it back. Read [Move](README.md) first.
 
 ```html
@@ -22,10 +22,10 @@ everything is as JSON, and puts it back. Read [Move](README.md) first.
 ```
 
 ```js
-import { createScope } from "@abgin/core/lifecycle";
-import { moveArea } from "@abgin/move";
-import { HISTORY_EVENT, moveHistory } from "@abgin/move/history";
-import { loadLayout, saveLayout } from "@abgin/move/layout";
+import { createScope } from "@abgin/abgin";
+import { moveArea } from "@abgin/abgin/move";
+import { HISTORY_EVENT, moveHistory } from "@abgin/abgin/move/history";
+import { loadLayout, saveLayout } from "@abgin/abgin/move/layout";
 
 const board = document.getElementById("board");
 moveArea.mount(board);
@@ -101,9 +101,9 @@ adds as a step, after it did it:
 ```
 
 ```js
-import { createScope } from "@abgin/core/lifecycle";
-import { moveArea } from "@abgin/move";
-import { moveHistory } from "@abgin/move/history";
+import { createScope } from "@abgin/abgin";
+import { moveArea } from "@abgin/abgin/move";
+import { moveHistory } from "@abgin/abgin/move/history";
 
 const tray = document.getElementById("tray");
 moveArea.mount(tray);
@@ -176,7 +176,7 @@ A layout this squeezed is often hard to use. See [on a small screen](README.md#o
 
 | Name | Kind | What it does |
 |---|---|---|
-| `moveHistory()` | Function, `@abgin/move/history` | Undo and redo for an area and the areas inside it. Takes the root, a scope, and `{ limit }` |
+| `moveHistory()` | Function, `@abgin/abgin/move/history` | Undo and redo for an area and the areas inside it. Takes the root, a scope, and `{ limit }` |
 | `add()` | History | Adds a step your page did itself: `{ label, undo, redo }` |
 | `undo()`, `redo()` | History | Undoes or redoes a step. Returns whether there was one |
 | `canUndo()`, `canRedo()` | History | Whether there is a step to undo or redo |
@@ -184,8 +184,8 @@ A layout this squeezed is often hard to use. See [on a small screen](README.md#o
 | `clear()` | History | Forgets every step, as after a reset |
 | `rebase()` | History | Takes the layout as it is now as the start of the next step, after a change that is no step |
 | `abgin:history` | Event, root | After a step was kept, undone or redone, or the history cleared: `detail.canUndo`, `detail.canRedo`, `detail.kind`, `detail.label` |
-| `HISTORY_EVENT` | Constant, `@abgin/move/history` | The name of that event |
-| `saveLayout()` | Function, `@abgin/move/layout` | Where everything in an area and the areas inside it is, as data |
-| `loadLayout()` | Function, `@abgin/move/layout` | Puts a saved layout back. Returns `false` when the data is none |
-| `sameLayout()` | Function, `@abgin/move/layout` | Whether two layouts put everything in the same places, sizes, layers and areas |
-| `SavedLayout`, `SavedArea`, `SavedObject` | Type, `@abgin/move/layout` | The shape of a saved layout |
+| `HISTORY_EVENT` | Constant, `@abgin/abgin/move/history` | The name of that event |
+| `saveLayout()` | Function, `@abgin/abgin/move/layout` | Where everything in an area and the areas inside it is, as data |
+| `loadLayout()` | Function, `@abgin/abgin/move/layout` | Puts a saved layout back. Returns `false` when the data is none |
+| `sameLayout()` | Function, `@abgin/abgin/move/layout` | Whether two layouts put everything in the same places, sizes, layers and areas |
+| `SavedLayout`, `SavedArea`, `SavedObject` | Type, `@abgin/abgin/move/layout` | The shape of a saved layout |

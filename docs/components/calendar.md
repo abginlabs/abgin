@@ -6,8 +6,8 @@ today, a plain [date input](input.md) or a [picker](picker.md) gets there faster
 
 **Any screen.** It works the same with a finger, a mouse, and the keyboard.
 
-Import `@abgin/css/components/calendar.css` or `abgin/components/calendar.css` alongside the tokens and base
-stylesheet, and mount `@abgin/ui/calendar`, or use `@abgin/ui/auto`, which loads it when a page has a calendar.
+Import `@abgin/abgin/css/components/calendar.css` alongside the tokens and base
+stylesheet, and mount `@abgin/abgin/ui/calendar`, or use `start()`, which loads it when a page has a calendar.
 
 ```html
 <div class="calendar">
@@ -19,7 +19,7 @@ stylesheet, and mount `@abgin/ui/calendar`, or use `@abgin/ui/auto`, which loads
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { calendar } from "@abgin/ui/calendar";
+import { calendar } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".calendar")) calendar.mount(element);
 ```
@@ -224,7 +224,7 @@ key moves to the next day. The new month slides in from the left.
 ## Standard and glass
 
 The calendar has no surface of its own. In Glass, one that lies on the page itself gets the fill of a region, so its days
-can be read over artwork: also import `@abgin/styles/glass/calendar.css`. In pure glass (`data-material="clear"`) that region is a pane of clear glass. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
+can be read over artwork: also import `@abgin/abgin/styles/glass/calendar.css`. In pure glass (`data-material="clear"`) that region is a pane of clear glass. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
 their look in each appearance. Its circles are tints of the color, so they read on solid and glass alike.
 
 ## Disabled

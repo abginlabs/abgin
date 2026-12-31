@@ -1,25 +1,25 @@
-import { imports, indent, setupPage } from "./kit/setup.ts";
+import { importStart, indent, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.6.0",
+  since: "next",
   name: "nuxt",
   title: "Nuxt",
   source: "examples/README.md",
   lead: "The server sends the finished HTML, and a small plugin starts the rest in the browser.",
   styles: [
     `/* app/assets/main.css */
-[[@import "@abgin/css";]]`,
+[[@import "@abgin/abgin/css";]]`,
     `// nuxt.config.ts
 export default defineNuxtConfig({
   [[css: ["~/assets/main.css"],]]
 });`,
   ],
   script: `// app/plugins/abgin.client.ts
-${imports}
+${importStart}
 
 export default defineNuxtPlugin((nuxtApp) => {
   [[nuxtApp.hook("app:mounted", () => {
-    autoInit(createScope());
+    start();
   });]]
 });`,
   where: "app/app.vue",

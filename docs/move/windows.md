@@ -1,7 +1,7 @@
 # Windows
 
 Windows inside a web app: each with a title bar to move it by, buttons to minimize, maximize and close it, halves and
-corners to put it in, and a dock that lists them. `@abgin/move/window` makes an object a window. Read [Move](README.md)
+corners to put it in, and a dock that lists them. `@abgin/abgin/move/window` makes an object a window. Read [Move](README.md)
 first.
 
 ```html
@@ -18,8 +18,8 @@ first.
 ```
 
 ```js
-import { moveResize } from "@abgin/move/resize";
-import { moveWindows } from "@abgin/move/window";
+import { moveResize } from "@abgin/abgin/move/resize";
+import { moveWindows } from "@abgin/abgin/move/window";
 
 const workspace = document.getElementById("workspace");
 moveWindows.mount(workspace);
@@ -29,7 +29,7 @@ moveResize.mount(workspace);
 Drag a window by its title. Drag it to the left or the right edge and it takes that half, to a corner and it takes that
 quarter, to the top and it fills the workspace. Pull it away and it has its own size again.
 
-Add `@abgin/move/window.css` beside `move.css`, and `@abgin/css/components/window-bar.css` for the bar. A window is an
+Add `@abgin/abgin/move/window.css` beside `move.css`, and `@abgin/abgin/css/components/window-bar.css` for the bar. A window is an
 object with `data-move-window`, and the rest is yours:
 
 - A [window bar](../components/window-bar.md) with `data-move-handle` is the title bar. Only the bar drags the window, so the content stays free
@@ -56,7 +56,7 @@ page:
 | The title at the start, round buttons at the end | `window-bar` | |
 | Three beads at the start, as on a Mac | `window-bar-dots` | `data-window-bar="dots"` |
 | Flat keys up to the corner, as on Windows | `window-bar-signs` | `data-window-bar="signs"` |
-| The one of the visitor's computer | | `data-window-bar="auto"`, with `@abgin/ui/window-bar` |
+| The one of the visitor's computer | | `data-window-bar="auto"`, with `@abgin/abgin/ui/window-bar` |
 
 Write the buttons yourself when a window needs fewer, and Move uses them as they are:
 
@@ -96,7 +96,7 @@ When it leaves a half or the whole, a window gets back the place and the size it
 
 ## Snap layouts
 
-`@abgin/move/snap-layouts` offers more ways to share the room. Rest on the maximize button of a window, and a small choice
+`@abgin/abgin/move/snap-layouts` offers more ways to share the room. Rest on the maximize button of a window, and a small choice
 opens: two halves, two thirds and one, three thirds, a half with two quarters, four quarters, and a wide middle. Press the
 part this window should take. The next free part then shows the other windows as small pictures, and one press puts one
 there, until the layout is full.
@@ -115,12 +115,12 @@ there, until the layout is full.
 ```
 
 ```js
-import { moveSnapLayouts } from "@abgin/move/snap-layouts";
+import { moveSnapLayouts } from "@abgin/abgin/move/snap-layouts";
 
 moveSnapLayouts.mount(document.getElementById("studio"));
 ```
 
-Load `@abgin/move/snap-layouts.css` with it, and the [popover](../components/popover.md) of `@abgin/css`, which the choice
+Load `@abgin/abgin/move/snap-layouts.css` with it, and the [popover](../components/popover.md) of `@abgin/css`, which the choice
 is.
 
 | Way | What it does |
@@ -163,7 +163,7 @@ The minimize button sends a window to the dock, and a screen reader hears "Mail 
 ```
 
 ```js
-import { CLOSED_EVENT, moveWindows, openWindow } from "@abgin/move/window";
+import { CLOSED_EVENT, moveWindows, openWindow } from "@abgin/abgin/move/window";
 
 const desk = document.getElementById("desk");
 moveWindows.mount(desk);
@@ -217,15 +217,15 @@ there opens filled.
 
 | Name | Kind | What it does |
 |---|---|---|
-| `moveWindows` | Behavior, `@abgin/move/window` | Mount it on the area. It mounts the engine too |
+| `moveWindows` | Behavior, `@abgin/abgin/move/window` | Mount it on the area. It mounts the engine too |
 | `data-move-window` | Attribute, object | Makes the object a window |
 | `window-bar` | Class, of [window bar](../components/window-bar.md) | The title bar. Give it `data-move-handle` |
 | `window-bar-title` | Class | The title, which names the window. An icon in it is shown in the dock too |
 | `move-window-body` | Class | The content, which scrolls |
 | `data-move-zones` | Attribute, area | `off`: no halves or corners from a drag to an edge |
 | `data-move-zone` | Attribute, window, set by Move | Its [zone](#opening-and-closing): a name, or four numbers |
-| `moveSnapLayouts` | Behavior, `@abgin/move/snap-layouts` | The layouts at the maximize button. It mounts `moveWindows` too |
-| `SNAP_LAYOUTS` | Constant, `@abgin/move/snap-layouts` | The layouts it offers, as `data-move-layouts` writes them |
+| `moveSnapLayouts` | Behavior, `@abgin/abgin/move/snap-layouts` | The layouts at the maximize button. It mounts `moveWindows` too |
+| `SNAP_LAYOUTS` | Constant, `@abgin/abgin/move/snap-layouts` | The layouts it offers, as `data-move-layouts` writes them |
 | `data-move-dock` | Attribute, area | The `id` of your own dock |
 | `data-move-dock="none"` | Attribute, window | No dock lists it, such as the second window of an app that has its icon already. Your page brings it back with `openWindow()` |
 | `data-move-layouts` | Attribute, area | Your own layouts: zones with spaces, a comma after each layout |
@@ -237,8 +237,8 @@ there opens filled.
 | `abgin:close` | Event, window | Before it closes. Cancel it to keep it open |
 | `abgin:closed` | Event, area | After it closed: `detail.window` |
 | `abgin:window` | Event, area | It took a zone, was restored, minimized or shown: `detail.window`, `detail.state` |
-| `CLOSE_EVENT`, `CLOSED_EVENT`, `WINDOW_EVENT` | Constant, `@abgin/move/window` | The names of the three events |
-| `openWindow()` | Function, `@abgin/move/window` | Opens a window in an area |
-| `closeWindow()` | Function, `@abgin/move/window` | Asks a window to close. Returns `false` when the page kept it open |
-| `minimizeWindow()` | Function, `@abgin/move/window` | Sends a window to the dock |
-| `setZone()` | Function, `@abgin/move/window` | Puts a window in a zone, or back with `null` |
+| `CLOSE_EVENT`, `CLOSED_EVENT`, `WINDOW_EVENT` | Constant, `@abgin/abgin/move/window` | The names of the three events |
+| `openWindow()` | Function, `@abgin/abgin/move/window` | Opens a window in an area |
+| `closeWindow()` | Function, `@abgin/abgin/move/window` | Asks a window to close. Returns `false` when the page kept it open |
+| `minimizeWindow()` | Function, `@abgin/abgin/move/window` | Sends a window to the dock |
+| `setZone()` | Function, `@abgin/abgin/move/window` | Puts a window in a zone, or back with `null` |

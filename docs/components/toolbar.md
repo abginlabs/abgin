@@ -22,7 +22,7 @@ The [review commands example](../../examples/documentation/navigation.html#toolb
 
 ## Classes
 
-Element: `<div role="toolbar">`. JavaScript: required (`@abgin/ui/toolbar`).
+Element: `<div role="toolbar">`. JavaScript: required (`@abgin/abgin/ui/toolbar`).
 
 | Class | Meaning |
 |---|---|
@@ -49,7 +49,7 @@ are selected. `data-show-after` lets it come when it is needed:
 ```
 
 It rises when the part with that id has gone out at the top, and sinks away again when it is back. With an empty
-`data-show-after` it comes after one screen. `@abgin/ui/show-after` (or `@abgin/ui/auto`) watches the page. While the bar
+`data-show-after` it comes after one screen. `@abgin/abgin/ui/show-after` (or `start()`) watches the page. While the bar
 is away it is `inert`, so neither the Tab key nor a screen reader finds it, and it never leaves while the keyboard is in
 it. Without the script it is there after a moment, and stays.
 
@@ -67,7 +67,7 @@ the bar never lies on the last line. On one or two buttons leave `role="toolbar"
 ## JavaScript
 
 ```js
-import { toolbar } from "@abgin/ui/toolbar";
+import { toolbar } from "@abgin/abgin";
 
 toolbar.mount(document.querySelector(".toolbar"));
 ```

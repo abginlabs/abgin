@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Beside another library",
   route: "/docs/integrations/beside/",
   source: "docs/spec/BUILD_AND_DISTRIBUTION.md",
@@ -17,7 +17,7 @@ export const page: Page = {
       next: [
         `/* resources/css/shop.css, with Abgin */
 @import "tailwindcss";
-[[@plugin "@abgin/tailwind";]]`,
+[[@plugin "@abgin/abgin/tailwind";]]`,
         `<!-- The layout of the shop. The layout of the admin names admin.css -->
 [[@vite(['resources/css/shop.css', 'resources/js/shop.js'])]]`,
       ],
@@ -38,7 +38,7 @@ export const page: Page = {
       codeOnly: true,
       code: `@import "tailwindcss";
 @plugin "daisyui";
-@plugin "@abgin/tailwind" {
+@plugin "@abgin/abgin/tailwind" {
   [[prefix: "ab-"]];
 }`,
       next: [
@@ -52,7 +52,7 @@ export const page: Page = {
       note: "Without Tailwind, the plugin for Vite takes the prefix. The scripts of Abgin find it by themselves.",
       codeOnly: true,
       code: `// vite.config.js
-import abgin from "@abgin/css/vite";
+import abgin from "@abgin/abgin/css/vite";
 
 export default { plugins: [abgin({ [[prefix: "ab-"]] })] };`,
       more: ["The plugin for Vite", "/docs/installation/vite/"],
@@ -65,7 +65,7 @@ export default { plugins: [abgin({ [[prefix: "ab-"]] })] };`,
 @plugin "daisyui" {
   [[prefix: "d-"]];
 }
-@plugin "@abgin/tailwind";`,
+@plugin "@abgin/abgin/tailwind";`,
     },
   ],
   rows: [

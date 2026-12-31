@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Handwriting",
   lead: "A short line that writes itself, stroke by stroke, the way a hand moves a pen.",
   tile: {
@@ -26,7 +26,7 @@ export const page: Page = {
   <button class="btn btn-primary join-item" type="button" id="guest-again">Again</button>
 </div>
 <script type="module">
-  import { [[writeAgain]] } from "@abgin/ui/handwriting";
+  import { [[writeAgain]] } from "@abgin/abgin";
 
   guest.textContent = "José"; // the new name is written by itself
   await [[writeAgain(guest)]]; // done with the last stroke
@@ -65,7 +65,7 @@ export const page: Page = {
       note: "Give it the words. When they change, it writes the new ones.",
       codeOnly: true,
       code: `import { useEffect, useRef } from "react";
-import { handwriting } from "@abgin/ui/handwriting";
+import { handwriting } from "@abgin/abgin";
 
 export function Handwriting({ children }) {
   const root = useRef(null);
@@ -102,8 +102,8 @@ export function Handwriting({ children }) {
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. Without the script the words stand there in a script font of the device. To start it yourself:",
-      code: `import { handwriting } from "@abgin/ui/handwriting";
+      text: "`start()` finds it. Without the script the words stand there in a script font of the device. To start it yourself:",
+      code: `import { handwriting } from "@abgin/abgin";
 
 handwriting.mount(document.querySelector(".handwriting"));`,
     },

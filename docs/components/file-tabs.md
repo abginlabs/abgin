@@ -21,9 +21,9 @@ For the fixed parts of a page, such as Profile and Billing, use [tabs](tabs.md):
 ```
 
 ```js
-import { fileTabs } from "@abgin/ui/file-tabs";
+import { fileTabs } from "@abgin/abgin";
 
-fileTabs.mount(document.querySelector(".file-tabs")); // or let @abgin/ui/auto mount it
+fileTabs.mount(document.querySelector(".file-tabs")); // or let start() mount it
 ```
 
 They are [tabs](tabs.md), so `tabs-soft`, `tabs-outline`, the colors and the sizes go with them. The script adds the cross
@@ -34,8 +34,8 @@ to each tab and starts the tabs and the [sorting](sortable.md) of the list too.
 
 ## Classes
 
-Element: `<div class="tabs file-tabs">`. CSS: `@abgin/css/components/file-tabs.css` and `sortable.css`. JavaScript:
-`@abgin/ui/file-tabs`.
+Element: `<div class="tabs file-tabs">`. CSS: `@abgin/abgin/css/components/file-tabs.css` and `sortable.css`. JavaScript:
+`@abgin/abgin/ui/file-tabs`.
 
 | Class | Meaning |
 |---|---|
@@ -77,7 +77,7 @@ While a tab moves, a field shows the place where it would go.
 ## JavaScript
 
 ```js
-import { closeTab, splitTab } from "@abgin/ui/file-tabs";
+import { closeTab, splitTab } from "@abgin/abgin";
 
 closeTab(tab); // as its cross does
 splitTab(tab, "end"); // a new pane beside this one: start, end, top or bottom

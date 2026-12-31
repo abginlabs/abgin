@@ -21,9 +21,9 @@ one, and marks the one they are reading.
 ```
 
 ```js
-import { toc } from "@abgin/ui/toc";
+import { toc } from "@abgin/abgin";
 
-toc.mount(document.querySelector(".toc")); // or let @abgin/ui/auto mount it
+toc.mount(document.querySelector(".toc")); // or let start() mount it
 ```
 
 Without the script the links go to their parts, and nothing is marked.
@@ -33,8 +33,8 @@ Without the script the links go to their parts, and nothing is marked.
 
 ## Classes
 
-Element: `<nav>` with a name, from its title or an `aria-label`. CSS: `@abgin/css/components/toc.css`. JavaScript:
-`@abgin/ui/toc`.
+Element: `<nav>` with a name, from its title or an `aria-label`. CSS: `@abgin/abgin/css/components/toc.css`. JavaScript:
+`@abgin/abgin/ui/toc`.
 
 | Class | Meaning |
 |---|---|
@@ -61,7 +61,7 @@ Text from an editor or a server often has no list. Name the article, and the lis
 | `data-toc-levels` | The titles that count, such as `2-4`, or `2` for `<h2>` alone. Default: `2-3` |
 
 A title without an id gets one from its words, in any script. When the article changes, so does the list. Titles inside
-`prose-exclude`, a dialog or a hidden part don't count. Load the script with `@abgin/ui/auto` or mount it yourself; the page
+`prose-exclude`, a dialog or a hidden part don't count. Load the script with `start()` or mount it yourself; the page
 has no list without it, so write the list on the server where you can.
 
 ## Beside an article

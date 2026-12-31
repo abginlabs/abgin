@@ -19,7 +19,7 @@ picker, and the code of the color beside it, in `oklch()`, which people can read
 The swatch is the browser's color input, which holds a color only as `#rrggbb`: the form sends its `value` that way,
 the one place a hex is left. The code has no `name`: it shows the color as text, and takes a new one.
 
-With `@abgin/ui/color-field` (or `@abgin/ui/auto`), the two stay in step:
+With `@abgin/abgin/ui/color-field` (or `start()`), the two stay in step:
 
 - The swatch starts from the code, and the picker writes the code, in `oklch()`, as it moves.
 - A code people type or paste moves the picker as soon as it is whole: `oklch()`, or a hex or `rgb()` they bring from
@@ -56,7 +56,7 @@ field, with its code for HTML, React, and Vue.
 
 ## Classes
 
-Element: a `<div>` with `<input type="color">` and a text `<input>`. JavaScript: optional, `@abgin/ui/color-field`.
+Element: a `<div>` with `<input type="color">` and a text `<input>`. JavaScript: optional, `@abgin/abgin/ui/color-field`.
 
 | Class | Meaning |
 |---|---|

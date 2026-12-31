@@ -12,7 +12,7 @@ const colors = [
 ];
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Button",
   lead: "Starts an action, like sending an invoice or saving a change.",
   tile: {
@@ -88,7 +88,7 @@ export const page: Page = {
       code: `<button class="btn btn-primary" id="save">Save invoice</button>
 
 <script type="module">
-  import { busy } from "@abgin/ui/button";
+  import { busy } from "@abgin/abgin";
   save.onclick = () => [[busy(save, saveInvoice())]];
 </script>`,
       live: `<button class="btn btn-primary" data-demo="save">Save invoice</button>

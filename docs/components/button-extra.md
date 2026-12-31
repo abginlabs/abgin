@@ -24,14 +24,14 @@ It also draws the [feedback of a button](button.md#feedback-while-work-runs) whi
 size, a tick when it is done, a cross when it failed, and a progress fill.
 
 Each part takes the button's colors and grows with its size: in a `btn-primary btn-lg` button they are larger and in
-its text color. Import `@abgin/css/components/button-extra.css` next to the button.
+its text color. Import `@abgin/abgin/css/components/button-extra.css` next to the button.
 
 ## Classes
 
 Element: inside a `<button>` or an `<a>` with the `btn` class. JavaScript: none of its own. The [tooltip](tooltip.md)
-script, `@abgin/ui/tooltip`, shows the name of a folded or icon-only button on hover and focus; `@abgin/ui/button` runs
-the careful actions, `@abgin/ui/clipboard` the copy button, and `@abgin/ui/dropdown` the menu of a split button. The
-auto loader (`@abgin/ui/auto`) loads each where its markup is.
+script, `@abgin/abgin/ui/tooltip`, shows the name of a folded or icon-only button on hover and focus; `@abgin/abgin/ui/button` runs
+the careful actions, `@abgin/abgin/ui/clipboard` the copy button, and `@abgin/abgin/ui/dropdown` the menu of a split button. The
+auto loader (`start()`) loads each where its markup is.
 
 | Class | Meaning |
 |---|---|
@@ -46,8 +46,8 @@ auto loader (`@abgin/ui/auto`) loads each where its markup is.
 | `btn-split` | On a [button group](join.md): a split button, the main action and a narrow button at its end that opens a menu of other ways to do it |
 | `btn-split-toggle` | The narrow button of a split button. Open, it rests pressed and its arrow turns over |
 | `btn-say` | Inside a button: what it says, a stack of short texts in one place. The first is its name; each other waits for its moment, named with `data-say` (`holding`, `armed`, `done`, `failed`). The button is as wide as the longest |
-| `btn-hold` | A button you hold to confirm, with `data-hold` and `@abgin/ui/button`: a fill grows behind its words from the start, as a progress fill, then a ring and a tick. In its color: `btn-error` for what can't be undone. Without words, a ring around it fills |
-| `btn-copy` | A copy button, with `data-copy-from` and `@abgin/ui/clipboard`: its icon turns into a tick for a moment |
+| `btn-hold` | A button you hold to confirm, with `data-hold` and `@abgin/abgin/ui/button`: a fill grows behind its words from the start, as a progress fill, then a ring and a tick. In its color: `btn-error` for what can't be undone. Without words, a ring around it fills |
+| `btn-copy` | A copy button, with `data-copy-from` and `@abgin/abgin/ui/clipboard`: its icon turns into a tick for a moment |
 
 A folding label needs a container to measure: give the bar `container-type: inline-size`.
 
@@ -89,7 +89,7 @@ The narrow button gets its own name, such as "More ways to save".
 
 ## Careful actions
 
-For an action that is hard to undo, ask for a little more than a press. Load `@abgin/ui/button` (the auto loader does
+For an action that is hard to undo, ask for a little more than a press. Load `@abgin/abgin/ui/button` (the auto loader does
 it for you). The button sends `abgin:confirm` when it is confirmed, and your app does the work there: the click of a
 careful action does nothing on its own.
 
@@ -133,7 +133,7 @@ confirmed, as a key latching down; it suits Skeuo, and is off unless you ask for
 
 ## Copy button
 
-`btn-copy` on a copy button of [`@abgin/ui/clipboard`](../../packages/ui/README.md#clipboard): when it copies, its icon
+`btn-copy` on a copy button of [`@abgin/abgin/ui/clipboard`](../../packages/ui/README.md#clipboard): when it copies, its icon
 turns into a tick and its words say so, for a moment. It shakes when it can't copy. The status message of the clipboard
 module is read out as before.
 
@@ -187,7 +187,7 @@ but nothing gives way or rings out.
 
 ## Accessibility
 
-- A folded label is hidden from sight only: screen readers still read it, and `@abgin/ui/tooltip` shows it on hover
+- A folded label is hidden from sight only: screen readers still read it, and `@abgin/abgin/ui/tooltip` shows it on hover
   and focus. An icon-only `btn-square` or `btn-circle` with an `aria-label` gets the same tooltip.
 - The dot is drawn and says nothing. Put what it means in the button's name.
 - The count is read with the label, "Inbox 12". If that is unclear, give the button an `aria-label`, such as

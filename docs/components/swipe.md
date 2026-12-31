@@ -6,9 +6,9 @@ at the start. Use it for quick actions on items in a list, such as messages, sav
 **Best on phones.** A mouse can drag a row too, but few people think to try, so on a desktop offer the same actions
 another way as well, such as in a [context menu](context-menu.md).
 
-Import `@abgin/css/components/swipe.css` or `abgin/components/swipe.css` alongside the tokens and base stylesheet. It
-works without a script. For a mouse drag and the rest of what a phone does, mount `@abgin/ui/swipe`, or use
-`@abgin/ui/auto`, which loads it when a page has a swipe row.
+Import `@abgin/abgin/css/components/swipe.css` alongside the tokens and base stylesheet. It
+works without a script. For a mouse drag and the rest of what a phone does, mount `@abgin/abgin/ui/swipe`, or use
+`start()`, which loads it when a page has a swipe row.
 
 ```html
 <ul class="list" aria-label="Inbox">
@@ -31,7 +31,7 @@ works without a script. For a mouse drag and the rest of what a phone does, moun
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { swipe } from "@abgin/ui/swipe";
+import { swipe } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".swipe")) swipe.mount(element);
 ```
@@ -47,7 +47,7 @@ The swipe row scrolls sideways and snaps, so it opens the way a finger expects w
 - **Trackpad:** scroll sideways with two fingers.
 - **Keyboard:** Tab from the row to its actions. The row slides open to show the button that has focus.
 
-With `@abgin/ui/swipe` you can also drag the row with a mouse. Past a third of the actions, they open; drag back and
+With `@abgin/abgin/ui/swipe` you can also drag the row with a mouse. Past a third of the actions, they open; drag back and
 they close.
 
 ## Actions at the start

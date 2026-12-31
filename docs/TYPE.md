@@ -1,11 +1,11 @@
 # Text classes
 
-`@abgin/css/type.css` gives the eleven [named text styles](spec/DESIGN_TOKENS.md#text-styles) a class each, and three larger display sizes, so a
+`@abgin/abgin/css/type.css` gives the eleven [named text styles](spec/DESIGN_TOKENS.md#text-styles) a class each, and three larger display sizes, so a
 title, a headline, or a footnote looks the same on every screen. Like [Prose](PROSE.md), it is an explicit import:
 
 ```js
-import "@abgin/css/standard.css";
-import "@abgin/css/type.css";
+import "@abgin/abgin/css";
+import "@abgin/abgin/css/type.css";
 ```
 
 With the standalone package, import `@abgin/abgin/type.css` or load `css/type.css` from the copied distribution. With

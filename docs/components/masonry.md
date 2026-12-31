@@ -15,9 +15,9 @@ its place, use a grid with rows or a [table](table.md).
 ```
 
 ```js
-import { masonry } from "@abgin/ui/masonry";
+import { masonry } from "@abgin/abgin";
 
-masonry.mount(document.querySelector(".masonry")); // or let @abgin/ui/auto mount it
+masonry.mount(document.querySelector(".masonry")); // or let start() mount it
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=masonry), with every look. The
@@ -25,7 +25,7 @@ masonry.mount(document.querySelector(".masonry")); // or let @abgin/ui/auto moun
 
 ## Classes
 
-Element: `<div>`, `<ul>` or `<ol>` around cards, pictures or anything else. JavaScript: `@abgin/ui/masonry`.
+Element: `<div>`, `<ul>` or `<ol>` around cards, pictures or anything else. JavaScript: `@abgin/abgin/ui/masonry`.
 
 | Class | Meaning |
 |---|---|

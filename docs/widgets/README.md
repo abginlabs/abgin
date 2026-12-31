@@ -45,10 +45,10 @@ trend can be candles, and a breakdown can be a donut. The page of each widget sh
 | [People](people.md) | A team, and who is here now | `avatar.css`, `indicator.css` |
 
 `@abgin/css` brings the badge, button, checkbox, progress and toggle. Load the others beside it, such as
-`@import "@abgin/css/components/meter.css";`.
+`@import "@abgin/abgin/css/components/meter.css";`.
 
 The charts, the calendar and the countdown inside a widget are Abgin's own, and scripts from `@abgin/ui` draw them. If your
-app calls `autoInit()`, they run already.
+app calls `start()`, they run already.
 
 A widget is design only. It shows what your page puts in it, and it doesn't fetch data. For a grid, use the one you
 have, such as Tailwind's.
@@ -74,27 +74,27 @@ from there.
 ## Load only what you use
 
 ```sh
-npm install @abgin/css @abgin/core @abgin/widgets
+npm install @abgin/abgin
 ```
 
 Load the parent once in your app. Then add one line for each widget you use, and one for each style you use with
 colored widgets:
 
 ```css
-@import "@abgin/css";
-@import "@abgin/widgets/base.css";
-@import "@abgin/widgets/analog-clock.css";
+@import "@abgin/abgin/css";
+@import "@abgin/abgin/widgets/base.css";
+@import "@abgin/abgin/widgets/analog-clock.css";
 
 /* Only if you use the Jelly style with colored widgets. */
-@import "@abgin/styles/jelly.css";
-@import "@abgin/widgets/materials/jelly.css";
+@import "@abgin/abgin/styles/jelly.css";
+@import "@abgin/abgin/widgets/materials/jelly.css";
 ```
 
 A widget that lives, such as a clock, has a script too. Give the ones you use to `start`, once, in the browser:
 
 ```js
-import { start } from "@abgin/widgets";
-import { analogClock } from "@abgin/widgets/analog-clock";
+import { start } from "@abgin/abgin/widgets";
+import { analogClock } from "@abgin/abgin/widgets/analog-clock";
 
 start(analogClock);
 ```
@@ -230,7 +230,7 @@ start(analogClock, seconds);
 | Tool | What it does |
 |---|---|
 | `every(beat, run)` | Runs at every new `"second"` or `"minute"`. All widgets share one timer, and it rests while the widget is out of sight or the page is hidden |
-| `scope` | From [`@abgin/core/lifecycle`](../../packages/core): what you `listen()` to, `track()` or give to `onDispose()` is cleaned up when the widget leaves |
+| `scope` | From [`@abgin/abgin/core/lifecycle`](../../packages/core): what you `listen()` to, `track()` or give to `onDispose()` is cleaned up when the widget leaves |
 | `lang` | The language around the widget, for numbers and dates |
 
 List the attributes your widget reads in `options`, such as `["data-time-zone"]`: when one changes, the widget begins

@@ -22,7 +22,7 @@ One value and the way it took. Read [Widgets](README.md) first for how to load i
 ```
 
 Abgin's [chart](../components/chart.md) draws the picture from the numbers you write in `data-values`. Load `chart.css`,
-and start the script once in your app, with `autoInit()` or `@abgin/ui/chart`.
+and start the script once in your app, with `start()` or `@abgin/abgin/ui/chart`.
 
 | Size | What it shows |
 |---|---|

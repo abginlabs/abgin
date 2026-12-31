@@ -15,7 +15,7 @@ ${mail("Navid Karimi", "Photos of the garden")}
   </ul>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Pull to refresh",
   lead: "Pull a list down to get what is new. For phones and tablets.",
   tile: {
@@ -50,7 +50,7 @@ ${list}
 </div>
 
 <script type="module">
-  import { startRefresh } from "@abgin/ui/refresh";
+  import { startRefresh } from "@abgin/abgin";
   check.onclick = () => [[startRefresh]](mails);
 </script>`,
     },

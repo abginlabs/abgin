@@ -34,7 +34,7 @@ actions in the navigation too. On a phone, open it from a search button; the fie
 ```
 
 ```js
-import { command } from "@abgin/ui/command";
+import { command } from "@abgin/abgin";
 
 command.mount(document.querySelector(".command"));
 ```
@@ -48,7 +48,7 @@ sections, and actions that open a drawer, switch to dark mode, and archive a rev
 ## Classes
 
 Element: a `<dialog>` with a search field, a list of rows, and a line for when nothing matches. Each row is a link, or a
-button for an action. JavaScript: required to search, `@abgin/ui/command`, which `@abgin/ui/auto` mounts on every
+button for an action. JavaScript: required to search, `@abgin/abgin/ui/command`, which `start()` mounts on every
 `command`.
 
 | Class | Meaning |

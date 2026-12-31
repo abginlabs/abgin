@@ -45,7 +45,7 @@ the table scrolls in its own box, and on a phone each row becomes a small block 
 ```
 
 ```js
-import { dataTable } from "@abgin/ui/data-table";
+import { dataTable } from "@abgin/abgin";
 
 dataTable.mount(document.querySelector(".data-table"));
 ```
@@ -62,7 +62,7 @@ sorts, filters, and pages what is there. When the rows are too many for one page
 ## Classes
 
 Element: a `<section>` with a name, around a `.table` in its `.table-scroll`. JavaScript: optional,
-`@abgin/ui/data-table`, which `@abgin/ui/auto` mounts on every `data-table`. Without it, it is a table that reads and
+`@abgin/abgin/ui/data-table`, which `start()` mounts on every `data-table`. Without it, it is a table that reads and
 scrolls sideways.
 
 | Class | Meaning |
@@ -154,7 +154,7 @@ table.addEventListener("abgin:select", (event) => {
 });
 ```
 
-`selectedRows(table)` from `@abgin/ui/data-table` gives the same rows at any time.
+`selectedRows(table)` from `@abgin/abgin/ui/data-table` gives the same rows at any time.
 
 ## Search, filters, and pages
 
@@ -425,7 +425,7 @@ through it.
 
 In pure glass (`data-material="clear"`) the table is a pane of clear glass. Its bar, tools and titles are bands of the
 same glass that blur the rows scrolling under them, and pinned columns lie on a pane of it. Import
-`@abgin/styles/glass/data-table.css` for it.
+`@abgin/abgin/styles/glass/data-table.css` for it.
 
 ## Disabled
 

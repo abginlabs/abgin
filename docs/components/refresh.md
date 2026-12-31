@@ -17,7 +17,7 @@ add a Refresh button that does the same, or check for new things by themselves w
 ```
 
 ```js
-import { refresh } from "@abgin/ui/refresh";
+import { refresh } from "@abgin/abgin";
 
 const inbox = document.querySelector("#inbox");
 refresh.mount(inbox);
@@ -35,7 +35,7 @@ screen down, or press Check now.
 ## Classes
 
 Element: a `<div>` around the content at the top of something that scrolls, or of the page. JavaScript: optional,
-`@abgin/ui/refresh`, which `@abgin/ui/auto` mounts on every `refresh`.
+`@abgin/abgin/ui/refresh`, which `start()` mounts on every `refresh`.
 
 | Class | Meaning |
 |---|---|

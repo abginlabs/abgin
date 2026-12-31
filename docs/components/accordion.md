@@ -47,7 +47,7 @@ With reduced motion the chevron flips at once.
 ## Disabled
 
 An item you can't open yet takes `aria-disabled="true"` on its summary. It fades, and it doesn't open from a click, a tap,
-or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people can still find it.
+or Enter (Enter needs `start()`). It stays in the Tab order, so people can still find it.
 
 ```html
 <details class="accordion-item">

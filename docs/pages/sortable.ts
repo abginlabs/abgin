@@ -34,7 +34,7 @@ const guest = (id: string, name: string, seats: string) =>
   `<tr data-sort-id="${id}"><td style="inline-size: 3rem"><button type="button" class="sortable-handle" aria-label="Move ${name}"></button></td><td>${name}</td><td>${seats}</td></tr>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Sortable",
   lead: "People put a list in their own order, with a mouse, a finger or the keyboard.",
   tile: {
@@ -152,7 +152,7 @@ ${list(songs, ` id="sortable-try"`)}`,
       title: "React",
       note: "Cancel the event and change your data. React draws the new order, and the rows glide there.",
       codeOnly: true,
-      code: `import { [[reorder]] } from "@abgin/ui/sortable";
+      code: `import { [[reorder]] } from "@abgin/abgin";
 
 const list = useRef(null);
 useEffect(() => {
@@ -179,7 +179,7 @@ return (
 </ul>
 
 <script setup>
-import { reorder } from "@abgin/ui/sortable";
+import { reorder } from "@abgin/abgin";
 const sort = ({ detail }) => (songs.value = reorder(songs.value, detail.oldIndex, detail.index));
 </script>`,
     },
@@ -187,7 +187,7 @@ const sort = ({ detail }) => (songs.value = reorder(songs.value, detail.oldIndex
       title: "A button “Move to the top”",
       note: "Good in a long list. The item glides there, and the event is sent as after a drag.",
       codeOnly: true,
-      code: `import { [[sortTo]] } from "@abgin/ui/sortable";
+      code: `import { [[sortTo]] } from "@abgin/abgin";
 
 button.addEventListener("click", () => sortTo(button.closest("li"), 0));`,
     },
@@ -238,8 +238,8 @@ button.addEventListener("click", () => sortTo(button.closest("li"), 0));`,
     },
     {
       title: "Its script",
-      text: "`autoInit` finds it. To start it yourself:",
-      code: `import { sortable } from "@abgin/ui/sortable";
+      text: "`start()` finds it. To start it yourself:",
+      code: `import { sortable } from "@abgin/abgin";
 
 sortable.mount(document.querySelector(".sortable"));`,
     },

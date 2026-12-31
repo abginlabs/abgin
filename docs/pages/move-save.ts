@@ -4,7 +4,7 @@ import type { Page } from "./kit/page.ts";
 const cards = [note("Notes", "Call the printer.", [1, 1, 9]), note("To do", "Send the invoice.", [11, 4, 9])];
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Undo and save",
   route: "/docs/move/save/",
   source: "docs/move/history-and-saving.md",
@@ -31,8 +31,8 @@ export const page: Page = {
   <button class="btn btn-square join-item" id="redo" aria-label="Redo" disabled>{{redo}}</button>
 </div>`,
       next: [
-        `import { createScope } from "@abgin/core/lifecycle";
-import { HISTORY_EVENT, moveHistory } from "@abgin/move/history";
+        `import { createScope } from "@abgin/abgin";
+import { HISTORY_EVENT, moveHistory } from "@abgin/abgin/move/history";
 
 const history = [[moveHistory]](desk, createScope());
 undo.addEventListener("click", () => history.undo());
@@ -54,7 +54,7 @@ desk.addEventListener(HISTORY_EVENT, ({ detail }) => {
   <button class="btn join-item" id="load" disabled>Load</button>
 </div>`,
       next: [
-        `import { loadLayout, saveLayout } from "@abgin/move/layout";
+        `import { loadLayout, saveLayout } from "@abgin/abgin/move/layout";
 
 save.addEventListener("click", () => {
   localStorage.setItem("board", JSON.stringify([[saveLayout(board)]]));

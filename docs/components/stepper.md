@@ -5,9 +5,9 @@ rather than type: tickets in a cart, guests at a table, copies to print.
 
 **Any screen.**
 
-Import `@abgin/css/components/stepper.css` or `abgin/components/stepper.css` alongside the tokens and base stylesheet.
-For the glass look, also import `@abgin/styles/glass/stepper.css`. The buttons need `@abgin/ui/stepper`, or
-`@abgin/ui/auto`, which loads it when a page has a stepper.
+Import `@abgin/abgin/css/components/stepper.css` alongside the tokens and base stylesheet.
+For the glass look, also import `@abgin/abgin/styles/glass/stepper.css`. The buttons need `@abgin/abgin/ui/stepper`, or
+`start()`, which loads it when a page has a stepper.
 
 ```html
 <div class="stepper">
@@ -21,7 +21,7 @@ For the glass look, also import `@abgin/styles/glass/stepper.css`. The buttons n
 look, and its code for HTML, React, and Vue.
 
 ```js
-import { stepper } from "@abgin/ui/stepper";
+import { stepper } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".stepper")) stepper.mount(element);
 ```

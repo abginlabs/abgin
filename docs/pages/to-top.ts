@@ -41,7 +41,7 @@ const sample = (id: string, names: string, inner = link()) => ({
 });
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Back to top",
   lead: "A small button that brings people back to the top of a long page, and shows how far they have read.",
   tile: {
@@ -215,8 +215,8 @@ ${box("to-top-try", `<div class="to-top to-top-inside to-top-ring">${link()}</di
     },
     {
       title: "Its script",
-      text: "It says when the button comes and goes. `autoInit` finds it. To mount it yourself:",
-      code: `import { toTop } from "@abgin/ui/to-top";
+      text: "It says when the button comes and goes. `start()` finds it. To mount it yourself:",
+      code: `import { toTop } from "@abgin/abgin";
 
 toTop.mount(document.querySelector(".to-top"));`,
     },

@@ -3,7 +3,7 @@ import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./k
 const week = `data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"`;
 
 export const page: Page = {
-  since: "0.5.1",
+  since: "next",
   title: "Chart",
   lead: "Shows a few numbers as a picture: bars, a line, the parts of a whole, or busy and quiet hours.",
   tile: {
@@ -113,7 +113,7 @@ export const page: Page = {
     {
       title: "New numbers",
       text: "Change an attribute, and the chart moves to the new numbers. This does it in one line.",
-      code: `import { setChart } from "@abgin/ui/chart";
+      code: `import { setChart } from "@abgin/abgin";
 
 setChart(document.querySelector("#orders"), [240, 310, 180]);`,
     },

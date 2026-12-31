@@ -11,7 +11,7 @@ const small = (
 </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Popover",
   lead: "A small panel next to a button, with something more to read or to do.",
   tile: {
@@ -78,7 +78,7 @@ export const page: Page = {
     {
       title: "Older browsers",
       text: "The browser opens and places it by itself. This script does it where a browser can’t yet.",
-      code: `import { popover } from "@abgin/ui/popover";
+      code: `import { popover } from "@abgin/abgin";
 
 popover.mount(document);`,
     },

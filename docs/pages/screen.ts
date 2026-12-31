@@ -17,7 +17,7 @@ const size = `<style>
 `;
 
 export const page: Page = {
-  since: "0.9.0",
+  since: "next",
   title: "Screen",
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
   tile: {
@@ -136,7 +136,7 @@ ${back("trips", "Trips")}
     {
       title: "From your own code",
       text: "A screen gets the event abgin:screen before it moves in. event.detail.opener is the link that opened it, so one screen can show whatever people pressed.",
-      code: `import { openScreen } from "@abgin/ui/screen";
+      code: `import { openScreen } from "@abgin/abgin";
 
 openScreen(document.getElementById("lunch"));
 history.back();`,

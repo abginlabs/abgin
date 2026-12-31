@@ -1,7 +1,7 @@
 # Installing and using Abgin
 
-Install the standalone distribution with `npm install @abgin/abgin` or
-[choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
+One package has all of Abgin: `npm install @abgin/abgin`. It works with a bundler, with Tailwind and without a build
+step, and your visitors get only what you import. To build the source for development,
 follow the [repository setup](../CONTRIBUTING.md#setup).
 
 ## Start a new app
@@ -23,7 +23,7 @@ of a new app holds.
 
 ## Quick Start
 
-To add Abgin to a page by hand instead, start here. This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
+To add Abgin to a page by hand instead, start here. This example installs the exact `@abgin/abgin` version pinned in its manifest from npm. It requires Node.js
 22.12 or later and npm. Create a directory outside an Abgin checkout and save the complete
 [package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
@@ -46,21 +46,14 @@ npm run dev
 ```
 
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
-The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
+The link uses `btn btn-primary`, `style.css` imports `@abgin/abgin/css`, and the page sets
 `data-style="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
 HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
-[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Install `@abgin/ui` at
-the same version as `@abgin/css` in `package.json`. For `0.9.0`, run the following from the same directory.
-
-```sh
-npm install --save-exact @abgin/ui@0.9.0
-npm run dev
-```
-
-Open `http://127.0.0.1:4314/enhanced.html`. Tab to **Summary** and press Right Arrow to select **Details**.
-The page mounts just the Tabs behavior. npm installs the Core dependency required by `@abgin/ui`. The minimal
+[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. There is
+nothing more to install: with `npm run dev` running, open `http://127.0.0.1:4314/enhanced.html`. Tab to **Summary** and press Right Arrow to select **Details**.
+The page mounts just the Tabs behavior, and its build has no other. The minimal
 build command builds `index.html`. Include `enhanced.html` as a Vite build input if you want to deploy the
 enhanced page as well.
 
@@ -68,14 +61,34 @@ If the example looks unstyled, use the Vite server URL so it can resolve the pac
 
 ## Choose a package
 
-| You have | Install | Use |
-|---|---|---|
-| Nothing yet | Nothing: run `npm create @abgin@latest` | A new Vite app from a starter ([above](#start-a-new-app)) |
-| A page without a build step (HTML, Blade, Django) | `@abgin/abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
-| A bundler (Vite, webpack, Rollup) | `@abgin/css`, with `@abgin/ui` for behaviors | Bundled or selective CSS and behavior modules by name |
-| Tailwind CSS 4 | `@abgin/tailwind` (and `@abgin/ui` for behaviors) | `@plugin "@abgin/tailwind";` |
-| Glass beyond CSS | `@abgin/glass` | The loader, lazily (below) |
-| Accessible SVG icons | `@abgin/icons` | [Icon rendering and set adapters](../packages/icons/README.md) |
+Install `@abgin/abgin`. Everything has its path in it:
+
+| You have | Use |
+|---|---|
+| Nothing yet | Nothing to install: run `npm create @abgin@latest` ([above](#start-a-new-app)) |
+| A bundler (Vite, webpack, Rollup) | `@import "@abgin/abgin/css";` and `import { start } from "@abgin/abgin";` |
+| Tailwind CSS 4 | `@plugin "@abgin/abgin/tailwind";` |
+| A page without a build step (HTML, Blade, Django) | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
+
+| Path | What it has |
+|---|---|
+| `@abgin/abgin` | `start()`, and every name of `@abgin/core` and `@abgin/ui`: `import { tabs, createToaster } from "@abgin/abgin"` |
+| `@abgin/abgin/css` | The components most pages need, in Standard |
+| `@abgin/abgin/css/all.css` | All components, about three times as large |
+| `@abgin/abgin/css/components/chart.css`, `@abgin/abgin/css/themes/sadaf.css` | One component, one theme |
+| `@abgin/abgin/css/vite` | [The plugin for Vite](#vite) |
+| `@abgin/abgin/styles/glass.css`, `clay.css`, `jelly.css`, `neumorphism.css`, `skeuo.css` | [The styles](STYLES.md) |
+| `@abgin/abgin/widgets`, `/move`, `/taste`, `/icons`, `/glass`, `/tailwind` | [Widgets](widgets/README.md), [Move](move/README.md), [Taste](../packages/taste/README.md), [icons](../packages/icons/README.md), the [glass engine](#5-glass), the [Tailwind plugin](../packages/tailwind/README.md) |
+
+### One package or several
+
+Each part is also a package of its own, for a project that wants nothing else: `@abgin/css`, `@abgin/ui`, `@abgin/core`,
+`@abgin/styles`, `@abgin/widgets`, `@abgin/move`, `@abgin/taste`, `@abgin/icons`, `@abgin/glass` and `@abgin/tailwind`. The paths
+are the same without `abgin/`: `@abgin/abgin/styles/clay.css` is `@abgin/styles/clay.css`, and `@abgin/abgin/ui/tabs` is
+`@abgin/ui/tabs`. The build of an app comes out the same size either way. Use the same version for all of them.
+
+To go from several packages to one, install `@abgin/abgin`, uninstall the others, and write `abgin/` into the paths. The old
+lines keep working while both are installed.
 
 The runtime modules use ESM and provide TypeScript declarations. Importing a runtime module in Node.js leaves the DOM
 untouched. Initialize behaviors in the browser. Supported Node.js versions can also load the Tailwind plugin through `require()`.
@@ -84,12 +97,8 @@ untouched. Initialize behaviors in the browser. Supported Node.js versions can a
 
 ### Public npm and CDN distribution
 
-Install `@abgin/css` for a bundled application. Add `@abgin/ui` for behaviors. Install `@abgin/core` as a
-direct dependency if your application imports its configuration or lifecycle functions. Use the same version
-for all Abgin packages in your application.
-
 ```sh
-npm install @abgin/css
+npm install @abgin/abgin
 ```
 
 ```html
@@ -98,7 +107,7 @@ npm install @abgin/css
 ```
 
 ```js
-import "@abgin/css/standard.css";
+import "@abgin/abgin/css";
 ```
 
 ### Standalone for plain HTML
@@ -113,7 +122,7 @@ The plugin finds the components your files use and gives you only those, with yo
 
 ```js
 // vite.config.js
-import abgin from "@abgin/css/vite";
+import abgin from "@abgin/abgin/css/vite";
 
 export default { plugins: [abgin({ theme: "brand.theme.json" })] };
 ```
@@ -130,20 +139,18 @@ See [all of its options](../packages/css/README.md#with-vite).
 For a smaller import set without the plugin, load the layer order, tokens, base, and the components you need.
 
 ```js
-import "@abgin/css/layers.css";
-import "@abgin/css/tokens.css";
-import "@abgin/css/base.css";
-import "@abgin/css/components/button.css";
-import "@abgin/css/components/modal.css";
+import "@abgin/abgin/css/layers.css";
+import "@abgin/abgin/css/tokens.css";
+import "@abgin/abgin/css/base.css";
+import "@abgin/abgin/css/components/button.css";
+import "@abgin/abgin/css/components/modal.css";
 ```
 
-`@abgin/css/select` finds the components that templates use. See the [selective CSS guide](spec/BUILD_AND_DISTRIBUTION.md#42-without-tailwind-standalone-css)
+`@abgin/abgin/css/select` finds the components that templates use. See the [selective CSS guide](spec/BUILD_AND_DISTRIBUTION.md#42-without-tailwind-standalone-css)
 and the [Tailwind setup and compatibility policy](../packages/tailwind/README.md).
 
-Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, `@abgin/css/prose.css`, or
-`@abgin/css/type.css` ([text classes](TYPE.md)) when you use
-those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
-`@abgin/abgin/prose.css`, and `@abgin/abgin/type.css`. For copied files, load `css/components/code.css`,
+Add `@abgin/abgin/css/components/code.css`, `@abgin/abgin/css/components/kbd.css`, `@abgin/abgin/css/prose.css`, or
+`@abgin/abgin/css/type.css` ([text classes](TYPE.md)) when you use those styles. For copied files, load `css/components/code.css`,
 `css/components/kbd.css`, `css/prose.css`, or `css/type.css` from the distribution. Code and Kbd are selectable
 components. [Prose](PROSE.md) and the text classes are always explicit imports.
 
@@ -165,16 +172,16 @@ export default defineConfig({
 });
 ```
 
-For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `@abgin/abgin/background.css`.
+For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/abgin/css/background.css`.
 With copied files, load `css/background.css` from the distribution. Background works without a script.
 
 ### Tailwind CSS 4
 
-Install `@abgin/tailwind` alongside its `tailwindcss` peer. Use the plugin to supply Abgin styles on your Tailwind page.
+The plugin is in the package. It brings the styles itself, so leave `@abgin/abgin/css` out.
 
 ```css
 @import "tailwindcss";
-@plugin "@abgin/tailwind";
+@plugin "@abgin/abgin/tailwind";
 ```
 
 See the [Tailwind example](../examples/tailwind/) and the [plugin guide](../packages/tailwind/README.md) for
@@ -210,8 +217,7 @@ await app.ready;
 
 ```js
 // With a bundler: mount behaviors by name.
-import { tabs } from "@abgin/ui/tabs";
-import { modal } from "@abgin/ui/modal";
+import { tabs, modal } from "@abgin/abgin";
 
 export function mountView(tabSet) {
   modal.mount(document);
@@ -226,20 +232,18 @@ export function mountView(tabSet) {
 Call `mountView()` with the rendered Tabs root. This page owns the document-level Modal behavior, so its cleanup
 can unmount both behaviors. In an application with multiple views, let the application shell own document-level behaviors.
 
-For automatic mounting, keep the scope alive until the application tears down.
+To start everything that is on the page, now and later, call `start()`:
 
 ```js
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
+import { start } from "@abgin/abgin";
 
-const scope = createScope();
-const app = autoInit(scope);
+const app = start();
 await app.ready;
-// Call scope.dispose() during application teardown.
+// Call app.stop() during application teardown.
 ```
 
-- **Fewer behaviors:** `autoInit(scope, document, { only: ["modal", "tooltip"] })` loads no others, and `autoMount(scope, [modal, tooltip])`
-  from `@abgin/ui/auto-mount` also keeps them [out of your build](../packages/ui/README.md#only-the-behaviors-you-want).
+- **Fewer behaviors:** `autoInit(createScope(), document, { only: ["modal", "tooltip"] })` loads no others, and
+  `autoMount(createScope(), [modal, tooltip])` also keeps them [out of your build](../packages/ui/README.md#only-the-behaviors-you-want).
 - **Pages that change:** automatic mounting follows inserted and removed content and class changes, so Livewire morphs,
   `wire:navigate`, Turbo, htmx, and framework re-renders need no call. Call `refresh(node)` for a shadow root, or after replacing
   the inner parts of a mounted component.
@@ -247,11 +251,11 @@ await app.ready;
   Automatic mounting marks the elements it looks after with `data-abgin-on`, and starts them again when the mark goes. The text,
   the caret, the chosen value and an open list stay. What people only looked at starts anew: the month of a calendar, an open
   date panel, a sorted column. A voice recording ends. Put `wire:ignore` on a component to keep all of it.
-- **React:** one effect at the root: create a scope, `autoInit(scope)`, dispose the scope in the cleanup (`examples/react`). Strict
+- **React:** one effect at the root: `start()`, and `stop()` in the cleanup (`examples/react`). Strict
   Mode runs it twice; components are mounted once. **Vue:** the same in `onMounted` and `onBeforeUnmount` (`examples/vue`).
 - **Server rendering:** render the markup on the server; start behaviors in the browser after hydration.
-- **Toasts:** `createToaster(scope)` from `@abgin/ui/toast`, or `await app.toaster()` with the `@abgin/abgin` module.
-- **Clipboard:** Import `mountClipboard` from `@abgin/ui/clipboard` and mount it on your document or shadow root.
+- **Toasts:** `createToaster(createScope())`, or `await app.toaster()`.
+- **Clipboard:** Import `mountClipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.
 
 ## 4. Theme, direction, design
@@ -274,12 +278,12 @@ Switch light and dark with `data-theme` (or `configure`, or the light and dark s
 `color-scheme`: Abgin's modes set more than the color scheme, and a build that lowers `light-dark()` only follows
 the modes its stylesheets set ([above](#keep-light-dark-in-the-build)).
 
-`configure({ theme, direction, style, shape, density })` from `@abgin/core/config` writes them. See
+`configure({ theme, direction, style, shape, density })` writes them. See
 [Design languages](DESIGN_LANGUAGES.md) for what each language and dial does. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
-To use your brand colors, make a theme with the [theme builder or `@abgin/css/theme`](THEMES.md): it works out the
+To use your brand colors, make a theme with the [theme builder or `@abgin/abgin/css/theme`](THEMES.md): it works out the
 text colors, the dark version, and the glass floors, and checks the contrast. Put `dir="auto"` or
 `<bdi>` on user-provided mixed-direction text. See the [theme and direction contract](spec/DESIGN_TOKENS.md) and
 [component configuration](spec/COMPONENT_STANDARD.md).
@@ -287,8 +291,7 @@ text colors, the dark version, and the glass floors, and checks the contrast. Pu
 ## 5. Glass
 
 For Glass, keep the markup and add `data-style="glass"`. With the standalone bundle, use `abgin.css`, or load
-`glass.css` after `standard.css`. From npm, Glass is a style of `@abgin/styles`: import `@abgin/styles/glass.css`
-after `@abgin/css/standard.css`. With Tailwind, add `languages: glass` to the plugin's options. The other styles,
+`glass.css` after `standard.css`. With a bundler, import `@abgin/abgin/styles/glass.css` after `@abgin/abgin/css`. With Tailwind, add `languages: glass` to the plugin's options. The other styles,
 Neumorphism, Clay, Jelly and Skeuo, load the same way ([styles](STYLES.md)). CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 
@@ -297,11 +300,11 @@ start({ glass: true }); // the abgin module
 ```
 
 ```js
-// In a bundled application with @abgin/glass installed, load the renderer on demand.
+// With a bundler, start({ glass: true }) does the same. To set the renderer up yourself, load it on demand.
 const [{ createGlassLoader }, { createWebGLDescriptor }, surfaces] = await Promise.all([
-  import("@abgin/glass/loader"),
-  import("@abgin/glass/webgl"),
-  import("@abgin/css/surfaces.json", { with: { type: "json" } }),
+  import("@abgin/abgin/glass/loader"),
+  import("@abgin/abgin/glass/webgl"),
+  import("@abgin/abgin/css/surfaces.json", { with: { type: "json" } }),
 ]);
 const loader = createGlassLoader({ surfaces: surfaces.default.surfaces, backends: [createWebGLDescriptor()] });
 // Call loader.close() during application teardown.

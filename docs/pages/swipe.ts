@@ -14,7 +14,7 @@ ${buttons.map(([color, text]) => `      <button class="btn btn-${color}">${text}
     </div>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "next",
   title: "Swipe actions",
   lead: "Swipe a row to the side, and its buttons appear. Best on phones.",
   tile: {
@@ -73,7 +73,7 @@ ${mail("Your photos are ready", "Twenty prints", actions(["primary", "Unread"]),
     {
       title: "From your own code",
       text: "One row is open at a time. The script opens and closes it for you.",
-      code: `import { closeSwipe, openSwipe } from "@abgin/ui/swipe";
+      code: `import { closeSwipe, openSwipe } from "@abgin/abgin";
 
 openSwipe(row, "end");
 closeSwipe(row);`,

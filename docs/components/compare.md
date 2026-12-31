@@ -18,10 +18,10 @@ goes up or down over it.
 ```
 
 ```js
-import { compare } from "@abgin/ui/compare";
+import { compare } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".compare")) compare.mount(element);
-// or let @abgin/ui/auto mount every compare, now and later
+// or let start() mount every compare, now and later
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=compare), with pictures, two live
@@ -30,7 +30,7 @@ a river by day and at night.
 
 ## Classes
 
-Element: a `<div>` around two versions and an `<input type="range">`. JavaScript: `@abgin/ui/compare`. Before it runs,
+Element: a `<div>` around two versions and an `<input type="range">`. JavaScript: `@abgin/abgin/ui/compare`. Before it runs,
 the line stands still in the middle.
 
 | Class | Meaning |
@@ -127,5 +127,5 @@ In Standard the line and the handle are white, on light and on dark pages. In gl
 shows the picture through it, also when the compare lies on a glass card. In Neumorphism, Clay, Jelly and Skeuo the line
 is of the style's own material: a ridge, a rolled strip of clay, a strand of jelly, a machined rail.
 
-The glass part is `@abgin/styles/glass/compare.css`. Load it wherever you load `@abgin/styles/glass.css`, also when only a
+The glass part is `@abgin/abgin/styles/glass/compare.css`. Load it wherever you load `@abgin/abgin/styles/glass.css`, also when only a
 part of the page is glass: without it the handle outside that part is gray instead of white.

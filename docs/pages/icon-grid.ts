@@ -32,7 +32,7 @@ const inside = (id: string, name: string, files: string): string =>
 const all = Object.keys(apps) as App[];
 
 export const page: Page = {
-  since: "0.9.0",
+  since: "next",
   title: "Icon grid",
   lead: "Apps, folders and widgets that stand in order, as on a phone or a desktop, and move by hand.",
   tile: {
@@ -64,7 +64,7 @@ export const page: Page = {
 </li>
 
 <script type="module">
-  import { [[arrangeIcons]] } from "@abgin/ui/icon-grid";
+  import { [[arrangeIcons]] } from "@abgin/abgin";
   edit.onclick = () => arrangeIcons(grid);
 </script>`,
       live: `<div class="stack" style="inline-size: 100%"><button type="button" class="btn btn-sm" data-icons-edit style="align-self: start">Edit</button>
@@ -187,7 +187,7 @@ useEffect(() => {
     {
       title: "“Move to Travel” in a menu",
       codeOnly: true,
-      code: `import { [[joinIcons]] } from "@abgin/ui/icon-grid";
+      code: `import { [[joinIcons]] } from "@abgin/abgin";
 
 button.addEventListener("click", () => joinIcons(item, travel));`,
     },
@@ -253,8 +253,8 @@ button.addEventListener("click", () => joinIcons(item, travel));`,
     },
     {
       title: "Its script",
-      text: "`autoInit` finds `data-icon-grid`. To start it yourself:",
-      code: `import { iconGrid } from "@abgin/ui/icon-grid";
+      text: "`start()` finds `data-icon-grid`. To start it yourself:",
+      code: `import { iconGrid } from "@abgin/abgin";
 
 iconGrid.mount(document.querySelector(".icon-grid"));`,
     },

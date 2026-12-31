@@ -57,7 +57,7 @@ const numbers = (count: number): string =>
   }).join("\n");
 
 export const page: Page = {
-  since: "0.8.1",
+  since: "next",
   title: "Masonry",
   lead: "Cards and photos of different heights in columns, each one close under the one above it.",
   tile: {
@@ -168,8 +168,8 @@ ${numbers(9)}
   rows: [
     {
       title: "Its script",
-      text: "Safari 26.4 and later lay it out with CSS alone. The script does it in the other browsers, and moves the items in all of them. `autoInit` finds each `masonry`. To start it yourself:",
-      code: `import { masonry } from "@abgin/ui/masonry";
+      text: "Safari 26.4 and later lay it out with CSS alone. The script does it in the other browsers, and moves the items in all of them. `start()` finds each `masonry`. To start it yourself:",
+      code: `import { masonry } from "@abgin/abgin";
 
 masonry.mount(document.querySelector(".masonry"));`,
     },

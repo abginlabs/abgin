@@ -7,7 +7,7 @@ Everything in it shares one border and one focus ring, so people see one field.
 
 **Works without JavaScript.** The control inside is a plain input, textarea or select, and a form sends its value as
 always. Icons, units, your own buttons, a label inside and the states need no script. The buttons that show, clear and
-copy appear once `@abgin/ui/input-group` runs, since they would do nothing without it.
+copy appear once `@abgin/abgin/ui/input-group` runs, since they would do nothing without it.
 
 ```html
 <div class="field">
@@ -86,10 +86,10 @@ Three buttons do their work by themselves. They are empty: they draw their own p
 ```
 
 ```js
-import { inputGroup } from "@abgin/ui/input-group";
+import { inputGroup } from "@abgin/abgin";
 
 for (const element of document.querySelectorAll(".input-group")) inputGroup.mount(element);
-// or let @abgin/ui/auto mount every input group, now and later
+// or let start() mount every input group, now and later
 ```
 
 | Button | What it does |
@@ -141,7 +141,7 @@ see that the field is empty. An example in the placeholder shows once the field 
 </div>
 ```
 
-`@abgin/ui/input-rules` looks for the input in the same `field`. Each rule is a regular expression of yours, and gets its
+`@abgin/abgin/ui/input-rules` looks for the input in the same `field`. Each rule is a regular expression of yours, and gets its
 check once the text matches. A [progress](progress.md) over them, which the script writes, fills up in the color of
 danger, warning or success; name it with `data-strength` on the list ("Strength" without it). It says how many rules
 are met when someone goes to it, not on every letter. It only shows: put the same rules in the `pattern` and
@@ -149,7 +149,7 @@ are met when someone goes to it, not on every letter. It only shows: put the sam
 
 ## Typing with a format
 
-`@abgin/ui/input-format` writes numbers, money, dates, times, phones, cards and postcodes the way people read them while
+`@abgin/abgin/ui/input-format` writes numbers, money, dates, times, phones, cards and postcodes the way people read them while
 they type, and the form still gets the plain value. People see `1,234.50`, and the form sends `1234.50`. Put
 `input-format` on the control and `data-format` on it to say what it holds.
 
@@ -234,8 +234,8 @@ a wrong format, unless the field gives its own.
 
 ## Classes
 
-Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: optional, `@abgin/ui/input-group`,
-`@abgin/ui/input-rules` for password rules, and `@abgin/ui/input-format` for typing with a format.
+Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: optional, `@abgin/abgin/ui/input-group`,
+`@abgin/abgin/ui/input-rules` for password rules, and `@abgin/abgin/ui/input-format` for typing with a format.
 
 | Class | Meaning |
 |---|---|
@@ -249,8 +249,8 @@ Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: 
 | `input-copy` | A button that copies the text |
 | `input-count` | How much is written |
 | `input-rules` | A list of what a password needs |
-| `input-strength` | The [progress](progress.md) over the rules, written by `@abgin/ui/input-rules` |
-| `input-format` | A control that `@abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards. See [Typing with a format](#typing-with-a-format) |
+| `input-strength` | The [progress](progress.md) over the rules, written by `@abgin/abgin/ui/input-rules` |
+| `input-format` | A control that `@abgin/abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards. See [Typing with a format](#typing-with-a-format) |
 | `input-currency` | The currency symbol the script finds out |
 | `input-brand` | The brand of a card number, which the script finds out |
 | `input-group-check` | Shows the check by itself |

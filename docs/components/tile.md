@@ -115,4 +115,4 @@ Standard, so its picture and label stay easy to read. Design languages give it t
 
 In pure glass (`data-material="clear"`) a tile is clear glass, and a tile with a color is glass tinted with it. Hover and
 choice keep their wash and ring, and with the [glass engine](../../packages/glass/README.md) its rim bends the photo. Import
-`@abgin/styles/glass/tile.css` for it.
+`@abgin/abgin/styles/glass/tile.css` for it.

@@ -63,7 +63,7 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
 | `--ab-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
 | `--ab-input-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
-| `--ab-input-label-size`, `--ab-input-label-start` | none | The width and the place of a label inside, for the gap of `field-outline`. `@abgin/ui/input-group` measures them |
+| `--ab-input-label-size`, `--ab-input-label-start` | none | The width and the place of a label inside, for the gap of `field-outline`. `@abgin/abgin/ui/input-group` measures them |
 | `--ab-input-radius` | `--ab-radius-control` | The corners |
 
 ## Style slots

@@ -20,7 +20,7 @@ beside their words and on avatars.
 ## Classes
 
 Element: a `<span>`. Hide it with `aria-hidden="true"` beside a word that says the status, or give it `role="img"`
-and `aria-label` when it stands alone. JavaScript: optional, `@abgin/ui/status`.
+and `aria-label` when it stands alone. JavaScript: optional, `@abgin/abgin/ui/status`.
 
 | Class | Meaning |
 |---|---|
@@ -45,19 +45,19 @@ A dot can move, for what is going on now: a ping, a pulse, a bounce, a blink, or
 
 | Moment | What you see |
 |---|---|
-| The status changes | The color flows to the new one; with `@abgin/ui/status` a ring goes out of it once |
+| The status changes | The color flows to the new one; with `@abgin/abgin/ui/status` a ring goes out of it once |
 | On an avatar, it appears | It pops in, as every item of an indicator does |
 
 With reduced motion it appears at once and the color changes at once.
 
 ## JavaScript
 
-Without a script the color of a dot flows to its new status. `@abgin/ui/status` adds a ring that goes out of a dot once
+Without a script the color of a dot flows to its new status. `@abgin/abgin/ui/status` adds a ring that goes out of a dot once
 when its status or its color changes, so the eye catches the change; a new size or a motion is not a change. Mount it
-on the document once, or let `@abgin/ui/auto` do it. It watches every `.status` on the page, now and later.
+on the document once, or let `start()` do it. It watches every `.status` on the page, now and later.
 
 ```ts
-import { status } from "@abgin/ui/status";
+import { status } from "@abgin/abgin";
 
 status.mount(document);
 ```

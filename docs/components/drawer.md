@@ -28,11 +28,11 @@ look, and its code for HTML, React, and Vue.
 Try the [Drawer example](../../examples/documentation/overlays.html#drawer) for native and enhanced opening, closing, and focus behavior.
 
 The title and the close button stand in a [window bar](window-bar.md), which goes up to the edges of the drawer. It
-needs `@abgin/css/components/window-bar.css`. Leave it out when the drawer has a heading and a button of its own.
+needs `@abgin/abgin/css/components/window-bar.css`. Leave it out when the drawer has a heading and a button of its own.
 
 ## Classes
 
-Element: `<dialog>`, `<div popover>`. JavaScript: optional (`@abgin/ui/drawer`).
+Element: `<dialog>`, `<div popover>`. JavaScript: optional (`@abgin/abgin/ui/drawer`).
 
 | Class | Meaning |
 |---|---|
@@ -70,12 +70,12 @@ once.
 Optional, as for the [modal](modal.md):
 
 ```js
-import { drawer } from "@abgin/ui/drawer";
+import { drawer } from "@abgin/abgin";
 
 drawer.mount(document);
 ```
 
-For a modal drawer, it provides the same enhancements as `@abgin/ui/modal`, including opening a native dialog in
+For a modal drawer, it provides the same enhancements as `@abgin/abgin/ui/modal`, including opening a native dialog in
 browsers without invoker commands. For a popover drawer it synchronizes `aria-expanded` on the trigger buttons.
 Call `drawer.unmount(document)` when disposing the document's behavior scope.
 

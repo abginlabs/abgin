@@ -35,7 +35,7 @@ const window = (
 </section>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Window bar",
   lead: "The top of a window or a dialog: its title, and the buttons to put it away.",
   tile: {
@@ -160,7 +160,7 @@ export const page: Page = {
     {
       title: "As on the visitor’s computer",
       text: "With auto, people on a Mac see beads and people on Windows flat keys. This script chooses.",
-      code: `import { windowBar } from "@abgin/ui/window-bar";
+      code: `import { windowBar } from "@abgin/abgin";
 
 document.documentElement.dataset.windowBar = "auto";
 windowBar.mount(document.documentElement);`,
