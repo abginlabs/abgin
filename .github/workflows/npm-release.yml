@@ -101,6 +101,40 @@ jobs:
           path: artifacts/verification/registry-publication.json
           if-no-files-found: error
 
+  # Lists the new version of @abgin/mcp in the official MCP registry. GitHub's own identity is the sign-in, so there is no
+  # key. The registry reads `mcpName` from the package on npm, so npm has to show the version first.
+  list-mcp-server:
+    needs: publish
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.63
+      MCP_PUBLISHER_SHA256: f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Download the registry's publisher
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 --output "$archive" \
+            "https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          echo "$MCP_PUBLISHER_SHA256  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Wait until npm shows the version
+        run: '"$RUNNER_TEMP/mcp-publisher" wait-for-npm --timeout=10m packages/mcp/server.json'
+      - name: List it in the MCP registry
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish --skip-existing packages/mcp/server.json
+
   notify-website:
     needs: publish
     if: ${{ !github.event.release.prerelease }}

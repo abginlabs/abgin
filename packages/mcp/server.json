@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abginlabs/abgin",
+  "title": "Abgin",
+  "description": "Finds Abgin's interface components, reads their code, helps with the look and checks the page.",
+  "websiteUrl": "https://abgin.dev/mcp/",
+  "icons": [{ "src": "https://abgin.dev/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "repository": {
+    "url": "https://github.com/abginlabs/abgin",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.9.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@abgin/mcp",
+      "version": "0.9.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

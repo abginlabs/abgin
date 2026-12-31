@@ -109,6 +109,11 @@ environments once before the first linked release.
 [Website synchronization setup](https://github.com/abginlabs/website/blob/main/docs/synchronization-setup.md#public-npm-releases)
 [npm provenance verification](https://docs.npmjs.com/viewing-package-provenance/)
 
+The workflow also lists the new version of `@abgin/mcp` in the [official MCP registry](https://registry.modelcontextprotocol.io),
+where other lists of servers take their entries from. `packages/mcp/server.json` is what it shows. The name in it has to be the
+`mcpName` of the package, and `release:version` keeps its version. It needs no key. If only this job fails, npm and the
+Website are fine: rerun it alone. [How the registry works](https://modelcontextprotocol.io/registry/github-actions)
+
 If publication is interrupted, rerun the workflow for the same tag. An existing version can be reused only when
 its npm integrity matches the approved tarball. Inspect any mismatch before retrying or preparing a new version.
 

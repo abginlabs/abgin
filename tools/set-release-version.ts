@@ -59,6 +59,17 @@ function updateInstallationPins(source: string, version: string) {
   return contents;
 }
 
+/** What the MCP registry shows about @abgin/mcp says the version twice: its own, and that of the package on npm. */
+function updateRegistryListing(source: string, version: string) {
+  const pattern = /(?<="version": ")[^"]+(?=")/g;
+  const matches = [...source.matchAll(pattern)];
+  assert(
+    matches.length === 2 && matches.every(([pin]) => versionPattern.test(pin)),
+    "Invalid version in packages/mcp/server.json.",
+  );
+  return source.replaceAll(pattern, version);
+}
+
 const [argument, ...extra] = process.argv.slice(2);
 assert(argument && extra.length === 0, "Usage: node tools/set-release-version.ts <version>");
 const version = argument.replace(/^v/, "");
@@ -94,11 +105,18 @@ const writes = changes.map((update) => ({ path: update.path, contents: updatedCo
 const guidePath = join(root, "docs", "INSTALLATION.md");
 const guide = readFileSync(guidePath, "utf8");
 const updatedGuide = updateInstallationPins(guide, version);
+const listingPath = join(root, "packages", "mcp", "server.json");
+const listing = readFileSync(listingPath, "utf8");
+const updatedListing = updateRegistryListing(listing, version);
 for (const { path, contents } of writes) writeFileSync(path, contents);
 console.log(`Abgin release version ${version}: updated ${writes.length} manifests.`);
 if (guide !== updatedGuide) {
   writeFileSync(guidePath, updatedGuide);
   console.log("Updated the public installation guide pins.");
+}
+if (listing !== updatedListing) {
+  writeFileSync(listingPath, updatedListing);
+  console.log("Updated the listing for the MCP registry.");
 }
 const stamped = await stampPages(version);
 if (stamped.length) console.log(`Gave ${version} to the new and changed pages:\n  ${stamped.join("\n  ")}`);

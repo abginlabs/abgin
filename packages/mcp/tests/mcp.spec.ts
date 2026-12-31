@@ -145,6 +145,16 @@ describe("check", () => {
   });
 });
 
+describe("the listing in the MCP registry", () => {
+  it("names the package as npm knows it, or the registry refuses it", () => {
+    const read = (file: string): unknown => JSON.parse(readFileSync(join(PACKAGE, file), "utf8"));
+    const { name, version, mcpName } = read("package.json") as Record<string, string>;
+    const listing = read("server.json") as { description: string };
+    expect(listing).toMatchObject({ name: mcpName, version, packages: [{ identifier: name, version }] });
+    expect(listing.description.length).toBeLessThanOrEqual(100);
+  });
+});
+
 describe("the server", () => {
   it.each(["2025-06-18", "2025-11-25"])("answers an assistant that speaks %s", (protocolVersion) => {
     const messages = [

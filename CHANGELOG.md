@@ -13,6 +13,8 @@ All of Abgin in one install.
 - `@abgin/abgin/css/all.css`: all components in one stylesheet, about three times as large as the standard one. For Glass there is
   `@abgin/abgin/styles/glass/all.css`.
 - `importCss(selection, "@abgin/abgin")` writes the paths of the one package.
+- `@abgin/mcp` is listed in the [official MCP registry](https://registry.modelcontextprotocol.io) with every release, so people find it
+  where they look for servers.
 
 ### Changed
 
