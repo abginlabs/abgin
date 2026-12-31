@@ -393,6 +393,8 @@ const ADVICE: Partial<Record<Finding["rule"], string>> = {
 };
 /** After so many of one kind, the rest is a number. */
 const MOST = 12;
+/** `import { start, tabs } from "@abgin/abgin"`. */
+const STARTS = /\bstart\b[^;]*from\s*["']@abgin\/abgin["']/;
 
 const places = (findings: readonly Finding[], several: boolean): string[] => {
   const byText = new Map<string, Finding[]>();
@@ -431,16 +433,18 @@ export function checkAnswer(
   }
   // What the files load already needs no word.
   const loads = (text: string): boolean => sources.some((source) => source.text.includes(text));
-  const sheets = used.flatMap((id) => extra[id] ?? []).filter((sheet) => !loads(sheet.replace("@abgin/css/", "")));
+  const sheets = loads("css/all.css")
+    ? []
+    : used.flatMap((id) => extra[id] ?? []).filter((sheet) => !loads(sheet.replace("@abgin/abgin/css/", "")));
   const scripts =
-    loads("autoInit") || loads("abgin.js")
+    loads("autoInit") || loads("abgin.js") || sources.some(({ text }) => STARTS.test(text))
       ? []
       : pages.filter(({ id, script }) => used.includes(id) && script?.needed).map(({ id }) => id);
   const needs = [
     sheets.length > 0 &&
       `These stylesheets are not in \`standard.css\`, so load them too (Tailwind and the Vite plugin bring them by themselves; without a build, the folder \`components\` is beside \`standard.css\`): ${sheets.map((sheet) => `\`${sheet}\``).join(", ")}.`,
     scripts.length > 0 &&
-      `These do nothing without their script: ${scripts.join(", ")}. \`autoInit(createScope())\` from \`@abgin/ui/auto\` and \`@abgin/core/lifecycle\` starts them all.`,
+      `These do nothing without their script: ${scripts.join(", ")}. \`start()\` from \`@abgin/abgin\` starts them all.`,
   ].filter((text) => text !== false);
   if (needs.length > 0) parts.push(`# What this page needs\n\n${needs.map((text) => `- ${text}`).join("\n")}`);
   parts.push(

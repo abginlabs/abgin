@@ -1,4 +1,4 @@
-// Server rendering: the same components to HTML. Importing @abgin/ui on the server is safe; nothing runs until an effect.
+// Server rendering: the same components to HTML. Importing @abgin/abgin on the server is safe; nothing runs until an effect.
 
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";

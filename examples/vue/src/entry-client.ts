@@ -1,4 +1,4 @@
-import "@abgin/css/standard.css";
+import "@abgin/abgin/css";
 import "./app.css";
 import { createSSRApp } from "vue";
 import App from "./App.vue";

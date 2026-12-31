@@ -11,7 +11,7 @@ export interface Project {
   readonly tailwind: boolean;
   /** The Abgin packages it asks for. */
   readonly packages: readonly string[];
-  /** The version of @abgin/css, @abgin/abgin or @abgin/tailwind that is installed. */
+  /** The version of @abgin/abgin, @abgin/css or @abgin/tailwind that is installed. */
   readonly version?: string;
   /** The folder of that package. */
   readonly installed?: string;
@@ -60,7 +60,7 @@ export function readProject(folder: string): Project {
   const guide =
     GUIDES.find(([dependency]) => names.some((name) => dependency.test(name)))?.[1] ??
     (existsSync(join(at, "manage.py")) ? "setup-django" : undefined);
-  const installed = ["@abgin/css", "@abgin/abgin", "@abgin/tailwind"]
+  const installed = ["@abgin/abgin", "@abgin/css", "@abgin/tailwind"]
     .map((name) => findPackage(at, name))
     .find((path) => path !== undefined);
   const version = installed && readJson(join(installed, "package.json"))?.["version"];
@@ -84,9 +84,12 @@ export function older(first: string, second: string): boolean {
   return at >= 0 && (a[at] ?? 0) < (b[at] ?? 0);
 }
 
-/** The classes of the installed version, when the project has @abgin/css. */
+/** The classes of the installed version, when the project has @abgin/abgin or @abgin/css. */
 export function installedClasses({ installed }: Project): ReadonlySet<string> | undefined {
-  const lists = installed === undefined ? undefined : readJson(join(installed, "dist", "classes.json"));
+  const lists =
+    installed === undefined
+      ? undefined
+      : (readJson(join(installed, "dist", "css", "classes.json")) ?? readJson(join(installed, "dist", "classes.json")));
   const components = lists?.["components"] as Record<string, { classes: string[] }> | undefined;
   return components && new Set(Object.values(components).flatMap(({ classes }) => classes));
 }

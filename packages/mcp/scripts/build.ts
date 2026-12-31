@@ -46,10 +46,10 @@ const map = json(join(PAGES, "map.json")) as PageMap;
 function importPath(sheet: string): string {
   const [name = "", ...rest] = sheet.split("/");
   const found = rest.length
-    ? [join(packages, name, "dist", `${rest.join("/")}.css`), `@abgin/${name}/${rest.join("/")}.css`]
+    ? [join(packages, name, "dist", `${rest.join("/")}.css`), `@abgin/abgin/${name}/${rest.join("/")}.css`]
     : existsSync(join(packages, "css", "dist", "components", `${sheet}.css`))
-      ? [join(packages, "css", "dist", "components", `${sheet}.css`), `@abgin/css/components/${sheet}.css`]
-      : [join(packages, "css", "dist", `${sheet}.css`), `@abgin/css/${sheet}.css`];
+      ? [join(packages, "css", "dist", "components", `${sheet}.css`), `@abgin/abgin/css/components/${sheet}.css`]
+      : [join(packages, "css", "dist", `${sheet}.css`), `@abgin/abgin/css/${sheet}.css`];
   assert(existsSync(found[0]!), `No package has the stylesheet ${sheet}.`);
   return found[1]!;
 }
@@ -132,7 +132,10 @@ async function readPage(id: string): Promise<KnownPage> {
     also: page.tile?.also ?? "",
     sheets: (page.sheets ?? []).map(importPath),
     ...(component?.module && {
-      script: { module: component.module, needed: component.javascript === "required" },
+      script: {
+        module: component.module.replace("@abgin/", "@abgin/abgin/"),
+        needed: component.javascript === "required",
+      },
     }),
     text: textOf(page),
   };
@@ -222,7 +225,7 @@ const knowledge: Knowledge = {
   classes: Object.fromEntries([...classes].sort(([a], [b]) => (a < b ? -1 : 1))),
   properties: [...properties].sort(),
   extra: Object.fromEntries(
-    components.filter(({ optional }) => optional).map(({ name }) => [name, `@abgin/css/components/${name}.css`]),
+    components.filter(({ optional }) => optional).map(({ name }) => [name, `@abgin/abgin/css/components/${name}.css`]),
   ),
   themes: knownThemes,
 };

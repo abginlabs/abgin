@@ -62,13 +62,15 @@ describe("the starters", () => {
         expect(html).not.toMatch(/catalog|@abgin\//);
         expect(html.slice(html.indexOf("<body"))).toBe(example.slice(example.indexOf("<body")));
         // Every stylesheet the page links is imported by main.ts, in the same order, before the theme and the page's own.
-        const linked = [...example.matchAll(/<link rel="stylesheet" href="(@abgin\/[^"]+)"/g)].map((m) => m[1]);
+        const linked = [...example.matchAll(/<link rel="stylesheet" href="@abgin\/([^"]+)"/g)].map((m) =>
+          `@abgin/abgin/${m[1]!}`.replace("/css/standard.css", "/css"),
+        );
         const imported = [...read(dir, "src", "main.ts").matchAll(/^import "([^"]+)";$/gm)].map((m) => m[1]);
         expect(imported).toEqual([...linked, "./theme.css", "./style.css"]);
         expect(read(dir, "src", "style.css")).toBe(read(EXAMPLES, "src", "catalog", `${page}.css`));
       });
 
-      it("depends on exactly the Abgin packages it imports, at this version, and on Vite", () => {
+      it("depends on @abgin/abgin alone, at this version, and on Vite", () => {
         const manifest = JSON.parse(read(dir, "package.json")) as {
           name: string;
           private: boolean;
@@ -80,10 +82,11 @@ describe("the starters", () => {
         expect(manifest.name).toBe(`new-${starter.name}`);
         expect(manifest.private).toBe(true);
         expect(manifest.scripts).toEqual({ dev: "vite", build: "tsc && vite build", preview: "vite preview" });
-        const used = new Set(["@abgin/css"]);
+        const used = new Set<string>();
         for (const file of app.files.filter((f) => f.endsWith(".ts")))
           for (const m of read(dir, file).matchAll(/(?:from|import) "(@abgin\/[\w-]+)/g)) used.add(m[1]!);
-        expect(manifest.dependencies).toEqual(Object.fromEntries([...used].sort().map((name) => [name, version])));
+        expect([...used]).toEqual(["@abgin/abgin"]);
+        expect(manifest.dependencies).toEqual({ "@abgin/abgin": version });
         expect(Object.keys(manifest.devDependencies)).toEqual(["typescript", "vite"]);
       });
 
@@ -129,8 +132,8 @@ describe("the styles", () => {
         ]);
         const main = read(dir, "src", "main.ts");
         const { dependencies } = JSON.parse(read(dir, "package.json")) as { dependencies: Record<string, string> };
-        const sheet = `import "@abgin/styles/${style}.css";`;
-        const engine = `import { start as startStyle } from "@abgin/styles/engine";`;
+        const sheet = `import "@abgin/abgin/styles/${style}.css";`;
+        const engine = `import { start as startStyle } from "@abgin/abgin/styles/engine";`;
         const wired = extra.includes(style);
         // Glass's stylesheet is in every starter, with Standard's.
         expect(main.includes(sheet)).toBe(wired || style === "glass");
@@ -140,11 +143,10 @@ describe("the styles", () => {
         expect(main.includes("startStyle(document.documentElement);")).toBe(moves);
         expect(main).not.toMatch(/follow: "|light\.follow/);
         expect(main.includes("fonts/nunito.css")).toBe(["clay", "jelly"].includes(style));
-        // Glass, in every starter's look switch, comes from @abgin/styles too.
-        expect("@abgin/styles" in dependencies).toBe(true);
+        expect(Object.keys(dependencies)).toEqual(["@abgin/abgin"]);
         // The style comes after Abgin's own stylesheets and before the theme and the page.
         if (wired) {
-          expect(main.lastIndexOf('import "@abgin/css')).toBeLessThan(main.indexOf(sheet));
+          expect(main.lastIndexOf('import "@abgin/abgin/css')).toBeLessThan(main.indexOf(sheet));
           expect(main.indexOf(sheet)).toBeLessThan(main.indexOf('import "./theme.css"'));
           expect(existsSync(join(STYLES_PACKAGE, "dist", `${style}.css`))).toBe(true);
           expect(existsSync(join(STYLES_PACKAGE, "dist", "engine.js"))).toBe(true);

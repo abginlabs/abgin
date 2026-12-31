@@ -2,6 +2,7 @@
 // check (D-111). Each starter is one page in examples/documentation: its HTML becomes index.html, its script
 // src/main.ts, its stylesheet src/style.css, and the local modules the script imports go beside it. The Abgin stylesheets
 // the page links move into main.ts as imports, because the Vite dev server does not resolve package names in <link>.
+// The example pages use the small packages; a new app installs @abgin/abgin alone, so their imports get its paths (D-145).
 // The result goes to templates/, with templates.json listing each starter, the packages it needs, and their versions.
 // Usage: node scripts/build.ts
 
@@ -68,6 +69,26 @@ function localModules(file: string, seen = new Set<string>()): Set<string> {
     localModules(name, seen);
   }
   return seen;
+}
+
+/**
+ * A script of the examples with the imports of an app that has @abgin/abgin: `@abgin/css/x.css` is `@abgin/abgin/css/x.css`,
+ * and everything of @abgin/core and @abgin/ui comes from `@abgin/abgin` in one line.
+ */
+export function fromOnePackage(script: string): string {
+  const names: string[] = [];
+  const plain = script.replace(
+    /^import \{ ([^}]+) \} from "@abgin\/(?:core|ui)(?:\/[\w-]+)?";\n/gm,
+    (_, list: string) => {
+      names.push(...list.split(", "));
+      return names.length === list.split(", ").length ? "import @abgin;\n" : "";
+    },
+  );
+  return plain
+    .replace("import @abgin;", `import { ${names.sort().join(", ")} } from "@abgin/abgin";`)
+    .replace(/(?<=["`])@abgin\/(?=(?:core|css|glass|icons|move|styles|taste|ui|widgets)\b)/g, "@abgin/abgin/")
+    .replace("@abgin/abgin/css/standard.css", "@abgin/abgin/css")
+    .replaceAll(/(?<=through )@abgin\/ui\/auto/g, "autoInit()");
 }
 
 /** What the local modules of the starters hold, for the table in their README. */
@@ -144,18 +165,19 @@ function buildStarter(starter: Starter): string[] {
   const script = read(join(EXAMPLES, "src", "catalog", `${starter.page}.ts`));
   const header = /^(?:\/\/.*\n)+\n/.exec(script)?.[0] ?? "";
   const sheetsNote = "// Abgin's stylesheets, then your theme, then this page's own styles.\n";
-  write(join(dir, "src", "main.ts"), `${header}${sheetsNote}${imports.join("\n")}\n\n${script.slice(header.length)}`);
+  const main = `${header}${sheetsNote}${imports.join("\n")}\n\n${script.slice(header.length)}`;
+  write(join(dir, "src", "main.ts"), fromOnePackage(main));
   cpSync(join(EXAMPLES, "src", "catalog", `${starter.page}.css`), join(dir, "src", "style.css"));
   for (const name of localModules(`${starter.page}.ts`))
-    cpSync(join(EXAMPLES, "src", "catalog", name), join(dir, "src", name));
+    write(join(dir, "src", name), fromOnePackage(read(join(EXAMPLES, "src", "catalog", name))));
 
   write(join(dir, "README.md"), readme(starter, [...localModules(`${starter.page}.ts`)]));
 
-  // The Abgin packages it needs: those of its stylesheets (@abgin/css, and @abgin/styles for Glass), and every package
-  // its scripts import.
-  const packages = new Set(["@abgin/css", ...sheets.map(([, href]) => /^@abgin\/[\w-]+/.exec(href!)![0])]);
+  // The Abgin packages it needs: every package its scripts import, which is @abgin/abgin alone.
+  const packages = new Set<string>();
   for (const name of ["main.ts", ...localModules(`${starter.page}.ts`)])
-    for (const match of read(join(dir, "src", name)).matchAll(/from\s+"(@abgin\/[\w-]+)/g)) packages.add(match[1]!);
+    for (const match of read(join(dir, "src", name)).matchAll(/(?:from|import)\s+"(@abgin\/[\w-]+)/g))
+      packages.add(match[1]!);
   return [...packages].sort();
 }
 

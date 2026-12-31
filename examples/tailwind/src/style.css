@@ -1,6 +1,6 @@
 /* Tailwind CSS 4 with Abgin: one plugin line adds the tokens, themes, colors, and the component classes the sources use. */
 @import "tailwindcss";
-@plugin "@abgin/tailwind";
+@plugin "@abgin/abgin/tailwind";
 
 /* Tailwind's `dark:` variant follows Abgin's theme attribute. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -46,11 +46,7 @@ function updatedContents({ source, manifest }: ReturnType<typeof readManifest>) 
 }
 
 function updateInstallationPins(source: string, version: string) {
-  const publicPins = [
-    /(?<=For `)[^`\r\n]+(?=`, run the following from the same directory\.)/g,
-    /(?<=^npm install --save-exact @abgin\/ui@)\S+$/gm,
-    /(?<=https:\/\/cdn\.jsdelivr\.net\/npm\/@abgin\/abgin@)[^/\s]+(?=\/dist\/css\/standard\.css")/g,
-  ];
+  const publicPins = [/(?<=https:\/\/cdn\.jsdelivr\.net\/npm\/@abgin\/abgin@)[^/\s]+(?=\/dist\/css\/standard\.css")/g];
   let contents = source;
   for (const pattern of publicPins) {
     const matches = [...contents.matchAll(pattern)];

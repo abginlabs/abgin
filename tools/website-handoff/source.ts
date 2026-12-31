@@ -328,7 +328,7 @@ export function validateCanonicalExamples(
       if (visited.has(path)) return;
       visited.add(path);
       for (const specifier of assetImports(path, file(path).toString("utf8"), publicSymbols)) {
-        if (/^(?:@abgin\/(?:core|css|glass|ui|tailwind)|abgin)(?:\/[a-z0-9][a-z0-9./-]*)?$/.test(specifier)) {
+        if (/^(?:@abgin\/(?:abgin|core|css|glass|ui|tailwind)|abgin)(?:\/[a-z0-9][a-z0-9./-]*)?$/.test(specifier)) {
           require.resolve(specifier);
           imports.add(specifier);
           continue;
@@ -391,9 +391,9 @@ export function validateCanonicalExamples(
     !/^vite --host 127\.0\.0\.1 --port [1-9]\d{0,4} --strictPort$/.test(scripts["dev"]) ||
     scripts["build"] !== "vite build" ||
     !record(dependencies) ||
-    !hasFields(dependencies, ["@abgin/css"]) ||
-    (dependencies["@abgin/css"] !== `file:./package-candidates/abgin-css-${frameworkVersion}.tgz` &&
-      !(releaseStatus !== "candidate" && dependencies["@abgin/css"] === frameworkVersion)) ||
+    !hasFields(dependencies, ["@abgin/abgin"]) ||
+    (dependencies["@abgin/abgin"] !== `file:./package-candidates/abgin-abgin-${frameworkVersion}.tgz` &&
+      !(releaseStatus !== "candidate" && dependencies["@abgin/abgin"] === frameworkVersion)) ||
     !record(devDependencies) ||
     !hasFields(devDependencies, ["vite"]) ||
     typeof devDependencies["vite"] !== "string" ||

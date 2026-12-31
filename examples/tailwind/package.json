@@ -2,7 +2,7 @@
   "name": "abgin-example-tailwind",
   "version": "0.0.0",
   "private": true,
-  "description": "Abgin with Tailwind CSS 4: the @abgin/tailwind plugin, utilities and variants on component classes.",
+  "description": "Abgin with Tailwind CSS 4: the plugin of @abgin/abgin, utilities and variants on component classes.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,11 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@abgin/core": "0.9.0",
-    "@abgin/ui": "0.9.0"
+    "@abgin/abgin": "0.9.0"
   },
   "devDependencies": {
-    "@abgin/tailwind": "0.9.0",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "vite": "8.3.8"

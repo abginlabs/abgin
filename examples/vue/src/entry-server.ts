@@ -1,4 +1,4 @@
-// Server rendering: the same components to HTML. Importing @abgin/ui on the server is safe; nothing runs until mounted.
+// Server rendering: the same components to HTML. Importing @abgin/abgin on the server is safe; nothing runs until mounted.
 
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";

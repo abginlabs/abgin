@@ -2,17 +2,15 @@
 // changes, and removes, and stop with it. Nothing runs during server rendering.
 
 import { onBeforeUnmount, onMounted } from "vue";
-import { createScope, type Scope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
+import { start, type Abgin } from "@abgin/abgin";
 
 export function useAbgin(): void {
-  let scope: Scope | null = null;
+  let abgin: Abgin | null = null;
   onMounted(() => {
-    scope = createScope();
-    autoInit(scope);
+    abgin = start();
   });
   onBeforeUnmount(() => {
-    scope?.dispose();
-    scope = null;
+    abgin?.stop();
+    abgin = null;
   });
 }

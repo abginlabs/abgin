@@ -1,4 +1,4 @@
-import { tabs } from "@abgin/ui/tabs";
+import { tabs } from "@abgin/abgin";
 
 const draftTabs = document.querySelector("#draft-tabs");
 tabs.mount(draftTabs);

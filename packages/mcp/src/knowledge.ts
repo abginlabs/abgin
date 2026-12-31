@@ -16,7 +16,7 @@ export interface KnownPage {
   readonly since: string;
   /** Other words people use for it. */
   readonly also: string;
-  /** What to import besides `@abgin/css/standard.css`. */
+  /** What to import besides `@abgin/abgin/css`. */
   readonly sheets: readonly string[];
   /** Its behavior, and whether it does nothing without it. */
   readonly script?: { readonly module: string; readonly needed: boolean };

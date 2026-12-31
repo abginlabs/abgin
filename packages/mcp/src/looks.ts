@@ -88,25 +88,23 @@ export function lookAnswer({ themes, version }: Knowledge, style?: string, theme
   if (theme && !own && !chosen)
     return `There is no theme “${theme}”. The themes are abgineh (built in), ${themes.map(({ name }) => name).join(", ")}.`;
 
-  const packages = ["@abgin/css"];
-  const imports = [`@import "@abgin/css/standard.css";`];
+  const imports = [`@import "@abgin/abgin/css";`];
   const attributes: string[] = [];
   if (look && look.name !== "standard") {
-    packages.push("@abgin/styles");
-    imports.push(`@import "@abgin/styles/${look.name}.css";`);
+    imports.push(`@import "@abgin/abgin/styles/${look.name}.css";`);
     attributes.push(`data-style="${look.name}"`);
   }
-  if (chosen) imports.push(`@import "@abgin/css/themes/${chosen.name}.css";`);
+  if (chosen) imports.push(`@import "@abgin/abgin/css/themes/${chosen.name}.css";`);
   const side = theme?.toLowerCase();
   if (side && side !== "abgineh") attributes.push(`data-theme="${side}"`);
 
   return [
     look && `**${look.label}**: ${look.about} Good for ${look.goodFor}. Choose another one for ${look.notFor}.`,
     chosen && `**${chosen.label}**: ${chosen.about}`,
-    fence("sh", `npm install ${packages.join(" ")}`),
+    fence("sh", "npm install @abgin/abgin"),
     fence("css", imports.join("\n")),
     look && look.name !== "standard"
-      ? `Without a build step, link \`https://cdn.jsdelivr.net/npm/@abgin/styles@${version}/dist/${look.name}.css\` after \`standard.css\`.`
+      ? `Without a build step, link \`https://cdn.jsdelivr.net/npm/@abgin/abgin@${version}/dist/styles/${look.name}.css\` after \`standard.css\`.`
       : undefined,
     attributes.length > 0
       ? fence("html", `<html ${attributes.join(" ")}>`)

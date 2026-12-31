@@ -49,15 +49,15 @@ export function pageAnswer(knowledge: Knowledge, name: string, { version }: Part
   if (!page) return undefined;
   const needs = [
     page.sheets.length > 0 &&
-      `Besides \`@abgin/css/standard.css\`, the code on this page uses ${page.sheets.map((sheet) => `\`${sheet}\``).join(", ")}.${
-        page.sheets.some((sheet) => sheet.startsWith("@abgin/css/components/"))
+      `Besides \`@abgin/abgin/css\`, the code on this page uses ${page.sheets.map((sheet) => `\`${sheet}\``).join(", ")}.${
+        page.sheets.some((sheet) => sheet.startsWith("@abgin/abgin/css/components/"))
           ? " Without a build step, the folder `components` is beside `standard.css`."
           : ""
       }`,
     page.script &&
       (page.script.needed
-        ? `It needs its script, \`${page.script.module}\`. \`autoInit\` starts it.`
-        : `It works without a script. \`${page.script.module}\` adds more, and \`autoInit\` starts it.`),
+        ? `It needs its script, \`${page.script.module}\`. \`start()\` starts it.`
+        : `It works without a script. \`${page.script.module}\` adds more, and \`start()\` starts it.`),
     page.text.includes(" icon --></svg>") &&
       "An empty `<svg>` with a comment is a place for an icon. Put one of your icon set there.",
     version &&
@@ -91,12 +91,17 @@ export function startAnswer(knowledge: Knowledge, at: Project, framework?: strin
     : at.packages.length
       ? `This project asks for ${at.packages.join(", ")}, but it isn’t installed yet. Run its install command first.`
       : "This project has no Abgin yet.";
+  // A project from before @abgin/abgin had everything, or one that wants a single part.
+  const small = at.packages.length > 0 && !at.packages.includes("@abgin/abgin");
   return [
     `# ${guide.title}`,
     state,
+    small
+      ? "It uses the small packages instead of `@abgin/abgin`. Keep them, and leave `abgin/` out of every path: `@abgin/abgin/css` is `@abgin/css`, `@abgin/abgin/styles/clay.css` is `@abgin/styles/clay.css`, and `tabs` from `@abgin/abgin` is in `@abgin/ui/tabs`."
+      : "",
     at.version && older(at.version, knowledge.version) ? `These answers are about Abgin ${knowledge.version}.` : "",
     at.tailwind
-      ? "It uses Tailwind. Then `@abgin/tailwind` takes the place of `@abgin/css`: read the page `tailwind` before the steps."
+      ? "It uses Tailwind. Then the plugin `@abgin/abgin/tailwind` takes the place of `@abgin/abgin/css`: read the page `tailwind` before the steps."
       : "",
     guide.text,
     rules && `# Rules for every page\n\n${rules.replace(/^## .*\n+/, "")}`,

@@ -1,6 +1,5 @@
-// The looks a new app can start in, and what each one changes in a starter. Every starter has Standard (@abgin/css) and
-// Glass (@abgin/styles).
-// The others add their stylesheet from @abgin/styles, and for two of them a font and a small script for their own motion.
+// The looks a new app can start in, and what each one changes in a starter. Every starter has Standard and Glass.
+// The others add their stylesheet from @abgin/abgin/styles, and for two of them a font and a small script for their own motion.
 
 import { createTheme, formatOklch, parseColor, type TokenData } from "@abgin/css/theme";
 
@@ -12,9 +11,9 @@ export interface StyleInfo {
 }
 
 interface Style extends StyleInfo {
-  /** From @abgin/styles, so the app needs its stylesheet. */
+  /** The starters do not have its stylesheet yet, so the app gets the line for it. */
   readonly extra: boolean;
-  /** Looks best with Nunito, which @abgin/styles brings along. */
+  /** Looks best with Nunito, which Abgin brings along. */
   readonly nunito?: true;
   /** What its script moves on its own, for the line above it in the app; a style without this needs no script. */
   readonly moves?: string;
@@ -140,17 +139,17 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
   edit("README.md", 'set `data-style="glass"`', 'set `data-style="standard"`');
 
   if (style.extra) {
-    const font = style.nunito ? 'import "@abgin/styles/fonts/nunito.css";\n' : "";
+    const font = style.nunito ? 'import "@abgin/abgin/styles/fonts/nunito.css";\n' : "";
     edit(
       "src/main.ts",
       'import "./theme.css";\n',
-      `import "@abgin/styles/${style.name}.css";\n${font}import "./theme.css";\n`,
+      `import "@abgin/abgin/styles/${style.name}.css";\n${font}import "./theme.css";\n`,
     );
     if (!style.moves) return out;
     edit(
       "src/main.ts",
       'import "./style.css";\n\n',
-      'import "./style.css";\n\nimport { start as startStyle } from "@abgin/styles/engine";\n',
+      'import "./style.css";\n\nimport { start as startStyle } from "@abgin/abgin/styles/engine";\n',
     );
     out["src/main.ts"] =
       `${out["src/main.ts"] ?? ""}\n// ${style.title} moves in its own way: ${style.moves}.\n// The look works without this line too.\n` +

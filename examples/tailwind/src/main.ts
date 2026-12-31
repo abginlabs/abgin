@@ -1,10 +1,7 @@
 // Behaviors work the same with Tailwind: automatic mounting loads each one the first time the page needs it.
 
 import "./style.css";
-import { configure } from "@abgin/core/config";
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
-import { createToaster } from "@abgin/ui/toast";
+import { autoInit, configure, createScope, createToaster } from "@abgin/abgin";
 
 const scope = createScope();
 autoInit(scope);

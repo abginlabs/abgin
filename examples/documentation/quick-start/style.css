@@ -1,4 +1,4 @@
-@import "@abgin/css/standard.css";
+@import "@abgin/abgin/css";
 
 main {
   inline-size: min(100% - 2rem, 40rem);

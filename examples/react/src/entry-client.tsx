@@ -1,4 +1,4 @@
-import "@abgin/css/standard.css";
+import "@abgin/abgin/css";
 import "./app.css";
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";

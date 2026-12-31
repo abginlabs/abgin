@@ -154,9 +154,7 @@ const when = (left: number): string => {
   return fill("In {n} days", { n: left });
 };
 const dateText = (iso: string, options: Intl.DateTimeFormatOptions): string =>
-  new Intl.DateTimeFormat(language, { numberingSystem: "latn", numberingSystem: "latn", ...options }).format(
-    dateOf(iso),
-  );
+  new Intl.DateTimeFormat(language, { numberingSystem: "latn", ...options }).format(dateOf(iso));
 const timeText = (time: string): string => {
   const [h = 8, m = 0] = time.split(":").map(Number);
   return new Intl.DateTimeFormat(language, { numberingSystem: "latn", hour: "numeric", minute: "2-digit" }).format(

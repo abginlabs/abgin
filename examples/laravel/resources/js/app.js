@@ -1,9 +1,7 @@
 // Abgin in a Laravel application: plain ES modules from npm, bundled by Vite. Automatic mounting follows Livewire's
 // morphs and wire:navigate's page swaps, so no Livewire hook is needed. With wire:navigate this module runs once.
 
-import { createScope } from "@abgin/core/lifecycle";
-import { autoInit } from "@abgin/ui/auto";
-import { createToaster } from "@abgin/ui/toast";
+import { autoInit, createScope, createToaster } from "@abgin/abgin";
 
 window.abginStarts = (window.abginStarts ?? 0) + 1;
 if (!window.abgin) {

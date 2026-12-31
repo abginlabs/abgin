@@ -1,30 +1,25 @@
 // An application with a bundler: the CSS of the components it uses, the behaviors it needs, imported by name, and glass
 // loaded only when the user turns it on. Nothing here needs the GPU until then.
 
-import "@abgin/css/tokens.css";
-import "@abgin/css/base.css";
-import "@abgin/css/utilities.css";
-import "@abgin/css/components/button.css";
-import "@abgin/css/components/card.css";
-import "@abgin/css/components/checkbox.css";
-import "@abgin/css/components/dropdown.css";
-import "@abgin/css/components/field.css";
-import "@abgin/css/components/input.css";
-import "@abgin/css/components/menu.css";
-import "@abgin/css/components/modal.css";
-import "@abgin/css/components/navbar.css";
-import "@abgin/css/components/select.css";
-import "@abgin/css/components/tabs.css";
-import "@abgin/css/components/toast.css";
+import "@abgin/abgin/css/tokens.css";
+import "@abgin/abgin/css/base.css";
+import "@abgin/abgin/css/utilities.css";
+import "@abgin/abgin/css/components/button.css";
+import "@abgin/abgin/css/components/card.css";
+import "@abgin/abgin/css/components/checkbox.css";
+import "@abgin/abgin/css/components/dropdown.css";
+import "@abgin/abgin/css/components/field.css";
+import "@abgin/abgin/css/components/input.css";
+import "@abgin/abgin/css/components/menu.css";
+import "@abgin/abgin/css/components/modal.css";
+import "@abgin/abgin/css/components/navbar.css";
+import "@abgin/abgin/css/components/select.css";
+import "@abgin/abgin/css/components/tabs.css";
+import "@abgin/abgin/css/components/toast.css";
 import "./app.css";
 
-import { configure } from "@abgin/core/config";
-import { createScope } from "@abgin/core/lifecycle";
-import type { SurfaceManifest } from "@abgin/glass";
-import { dropdown } from "@abgin/ui/dropdown";
-import { modal } from "@abgin/ui/modal";
-import { tabs } from "@abgin/ui/tabs";
-import { createToaster } from "@abgin/ui/toast";
+import { configure, createScope, createToaster, dropdown, modal, tabs } from "@abgin/abgin";
+import type { SurfaceManifest } from "@abgin/abgin/glass";
 
 const scope = createScope();
 const byId = <T extends HTMLElement>(id: string): T => {
@@ -66,7 +61,7 @@ byId("direction").addEventListener("click", () => {
   configure({ direction: document.documentElement.dir === "rtl" ? "ltr" : "rtl" });
 });
 
-// Glass is an design of the same markup: its CSS and, where the device allows it, the GPU engine load on demand.
+// Glass is a design of the same markup: its CSS and, where the device allows it, the GPU engine load on demand.
 let glass: Promise<void> | null = null;
 byId("glass").addEventListener("click", () => {
   glass ??= startGlass();
@@ -76,11 +71,11 @@ byId("glass").addEventListener("click", () => {
 });
 
 async function startGlass(): Promise<void> {
-  await import("@abgin/styles/glass.css");
+  await import("@abgin/abgin/styles/glass.css");
   const [{ createGlassLoader }, { createWebGLDescriptor }, surfaces] = await Promise.all([
-    import("@abgin/glass/loader"),
-    import("@abgin/glass/webgl"),
-    import("@abgin/css/surfaces.json", { with: { type: "json" } }),
+    import("@abgin/abgin/glass/loader"),
+    import("@abgin/abgin/glass/webgl"),
+    import("@abgin/abgin/css/surfaces.json", { with: { type: "json" } }),
   ]);
   const loader = createGlassLoader({
     // JSON modules are not typed; the manifest has the shape the loader expects.

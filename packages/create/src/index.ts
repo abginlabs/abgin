@@ -140,14 +140,13 @@ export function createApp(options: CreateOptions): CreateResult {
     if (content !== text[file]) writeFileSync(join(directory, file), content);
   if (theme !== undefined) writeFileSync(join(directory, "src", "theme.css"), theme);
 
-  const packages = [...new Set([...starter.packages, ...(style.extra ? ["@abgin/styles"] : [])])].sort();
   const manifest = {
     name,
     private: true,
     version: "0.0.0",
     type: "module",
     scripts: { dev: "vite", build: "tsc && vite build", preview: "vite preview" },
-    dependencies: Object.fromEntries(packages.map((pkg) => [pkg, versions.abgin])),
+    dependencies: Object.fromEntries(starter.packages.map((pkg) => [pkg, versions.abgin])),
     devDependencies: { typescript: versions.typescript, vite: versions.vite },
   };
   writeFileSync(join(directory, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
