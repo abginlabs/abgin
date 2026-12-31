@@ -9,4 +9,6 @@ export const release: Release = {
     ["use-with-ai", "`@abgin/mcp` answers with the one install line."],
   ],
   fixed: [["installation", "The phone app of `npm create @abgin` builds again."]],
+  // Only a type note in its script, nothing a person sees.
+  quiet: "tour",
 };
