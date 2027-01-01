@@ -16,6 +16,7 @@ import type { DockDetail } from "./dock.ts";
 import type { IconGridDetail, IconLookDetail } from "./icon-grid.ts";
 import type { ValueDetail } from "./input-format.ts";
 import type { LoaderDetail } from "./loader.ts";
+import type { CheckDetail } from "./menu.ts";
 import type { GalleryDetail } from "./gallery.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail, ScreenEndDetail } from "./screen.ts";
@@ -32,6 +33,7 @@ import type { ThemeDetail } from "./theme-switch.ts";
 import type { TourDetail } from "./tour.ts";
 
 export type {
+  CheckDetail,
   ColumnsDetail,
   ConfirmDetail,
   CountdownEndDetail,
@@ -59,6 +61,9 @@ export type {
 
 /** The events of Abgin's behaviors, by name. */
 export interface AbginEventMap {
+  /** An item of a menu with a check is about to change; cancel it when your app says no, or draws the check itself. Sent
+   * on the item. */
+  "abgin:check": CustomEvent<CheckDetail>;
   /** A data table's columns were hidden, shown or resized. Sent on the table. */
   "abgin:columns": CustomEvent<ColumnsDetail>;
   /** A careful action was confirmed: held to the end, or pressed a second time. Sent on the button. */

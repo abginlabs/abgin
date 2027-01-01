@@ -154,6 +154,11 @@ table.addEventListener("abgin:select", (event) => {
 });
 ```
 
+The table presses each checkbox as a person would, so React and every other script hears a `click` and a `change` from
+each. To count rows on other pages too, keep them in your app and write their number in `data-chosen` on the table. The
+bar shows it, and a screen reader hears it. `event.detail.cleared` is `true` when someone pressed Clear: then empty your
+list as well.
+
 `selectedRows(table)` from `@abgin/abgin/ui/data-table` gives the same rows at any time.
 
 ## Search, filters, and pages
@@ -316,6 +321,8 @@ table.addEventListener("abgin:rows", async (event) => {
   table.removeAttribute("aria-busy");
 });
 ```
+
+When the answer to a search or a filter is there, a screen reader hears how many rows were found.
 
 The names in `sort` and `filters` are the `data-column` of the titles, so give one to each title people sort by. The server answers with the same `<tr>`s your
 page prints, so one template does both. In Laravel:

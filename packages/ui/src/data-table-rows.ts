@@ -219,8 +219,8 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
       drawPages(page, count);
     }
     // Nothing left of what there was, or nothing there at all. A table that has only one of the two uses it for both.
-    const asked = Boolean(searchOf(element)?.value.trim()) || Object.keys(filtersOf(element)).length > 0;
-    const say = total === 0 && !busy ? (asked ? (none ?? empty) : (empty ?? none)) : null;
+    const narrowed = Boolean(searchOf(element)?.value.trim()) || Object.keys(filtersOf(element)).length > 0;
+    const say = total === 0 && !busy ? (narrowed ? (none ?? empty) : (empty ?? none)) : null;
     for (const each of [empty, none]) if (each) each.hidden = each !== say;
     // Groups of rows can come with the answer of a server.
     for (const body of table.tBodies) mutations.observe(body, { childList: true });
@@ -231,15 +231,31 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     const text = said?.textContent.trim();
     if (text) announcer.announce(text.replace(/\s+/g, " "));
   };
+  /** The application was asked for rows, and hasn't answered yet. */
+  let asked = false;
   const change = (reason: RowsDetail["reason"], page: number): void => {
     element.dataset["page"] = String(page);
-    if (!ask(element, reason)) return;
+    asked = !ask(element, reason);
+    if (asked) return;
     apply();
     tell();
   };
 
   // Rows that come, go or change places, and what the application says about them.
-  const mutations = scope.track(new MutationObserver(apply));
+  const mutations = scope.track(
+    new MutationObserver((records) => {
+      apply();
+      // The answer of the application, which is more than the page number this wrote itself.
+      if (
+        !asked ||
+        element.getAttribute("aria-busy") === "true" ||
+        records.every((one) => one.attributeName === "data-page")
+      )
+        return;
+      asked = false;
+      tell();
+    }),
+  );
   mutations.observe(table, { childList: true });
   mutations.observe(element, { attributes: true, attributeFilter: ["aria-busy", "data-page", "data-total"] });
 
@@ -285,8 +301,8 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     if (to && foot?.contains(to)) {
       if (to.matches('[aria-disabled="true"], [aria-current]')) return;
       const page = pageOf(element);
-      const asked = to.dataset["page"];
-      change("page", asked === "previous" ? page - 1 : asked === "next" ? page + 1 : Number(asked));
+      const wanted = to.dataset["page"];
+      change("page", wanted === "previous" ? page - 1 : wanted === "next" ? page + 1 : Number(wanted));
       // The new page starts at its top, also after a long one.
       table.parentElement?.scrollTo({ top: 0 });
       if (element.getBoundingClientRect().top < 0) element.scrollIntoView();

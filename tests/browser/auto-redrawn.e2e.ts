@@ -103,3 +103,46 @@ test("someone who types goes on typing: the list stays open, the number and the 
   await page.keyboard.type("5");
   await expect(price).toHaveValue("12,345");
 });
+
+test("a framework that wakes up late or writes its own values again finds everything as people left it", async ({
+  page,
+}) => {
+  await show(
+    page,
+    `<section data-abgin-wait><div class="tabs" id="late"><div class="tabs-list" role="tablist"><button class="tab" role="tab">One</button></div>
+      <div class="tabs-panel" role="tabpanel">First</div></div></section>
+    <nav class="sidebar" id="side" aria-label="Side"><a class="sidebar-item" href="#a">A</a></nav>
+    <div class="input-group"><input class="input" id="secret" type="password" value="open" aria-label="Password">
+      <button type="button" class="btn input-group-password" aria-label="Show"></button></div>
+    <div popover class="navbar-items" id="links"><a href="#b">B</a></div>${FORM}`,
+  );
+  // Nothing is written into a part that waits, and it starts when the framework is there.
+  const late = page.locator("#late");
+  await expect(page.locator("#price")).toHaveAttribute("type", "text");
+  await expect(late).not.toHaveAttribute("data-abgin-on");
+  await expect(late.locator("[role=tab]")).not.toHaveAttribute("aria-selected");
+  await page.locator("section").evaluate((part) => {
+    part.removeAttribute("data-abgin-wait");
+  });
+  await expect(late.locator("[role=tab]")).toHaveAttribute("aria-selected", "true");
+
+  // React writes the type of a field again at every update, and all classes when one changes.
+  await page.locator("#price").pressSequentially("1234");
+  await page.locator("#price").evaluate((input: HTMLInputElement) => (input.type = "number"));
+  await expect(page.locator("#price")).toHaveAttribute("type", "text");
+  await expect(page.locator("#price")).toHaveValue("1,234");
+  await page.evaluate(async () => {
+    const { setCollapsed } = await import("@abgin/ui/sidebar");
+    const side = document.getElementById("side") as HTMLElement;
+    setCollapsed(side, true);
+    side.className = "sidebar sidebar-sticky";
+  });
+  await expect(page.locator("#side")).toHaveClass("sidebar sidebar-sticky sidebar-collapsed");
+
+  // A link in the panel of a phone changes the page without loading it.
+  await page.locator("#links").evaluate((panel: HTMLElement) => {
+    panel.showPopover();
+  });
+  await page.locator("#links a").click();
+  await expect(page.locator("#links:popover-open")).toHaveCount(0);
+});

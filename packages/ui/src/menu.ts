@@ -10,6 +10,11 @@ export const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="
 /** Time without a key after which typing starts a new search, in milliseconds. */
 const TYPE_PAUSE = 500;
 
+/** Detail of `abgin:check`, sent on an item with a check before that changes. Cancel it to leave the check as it is. */
+export interface CheckDetail {
+  readonly checked: boolean;
+}
+
 export interface MenuOptions {
   /** A menu bar lies: its arrow keys go to the side (default `vertical`). */
   readonly orientation?: "horizontal" | "vertical";
@@ -118,9 +123,14 @@ export function menuNavigation(menu: HTMLElement, scope: Scope, options: MenuOpt
     if (!item || event.defaultPrevented) return;
     if (item.hasAttribute("popovertarget")) return; // opens its submenu
     const role = item.getAttribute("role");
+    const checked = item.getAttribute("aria-checked") !== "true";
+    const may = (): boolean =>
+      item.dispatchEvent(
+        new CustomEvent<CheckDetail>("abgin:check", { bubbles: true, cancelable: true, detail: { checked } }),
+      );
     if (role === "menuitemcheckbox") {
-      item.setAttribute("aria-checked", String(item.getAttribute("aria-checked") !== "true"));
-    } else if (role === "menuitemradio") {
+      if (may()) item.setAttribute("aria-checked", String(checked));
+    } else if (role === "menuitemradio" && checked && may()) {
       const group = item.closest('[role="group"]') ?? menu;
       for (const other of group.querySelectorAll('[role="menuitemradio"]'))
         other.setAttribute("aria-checked", String(other === item));

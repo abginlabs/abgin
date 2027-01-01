@@ -67,10 +67,15 @@ there.
 ## Checked items
 
 An item that is on or off has `role="menuitemcheckbox"` and `aria-checked`. One of several has `role="menuitemradio"`,
-in a `role="group"`. The menu changes the mark, and your app listens to the click:
+in a `role="group"`. The menu changes the mark, and your app listens to `abgin:check`, which the item sends just before.
+`detail.checked` is what it will be. Call `preventDefault()` when your app says no, or sets `aria-checked` itself as React does:
 
 ```html
 <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Side bar</button></li>
+```
+
+```js
+menubar.addEventListener("abgin:check", (event) => showSideBar(event.detail.checked));
 ```
 
 ## How it moves

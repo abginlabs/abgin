@@ -113,6 +113,8 @@ function start(context: Context, shape: Shape): void {
   let pasted = "";
   /** Where the caret was after the last letter. */
   let at = 0;
+  /** A letter came this moment: what the page writes now is from before it. */
+  let fresh = false;
   const field = input.closest<HTMLElement>(`.${prefix}field`);
   /** The one message a field writes under its control, for whatever is wrong. It wins over the browser's words. */
   const own = field?.querySelector(`.${prefix}field-validate > .${prefix}field-error`)?.textContent.trim();
@@ -145,6 +147,10 @@ function start(context: Context, shape: Shape): void {
   const typed = (event: Event): void => {
     const { inputType = "", isComposing = false } = event as Partial<InputEvent>;
     if (isComposing) return;
+    fresh = true;
+    setTimeout(() => {
+      fresh = false;
+    });
     let text = latin(input.value);
     let caret = input.selectionStart ?? text.length;
     const typing = !inputType.startsWith("delete");
@@ -246,6 +252,21 @@ function start(context: Context, shape: Shape): void {
     read: () => plain,
     write: show,
   });
+  // React writes the type of a field again after every key, and the browser throws away a text that is no number or date.
+  // What people see comes back before it is drawn, unless the page gave the field another value.
+  const { type } = input;
+  scope
+    .track(
+      new MutationObserver(() => {
+        if (input.type === type) return;
+        const { value } = input;
+        const given = value || (plain && input.getAttribute("value") === "" ? "" : plain);
+        input.type = type;
+        if (fresh || given === plain || given === now) put(now, at);
+        else show(given);
+      }),
+    )
+    .observe(input, { attributeFilter: ["type"] });
   scope.onDispose(() => {
     left.set(input, [now, at, settled]);
     mounted.delete(input);

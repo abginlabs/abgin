@@ -7,7 +7,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { asker, fold, marked, newId, quiet, wordsOf } from "./combobox-parts.ts";
-import { chipFor, dropChip, fieldFor, pictureOf } from "./combobox-chip.ts";
+import { chipFor, dropChip, fieldFor, followWrong, pictureOf } from "./combobox-chip.ts";
 import { anchorTo } from "./position.ts";
 import { revealIn } from "./reveal.ts";
 
@@ -57,11 +57,8 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   field.setAttribute("aria-haspopup", "listbox");
   field.setAttribute("aria-expanded", "false");
   field.setAttribute("aria-controls", panel.id);
-  for (const name of ["aria-describedby", "aria-required"] as const) {
-    const value = select.getAttribute(name);
-    if (value !== null) field.setAttribute(name, value);
-  }
-  if (select.required) field.setAttribute("aria-required", "true");
+  if (select.required || select.getAttribute("aria-required") === "true") field.setAttribute("aria-required", "true");
+  const tellWrong = followWrong(select, scope, field);
 
   const search = doc.createElement("input");
   search.className = `${prefix}input ${prefix}input-sm ${prefix}combobox-search`;
@@ -302,7 +299,7 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
     field.tabIndex = disabled ? -1 : 0;
     if (disabled) field.setAttribute("aria-disabled", "true");
     else field.removeAttribute("aria-disabled");
-    if (field.hasAttribute("aria-invalid") && select.checkValidity()) field.removeAttribute("aria-invalid");
+    tellWrong();
   };
 
   /** Whether the events are its own: the field is drawn already, and a chip may still be shrinking away. */
@@ -476,9 +473,6 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   scope.listen(select, "focus", () => {
     field.focus();
   });
-  scope.listen(select, "invalid", () => {
-    field.setAttribute("aria-invalid", "true");
-  });
   scope.listen(select, "change", () => {
     if (!telling) show();
   });
@@ -504,7 +498,7 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   });
   scope.track(new ResizeObserver(fit)).observe(field);
   if (server)
-    scope.track(new MutationObserver(changed)).observe(element, { attributes: true, attributeFilter: ["data-more"] });
+    scope.track(new MutationObserver(changed)).observe(element, { attributeFilter: ["data-more", "data-answer"] });
   scope.onDispose(() => {
     placed?.dispose();
   });

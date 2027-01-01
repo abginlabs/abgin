@@ -93,6 +93,9 @@ Keep navigation links and expandable groups in an ordinary list within a named `
 </ul>
 ```
 
+An item with a check sends `abgin:check` just before it changes, with the new state in `detail.checked`. Call
+`preventDefault()` when your app says no, or sets `aria-checked` itself as React does.
+
 ## JavaScript
 
 Lists of links and native disclosures work without JavaScript. A menu in a dropdown has its keys from

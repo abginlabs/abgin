@@ -82,3 +82,23 @@ for (const [dir, on, back] of [
       await expect.poll(() => now(page), key).toBe(state);
     }
   });
+
+test("an app can keep the check of an item as it is", async ({ page }) => {
+  await show(page);
+  const check = page.locator('[role="menuitemcheckbox"]');
+  const press = async (): Promise<void> => {
+    await page.getByRole("menuitem", { name: "View", exact: true }).click();
+    await check.click();
+  };
+  await press();
+  await expect(check).toHaveAttribute("aria-checked", "false");
+  await check.evaluate((item) => {
+    item.addEventListener("abgin:check", (event) => {
+      event.preventDefault();
+      item.id = `asked-${String((event as CustomEvent<{ checked: boolean }>).detail.checked)}`;
+    });
+  });
+  await press();
+  await expect(check).toHaveAttribute("id", "asked-true");
+  await expect(check).toHaveAttribute("aria-checked", "false");
+});

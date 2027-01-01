@@ -16,7 +16,7 @@ const edit = (id: string) =>
 const help = (id: string) => menu(id, "Help", [item("Keys"), item("About Notes")]);
 
 export const page: Page = {
-  since: "0.10.0",
+  since: "next",
   title: "Menu bar",
   lead: "The menus of an app in a row, such as File, Edit and View.",
   tile: {
@@ -67,7 +67,7 @@ ${edit("in-window-edit")}
     },
     {
       title: "On and off, and one of several",
-      note: "The menu changes the mark. Your app listens to the click.",
+      note: "The menu changes the mark, and sends `abgin:check` just before. Your app can cancel it.",
       screen: { title: "A menu with checked items", height: 17, room: true, opens: "#view" },
       code: `<div class="menubar" role="menubar" aria-label="Notes">
 ${menu("view", "View", [

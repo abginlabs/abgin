@@ -1,6 +1,7 @@
 // What a select of many and tags share: the field the script makes in place of the control, and its chips, which pop in
 // when they come and shrink away when they go.
 
+import type { Scope } from "@abgin/core/lifecycle";
 import { motionScale, moveTogether } from "@abgin/core/motion";
 
 /** The sizes of a chip for each size of the field: a chip stands inside it with room around. */
@@ -99,4 +100,33 @@ export function dropChip(chip: HTMLElement, done: () => void): void {
       fill: "forwards",
     })
     .finished.then(go, go);
+}
+
+/**
+ * What the browser, the page or a server finds wrong with `control` shows on what people see in its place: `aria-invalid`
+ * on each of `shown`, and the words about it on the first. Returns what looks again after the value changed.
+ */
+export function followWrong(
+  control: HTMLInputElement | HTMLSelectElement,
+  scope: Scope,
+  ...shown: readonly [HTMLElement, ...HTMLElement[]]
+): () => void {
+  /** The browser wouldn't send it. */
+  let refused = false;
+  const copy = (to: HTMLElement, name: string, value: string | null): void => {
+    if (value) to.setAttribute(name, value);
+    else to.removeAttribute(name);
+  };
+  const tell = (): void => {
+    refused &&= !control.validity.valid;
+    copy(shown[0], "aria-describedby", control.getAttribute("aria-describedby"));
+    for (const each of shown) copy(each, "aria-invalid", refused ? "true" : control.getAttribute("aria-invalid"));
+  };
+  scope.listen(control, "invalid", () => {
+    refused = true;
+    tell();
+  });
+  scope.track(new MutationObserver(tell)).observe(control, { attributeFilter: ["aria-invalid", "aria-describedby"] });
+  tell();
+  return tell;
 }

@@ -44,7 +44,10 @@ export {
 } from "./data-table-parts.ts";
 
 export interface SelectDetail {
+  /** The checked rows in the page. */
   readonly rows: readonly HTMLTableRowElement[];
+  /** Someone pressed Clear: rows on other pages are meant too. */
+  readonly cleared: boolean;
 }
 
 export interface ExpandDetail {
@@ -195,7 +198,7 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       }
       if (target.closest(classOf(element, "-clear"))) {
         const focus = all();
-        checkAll(false);
+        checkAll(false, true);
         // The bar goes, and the focus with it: it returns to where choosing starts.
         focus?.focus();
         return;
@@ -242,7 +245,9 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
         return check && !check.disabled && !row.hidden ? [[row, check]] : [];
       });
     let count = 0;
-    const update = (tell: boolean): void => {
+    /** How many the bar said were chosen. */
+    let said: number | undefined;
+    const update = (tell: boolean, cleared = false): void => {
       const rows = itemsOf(table);
       const checked = rows.filter((row) => {
         const check = checkOf(row);
@@ -260,33 +265,47 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       if (bar) {
         const label = bar.querySelector(classOf(element, "-count"));
         const number = label?.querySelector("output, b, strong, span");
+        // The application knows about rows on other pages.
+        const given = element.dataset["chosen"];
+        const many = Number(given ?? checked.length);
         // With nothing checked the bar goes away as it is: it shouldn't say "0 selected" on its way out.
-        if (number && checked.length) number.textContent = written(element, checked.length);
-        bar.hidden = checked.length === 0;
-        if (tell && label && checked.length && checked.length !== count) announcer.announce(label.textContent.trim());
+        if (number && many) number.textContent = written(element, many);
+        bar.hidden = !many;
+        if (label && many && many !== said && (tell || (given && said !== undefined)))
+          announcer.announce(label.textContent.trim());
+        said = many;
       }
       count = checked.length;
       if (tell)
         element.dispatchEvent(
-          new CustomEvent<SelectDetail>(SELECT_EVENT, { bubbles: true, detail: { rows: checked } }),
+          new CustomEvent<SelectDetail>(SELECT_EVENT, { bubbles: true, detail: { rows: checked, cleared } }),
         );
     };
-    const checkAll = (on: boolean): void => {
-      for (const [, check] of choices()) check.checked = on;
-      update(true);
+    /** As a press on each: React hears nothing else, and every other listener gets what it waits for. */
+    let pressing = false;
+    const press = (checks: readonly HTMLInputElement[], on: boolean): void => {
+      pressing = true;
+      for (const check of checks) if (check.checked !== on) check.click();
+      pressing = false;
+    };
+    const checkAll = (on: boolean, cleared?: boolean): void => {
+      press(
+        choices().map(([, check]) => check),
+        on,
+      );
+      update(true, cleared);
     };
     let last: HTMLInputElement | undefined;
     scope.listen(element, "change", (event) => {
       const check = event.target as HTMLInputElement;
-      if (!check.closest(classOf(element, "-select"))) return;
+      if (pressing || !check.closest(classOf(element, "-select"))) return;
       if (check === all()) {
         checkAll(check.checked);
         return;
       }
       const checks = choices().map(([, each]) => each);
       const [from, to] = [last ? checks.indexOf(last) : -1, checks.indexOf(check)];
-      if (shift && from >= 0 && to >= 0)
-        for (const each of checks.slice(Math.min(from, to), Math.max(from, to) + 1)) each.checked = check.checked;
+      if (shift && from >= 0 && to >= 0) press(checks.slice(Math.min(from, to), Math.max(from, to) + 1), check.checked);
       last = check;
       update(true);
     });
@@ -420,6 +439,7 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     );
     // Whole groups of rows can come and go too.
     rows.observe(table, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    rows.observe(element, { attributeFilter: ["data-chosen"] });
     // Fewer or narrower columns can fit again.
     scope.listen(element, COLUMNS_EVENT, again);
 

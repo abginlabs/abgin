@@ -61,6 +61,8 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
     if (!error.id) error.id = `abgin-field-${String(++ids)}`;
 
     let shown = false;
+    /** The message is about what is in the field now, not one the page or a server wrote. */
+    let ours = false;
     const show = (wrong: boolean): void => {
       shown = wrong;
       error.hidden = !wrong;
@@ -81,6 +83,7 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
     const update = (): void => {
       const wrong = !control.validity.valid;
       if (wrong) error.textContent = words();
+      ours = wrong;
       show(wrong);
     };
 
@@ -116,8 +119,9 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
       control.focus();
     });
     if (control.form)
+      // React empties a form after its action, right when the answer of the server stands under the fields: that one stays.
       scope.listen(control.form, "reset", () => {
-        show(false);
+        if (ours) show((ours = false));
       });
   },
 });

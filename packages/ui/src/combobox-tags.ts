@@ -8,7 +8,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { motionScale } from "@abgin/core/motion";
 import { fold, newId, quiet, suggest, wordsOf } from "./combobox-parts.ts";
-import { chipFor, dropChip, fieldFor } from "./combobox-chip.ts";
+import { chipFor, dropChip, fieldFor, followWrong } from "./combobox-chip.ts";
 import { enter } from "./enter.ts";
 
 /** Where one tag ends and the next begins in a pasted list. */
@@ -33,8 +33,7 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
     label.id ||= newId();
     typing.setAttribute("aria-labelledby", label.id);
   } else typing.setAttribute("aria-label", input.getAttribute("aria-label") ?? "");
-  const described = input.getAttribute("aria-describedby");
-  if (described) typing.setAttribute("aria-describedby", described);
+  const tellWrong = followWrong(input, scope, typing, field);
   const list = input.getAttribute("list");
   if (list) typing.setAttribute("list", list);
   quiet(typing, scope);
@@ -70,6 +69,7 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
     enter(input, tags.join(", "));
     input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
+    tellWrong();
   };
   const chipOf = (tag: string): HTMLElement => {
     const chip = chipFor(field, prefix, tag, null, say("remove", "Remove {item}", { item: tag }));

@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Combobox",
   lead: "A field that suggests what to type, or a select you can search.",
   tile: {
@@ -138,6 +138,7 @@ export const page: Page = {
     const people = await (await fetch("/people?name=" + encodeURIComponent(detail.query))).json();
     for (const option of [...person.options]) if (!option.selected) option.remove();
     person.append(...people.map(({ name, id }) => new Option(name, id)));
+    ask.dataset.[[answer]] = detail.query; // it stops waiting
   });
 </script>`,
     },

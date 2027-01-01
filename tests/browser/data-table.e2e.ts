@@ -219,6 +219,17 @@ test("the head checks every row on show, Shift checks the ones between, and the 
   await expect(bar).toBeHidden();
   await expect(head).not.toBeChecked();
   expect((await log(page, "abgin:select")).map((each) => each["count"])).toEqual([1, 3, 5, 0]);
+  // React hears only the click of a checkbox, and an app knows what is chosen on other pages.
+  await page.locator("#t").evaluate((table: HTMLElement) => {
+    table.addEventListener("click", ({ target }) => {
+      if (target instanceof HTMLInputElement)
+        table.dataset["clicks"] = String(Number(table.dataset["clicks"] ?? 0) + 1);
+    });
+    table.dataset["chosen"] = "12";
+  });
+  await expect(page.locator(".data-table-count")).toHaveText("12 selected");
+  await head.click();
+  await expect(page.locator("#t")).toHaveAttribute("data-clicks", "6");
 });
 
 test("the bar of chosen rows takes the place of the title without moving the rows", async ({ page }) => {
@@ -636,6 +647,7 @@ test('data-rows="server" asks for rows and leaves the ones there alone', async (
     table.dataset["total"] = "1";
   });
   await expect.poll(() => range(page)).toBe("1 of 1");
+  await expect(page.locator("[aria-live]:not(.data-table-range)").filter({ hasText: "1 of 1" })).toBeAttached();
   expect(await shown(page)).toEqual([77]);
 });
 

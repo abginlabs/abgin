@@ -187,12 +187,17 @@ sent. What matches a suggestion but for capital letters or accents is written as
 
 The words of the error are `data-strict` on the `.field`, or on the combobox. An empty field is left to `required`.
 
+An error your server found goes on your own `<select>` or `<input>`, with `aria-invalid="true"` and the `id` of its text in
+`aria-describedby`. What people see and hear of the combobox follows.
+
 ## Options from your application
 
 Abgin never fetches anything. With `data-options="server"` the combobox asks your application for options instead of
 searching them itself: a moment after the last key it fires `abgin:options` on the combobox, with the text in
 `detail.query`. It shows that it waits until the options change. Fill them in, and set `data-more` on the combobox when
-there are more: a "Load more" row asks for them, with `detail.more` set to `true`.
+there are more: a "Load more" row asks for them, with `detail.more` set to `true`. When an answer can have the same options
+as the one before, as it often does in React, also set `data-answer` on the combobox to the `query` it belongs to: that
+ends the waiting too.
 
 ```js
 const combobox = document.querySelector("#assignee");

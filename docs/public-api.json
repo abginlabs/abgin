@@ -137,6 +137,7 @@
           "COMPOSER_ATTRIBUTE",
           "CONFIRM_EVENT",
           "CONTEXT_MENU_ATTRIBUTE",
+          "CheckDetail",
           "ClipboardOptions",
           "ColumnsDetail",
           "ConfigNode",
@@ -2119,6 +2120,7 @@
         ],
         "./events": [
           "AbginEventMap",
+          "CheckDetail",
           "ColumnsDetail",
           "ConfirmDetail",
           "CountdownEndDetail",
@@ -2251,6 +2253,7 @@
           "masonry"
         ],
         "./menu": [
+          "CheckDetail",
           "MENU_ITEMS",
           "Menu",
           "MenuOptions",

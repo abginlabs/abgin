@@ -78,7 +78,7 @@ const paged = (body: string) => section("Orders in pages", `${table("Orders in p
 const wide = ["Date", "Status", "City", "Sent with", "Paid with", "Weight", "Phone", "Comes on"];
 
 export const page: Page = {
-  since: "0.10.0",
+  since: "next",
   title: "Data table",
   lead: "A table for rows people work with: they sort it, search it and choose from it. It works on the rows in your HTML.",
   tile: {
@@ -377,7 +377,10 @@ table.addEventListener("abgin:rows", async ({ detail }) => {
 
 table.addEventListener("abgin:select", () => {
   console.log(selectedRows(table));
-});`,
+});
+
+// More are chosen on other pages: the bar says how many in all.
+table.dataset.[[chosen]] = 12;`,
     },
     {
       title: "Customize",

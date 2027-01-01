@@ -66,7 +66,9 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
       near = now;
     };
 
+    let seen = false;
     const show = (visible: boolean): void => {
+      seen = visible;
       if (!reveal || !(control instanceof HTMLInputElement)) return;
       const { selectionStart, selectionEnd } = control;
       control.type = visible ? "text" : "password";
@@ -151,6 +153,15 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
       observer.observe(element);
     }
     show(false);
+    // React writes the type of a field again after every key. A password people look at stays in sight.
+    if (reveal)
+      scope
+        .track(
+          new MutationObserver(() => {
+            if (seen && control.type === "password") show(true);
+          }),
+        )
+        .observe(control, { attributeFilter: ["type"] });
     update();
     // A server that draws the form anew (a Livewire morph) takes away what is not in its HTML: the mark on the group, the
     // state of the button, the number of letters. The group starts again then.

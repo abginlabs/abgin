@@ -849,9 +849,17 @@ export const sortable: Behavior = /* @__PURE__ */ defineBehavior({
       }
     };
 
+    // The click that ends a drag never comes when the page drew the item anew, so the next press anywhere starts afresh.
+    scope.listen(
+      doc,
+      "pointerdown",
+      () => {
+        swallow = false;
+      },
+      { capture: true },
+    );
     scope.listen(list, "pointerdown", (event) => {
       const e = event as PointerEvent;
-      swallow = false;
       const item = itemAt(e.target);
       if (trip?.landing) finish(trip);
       if (trip || press || !item || e.button !== 0 || !e.isPrimary || item.hasAttribute("data-sort-locked")) return;

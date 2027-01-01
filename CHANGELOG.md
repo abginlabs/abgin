@@ -13,6 +13,11 @@ Apps made with React work as they should, and files in a chat say how far they a
   button with `btn` stays a button.
 - `data-abgin-wait` on an element: Abgin touches nothing inside until you take it off. Use it for parts of a page that React or
   Next.js takes over later, such as inside `<Suspense>`.
+- `menu`: `abgin:check` on an item, before its check changes. Cancel it when your app says no, or sets `aria-checked` itself.
+- `data-table`: `data-chosen` is how many rows are chosen on all pages, for the bar, and `detail.cleared` of `abgin:select` says
+  that someone pressed Clear. With rows from a server, a screen reader hears how many were found.
+- `combobox`: `data-answer` is the text an answer of your server belongs to. It ends the waiting, also when the options are
+  the same as before.
 
 ### Fixed
 
@@ -23,6 +28,11 @@ Apps made with React work as they should, and files in a chat say how far they a
 - `list`: a wide `<img class="avatar">` in `list-leading` was as wide as its picture. It is a circle again.
 - `split`: with the Tailwind plugin, `split card` put its panes under each other.
 - `window-bar`: an `icon` in the title was a quarter larger than another picture.
+- `combobox`: `aria-invalid` and `aria-describedby` that change on the select or the input show on the field people see.
+- `data-table`: choosing all rows, or several with Shift, presses each checkbox, so every script hears it. Before, React did not.
+- `sortable`: after an item was dragged, the first press of a button in it did nothing.
+- `field`: resetting a form hid an error that the page had written itself.
+- `input-format` and `input-group`: a formatted number, or a shown password, was lost when React wrote the `type` of the field again.
 - `sidebar`, `sheet` and `tabbar`: they stay folded, expanded or minimized when other code writes their classes again.
 - `sidebar` and `navbar`: on a phone the panel of links closes when one is pressed, for apps that change the page without loading.
 - `look-switch`: `start()` also finds a switcher that comes later.

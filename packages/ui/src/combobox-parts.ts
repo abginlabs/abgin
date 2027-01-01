@@ -57,7 +57,10 @@ export function marked(doc: Document, prefix: string, text: string, query: strin
   return [text.slice(0, start), mark, text.slice(end)];
 }
 
-/** Asks the application for options, a moment after the last key: it shows the list loading until the options change. */
+/**
+ * Asks the application for options, a moment after the last key: it shows the list loading until the options change, or
+ * until `data-answer` has the words they were asked for.
+ */
 export function asker(
   element: HTMLElement,
   scope: Scope,
@@ -69,7 +72,7 @@ export function asker(
   });
   return (query, more = false) => {
     clearTimeout(timer);
-    busy(true);
+    busy(more || element.dataset["answer"] !== query);
     timer = window.setTimeout(
       () => {
         element.dispatchEvent(
@@ -321,30 +324,22 @@ export function suggest(
     const item = (event.target as Element).closest<HTMLElement>("[role=option]");
     if (item) pick(options.indexOf(item));
   });
-  scope
-    .track(
-      new MutationObserver(() => {
-        if (busy) {
-          busy = false;
-          list.setAttribute("aria-busy", "false");
-        }
-        if (isOpen() || (server && doc.activeElement === input)) show();
-      }),
-    )
-    .observe(data, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      characterData: true,
-    });
-  if (server)
-    scope
-      .track(
-        new MutationObserver(() => {
-          if (isOpen()) show();
-        }),
-      )
-      .observe(element, { attributes: true, attributeFilter: ["data-more"] });
+  const observer = scope.track(
+    new MutationObserver(() => {
+      if (busy) {
+        busy = false;
+        list.setAttribute("aria-busy", "false");
+      }
+      if (isOpen() || (server && doc.activeElement === input)) show();
+    }),
+  );
+  observer.observe(data, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    characterData: true,
+  });
+  if (server) observer.observe(element, { attributeFilter: ["data-more", "data-answer"] });
   scope.onDispose(() => {
     if (placed) reopen.add(input);
     placed?.dispose();

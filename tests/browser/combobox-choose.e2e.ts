@@ -465,6 +465,19 @@ test.describe("options from your application", () => {
     await page.locator("#v .combobox-load").click();
     await expect.poll(() => asked(page)).toEqual([{ query: "ar", more: true }]);
     await expect(page.locator("#v .combobox-search")).toBeFocused();
+    // The same options again change nothing in the page: the application says which question it has answered.
+    await page.keyboard.type("a");
+    await expect.poll(() => asked(page)).toEqual([{ query: "ara", more: false }]);
+    await expect(page.locator("#v .combobox-panel")).toHaveAttribute("aria-busy", "true");
+    await page.evaluate(() => {
+      document.getElementById("v")!.setAttribute("data-answer", "ara");
+    });
+    await expect(page.locator("#v .combobox-panel")).toHaveAttribute("aria-busy", "false");
+    // What a server finds wrong is on the field people see.
+    await page.evaluate(() => {
+      document.getElementById("who")!.setAttribute("aria-invalid", "true");
+    });
+    await expect(page.locator("#v .combobox-field")).toHaveAttribute("aria-invalid", "true");
   });
 
   test("a datalist field asks too, and shows a row for more", async ({ page }) => {
