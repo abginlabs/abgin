@@ -48,7 +48,7 @@ ${window("songs", "Songs", "The list for Friday evening.", "--ab-move-x: 10rem; 
 </div>`;
 
 export const page: Page = {
-  since: "0.10.0",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
@@ -115,6 +115,7 @@ open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
         ["data-window-bar", "On the area or the page: dots or signs, for the look of the bars."],
         ["data-move-dock", "On the area: the id of your own dock."],
         ["data-move-dock", "`none` on a window: no dock lists it, such as the second window of an app."],
+        ["data-move-keep", "On a window: closing hides it, and openWindow() shows it again. For React and Vue."],
         ["data-move-layouts", "On the area: your own layouts, as in start end, start-third end-two-thirds."],
         ["data-move-zones", "off, on the area, and dragging to an edge does nothing."],
       ],

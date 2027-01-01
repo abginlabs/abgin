@@ -3,7 +3,7 @@ import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./k
 const badge = (names: string, text: string) => `<span class="badge ${names}">${text}</span>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Badge",
   lead: "A word or a number beside the thing it is about.",
   tile: {
@@ -23,6 +23,13 @@ export const page: Page = {
         badge("badge-success [[badge-outline]]", "Paid"),
         badge("badge-warning [[badge-outline]]", "Waiting"),
       ].join("\n"),
+    },
+    {
+      title: "With an icon",
+      code: `<span class="badge badge-success">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="1em" height="1em" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+  Paid
+</span>`,
     },
     {
       title: "A count on a button",

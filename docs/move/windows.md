@@ -187,7 +187,10 @@ opened.
 The close button, `closeWindow(window)` and a `window-close` menu item first send `abgin:close` from the window. Cancel
 it to keep the window open, such as to ask about changes not saved yet. Then the window fades, Move takes it out of the
 page, the area sends `abgin:closed`, and a screen reader hears "Notes closed." Keep the element if you want to open it
-again.
+again. With `data-move-keep` the window stays in the page and is only hidden. Use it where React or Vue owns the element:
+`openWindow()` shows it again.
+
+When the text of the title changes, the dock and the names of the buttons follow.
 
 `setZone(window, zone)` puts a window in a half, a corner or the whole from your code, and `setZone(window, null)` puts
 it back. A zone has a name, or four numbers:
@@ -228,6 +231,7 @@ there opens filled.
 | `SNAP_LAYOUTS` | Constant, `@abgin/abgin/move/snap-layouts` | The layouts it offers, as `data-move-layouts` writes them |
 | `data-move-dock` | Attribute, area | The `id` of your own dock |
 | `data-move-dock="none"` | Attribute, window | No dock lists it, such as the second window of an app that has its icon already. Your page brings it back with `openWindow()` |
+| `data-move-keep` | Attribute, window | Closing hides the window and leaves it in the page |
 | `data-move-layouts` | Attribute, area | Your own layouts: zones with spaces, a comma after each layout |
 | `data-move-minimized` | Attribute, window, set by Move | It is in the dock |
 | `data-move-active` | Attribute, window, set by Move | It is the active one |

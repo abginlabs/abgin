@@ -43,8 +43,12 @@
     text-shadow: var(--ab-badge-ink-shadow, revert-layer);
     letter-spacing: var(--ab-badge-tracking, revert-layer);
   }
-  .badge > :where(svg, img) {
-    vertical-align: -0.15em;
+  /* An icon or a picture and the words next to it, with a gap of their own whatever spaces the HTML has. */
+  .badge:where(:has(> :is(svg, img, [aria-hidden="true"]))) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ab-gap-tight);
   }
 
   /* @colors */

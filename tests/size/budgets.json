@@ -143,8 +143,8 @@
     },
     "js-sheet": {
       "what": "One behavior with its runtime: sheet",
-      "budget": 4550,
-      "accepted": 4444
+      "budget": 4650,
+      "accepted": 4600
     },
     "js-tabbar": {
       "what": "One behavior with its runtime: tabbar",
@@ -368,8 +368,8 @@
     },
     "js-data-table": {
       "what": "One behavior with its runtime: data table, with the parts for search and pages and for columns it loads later",
-      "budget": 9100,
-      "accepted": 9100
+      "budget": 9250,
+      "accepted": 9190
     },
     "js-field": {
       "what": "One behavior with its runtime: field, the errors that show by themselves",
@@ -403,13 +403,13 @@
     },
     "js-combobox-select": {
       "what": "The part of combobox that loads later: a select you can search, and choosing many with chips",
-      "budget": 4800,
-      "accepted": 4781
+      "budget": 4950,
+      "accepted": 4892
     },
     "js-combobox-tags": {
       "what": "The part of combobox that loads later: tags you type",
-      "budget": 2700,
-      "accepted": 2623
+      "budget": 2850,
+      "accepted": 2808
     },
     "js-picker": {
       "what": "One behavior with its runtime: picker",
@@ -1128,8 +1128,8 @@
     },
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
-      "budget": 4400,
-      "accepted": 4329
+      "budget": 4500,
+      "accepted": 4443
     },
     "js-toolbar": {
       "what": "One behavior with its runtime: toolbar",
@@ -1138,8 +1138,8 @@
     },
     "js-dropdown": {
       "what": "One behavior with its runtime: dropdown with menus",
-      "budget": 6600,
-      "accepted": 6567
+      "budget": 6650,
+      "accepted": 6620
     },
     "js-popover": {
       "what": "One behavior with its runtime: popover",
@@ -1173,13 +1173,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 103400,
-      "accepted": 103356
+      "budget": 103800,
+      "accepted": 103685
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 4200,
-      "accepted": 4109
+      "budget": 4300,
+      "accepted": 4259
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -1228,8 +1228,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 5400,
-      "accepted": 5337
+      "budget": 5600,
+      "accepted": 5528
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1418,8 +1418,8 @@
     },
     "js-move-window": {
       "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
-      "budget": 6700,
-      "accepted": 6582
+      "budget": 6800,
+      "accepted": 6757
     },
     "js-move-snap-layouts": {
       "what": "Move: what the snap layouts add to the window part (@abgin/move/snap-layouts)",

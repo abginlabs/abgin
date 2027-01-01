@@ -12,6 +12,12 @@ Use a badge for a short status or count next to the item it describes.
 [Try it in the playground](../../examples/documentation/playground.html?component=badge), with every color, size, and
 look, and its code for HTML, React, and Vue.
 
+An icon or a small picture goes straight into the badge, before or after the words. The gap comes by itself:
+
+```html
+<span class="badge badge-success"><svg aria-hidden="true">…</svg>Paid</span>
+```
+
 The [release card example](../../examples/documentation/reading.html#badge) labels a pending review in text and uses an outline badge for emphasis.
 
 ## Classes

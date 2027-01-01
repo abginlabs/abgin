@@ -37,8 +37,8 @@
       "first": "0.4.0"
     },
     "badge": {
-      "since": "0.4.0",
-      "hash": "10ec13bac1080050",
+      "since": "next",
+      "hash": "c8f7f235b6ba50b3",
       "first": "0.4.0"
     },
     "beads": {
@@ -127,8 +127,8 @@
       "first": "0.4.0"
     },
     "combobox": {
-      "since": "0.4.0",
-      "hash": "ec002e12872251a2",
+      "since": "next",
+      "hash": "5554cd175b66e668",
       "first": "0.4.0"
     },
     "command": {
@@ -167,8 +167,8 @@
       "first": "0.4.0"
     },
     "data-table": {
-      "since": "0.10.0",
-      "hash": "b7241dd9971a9eb1",
+      "since": "next",
+      "hash": "13a78a23c6e69721",
       "first": "0.4.0"
     },
     "date-field": {
@@ -347,8 +347,8 @@
       "first": "0.4.0"
     },
     "menubar": {
-      "since": "0.10.0",
-      "hash": "97f55718ea644628",
+      "since": "next",
+      "hash": "846fac1e58e6289c",
       "first": "0.8.1"
     },
     "meter": {
@@ -402,8 +402,8 @@
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "0.10.0",
-      "hash": "f46520a5ca524d72",
+      "since": "next",
+      "hash": "e769eb52e273a984",
       "first": "0.5.0"
     },
     "navbar": {
@@ -527,8 +527,8 @@
       "first": "0.6.0"
     },
     "setup-nextjs": {
-      "since": "0.10.0",
-      "hash": "4711ccc835250858",
+      "since": "next",
+      "hash": "d31fd378bc7641c8",
       "first": "0.6.0"
     },
     "setup-nuxt": {

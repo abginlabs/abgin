@@ -18,6 +18,8 @@ Apps made with React work as they should, and files in a chat say how far they a
   that someone pressed Clear. With rows from a server, a screen reader hears how many were found.
 - `combobox`: `data-answer` is the text an answer of your server belongs to. It ends the waiting, also when the options are
   the same as before.
+- Move: a window with `data-move-keep` stays in the page when it closes, hidden, and `openWindow()` shows it again.
+- `badge`: an icon and its words have a gap of their own, whatever spaces the HTML has.
 
 ### Fixed
 
@@ -36,6 +38,7 @@ Apps made with React work as they should, and files in a chat say how far they a
 - `sidebar`, `sheet` and `tabbar`: they stay folded, expanded or minimized when other code writes their classes again.
 - `sidebar` and `navbar`: on a phone the panel of links closes when one is pressed, for apps that change the page without loading.
 - `look-switch`: `start()` also finds a switcher that comes later.
+- Move: the dock and the buttons of a window follow when its title changes.
 - Neumorphism: soft alerts, soft cards and soft tiles mixed their color in a way that kept the blue of the page, so a red
   alert stood on blue. They have their own color now.
 

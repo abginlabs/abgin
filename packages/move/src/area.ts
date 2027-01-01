@@ -65,6 +65,9 @@ import {
 } from "./geometry.ts";
 import { ENGLISH_LIST, wordsOf, type MoveWords, type WindowChange } from "./words.ts";
 
+/** A window with data-move-keep that closed: it stays in the page, hidden, until the app takes it out or opens it again. */
+export const isClosed = (el: HTMLElement): boolean => el.hidden && el.hasAttribute("data-move-keep");
+
 export { CHANGE_EVENT, MOVE_EVENT, ORDER_EVENT };
 
 export interface ChangeDetail {
@@ -652,7 +655,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     measureArea();
     const present = new Set<HTMLElement>();
     for (const child of area.children) {
-      if (child instanceof HTMLElement && child.hasAttribute("data-move")) present.add(child);
+      if (child instanceof HTMLElement && child.hasAttribute("data-move") && !isClosed(child)) present.add(child);
     }
     for (const item of [...items.values()]) if (!present.has(item.el)) release(item);
     for (const el of present) if (!items.has(el)) adopt(el);

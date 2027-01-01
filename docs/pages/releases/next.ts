@@ -11,6 +11,8 @@ export const release: Release = {
     ["data-table", "`data-chosen` is how many rows are chosen on all pages."],
     ["data-table", "A screen reader hears how many rows your server found."],
     ["combobox", "`data-answer` ends the waiting when an answer has the same options again."],
+    ["move-windows", "With `data-move-keep` a closed window stays in the page, hidden."],
+    ["badge", "An icon and its words have a gap, however the HTML is written."],
   ],
   fixed: [
     ["composer", "The send button follows when your app fills or empties the text by itself."],
@@ -26,6 +28,7 @@ export const release: Release = {
     ["sidebar sheet tabbar", "They stay folded, tall or small when React writes their classes again."],
     ["sidebar navbar", "On a phone the links close when one is pressed."],
     ["look-switch", "A switcher that appears later works too."],
+    ["move-windows", "The dock and the buttons follow when the title changes."],
     ["window-bar", "An `icon` in the title is as large as any other picture there."],
     ["alert card tile", "In Neumorphism a soft one has its own color. A red one stood on blue."],
   ],

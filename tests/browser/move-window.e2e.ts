@@ -273,3 +273,27 @@ test("a list in a window can still be sorted by dragging", async ({ page }) => {
   await expect(page.locator(".move-window-body p")).toHaveText(["Two", "One"]);
   expect(await place(page, "mail")).toEqual(before);
 });
+
+test("the dock and the buttons follow a new title, and a window the page keeps comes back after it closed", async ({
+  page,
+}) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60, "data-move-keep")), OPTIONS);
+  await win(page)
+    .locator("h2")
+    .evaluate((title) => ((title.firstChild as Text).data = "Plans"));
+  const dock = page.getByRole("toolbar", { name: "Windows" });
+  await expect(dock.getByRole("button", { name: "Plans" })).toBeVisible();
+  await win(page).getByRole("button", { name: "Close Plans" }).click();
+  await expect(win(page)).toBeHidden();
+  await expect(win(page)).toBeAttached();
+  await expect(dock.getByRole("button", { name: "Plans" })).toHaveCount(0);
+  await page.evaluate(async () => {
+    const { openWindow } = await import("@abgin/move/window");
+    openWindow(
+      document.querySelector("#desk") as HTMLElement,
+      document.querySelector('[data-move="notes"]') as HTMLElement,
+    );
+  });
+  await expect(win(page)).toBeVisible();
+  await expect(dock.getByRole("button", { name: "Plans" })).toBeVisible();
+});

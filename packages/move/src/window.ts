@@ -26,7 +26,16 @@
 import { motionScale } from "@abgin/core/motion";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { toolbar } from "@abgin/ui/toolbar";
-import { areaAround, classOf, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./area.ts";
+import {
+  areaAround,
+  classOf,
+  isClosed,
+  moveArea,
+  moveAreaOf,
+  type Drag,
+  type MoveArea,
+  type MoveItem,
+} from "./area.ts";
 import { CLOSE_EVENT, CLOSED_EVENT, MENU_EVENT, RESIZE_EVENT, WINDOW_EVENT } from "./events.ts";
 import {
   boxShare,
@@ -182,7 +191,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     const windows = (): HTMLElement[] =>
       [...area.children].filter(
-        (el): el is HTMLElement => el instanceof HTMLElement && el.hasAttribute("data-move-window"),
+        (el): el is HTMLElement => el instanceof HTMLElement && el.hasAttribute("data-move-window") && !isClosed(el),
       );
     const windowOf = (node: EventTarget | null): HTMLElement | null => {
       const win = node instanceof Element ? node.closest<HTMLElement>("[data-move-window]") : null;
@@ -202,6 +211,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     // ---- Dressing: the buttons, the name and the rule of a window.
 
+    /** Windows whose buttons are ours, and named after the title. */
+    const named = new WeakSet<HTMLElement>();
     function dress(win: HTMLElement): void {
       if (!win.hasAttribute("data-move-overlap")) win.dataset["moveOverlap"] = "overlap";
       win.setAttribute("role", "dialog");
@@ -214,8 +225,6 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       win.toggleAttribute("data-inactive", win !== active);
       const bar = win.querySelector<HTMLElement>(`.${classOf(area, "window-bar")}`);
       if (bar && !bar.querySelector(`.${classOf(area, "window-bar-buttons")}`)) {
-        const name = titleOf(win);
-        const words = say(area);
         const group = doc.createElement("div");
         group.className = classOf(area, "window-bar-buttons");
         // The bar draws the signs.
@@ -223,11 +232,16 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
           const b = doc.createElement("button");
           b.type = "button";
           b.className = classOf(area, `btn btn-circle window-bar-${action}`);
-          b.setAttribute("aria-label", words[action](name));
           group.append(b);
         }
         bar.append(group);
+        named.add(win);
       }
+      if (named.has(win))
+        for (const action of ACTIONS)
+          bar
+            ?.querySelector(`.${classOf(area, `window-bar-${action}`)}`)
+            ?.setAttribute("aria-label", say(area)[action](titleOf(win)));
       barDressers.get(area)?.(win);
       showMaximized(win);
     }
@@ -514,7 +528,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       // It is no longer a window people can reach while it goes.
       win.inert = true;
       const gone = (): void => {
-        win.remove();
+        if (win.hasAttribute("data-move-keep")) {
+          win.hidden = true;
+          ctrl.forget(win);
+        } else win.remove();
         updateDock();
         area.dispatchEvent(new CustomEvent<CloseDetail>(CLOSED_EVENT, { bubbles: true, detail: { window: win } }));
         if (hadFocus) {
@@ -543,6 +560,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         show(win);
         return;
       }
+      win.hidden = win.inert = false;
       dress(win);
       const { bounds, gap } = ctrl.measure();
       // The window in front before this one: the new one opens a step below and after it.
@@ -690,6 +708,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
           b.remove();
           continue;
         }
+        const label = win && added.has(b) && b.querySelector(`.${classOf(area, "dock-label")}`);
+        if (label) label.textContent = titleOf(win);
         const minimized = win?.hasAttribute("data-move-minimized") ?? false;
         b.toggleAttribute("data-running", win !== undefined);
         if (win && win === active && !minimized) b.setAttribute("aria-current", "true");
@@ -1051,7 +1071,14 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
           if (r.type === "childList" && r.target === area) {
             for (const node of r.addedNodes) if (isWindow(node) && node.parentElement === area) dress(node);
             if ([...r.addedNodes, ...r.removedNodes].some((node) => isWindow(node) || node === dock)) list = true;
-          } else if (r.type === "attributes" && r.target instanceof HTMLElement && r.target.parentElement === area) {
+          } else if (r.type !== "attributes") {
+            // Another title: the dock and the buttons say it too.
+            const at = r.target instanceof Element ? r.target : r.target.parentElement;
+            const win = at?.closest(`.${classOf(area, "window-bar-title")}`) && windowOf(at);
+            if (!win) continue;
+            dress(win);
+            list = true;
+          } else if (r.target instanceof HTMLElement && r.target.parentElement === area) {
             list = true;
             if (r.attributeName === "data-move-zone" && !mine.has(r.target)) {
               showMaximized(r.target);
@@ -1070,6 +1097,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     changes.observe(area, {
       childList: true,
       subtree: true,
+      characterData: true,
       attributes: true,
       attributeOldValue: false,
       attributeFilter: ["data-move-zone", "data-move-minimized"],
