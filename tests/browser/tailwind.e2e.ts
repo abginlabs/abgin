@@ -123,6 +123,25 @@ test("a component alone on a page looks as it does with all of them", async ({ p
   }
 });
 
+test("a split that is a card keeps its panes side by side", async ({ page }) => {
+  const css = await build(
+    `@layer theme, base, components, utilities; @import "tailwindcss/utilities.css" layer(utilities); @plugin "@abgin/tailwind";`,
+    ["split", "split-pane", "split-vertical", "split-stack", "card"],
+  );
+  writeFileSync(new URL("./.generated/tailwind-split.css", import.meta.url), css);
+  const pane = `<div class="split-pane"></div>`;
+  await open(
+    page,
+    [`${GENERATED}/tailwind-split.css`],
+    ["", " split-vertical", " split-stack"].map((c) => `<div class="split${c} card">${pane}${pane}</div>`).join(""),
+  );
+  const directions = () =>
+    page.locator(".split").evaluateAll((all) => all.map((e) => getComputedStyle(e).flexDirection));
+  expect(await directions()).toEqual(["row", "column", "row"]);
+  await page.setViewportSize({ width: 375, height: 700 });
+  expect(await directions()).toEqual(["row", "column", "column"]);
+});
+
 // The conditions of the style sheets: preferences, forced colors, and a narrow viewport (container and media queries).
 const CONDITIONS = [
   { name: "forced colors", attributes: 'data-theme="light" data-style="standard" dir="ltr"', forcedColors: true },

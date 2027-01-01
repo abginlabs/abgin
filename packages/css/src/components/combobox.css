@@ -181,15 +181,20 @@
     animation: ab-combobox-pop calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .combobox-chip-text {
+    /* Room for the tails of letters such as g and for Persian ones, which the ellipsis would cut. It takes no place. */
+    --ab-private-combobox-tail: 0.35em;
+
     min-inline-size: 0;
+    margin-block: calc(var(--ab-private-combobox-tail) * -1);
+    padding-block: var(--ab-private-combobox-tail);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* Centered by its letters (shared/label-line.css), with the room given back, so the ellipsis cuts no tails. */
+  /* Centered by its letters (shared/label-line.css), with the room given back. */
   @supports (text-box: trim-both cap alphabetic) {
     .combobox-chip-text {
-      padding-block: calc((1lh - 1cap) / 2);
+      padding-block: calc((1lh - 1cap) / 2 + var(--ab-private-combobox-tail));
       text-box: trim-both cap alphabetic;
     }
   }

@@ -21,7 +21,8 @@
     --ab-alert-icon-ink: var(--ab-alert-text, var(--ab-color-base-content));
   }
   [data-style="neumorphism"] .alert-soft {
-    --ab-alert-bg: color-mix(in oklch, var(--ab-alert-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
+    /* In oklab: in oklch the page's own hue wins, and a red alert stands on blue. */
+    --ab-alert-bg: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
   }
   [data-style="neumorphism"] .alert-outline {
     --ab-alert-depth:

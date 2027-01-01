@@ -109,11 +109,11 @@ test("stacked, the circles line up on the start side and the line goes down", as
   await expect(items.nth(0).locator("small")).toHaveCSS("display", "block");
 });
 
-test("a link makes the whole step a link, circle included", async ({ page, browserName }) => {
+test("a link or a button covers the whole step, circle included", async ({ page, browserName }) => {
   await open(
     page,
     SHEETS,
-    `<ol class="steps" id="steps" aria-label="Setup"><li><a href="#account">Account</a></li><li aria-current="step">Profile</li></ol>`,
+    `<ol class="steps" id="steps" aria-label="Setup"><li><a href="#account">Account</a></li><li><button type="button" onclick="this.ariaPressed = 'true'">Address</button></li><li aria-current="step">Profile</li></ol>`,
   );
   // Safari leaves links out of the Tab order, so there the link takes the focus from script.
   if (browserName === "webkit") await page.getByRole("link", { name: "Account" }).focus();
@@ -124,6 +124,13 @@ test("a link makes the whole step a link, circle included", async ({ page, brows
   // The top of the step is the circle, above the name.
   await page.mouse.click(step.x + step.width / 2, step.y + 8);
   await expect(page).toHaveURL(/#account$/);
+  // A button does the same, and looks like the link.
+  const button = page.getByRole("button", { name: "Address" });
+  const second = (await page.locator("#steps > li").nth(1).boundingBox())!;
+  await page.mouse.click(second.x + second.width / 2, second.y + 8);
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  for (const [name, value] of Object.entries({ "border-width": "0px", padding: "0px", "text-align": "center" }))
+    await expect(button).toHaveCSS(name, value);
 });
 
 test("the sizes grow from xs to xl", async ({ page }) => {

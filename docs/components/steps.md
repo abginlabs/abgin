@@ -40,16 +40,17 @@ into a check, and the line to the next step fills with the color. Move the attri
 step waits in gray.
 
 - **A note under the name.** Add a `<small>`, such as "2 minutes" or an arrival date.
-- **Steps you can go back to.** Put a link in a step, `<li><a href="#cart">Cart</a></li>`. The whole step answers the
-  click, circle included.
+- **Steps you can go back to.** Put a link in a step, `<li><a href="#cart">Cart</a></li>`, or a button when your script
+  does the move, `<li><button type="button">Cart</button></li>`. Both look the same, and the whole step answers the click,
+  circle included. A button with `btn` in a step stays a button.
 
 ## How it moves
 
 | Moment | What you see |
 |---|---|
 | Change | The circles and the line fade to their new colors (`--ab-duration-normal`) |
-| Press | The circle of a step with a link squeezes a little and springs back (`snappy` spring) |
-| Keyboard focus | The focus ring appears around the name of a step with a link |
+| Press | The circle of a step with a link or a button squeezes a little and springs back (`snappy` spring) |
+| Keyboard focus | The focus ring appears around the name of a step with a link or a button |
 
 With reduced motion the colors change at once, and nothing squeezes.
 
@@ -81,7 +82,7 @@ such as Clay or Skeuo sets them to draw its own.
 |---|---|
 | Use three to five steps with short names, one word if you can. | Show ten steps. Group them, or show "Step 3 of 10" instead. |
 | Keep the steps in view on every page of the task. | Use steps for pages people can visit in any order. That is [tabs](tabs.md). |
-| Let people go back to a done step with a link. | Link a step that isn't ready yet. |
+| Let people go back to a done step with a link or a button. | Link a step that isn't ready yet. |
 
 ## Accessibility
 

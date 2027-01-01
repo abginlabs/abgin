@@ -31,7 +31,7 @@
     --ab-tile-face: var(--nm-jewel-face);
   }
   [data-style="neumorphism"] .tile-soft {
-    --ab-tile-bg: color-mix(in oklch, var(--ab-tile-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
+    --ab-tile-bg: color-mix(in oklab, var(--ab-tile-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
   }
   [data-style="neumorphism"] .tile-outline {
     --nm-depth: -0.6;

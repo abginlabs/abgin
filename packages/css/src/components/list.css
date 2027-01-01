@@ -211,11 +211,11 @@
     box-shadow: var(--ab-list-leading-depth, revert-layer);
     filter: var(--ab-list-leading-filter, none);
   }
-  .list-leading > :where(svg, img) {
+  .list-leading > :where(svg, img:not([class~="avatar"])) {
     inline-size: 1em;
     block-size: 1em;
   }
-  .list-leading > :where(img:only-child) {
+  .list-leading > :where(img:only-child:not([class~="avatar"])) {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;

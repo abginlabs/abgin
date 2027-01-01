@@ -22,12 +22,14 @@
     --ab-split-radius: 0;
 
     display: flex;
-    /* Said, because a card stacks what is in it. */
-    flex-direction: row;
     min-inline-size: 0;
     min-block-size: 0;
     isolation: isolate;
     overflow: hidden;
+  }
+  /* A card stacks what is in it. :not() outweighs that, whichever stylesheet comes first. */
+  .split:not(.split-vertical) {
+    flex-direction: row;
   }
   .split-vertical {
     flex-direction: column;
@@ -271,7 +273,7 @@
   }
 
   @media (max-width: 40rem) {
-    .split-stack {
+    .split-stack:not(.split-vertical) {
       flex-direction: column;
     }
     .split-stack > .split-pane {

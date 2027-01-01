@@ -1,7 +1,7 @@
 /* Steps: where you are in a task of a few steps, such as Cart, Shipping, Payment, Review.
    <ol class="steps" aria-label="Checkout"><li>Cart</li><li aria-current="step">Shipping</li><li>Payment</li></ol>
    The step with aria-current="step" is the current one, and every step before it is done: it shows a check, and the
-   line to the next step fills. No classes on the items, and no script. A link in a step makes the whole step a link.
+   line to the next step fills. No classes on the items, and no script. A link or a button in a step covers the whole step.
    The steps sit side by side, with the name under each number; steps-vertical stacks them, with the name beside it.
    Primary unless a color class says otherwise. */
 
@@ -128,26 +128,39 @@
     font-weight: var(--ab-weight-regular);
   }
 
-  /* A link covers the whole step, circle included. */
-  .steps > li > a {
+  /* A link or a button covers the whole step, circle included. A button (btn) in a step stays a button. */
+  .steps > li > :is(a, button:not([class~="btn"])) {
     color: inherit;
     text-decoration: none;
     border-radius: var(--ab-radius-indicator);
   }
-  .steps > li > a::before {
+  .steps > li > button:not([class~="btn"]) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: inherit;
+    overflow-wrap: inherit;
+    cursor: pointer;
+  }
+  .steps > li > button:where(:disabled) {
+    cursor: default;
+  }
+  .steps > li > :is(a, button:not([class~="btn"]))::before {
     content: "";
     position: absolute;
     inset: 0;
   }
   @media (hover: hover) {
-    .steps > li:where(:has(> a:hover)) > a {
+    .steps > li > :is(a, button:not([class~="btn"])):where(:hover:not(:disabled)) {
       text-decoration: underline;
     }
   }
-  .steps > li:where(:has(> a:active))::before {
+  .steps > li:where(:has(> :is(a, button:not([class~="btn"])):active:not(:disabled)))::before {
     scale: calc(1 - 0.08 * var(--ab-motion-scale));
   }
-  .steps > li > a:where(:focus-visible) {
+  .steps > li > :is(a, button:not([class~="btn"])):where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);
   }

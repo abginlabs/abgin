@@ -63,6 +63,7 @@
   /* @include small-title window-bar-title */
   .window-bar-title {
     --ab-private-title-leading: var(--ab-leading-tight);
+    --ab-icon-size: var(--ab-private-window-bar-picture); /* an icon is as large as any picture here */
 
     display: flex;
     align-items: center;
@@ -71,7 +72,7 @@
     margin: 0;
     font-size: var(--ab-window-bar-font-size);
   }
-  .window-bar-title > :where(svg, img) {
+  .window-bar-title > :where(svg, img):where(:not([class~="icon"])) {
     flex: none;
     inline-size: var(--ab-private-window-bar-picture);
     block-size: var(--ab-private-window-bar-picture);

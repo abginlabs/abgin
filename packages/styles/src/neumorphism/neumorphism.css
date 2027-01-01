@@ -244,7 +244,7 @@
           var(--ab-part-text, var(--nm-soft-ink)) calc(50% * (1 - var(--ab-part-vivid, 0))),
           transparent
         );
-    --ab-container-fill-soft: color-mix(in oklch, var(--ab-part-color, var(--ab-color-base-content)) 8%, var(--nm-bg));
+    --ab-container-fill-soft: color-mix(in oklab, var(--ab-part-color, var(--ab-color-base-content)) 8%, var(--nm-bg));
   }
 
   /* A chosen item, in a list or a bar, is pressed into the surface: a dish, a small sink, and its color near the ink. */

@@ -1,7 +1,7 @@
 import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Steps",
   lead: "Shows how far people are in a task with a few parts.",
   tile: {
@@ -66,11 +66,11 @@ export const page: Page = {
     },
     {
       title: "Go back to a step",
-      note: "Put a link in a step, and the circle can be pressed too.",
+      note: "Put a link or a button in a step, and the circle can be pressed too.",
       wide: true,
       code: `<ol class="steps" aria-label="Booking">
   <li><a [[href="/booking/dates"]]>Dates</a></li>
-  <li><a [[href="/booking/room"]]>Room</a></li>
+  <li>[[<button type="button">Room</button>]]</li>
   <li aria-current="step">Payment</li>
 </ol>`,
     },

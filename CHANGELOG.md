@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+Small things that look right everywhere. No name changed.
+
+### Added
+
+- `steps`: a `<button>` in a step looks and works like a link there: the whole step takes the press, circle included. A
+  button with `btn` stays a button.
+
+### Fixed
+
+- `combobox`: the chips cut the tails of letters such as g, and of Persian ones.
+- `list`: a wide `<img class="avatar">` in `list-leading` was as wide as its picture. It is a circle again.
+- `split`: with the Tailwind plugin, `split card` put its panes under each other.
+- `window-bar`: an `icon` in the title was a quarter larger than another picture.
+- Neumorphism: soft alerts, soft cards and soft tiles mixed their color in a way that kept the blue of the page, so a red
+  alert stood on blue. They have their own color now.
+
 ## [0.10.0] - 2026-12-31
 
 All of Abgin in one install. Coming from 0.9.0, update the versions. The packages you have go on working, and no name changed.
