@@ -101,6 +101,8 @@ setFileState(input, file, null); // back to a plain row
 it is. A row written by hand, as on a server, gives it a value: `<progress class="progress file-input-progress" max="1"
 value="0.4">`.
 
+It is the same for the files of a [composer](composer.md).
+
 ## Customize it
 
 | Token | Default | What it changes |

@@ -13,7 +13,7 @@ const field = (words: string, inside: string) => `<div class="input input-group 
   </div>`;
 
 export const page: Page = {
-  since: "0.8.0",
+  since: "next",
   title: "Composer",
   lead: "The field at the foot of a chat, for a question to an AI or a message to a person.",
   tile: {
@@ -98,6 +98,15 @@ form.addEventListener("abgin:stop", () => stop.abort());`,
     {
       title: "Files",
       text: "People choose them, paste them or drop them on the field. Each shows as a chip that can be removed, and the form sends them. The accept of the file field says which ones you take.",
+    },
+    {
+      title: "Upload before sending",
+      text: "When your app uploads a file as soon as it is chosen, say how far it is. The chip shows a bar, then a check, or what went wrong.",
+      code: `import { setFileState } from "@abgin/abgin";
+
+setFileState(input, file, { progress: 0.4 });
+setFileState(input, file, { state: "done" });
+setFileState(input, file, { state: "error", message: "Larger than 10 MB" });`,
     },
     {
       title: "On a phone",

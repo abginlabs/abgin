@@ -163,6 +163,7 @@ comma and a space: `design, ui, motion`.
   `data-duplicates="allow"` lets it in.
 - `data-max` is the most tags; once it is full the field takes no more.
 - A `list` suggests tags, without those that are there already.
+- When your own code changes the value of the input, send a `change` after it, and the chips follow.
 
 ## Only from the list
 

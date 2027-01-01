@@ -375,6 +375,13 @@ test.describe("tags", () => {
       (document.getElementById("f") as HTMLFormElement).reset();
     });
     await expect(page.locator("#t .combobox-chip-text")).toHaveText(["design"]);
+    // A page that sets the field by itself, as Livewire does.
+    await page.locator("#topics").evaluate((input: HTMLInputElement) => {
+      input.value = "ui, design, glass";
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await expect(page.locator("#t .combobox-chip-text")).toHaveText(["ui", "design", "glass"]);
+    await expect(page.locator("#topics")).toHaveValue("ui, design, glass");
   });
 
   test("a suggestion picked from the list becomes a tag, and a tag already there is not suggested", async ({

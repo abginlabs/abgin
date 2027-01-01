@@ -76,11 +76,18 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
     chips.set(chip, tag);
     return chip;
   };
-  /** Draws every tag again, as when the page starts or a form is reset. */
-  const draw = (): void => {
-    for (const chip of chips.keys()) chip.remove();
-    chips.clear();
-    typing.before(...tags.map(chipOf));
+  /** Shows the tags of `text`, as when the page starts, sets the field by itself, or resets the form. */
+  const show = (text: string): void => {
+    const next = parse(text);
+    // The chips at the start that stay the same stay in the page: one that is put back would pop in again.
+    let same = 0;
+    while (same < tags.length && tags[same] === next[same]) same++;
+    for (const chip of [...chips.keys()].slice(same)) {
+      chip.remove();
+      chips.delete(chip);
+    }
+    tags = next;
+    typing.before(...tags.slice(same).map(chipOf));
     typing.readOnly = tags.length >= max;
   };
   /** A small shake for what was refused, on the chip that is there already or on the field. */
@@ -147,6 +154,10 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
     if (chip) remove(chip);
     typing.focus();
   });
+  // A page that sets the field by itself says so with `change`. Its own is no news: the tags are the same.
+  scope.listen(input, "change", () => {
+    show(input.value);
+  });
   // The label points at the input, which only hands the focus on.
   scope.listen(input, "focus", () => {
     typing.focus();
@@ -156,8 +167,7 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
     scope.listen(form, "reset", () => {
       setTimeout(() => {
         if (scope.disposed) return;
-        tags = parse(input.defaultValue);
-        draw();
+        show(input.defaultValue);
       });
     });
   }
@@ -169,6 +179,5 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
       under: field,
     });
 
-  tags = parse(input.value);
-  draw();
+  show(input.value);
 }

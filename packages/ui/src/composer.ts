@@ -4,7 +4,8 @@
 //   line, unless the textarea has `enterkeyhint="send"`.
 // - Nothing is sent while there is nothing to send: no text and no file.
 // - The files chosen, pasted or dropped are listed over the text, each with a button that takes it out again. They stay in
-//   the native `<input type="file">`, so the form sends them.
+//   the native `<input type="file">`, so the form sends them. An app that uploads them before shows how far each one is
+//   with `setFileState`, as in a file field.
 // - While the form has `aria-busy="true"` the round button turns into a stop button and sends `abgin:stop`.
 // Words that are heard come from `data-stop-label` on the button and `data-files-label` and
 // `data-remove-label` on the field of the files.
@@ -12,6 +13,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { followFiles } from "./file-state.ts";
 
 /** On the form while the script runs; `over` while files are held over it. */
 export const COMPOSER_ATTRIBUTE = "data-abgin-composer";
@@ -59,6 +61,20 @@ export const composer: Behavior = /* @__PURE__ */ defineBehavior({
       if (label !== null) send.setAttribute("aria-label", label);
     };
 
+    const draw =
+      picker &&
+      followFiles(picker, scope, (index, file) => {
+        paint(list?.children[index] as HTMLElement, file);
+      });
+    const paint = (item: HTMLElement, file: File): void => {
+      const wrong = draw?.(item, item, file, `${prefix}progress`);
+      item.querySelector("span + span")?.remove();
+      if (typeof wrong !== "string") return;
+      const words = doc.createElement("span");
+      words.textContent = wrong;
+      item.firstElementChild?.after(words);
+    };
+
     /** Shows `next` over the text, and puts it into the field, where the form finds it. */
     const keep = (next: File[], tell = true): void => {
       files = next;
@@ -84,6 +100,7 @@ export const composer: Behavior = /* @__PURE__ */ defineBehavior({
           remove.className = `${prefix}chip-remove`;
           remove.setAttribute("aria-label", `${picker?.dataset["removeLabel"] ?? "Remove"} ${file.name}`);
           item.append(words, remove);
+          paint(item, file);
           return item;
         }),
       );
@@ -124,9 +141,10 @@ export const composer: Behavior = /* @__PURE__ */ defineBehavior({
         else return;
         text.focus();
       });
-    scope.listen(form, "input", sync);
-    // The text goes after the event, and a page can set it by itself.
-    scope.listen(form, "focusin", sync);
+    // A page can fill or empty the field by itself, which sends no event. The CSS starts an animation then that nobody
+    // sees, and that one is heard; it needs words in the empty field, if only a space.
+    text.placeholder ||= " ";
+    for (const type of ["input", "focusin", "animationstart"]) scope.listen(form, type, sync);
     scope.listen(form, "reset", () => {
       setTimeout(() => {
         if (!scope.disposed) keep([], false);

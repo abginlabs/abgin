@@ -470,7 +470,7 @@ describe("the component registry (D-88)", () => {
       ["combobox", ["avatar", "button", "chip", "input"]],
       ["command", ["kbd"]],
       ["compare", ["button"]],
-      ["composer", ["chip"]],
+      ["composer", ["chip", "progress"]],
       ["data-table", ["menu", "skeleton"]],
       ["date-field", ["button", "calendar", "input"]],
       ["dock", ["button", "toolbar"]],

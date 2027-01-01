@@ -2,15 +2,21 @@
 
 ## [Unreleased]
 
-Small things that look right everywhere. No name changed.
+Files in a chat say how far they are, and eight small things look and work right. No name changed.
 
 ### Added
 
+- `composer`: `setFileState` works for the files over the text, as it does in a file input. The chip of a file shows a bar
+  while it goes, a check when it is done, and the message when it failed. `data-error-label` on the file field is the word
+  for a failed file without a message.
 - `steps`: a `<button>` in a step looks and works like a link there: the whole step takes the press, circle included. A
   button with `btn` stays a button.
 
 ### Fixed
 
+- `composer`: the round button follows when a page fills or empties the text by itself. Before, it stayed on after a page
+  emptied the field, until the next press of a key.
+- `combobox`: a field with `data-tags` follows when a page changes its value and sends `change`.
 - `combobox`: the chips cut the tails of letters such as g, and of Persian ones.
 - `list`: a wide `<img class="avatar">` in `list-leading` was as wide as its picture. It is a circle again.
 - `split`: with the Tailwind plugin, `split card` put its panes under each other.

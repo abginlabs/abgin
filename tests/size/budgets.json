@@ -253,13 +253,13 @@
     },
     "js-composer": {
       "what": "One behavior with its runtime: composer",
-      "budget": 2600,
-      "accepted": 2494
+      "budget": 2850,
+      "accepted": 2832
     },
     "css-composer": {
       "what": "Optional component CSS: composer (increment)",
-      "budget": 850,
-      "accepted": 808
+      "budget": 1250,
+      "accepted": 1217
     },
     "js-sidebar-parts": {
       "what": "One behavior with its runtime: sidebar-parts",
@@ -1173,8 +1173,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 103300,
-      "accepted": 103246
+      "budget": 103400,
+      "accepted": 103356
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",

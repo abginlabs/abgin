@@ -24,11 +24,13 @@
     "composer": [
       "composer-files",
       "chip",
-      "chip-remove"
+      "chip-remove",
+      "progress"
     ]
   },
   "requires": [
-    "chip"
+    "chip",
+    "progress"
   ],
   "surfaces": []
 }

@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const parts = (...names: string[]) => names.map((name) => `/packages/css/dist/components/${name}.css`);
-const SHEETS = [CSS.all, ...parts("composer", "chip", "input-group", "swap")];
+const SHEETS = [CSS.all, ...parts("composer", "chip", "input-group", "progress", "swap")];
 const FORM = `<form class="composer" id="form">
   <div class="input input-group input-group-grow"><textarea rows="1" aria-label="Question" name="text"></textarea>
     <div class="input-bar">
@@ -89,6 +89,39 @@ test("files are chips that the form sends, and one can be taken out", async ({ p
   await page.locator(".composer-send").click();
   await expect(chips).toHaveCount(0);
   expect(await told(page)).toEqual(["|a.txt|c.txt|d.txt"]);
+});
+
+test("an app says how far its files are, and the button follows text the page sets by itself", async ({ page }) => {
+  await show(page);
+  await page
+    .getByLabel("Add a file")
+    .first()
+    .setInputFiles([text("a.txt"), text("b.txt"), text("c.txt")]);
+  await page.evaluate(async () => {
+    const { setFileState } = await import("@abgin/ui/file-input");
+    const input = document.querySelector<HTMLInputElement>("#form [type=file]")!;
+    setFileState(input, 0, { progress: 0.4 });
+    setFileState(input, input.files![1]!, { state: "done" });
+    setFileState(input, 2, { state: "error", message: "Too large" });
+  });
+  const chips = page.locator(".composer-files .chip");
+  await expect(page.getByRole("progressbar", { name: "a.txt" })).toHaveJSProperty("value", 0.4);
+  await expect(chips.nth(1)).toHaveAttribute("data-state", "done");
+  await expect(chips.nth(2)).toHaveText("c.txtToo large");
+  // The others keep what they said when one goes.
+  await page.getByRole("button", { name: "Remove a.txt" }).click();
+  await expect(chips.first()).toHaveAttribute("data-state", "done");
+  for (const name of ["Remove b.txt", "Remove c.txt"]) await page.getByRole("button", { name }).click();
+
+  const send = page.locator(".composer-send");
+  const set = (value: string) =>
+    page.evaluate((words) => {
+      document.querySelector("textarea")!.value = words;
+    }, value);
+  await set("From the page");
+  await expect(send).toHaveAttribute("aria-disabled", "false");
+  await set("");
+  await expect(send).toHaveAttribute("aria-disabled", "true");
 });
 
 test("it stands in one line with room, and in two without", async ({ page }) => {

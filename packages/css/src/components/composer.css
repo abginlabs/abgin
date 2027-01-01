@@ -71,6 +71,14 @@
     font-size: var(--ab-composer-font-size);
     line-height: var(--ab-leading-normal);
   }
+  /* When the page fills or empties the field by itself, one of these starts, and the script hears it. They take no time,
+     so nobody sees them: any two animations that are there will do, here one of chip.css and one of base.css. */
+  .composer textarea {
+    animation-name: ab-chip-check;
+  }
+  .composer textarea:placeholder-shown {
+    animation-name: ab-focus-in;
+  }
   .composer [class~="input-group"] ::placeholder {
     color: var(--ab-composer-hint);
   }
@@ -171,6 +179,54 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* How far the app has sent a file (setFileState): a bar under its name, then a check, or an edge and what went wrong. */
+  .composer-files > [data-state="loading"] {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    row-gap: 0;
+  }
+  .composer-files progress {
+    --ab-progress-size: calc(var(--ab-space) * 0.75);
+
+    grid-row: 2;
+  }
+  .composer-files [class~="chip-remove"] {
+    grid-area: 1 / 2 / 3;
+    order: 1;
+  }
+  .composer-files > [data-state="done"]::after {
+    content: "";
+    flex: none;
+    inline-size: var(--ab-text-md);
+    block-size: var(--ab-text-md);
+    background-color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-success),
+      var(--ab-color-success)
+    );
+    /* A round mark with the check every part shares (shared/check-mark.css) cut out of it. */
+    mask:
+      var(--ab-private-check-mark) center / 62% no-repeat,
+      radial-gradient(closest-side, oklch(0% 0 0) 91%, transparent 92%);
+    mask-composite: exclude;
+  }
+  /* @include check-mark {.composer-files > [data-state="done"]::after} */
+  .composer-files > [data-state="error"] {
+    --ab-private-composer-wrong: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-color-error)
+    );
+    --ab-chip-border: var(--ab-private-composer-wrong);
+
+    max-inline-size: 100%;
+  }
+  /* A long name gives way before the message does. */
+  .composer-files span + span {
+    flex-shrink: 0.1;
+    color: var(--ab-private-composer-wrong);
   }
   /* Files are held over it. */
   .composer:where([data-abgin-composer="over"]) > [class~="input-group"] {

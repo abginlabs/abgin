@@ -36,7 +36,7 @@ composer.mount(document.querySelector(".composer")); // or let start() mount it
 answer that can be stopped.
 
 It is made of parts you know: an [input group](input-group.md), [buttons](button.md), a [swap](swap.md), and
-[chips](chip.md) for the files. Import their styles too. The messages above it are a [chat](chat.md).
+[chips](chip.md) for the files, with a [progress](progress.md) bar in them. Import their styles too. The messages above it are a [chat](chat.md).
 
 ## Classes
 
@@ -60,6 +60,8 @@ opens a menu, or a small [segmented control](segmented.md).
 - **Nothing empty is sent.** Without text or a file the button is off.
 - **Files** that people choose, paste or drop show as chips, each with a button that takes it out. They stay in the
   `<input type="file">`, so the form sends them. Its `accept` and `multiple` are followed.
+- **Files on their way.** An app that uploads a file as soon as it is chosen says how far it is with `setFileState`, as in a
+  [file input](file-input.md#files-on-their-way). The chip shows a bar under the name, then a check, or what went wrong.
 - **Stop.** While the form has `aria-busy="true"` the round button is a stop button, and a press sends `abgin:stop`.
 
 ```js
@@ -74,6 +76,8 @@ form.addEventListener("submit", async (event) => {
 form.addEventListener("abgin:stop", () => stop.abort());
 ```
 
+When your app fills or empties the text by itself, the round button follows.
+
 Without the script it is a plain form that sends its text and its files.
 
 | Attribute | On | Meaning |
@@ -82,6 +86,7 @@ Without the script it is a plain form that sends its text and its files.
 | `data-stop-label` | the round button | The word for stop. "Stop" without it |
 | `data-files-label` | the file field | The name of the list of files. "Files" without it |
 | `data-remove-label` | the file field | The word before the name of a file on its button. "Remove" without it |
+| `data-error-label` | the file field | What a failed file says when `setFileState` gives no message. "Couldn't upload" without it |
 
 ## How it moves
 

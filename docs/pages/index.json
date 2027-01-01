@@ -142,8 +142,8 @@
       "first": "0.7.0"
     },
     "composer": {
-      "since": "0.8.0",
-      "hash": "90fff48240a1bad2",
+      "since": "next",
+      "hash": "de5a5607437c170d",
       "first": "0.8.0"
     },
     "context-menu": {
