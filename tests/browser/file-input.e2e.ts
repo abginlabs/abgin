@@ -259,7 +259,9 @@ test("the app tells each file how far it is: a bar, a check when done, or what w
   await expect(items.nth(2)).not.toHaveAttribute("data-state", /./);
   await expect(items.nth(2).locator("small")).toHaveText("12 bytes");
   // Removing a file still works while others are on their way, and the framework itself sends nothing.
+  // Safari clears away the object of a file that no script holds: what the app said must outlive that.
   await tell(0, { progress: 0.1 });
+  await page.requestGC();
   await items.nth(1).locator(".file-input-remove").click();
   expect(await names(page)).toEqual(["beach.png", "notes.txt"]);
   await expect(page.locator(".file-input-item").first()).toHaveAttribute("data-state", "loading");

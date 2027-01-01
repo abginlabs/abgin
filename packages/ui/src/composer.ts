@@ -13,7 +13,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
-import { followFiles } from "./file-state.ts";
+import { fileList, followFiles } from "./file-state.ts";
 
 /** On the form while the script runs; `over` while files are held over it. */
 export const COMPOSER_ATTRIBUTE = "data-abgin-composer";
@@ -61,28 +61,30 @@ export const composer: Behavior = /* @__PURE__ */ defineBehavior({
       if (label !== null) send.setAttribute("aria-label", label);
     };
 
-    const draw =
+    /** Shows in the row of a file how far it is: a bar, a check, or after its name what went wrong. */
+    const paint =
       picker &&
-      followFiles(picker, scope, (index, file) => {
-        paint(list?.children[index] as HTMLElement, file);
-      });
-    const paint = (item: HTMLElement, file: File): void => {
-      const wrong = draw?.(item, item, file, `${prefix}progress`);
-      item.querySelector("span + span")?.remove();
-      if (typeof wrong !== "string") return;
-      const words = doc.createElement("span");
-      words.textContent = wrong;
-      item.firstElementChild?.after(words);
-    };
+      followFiles(
+        picker,
+        scope,
+        () => list,
+        `${prefix}progress`,
+        (row, _file, wrong) => {
+          const name = row.firstElementChild;
+          row.querySelector("span + span")?.remove();
+          if (typeof wrong === "string") {
+            const words = doc.createElement("span");
+            words.textContent = wrong;
+            name?.after(words);
+          }
+          return name;
+        },
+      );
 
     /** Shows `next` over the text, and puts it into the field, where the form finds it. */
     const keep = (next: File[], tell = true): void => {
       files = next;
-      if (picker) {
-        const data = new DataTransfer();
-        for (const file of files) data.items.add(file);
-        picker.files = data.files;
-      }
+      if (picker) picker.files = fileList(files);
       if (!list && files.length) {
         list = doc.createElement("ul");
         list.className = `${prefix}composer-files`;
@@ -100,7 +102,7 @@ export const composer: Behavior = /* @__PURE__ */ defineBehavior({
           remove.className = `${prefix}chip-remove`;
           remove.setAttribute("aria-label", `${picker?.dataset["removeLabel"] ?? "Remove"} ${file.name}`);
           item.append(words, remove);
-          paint(item, file);
+          paint?.(item, file);
           return item;
         }),
       );

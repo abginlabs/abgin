@@ -10,7 +10,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
-import { followFiles } from "./file-state.ts";
+import { fileList, followFiles } from "./file-state.ts";
 
 /** On the zone while the script runs; `over` while files are dragged over it. */
 export const FILE_INPUT_ATTRIBUTE = "data-abgin-file-input";
@@ -48,7 +48,6 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
     list.className = `${prefix}file-input-list`;
     list.hidden = true;
     zone.after(list);
-    zone.setAttribute(FILE_INPUT_ATTRIBUTE, "");
     /** Addresses of the pictures on show, to give back when they go. */
     let urls: string[] = [];
     const release = (): void => {
@@ -67,22 +66,25 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
       return element;
     };
     const locale = (): string | undefined => input.closest<HTMLElement>("[lang]")?.lang || undefined;
-    const draw = followFiles(input, scope, (index, file) => {
-      paint(list.children[index] as HTMLElement, file);
-    });
     /** Writes the state of a file into its row: the bar, the line under the name, and `data-state`. */
-    const paint = (item: HTMLElement, file: File): void => {
-      const size = item.querySelector("small");
-      if (!size?.parentElement) return;
-      const now = draw(item, size.parentElement, file, `${prefix}progress ${prefix}file-input-progress`);
-      size.textContent =
-        typeof now === "string"
-          ? now
-          : (now === undefined
-              ? ""
-              : `${now.toLocaleString(locale(), { numberingSystem: "latn", style: "percent" })} · `) +
-            formatSize(file.size, locale());
-    };
+    const paint = followFiles(
+      input,
+      scope,
+      () => list,
+      `${prefix}progress ${prefix}file-input-progress`,
+      (row, file, now) => {
+        const size = row.querySelector("small");
+        if (size)
+          size.textContent =
+            typeof now === "string"
+              ? now
+              : (now === undefined
+                  ? ""
+                  : now.toLocaleString(locale(), { numberingSystem: "latn", style: "percent" }) + " · ") +
+                formatSize(file.size, locale());
+        return size;
+      },
+    );
     const render = (): void => {
       release();
       const files = [...(input.files ?? [])];
@@ -102,8 +104,7 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
           const size = doc.createElement("small");
           title.textContent = file.name;
           name.append(title, size);
-          const remove = make("button", "remove");
-          remove.classList.add(`${prefix}btn`, `${prefix}btn-ghost`, `${prefix}btn-circle`, `${prefix}btn-sm`);
+          const remove = make("button", `remove ${prefix}btn ${prefix}btn-ghost ${prefix}btn-circle ${prefix}btn-sm`);
           remove.type = "button";
           remove.disabled = input.disabled;
           remove.setAttribute("aria-label", `${input.dataset["removeLabel"] ?? "Remove"} ${file.name}`);
@@ -124,11 +125,9 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
     });
     scope.listen(list, "click", (event) => {
       const item = (event.target as Element).closest(`.${prefix}file-input-remove`)?.parentElement;
-      const index = item ? [...list.children].indexOf(item) : -1;
-      if (index < 0) return;
-      const rest = new DataTransfer();
-      for (const [i, file] of [...(input.files ?? [])].entries()) if (i !== index) rest.items.add(file);
-      input.files = rest.files;
+      if (!item) return;
+      const index = [...list.children].indexOf(item);
+      input.files = fileList([...(input.files ?? [])].filter((_, i) => i !== index));
       input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
       // The keyboard stays in the list, or goes back to the field when it is empty.
@@ -138,22 +137,20 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
 
     // While files are dragged over the zone. Its parts send their own enter and leave events, so they are counted.
     let depth = 0;
-    const over = (on: boolean): void => {
-      if (on) zone.setAttribute(FILE_INPUT_ATTRIBUTE, "over");
-      else zone.setAttribute(FILE_INPUT_ATTRIBUTE, "");
+    const over = (count: number): void => {
+      depth = count;
+      zone.setAttribute(FILE_INPUT_ATTRIBUTE, count ? "over" : "");
     };
     scope.listen(zone, "dragenter", (event) => {
-      if (input.disabled || !(event as DragEvent).dataTransfer?.types.includes("Files")) return;
-      depth++;
-      over(true);
+      if (!input.disabled && (event as DragEvent).dataTransfer?.types.includes("Files")) over(depth + 1);
     });
     scope.listen(zone, "dragleave", () => {
-      if (depth && !--depth) over(false);
+      if (depth) over(depth - 1);
     });
     scope.listen(zone, "drop", () => {
-      depth = 0;
-      over(false);
+      over(0);
     });
+    over(0);
     render();
   },
 });
