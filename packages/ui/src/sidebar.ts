@@ -7,6 +7,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { anchorTo } from "./position.ts";
+import { setState } from "./state-class.ts";
 
 /** Detail of the `abgin:sidebar` event, dispatched on the sidebar after it collapsed or expanded. */
 export interface SidebarToggleDetail {
@@ -28,7 +29,7 @@ export function setCollapsed(sidebar: HTMLElement, force?: boolean): boolean {
   // What moves up or down, because a title or a list left, glides there while the width changes.
   const parts = ["item", "title", "action", "toggle"].map((name) => `.${prefix}sidebar-${name}`);
   const before = [...sidebar.querySelectorAll(`${parts.join()}, hr`)].map((part) => [part, topOf(part)] as const);
-  sidebar.classList.toggle(cls, collapsed);
+  setState(sidebar, cls, collapsed);
   const { transitionDuration, transitionTimingFunction: easing } = getComputedStyle(sidebar);
   const timing = { duration: Number.parseFloat(transitionDuration) * 1000, easing };
   // A part on its way can reach past the end of the bar: no scroll bar flashes for it.
@@ -67,7 +68,7 @@ export const sidebar: Behavior = /* @__PURE__ */ defineBehavior({
     // A remembered state wins over the markup; storage can be unavailable (private windows, blocked cookies).
     if (storageKey) {
       const saved = read(storageKey);
-      if (saved !== null) element.classList.toggle(cls("collapsed"), saved === "collapsed");
+      if (saved !== null) setState(element, cls("collapsed"), saved === "collapsed");
     }
     sync();
 

@@ -145,6 +145,8 @@ export function start(...widgets: readonly Widget[]): () => void {
     widget.setup(element, toolsFor(element, scope));
   });
   const mount = (element: HTMLElement): void => {
+    // A framework hasn't taken over this part of the page yet (@abgin/ui/auto-mount).
+    if (element.closest("[data-abgin-wait]")) return;
     guard(() => registry.mount(element));
   };
   const mountIn = (node: HTMLElement): void => {
@@ -161,6 +163,10 @@ export function start(...widgets: readonly Widget[]): () => void {
         continue;
       }
       if (!(target instanceof HTMLElement)) continue;
+      if (attributeName === "data-abgin-wait") {
+        mountIn(target);
+        continue;
+      }
       const widget = find(target);
       if (widget === running.get(target) && !widget?.options?.includes(attributeName ?? "")) continue;
       // An option changed, or the element became (or stopped being) this widget: begin again.
@@ -174,7 +180,7 @@ export function start(...widgets: readonly Widget[]): () => void {
   observer.observe(root, {
     childList: true,
     subtree: true,
-    attributeFilter: ["class", ...new Set(widgets.flatMap((widget) => widget.options ?? []))],
+    attributeFilter: ["class", "data-abgin-wait", ...new Set(widgets.flatMap((widget) => widget.options ?? []))],
   });
   return () => {
     observer.disconnect();

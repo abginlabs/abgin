@@ -91,6 +91,7 @@ Under the item of the open page, a list can show the parts of that page. It come
 
 `@abgin/abgin/ui/sidebar-parts` marks the part people are reading with `aria-current="location"` while they scroll, the page or a
 box in it, and keeps the mark in sight in a long list. `start()` mounts it for you. Without it the links still work.
+It also closes the panel of a phone when someone presses a link in it, for apps that change the page without loading it.
 For an article without a sidebar, use a [contents list](toc.md).
 
 ## Collapse to a rail

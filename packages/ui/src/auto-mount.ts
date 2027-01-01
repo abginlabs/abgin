@@ -16,6 +16,9 @@ export type { AutoName };
 /** On each element whose behavior starts again when a server takes this away. */
 const MARK = "data-abgin-on";
 
+/** Around a part of the page that a framework hasn't taken over yet. Nothing in it is touched until this goes. */
+const WAIT = "data-abgin-wait";
+
 type Any = Behavior | Behavior<Root>;
 
 /** A behavior you imported, or its name and a function that imports it the first time the page needs it. */
@@ -115,7 +118,8 @@ export function autoMount(
     if (scope.disposed) return;
     for (const element of found) {
       // Gone again while the module was loaded, no longer a component, or mounted by the application.
-      if (!element.isConnected || !element.matches(at) || behavior.isMounted(element)) continue;
+      if (!element.isConnected || !element.matches(at) || behavior.isMounted(element) || element.closest(`[${WAIT}]`))
+        continue;
       start(element, name, behavior);
       let own = mounted.get(element);
       if (!own) mounted.set(element, (own = new Map<string, Behavior>()));
@@ -161,6 +165,10 @@ export function autoMount(
             if (!element.hasAttribute(MARK)) remake(element);
             continue;
           }
+          if (record.attributeName === WAIT) {
+            if (!element.hasAttribute(WAIT)) void Promise.all(scan(element));
+            continue;
+          }
           if (mounted.has(element)) release(element);
           if (element.isConnected && all && element.matches(all)) void Promise.all(scan(element));
           continue;
@@ -176,7 +184,12 @@ export function autoMount(
     subtree: true,
     attributes: true,
     // The class, and the data attributes that turn a behavior on.
-    attributeFilter: ["class", MARK, ...new Set(Array.from(all.matchAll(/\[([\w-]+)/g), ([, name]) => name ?? ""))],
+    attributeFilter: [
+      "class",
+      MARK,
+      WAIT,
+      ...new Set(Array.from(all.matchAll(/\[([\w-]+)/g), ([, name]) => name ?? "")),
+    ],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
   scope.listen(root, "touchstart", () => undefined, { passive: true });
@@ -192,6 +205,14 @@ export function autoMount(
     },
     { capture: true },
   );
+  // The links of a phone are in a panel over the page. A page that changes without loading would leave it open.
+  scope.listen(root, "click", (event) => {
+    const { target, ctrlKey, metaKey, shiftKey } = event as MouseEvent;
+    if (!(target instanceof Element) || ctrlKey || metaKey || shiftKey) return;
+    const panel = target.closest<HTMLElement>(selector("sidebar,navbar-items"));
+    if (target.closest('a[href]:not([aria-disabled="true"], [target="_blank"])') && panel?.matches(":popover-open"))
+      panel.hidePopover();
+  });
   scope.onDispose(() => {
     for (const [element, own] of mounted) {
       for (const behavior of own.values()) behavior.unmount(element);

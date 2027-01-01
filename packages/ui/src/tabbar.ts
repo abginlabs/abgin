@@ -5,6 +5,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { setState } from "./state-class.ts";
 
 /** Detail of the `abgin:tabbar` event, dispatched on the dock after it minimized or expanded. */
 export interface TabbarDetail {
@@ -21,7 +22,7 @@ export function setMinimized(dock: HTMLElement, force?: boolean): boolean {
   const cls = `${readPrefix(dock.ownerDocument.documentElement)}tabbar-minimized`;
   const minimized = force ?? !dock.classList.contains(cls);
   if (dock.classList.contains(cls) === minimized) return minimized;
-  dock.classList.toggle(cls, minimized);
+  setState(dock, cls, minimized);
   dock.dispatchEvent(new CustomEvent<TabbarDetail>("abgin:tabbar", { bubbles: true, detail: { minimized } }));
   return minimized;
 }

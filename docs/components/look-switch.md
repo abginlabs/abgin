@@ -71,6 +71,7 @@ The script finds each part by its `data-look`, so the names of the radio buttons
 
 - **It offers only what the page has.** A style whose stylesheet the page didn't load, and a color family whose
   themes it didn't load, are hidden. A stylesheet that loads later brings its choice in.
+- **It comes and goes.** `start()` also finds a switcher your app shows later, such as in a dialog.
 - **It changes the page at once.** It sets `data-style` and `data-theme` on the page, such as `data-theme="sadaf-dark"`.
   The form sends nothing.
 - **It remembers the choice** in `localStorage` under `abgin-look`, and takes it again on the next visit.

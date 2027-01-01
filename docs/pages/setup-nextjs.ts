@@ -1,7 +1,7 @@
 import { importStart, indent, jsx, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "0.10.0",
+  since: "next",
   name: "nextjs",
   title: "Next.js",
   source: "examples/README.md",
@@ -67,6 +67,20 @@ export function Subscribe() {
       <button className="btn btn-primary" [[disabled={pending} aria-busy={pending}]]>Save</button>
     </form>
   );
+}`,
+    },
+    {
+      title: "A part that wakes up later",
+      note: "React takes over what is in Suspense a little after the rest. Abgin waits for it.",
+      codeOnly: true,
+      code: `"use client";
+
+import { useEffect, useState } from "react";
+
+export function Later({ children }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <div [[data-abgin-wait={ready ? undefined : ""}]]>{children}</div>;
 }`,
     },
   ],

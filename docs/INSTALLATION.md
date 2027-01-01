@@ -254,6 +254,15 @@ await app.ready;
 - **React:** one effect at the root: `start()`, and `stop()` in the cleanup (`examples/react`). Strict
   Mode runs it twice; components are mounted once. **Vue:** the same in `onMounted` and `onBeforeUnmount` (`examples/vue`).
 - **Server rendering:** render the markup on the server; start behaviors in the browser after hydration.
+- **Parts that wake up later:** React takes over what is inside `<Suspense>`, and Next.js its pages, a little after the rest.
+  If Abgin writes there first, React throws the HTML of the server away. Put `data-abgin-wait` around such a part, and take
+  it off when it is ready. Abgin touches nothing inside until then:
+
+  ```jsx
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <section data-abgin-wait={ready ? undefined : ""}>…</section>;
+  ```
 - **Toasts:** `createToaster(createScope())`, or `await app.toaster()`.
 - **Clipboard:** Import `mountClipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.

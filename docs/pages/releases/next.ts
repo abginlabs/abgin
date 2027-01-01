@@ -2,10 +2,11 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Files in a chat say how far they are, and eight small things look and work right.",
+  lead: "Apps made with React work as they should, and files in a chat say how far they are.",
   improved: [
     ["composer", "A file you upload before sending shows a bar, then a check or what went wrong."],
     ["steps", "A step can hold a button, and it looks and works like a step with a link."],
+    ["installation", "`data-abgin-wait` keeps Abgin off a part that React has not taken over yet."],
   ],
   fixed: [
     ["composer", "The send button follows when your app fills or empties the text by itself."],
@@ -13,9 +14,12 @@ export const release: Release = {
     ["combobox", "Tags follow when your own code changes the field and sends `change`."],
     ["list", "A wide photo with `avatar` stays round at the start of a row."],
     ["split", "With Tailwind a split that is a card keeps its panes side by side."],
+    ["sidebar sheet tabbar", "They stay folded, tall or small when React writes their classes again."],
+    ["sidebar navbar", "On a phone the links close when one is pressed."],
+    ["look-switch", "A switcher that appears later works too."],
     ["window-bar", "An `icon` in the title is as large as any other picture there."],
     ["alert card tile", "In Neumorphism a soft one has its own color. A red one stood on blue."],
   ],
-  // Its script shares a part with the composer now, and does the same.
-  quiet: "file-input",
+  // The file input shares a script with the composer and does the same. Widgets wait for React too, and Move has its lines above.
+  quiet: "file-input widgets move",
 };

@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-Files in a chat say how far they are, and eight small things look and work right. No name changed.
+Apps made with React work as they should, and files in a chat say how far they are. No name changed.
 
 ### Added
 
@@ -11,6 +11,8 @@ Files in a chat say how far they are, and eight small things look and work right
   for a failed file without a message.
 - `steps`: a `<button>` in a step looks and works like a link there: the whole step takes the press, circle included. A
   button with `btn` stays a button.
+- `data-abgin-wait` on an element: Abgin touches nothing inside until you take it off. Use it for parts of a page that React or
+  Next.js takes over later, such as inside `<Suspense>`.
 
 ### Fixed
 
@@ -21,6 +23,9 @@ Files in a chat say how far they are, and eight small things look and work right
 - `list`: a wide `<img class="avatar">` in `list-leading` was as wide as its picture. It is a circle again.
 - `split`: with the Tailwind plugin, `split card` put its panes under each other.
 - `window-bar`: an `icon` in the title was a quarter larger than another picture.
+- `sidebar`, `sheet` and `tabbar`: they stay folded, expanded or minimized when other code writes their classes again.
+- `sidebar` and `navbar`: on a phone the panel of links closes when one is pressed, for apps that change the page without loading.
+- `look-switch`: `start()` also finds a switcher that comes later.
 - Neumorphism: soft alerts, soft cards and soft tiles mixed their color in a way that kept the blue of the page, so a red
   alert stood on blue. They have their own color now.
 

@@ -1,6 +1,7 @@
 # Navbar
 
-Use a navbar for a site’s brand, main links, and actions. Mark the current page from your application.
+Use a navbar for a site’s brand, main links, and actions. Mark the current page from your application. With `start()`, the
+list of a phone closes when someone presses a link in it, also in an app that changes the page without loading it.
 
 **Any screen.**
 

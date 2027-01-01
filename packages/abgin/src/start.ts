@@ -93,21 +93,35 @@ export function start(options: StartOptions = {}): Abgin {
   const auto = autoInit(scope, root, { onError: report });
   // The look switchers on the page (@abgin/styles/look), loaded the first time one is there.
   const page = (root.ownerDocument ?? root).documentElement;
-  const looks = root.querySelectorAll<HTMLFormElement>(`form.${readPrefix(page)}look-switch`);
-  if (looks.length)
-    void scope
-      .settle(import("@abgin/styles/look"))
-      .then(({ startLook }) => {
-        for (const form of looks) {
-          const look = startLook(form);
-          scope.onDispose(() => {
-            look.stop();
-          });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!scope.disposed) report(error);
-      });
+  const switcher = `form.${readPrefix(page)}look-switch`;
+  const looks = new Map<HTMLFormElement, { stop(): void } | null>();
+  const findLooks = (): void => {
+    for (const [form, look] of looks)
+      if (!form.isConnected) {
+        look?.stop();
+        looks.delete(form);
+      }
+    for (const form of root.querySelectorAll<HTMLFormElement>(switcher)) {
+      // A framework hasn't taken over this part of the page yet (@abgin/ui/auto-mount).
+      if (looks.has(form) || form.closest("[data-abgin-wait]")) continue;
+      looks.set(form, null);
+      void scope
+        .settle(import("@abgin/styles/look"))
+        .then(({ startLook }) => {
+          if (looks.has(form)) looks.set(form, startLook(form));
+        })
+        .catch((error: unknown) => {
+          if (!scope.disposed) report(error);
+        });
+    }
+  };
+  findLooks();
+  scope
+    .track(new MutationObserver(findLooks))
+    .observe(root, { childList: true, subtree: true, attributeFilter: ["data-abgin-wait"] });
+  scope.onDispose(() => {
+    for (const look of looks.values()) look?.stop();
+  });
   const glass = options.glass;
   if (glass) {
     const settings: GlassStartOptions = glass === true ? {} : glass;

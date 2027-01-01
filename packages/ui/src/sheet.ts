@@ -12,6 +12,7 @@ import { readPrefix } from "@abgin/core/config";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { dialogs, requestClose } from "./dialog.ts";
 import { documentOf, type Root } from "./overlay.ts";
+import { setState } from "./state-class.ts";
 
 /** Detail of the `abgin:sheet` event, dispatched on the sheet after a drag changed its height. */
 export interface SheetDetail {
@@ -35,7 +36,7 @@ export function setExpanded(sheet: HTMLElement, force?: boolean): boolean {
   const cls = `${prefix}sheet-expanded`;
   const expanded = force ?? !sheet.classList.contains(cls);
   if (sheet.classList.contains(cls) === expanded) return expanded;
-  sheet.classList.toggle(cls, expanded);
+  setState(sheet, cls, expanded);
   sheet
     .querySelector(`:scope > .${prefix}sheet-grabber[role="button"]`)
     ?.setAttribute("aria-pressed", String(expanded));
