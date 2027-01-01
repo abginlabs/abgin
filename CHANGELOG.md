@@ -2,10 +2,16 @@
 
 ## [Unreleased]
 
-Apps made with React work as they should, and files in a chat say how far they are. No name changed.
+TinyMCE wears Abgin in every style. Apps made with React work as they should, and files in a chat say how far they are. No
+name changed.
 
 ### Added
 
+- TinyMCE, the text editor, in Abgin's look: `tinymce.init(tinymceLook({ … }))` and `@abgin/abgin/css/third-party/tinymce.css`.
+  Its buttons, menus, fields and dialogs are those of Abgin, so they follow every style, every theme and dark mode, and the text
+  inside looks like `prose`. It works right in the page, inside a dialog, from right to left and with Tailwind. TinyMCE is not
+  included: you install it, and it has [its own license](docs/third-party/tinymce.md#license).
+- The documentation has a new part, Third-party, for what Abgin does with the work of others. TinyMCE is the first.
 - `composer`: `setFileState` works for the files over the text, as it does in a file input. The chip of a file shows a bar
   while it goes, a check when it is done, and the message when it failed. `data-error-label` on the file field is the word
   for a failed file without a message.
@@ -25,6 +31,7 @@ Apps made with React work as they should, and files in a chat say how far they a
 
 - `composer`: the round button follows when a page fills or empties the text by itself. Before, it stayed on after a page
   emptied the field, until the next press of a key.
+- `prose`: a table with a `border` attribute, as text editors write it, had black lines. They have the color of the others now.
 - `combobox`: a field with `data-tags` follows when a page changes its value and sends `change`.
 - `combobox`: the chips cut the tails of letters such as g, and of Persian ones.
 - `list`: a wide `<img class="avatar">` in `list-leading` was as wide as its picture. It is a circle again.

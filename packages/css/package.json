@@ -36,6 +36,7 @@
     "./background.css": "./dist/background.css",
     "./utilities.css": "./dist/utilities.css",
     "./components/*.css": "./dist/components/*.css",
+    "./third-party/*.css": "./dist/third-party/*.css",
     "./select": {
       "types": "./dist/select.d.ts",
       "default": "./dist/select.js"

@@ -133,6 +133,10 @@
       table-layout: fixed;
     }
 
+    /* The lines an editor asked for with an attribute, in the color of every other one. */
+    &:where(table[border]:not(.table, [border="0"]), table[border]:not(.table, [border="0"]) > * > * > *) {
+      border: var(--ab-border-width) solid var(--ab-color-separator);
+    }
     &:where(table:not(.table) :is(th, td)):not(:where(.table *)) {
       padding: calc(var(--ab-space) * 2);
       border-block-end: var(--ab-border-width) solid var(--ab-color-separator);

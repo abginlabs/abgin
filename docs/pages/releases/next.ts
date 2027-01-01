@@ -2,8 +2,9 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Apps made with React work as they should, and files in a chat say how far they are.",
+  lead: "The text editor TinyMCE wears Abgin in every style, and React apps work as they should.",
   improved: [
+    ["prose", "The lines an editor gives a table have the color of every other line."],
     ["composer", "A file you upload before sending shows a bar, then a check or what went wrong."],
     ["steps", "A step can hold a button, and it looks and works like a step with a link."],
     ["installation", "`data-abgin-wait` keeps Abgin off a part that React has not taken over yet."],

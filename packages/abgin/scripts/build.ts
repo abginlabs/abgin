@@ -100,6 +100,11 @@ for (const chunk of chunks.filter((c) => c.kind === "entry")) {
   if (chunk.imports.length) throw new Error(`${chunk.file} imports ${chunk.imports.join(", ")} statically`);
 }
 
+// TinyMCE in Abgin's look, for a page without a build step. A file of its own, because few pages have an editor.
+const tinymce = await rolldown({ input: require.resolve("@abgin/ui/tinymce"), platform: "browser", logLevel: "warn" });
+await tinymce.write({ file: join(DIST, "tinymce.js"), format: "esm", minify: true, banner: BANNER });
+await tinymce.close();
+
 // The bundled Rolldown runtime helpers carry the compiler package's MIT copyright and license.
 if (chunks.some((chunk) => chunk.modules.includes("rolldown:rolldown/runtime.js"))) {
   const rolldownPackage = dirname(require.resolve("rolldown/package.json"));

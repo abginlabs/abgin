@@ -328,6 +328,10 @@
       "types": "./dist/toast.d.ts",
       "default": "./dist/toast.js"
     },
+    "./tinymce": {
+      "types": "./dist/tinymce.d.ts",
+      "default": "./dist/tinymce.js"
+    },
     "./to-top": {
       "types": "./dist/to-top.d.ts",
       "default": "./dist/to-top.js"

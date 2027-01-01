@@ -17,3 +17,5 @@ playwright-report/
 examples/django/templates/
 # Made by tools/field-looks.ts, which checks it.
 packages/css/src/field-looks.ts
+# Made by tools/tinymce-content.ts; a unit test checks it.
+packages/ui/src/tinymce-content.ts

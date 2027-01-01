@@ -2305,6 +2305,20 @@ Deviations from D-33 and their reasons:
   because most pages need no more.
 - `abgin.js` and its chunks stay a bundle of their own, for pages without a build step (D-100).
 
+### D-146 TinyMCE wears Abgin's classes (Accepted, 2027-01-01)
+
+- A skin for TinyMCE would be a second copy of every button, menu and dialog, in six styles, and every new style would need one
+  more. `tinymceLook` gives TinyMCE's own parts Abgin's classes instead, as they come. So a style reaches them without knowing
+  of them, and TinyMCE's file names no style.
+- **TinyMCE's stylesheet lies under ours.** It is loaded as it is, in a layer under the components, so what Abgin says wins
+  without a stronger selector or `!important`. `third-party/tinymce.css` only fits the two together.
+- **Nothing of TinyMCE is in Abgin.** It is GPL or commercial, Abgin is MIT. People install it, and the types we need are
+  written by hand.
+- **The text inside** is a document of its own, so it gets a copy of `prose.css` and the values of the tokens around it.
+  `tools/tinymce-content.ts` writes that copy, and a test tells when it is old.
+- **Third-party** is a part of the docs of its own: `docs/third-party/<name>.md`, `css/third-party/<name>.css` and one module
+  in `@abgin/ui`. The next one goes the same way.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

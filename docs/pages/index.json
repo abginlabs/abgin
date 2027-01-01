@@ -721,6 +721,11 @@
       "hash": "8370e0dc533cd0de",
       "first": "0.4.0"
     },
+    "tinymce": {
+      "since": "next",
+      "hash": "bbbc34250f311c22",
+      "first": "next"
+    },
     "to-top": {
       "since": "0.10.0",
       "hash": "7a660a7401b38f52",

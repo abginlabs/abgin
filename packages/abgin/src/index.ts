@@ -83,6 +83,7 @@ export * from "@abgin/ui/tabbar";
 export * from "@abgin/ui/tabs";
 export * from "@abgin/ui/theme-behind";
 export * from "@abgin/ui/theme-switch";
+export * from "@abgin/ui/tinymce";
 export * from "@abgin/ui/to-top";
 export * from "@abgin/ui/toast";
 export * from "@abgin/ui/toc";

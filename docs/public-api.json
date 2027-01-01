@@ -281,6 +281,9 @@
           "ThemeName",
           "ThemeSwitchLabels",
           "ThemeSwitchOptions",
+          "TinymceEditor",
+          "TinymceLook",
+          "TinymceOptions",
           "Toast",
           "ToastColor",
           "ToastOptions",
@@ -483,6 +486,7 @@
           "themeBehind",
           "themePair",
           "themeSwitch",
+          "tinymceLook",
           "toTop",
           "toc",
           "toggle",
@@ -986,6 +990,7 @@
         "./themes.json": "./dist/themes.json",
         "./themes/*.css": "./dist/themes/*.css",
         "./themes/*.theme.json": "./dist/themes/*.theme.json",
+        "./third-party/*.css": "./dist/third-party/*.css",
         "./tokens.css": "./dist/tokens.css",
         "./tokens.json": "./dist/tokens.json",
         "./type.css": "./dist/type.css",
@@ -1909,6 +1914,10 @@
           "types": "./dist/theme-switch.d.ts",
           "default": "./dist/theme-switch.js"
         },
+        "./tinymce": {
+          "types": "./dist/tinymce.d.ts",
+          "default": "./dist/tinymce.js"
+        },
         "./to-top": {
           "types": "./dist/to-top.d.ts",
           "default": "./dist/to-top.js"
@@ -2418,6 +2427,12 @@
           "restoreTheme",
           "themePair",
           "themeSwitch"
+        ],
+        "./tinymce": [
+          "TinymceEditor",
+          "TinymceLook",
+          "TinymceOptions",
+          "tinymceLook"
         ],
         "./to-top": [
           "toTop"
@@ -4232,7 +4247,8 @@
       "background-cover",
       "background-media",
       "background-viewport"
-    ]
+    ],
+    "third-party/tinymce.css": []
   },
   "utilities": [
     "mirror-rtl",

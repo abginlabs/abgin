@@ -52,7 +52,7 @@ import { freeOf, pseudoUse } from "./pseudo.ts";
 export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
 /** Standard-design targets (D-24); the release date is added when a release is cut (Phase 13). */
 export const TARGET_QUERY = "baseline widely available with downstream";
-export const OPTIONAL_STYLESHEETS = ["prose.css", "type.css", "background.css"] as const;
+export const OPTIONAL_STYLESHEETS = ["prose.css", "type.css", "background.css", "third-party/tinymce.css"] as const;
 export { SEMANTIC_ROLES } from "./components.ts";
 const THEMES = ["light", "dark"] as const;
 const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "contrast", "edge-strength"] as const;

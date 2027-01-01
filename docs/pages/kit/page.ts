@@ -146,6 +146,8 @@ export interface Site {
   glass(): ProductionGlassLoader | undefined;
   /** The address of a picture in `docs/pages/pictures`, such as `tulips.jpg`. */
   picture(name: string): string;
+  /** What a page shows of somebody else, such as `tinymce`, loaded when it is asked for. A website may not have it. */
+  library?(name: string): Promise<unknown> | undefined;
 }
 
 export type Mode = "auto" | "light" | "dark";

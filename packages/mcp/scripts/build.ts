@@ -42,14 +42,15 @@ const { themes } = json(join(packages, "css", "dist", "themes.json")) as {
 };
 const map = json(join(PAGES, "map.json")) as PageMap;
 
-/** The import path of a stylesheet as `sheets` of a page names it: `table`, `prose`, or `widgets/gauge`. */
+/** The import path of a stylesheet as `sheets` of a page names it: `table`, `third-party/tinymce`, or `widgets/gauge`. */
 function importPath(sheet: string): string {
   const [name = "", ...rest] = sheet.split("/");
-  const found = rest.length
-    ? [join(packages, name, "dist", `${rest.join("/")}.css`), `@abgin/abgin/${name}/${rest.join("/")}.css`]
-    : existsSync(join(packages, "css", "dist", "components", `${sheet}.css`))
-      ? [join(packages, "css", "dist", "components", `${sheet}.css`), `@abgin/abgin/css/components/${sheet}.css`]
-      : [join(packages, "css", "dist", `${sheet}.css`), `@abgin/abgin/css/${sheet}.css`];
+  const found =
+    rest.length && !existsSync(join(packages, "css", "dist", `${sheet}.css`))
+      ? [join(packages, name, "dist", `${rest.join("/")}.css`), `@abgin/abgin/${name}/${rest.join("/")}.css`]
+      : existsSync(join(packages, "css", "dist", "components", `${sheet}.css`))
+        ? [join(packages, "css", "dist", "components", `${sheet}.css`), `@abgin/abgin/css/components/${sheet}.css`]
+        : [join(packages, "css", "dist", `${sheet}.css`), `@abgin/abgin/css/${sheet}.css`];
   assert(existsSync(found[0]!), `No package has the stylesheet ${sheet}.`);
   return found[1]!;
 }

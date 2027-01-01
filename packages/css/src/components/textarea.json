@@ -11,6 +11,32 @@
     "color": "none"
   },
   "color": ["ink"],
+  "created": {
+    "tinymceLook": [
+      "textarea",
+      "toolbar",
+      "btn",
+      "btn-primary",
+      "btn-soft",
+      "btn-ghost",
+      "btn-sm",
+      "btn-square",
+      "menu",
+      "menu-item",
+      "dropdown-menu",
+      "modal-box",
+      "modal-title",
+      "input",
+      "checkbox",
+      "tooltip",
+      "alert",
+      "alert-soft",
+      "alert-info",
+      "alert-success",
+      "alert-warning",
+      "alert-error"
+    ]
+  },
   "scale": ["height", "padding", "font-size"],
   "surfaces": [
     {

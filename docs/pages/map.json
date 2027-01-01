@@ -49,6 +49,11 @@
       ]
     },
     {
+      "title": "Third-party",
+      "part": "guides",
+      "places": [["tinymce", "TinyMCE"]]
+    },
+    {
       "title": "Actions",
       "part": "components",
       "places": ["button", "join", "chip", ["fab", "FAB"], "link", "segmented", "swap", "tile"]
