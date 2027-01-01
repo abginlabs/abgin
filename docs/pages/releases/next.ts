@@ -14,7 +14,7 @@ export const release: Release = {
     ["list", "A wide photo with `avatar` stays round at the start of a row."],
     ["split", "With Tailwind a split that is a card keeps its panes side by side."],
     ["window-bar", "An `icon` in the title is as large as any other picture there."],
-    ["neumorphism alert tile", "Soft alerts, cards and tiles have their own color. A red one stood on blue."],
+    ["alert card tile", "In Neumorphism a soft one has its own color. A red one stood on blue."],
   ],
   // Its script shares a part with the composer now, and does the same.
   quiet: "file-input",
