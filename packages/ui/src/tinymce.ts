@@ -169,11 +169,22 @@ function paint(container: HTMLElement, inside: Document): void {
 /** What can change a token: the theme, the style and the dials, on the page or on any part around the editor. */
 const DIALS = ["theme", "style", "material", "transparency", "shape", "density"];
 
+/** Menus and dialogs open at the end of the page. They get the look of the place where the editor is, if it has its own. */
+function match(part: Element, editor: TinymceEditor, prefix: string): void {
+  for (const dial of DIALS) {
+    const name = `data-${prefix}${dial}`;
+    const from = editor.getElement().closest(`[${name}]:not(:root)`);
+    const value = from && !from.contains(part) ? from.getAttribute(name) : null;
+    if (value === null) part.removeAttribute(name);
+    else if (part.getAttribute(name) !== value) part.setAttribute(name, value);
+  }
+}
+
 /**
  * Dresses the editor: its own part, and the part its menus and dialogs open in, as soon as TinyMCE puts them on the page. An
  * inline editor has them from its first focus on. The second comes right after the first, which tells whose it is.
  */
-function dressing(editor: TinymceEditor, prefix: string): () => void {
+function dressing(editor: TinymceEditor, prefix: string, apart: Element[]): () => void {
   const element = editor.getElement();
   const root = element.getRootNode();
   // Nothing outside an open dialog can be reached, so what an editor in one opens belongs in there too.
@@ -202,6 +213,10 @@ function dressing(editor: TinymceEditor, prefix: string): () => void {
         frame?.classList.add(prefix + (editor.inline ? "toolbar" : "textarea"));
       }
       take(part);
+      if (part !== whose || editor.inline) {
+        apart.push(part);
+        match(part, editor, prefix);
+      }
       if (part === whose) continue;
       // Escape closes what TinyMCE has opened, as the key comes up. It may not close the dialog around it before that.
       part.addEventListener("keydown", (event) => {
@@ -233,7 +248,7 @@ function dressing(editor: TinymceEditor, prefix: string): () => void {
 }
 
 /** What follows the page around the editor: its size, and the look of the page inside. */
-function follow(editor: TinymceEditor, prefix: string, gone: (() => void)[]): void {
+function follow(editor: TinymceEditor, prefix: string, apart: readonly Element[], gone: (() => void)[]): void {
   const container = editor.getContainer();
   const doc = editor.getElement().ownerDocument;
   const view = doc.defaultView;
@@ -245,20 +260,25 @@ function follow(editor: TinymceEditor, prefix: string, gone: (() => void)[]): vo
   const fit = (): void => {
     editor.dispatch("ResizeWindow");
   };
+  // Measuring closes an open menu, so a script that arrives for that menu doesn't count, and no stylesheet does either.
+  const late = ({ target }: Event): void => {
+    const sheet = (target as Element).matches("style, link[rel~=stylesheet]");
+    if (sheet && !container.querySelector('[aria-expanded="true"]')) fit();
+  };
   const styles = space === doc ? doc.head : space;
-  styles.addEventListener("load", fit, true);
+  styles.addEventListener("load", late, true);
   fit();
   gone.push(() => {
-    styles.removeEventListener("load", fit, true);
+    styles.removeEventListener("load", late, true);
   });
-  if (editor.inline) return;
 
   let asked = 0;
   const again = (): void => {
     asked ||= view.requestAnimationFrame(() => {
       asked = 0;
+      for (const part of apart) match(part, editor, prefix);
       const inside = editor.getDoc();
-      if (inside && container.isConnected) paint(container, inside);
+      if (inside && !editor.inline && container.isConnected) paint(container, inside);
     });
   };
   const names = DIALS.map((name) => `data-${prefix}${name}`);
@@ -274,7 +294,7 @@ function follow(editor: TinymceEditor, prefix: string, gone: (() => void)[]): vo
   const scheme = view.matchMedia("(prefers-color-scheme: dark)");
   scheme.addEventListener("change", again);
   const inside = editor.getDoc();
-  if (inside) paint(container, inside);
+  if (inside && !editor.inline) paint(container, inside);
   gone.push(() => {
     view.cancelAnimationFrame(asked);
     looks.disconnect();
@@ -300,13 +320,14 @@ export function tinymceLook<T extends object>(options: T & TinymceOptions, { ico
     body_class: `prose ${options.body_class ?? ""}`.trim(),
     setup(editor: TinymceEditor) {
       const prefix = readPrefix(editor.getElement().ownerDocument.documentElement);
-      const gone = [dressing(editor, prefix)];
+      const apart: Element[] = [];
+      const gone = [dressing(editor, prefix, apart)];
       layered(editor, options, prefix);
       if (!options.directionality) editor.options.set("directionality", directionOf(editor.getElement()));
       for (const [name, svg] of Object.entries(icons)) editor.ui.registry.addIcon(name, svg);
       editor.on("SkinLoaded", () => {
         // It comes again when the skin is changed.
-        if (gone.length === 1) follow(editor, prefix, gone);
+        if (gone.length === 1) follow(editor, prefix, apart, gone);
       });
       editor.on("remove", () => {
         for (const end of gone.splice(0)) end();

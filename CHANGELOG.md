@@ -57,6 +57,8 @@ should, and files in a chat say how far they are. Coming from 0.10.0, update the
 - `color-well`: the ring stands evenly around the color at every size.
 - `chip`: a picture or an avatar has the same room on every side.
 - `tooltip`: it stood in the wrong place in a part of the page with `zoom`.
+- `dropdown`: with the stylesheet of Glass on the page, a `dropdown-menu menu` without `popover` lost its fill and its corners in
+  the other styles.
 - Clay: the ends of `tabbar`, `stepper` and a group in `appbar` are round, as the parts in them are.
 - `composer`: the round button follows when a page fills or empties the text by itself. Before, it stayed on after a page
   emptied the field, until the next press of a key.

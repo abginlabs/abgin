@@ -34,6 +34,7 @@ export const release: Release = {
     ["color-well", "The ring stands evenly around the color."],
     ["chip combobox", "A picture in a tag has the same room on every side."],
     ["tooltip", "It stands at its control in a part of the page with `zoom`."],
+    ["dropdown", "Beside Glass, a menu without `popover` keeps its fill in the other styles."],
     ["tabbar stepper appbar", "In Clay their ends are round again."],
     ["composer", "The send button follows when your app fills or empties the text by itself."],
     ["combobox", "The tails of letters such as g are whole in the chips."],
@@ -54,5 +55,5 @@ export const release: Release = {
   ],
   renamed: [["--ab-skeleton-dim", "--ab-skeleton-light"]],
   // The file input shares a script with the composer and does the same. Widgets wait for React too, and Move has its lines above.
-  quiet: "file-input widgets move dropdown context-menu",
+  quiet: "file-input widgets move context-menu",
 };
