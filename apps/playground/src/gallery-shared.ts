@@ -10,6 +10,7 @@ import { HUGEICON_CARDS } from "./gallery-hugeicons.ts";
 import { drawHugeicons } from "./hugeicons.ts";
 import {
   SPECIMENS,
+  cabin,
   type Kind,
   type Specimen,
 } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
@@ -322,6 +323,13 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
   drawHugeicons(template.content);
   drawIcons(template.content);
   const root = template.content;
+  // The markup has no picture of its own, and a cropper without one is an empty box.
+  for (const cropper of root.querySelectorAll(".cropper:not(:has(img))")) {
+    const picture = document.createElement("img");
+    picture.src = cabin(false);
+    picture.alt = "A cabin by a lake on a summer day";
+    cropper.prepend(picture);
+  }
   const m = c.modifiers;
   const swap = (element: Element, family: readonly string[], word: string): void => {
     for (const each of family) element.classList.remove(`${c.base}-${each}`);

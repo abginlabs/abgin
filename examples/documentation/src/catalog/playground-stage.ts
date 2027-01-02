@@ -43,10 +43,11 @@ function startOthers(): void {
     if (!message.querySelector("audio")?.src) hum(message);
 }
 
-/** The markup of the playground has no pictures of its own, so fogged glass gets its photo here. */
+/** The markup of the playground has no pictures of its own, so fogged glass and the cropper get their photo here. */
 const photo = (document.getElementById("photo") as HTMLTemplateElement).content;
 function givePhotos(): void {
-  for (const pane of content.querySelectorAll(".fog:not(:has(img))")) pane.prepend(photo.cloneNode(true));
+  for (const pane of content.querySelectorAll(".fog:not(:has(img)), .cropper:not(:has(img))"))
+    pane.prepend(photo.cloneNode(true));
 }
 
 const stage: Stage = {

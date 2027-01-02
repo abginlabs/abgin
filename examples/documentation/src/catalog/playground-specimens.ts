@@ -127,7 +127,7 @@ const cardOf = (id: string): string => `<div class="card">
     </div>`;
 
 /** A cabin by a lake, drawn in SVG so the gallery needs no file: the same place by day and by night. */
-const cabin = (night: boolean): string => {
+export const cabin = (night: boolean): string => {
   const c = night
     ? {
         sky: ["oklch(20% 0.06 275)", "oklch(36% 0.1 280)", "oklch(52% 0.12 320)"],
@@ -1574,7 +1574,7 @@ ${SCROLL}`,
     layout: "fill",
     hint: "Move the picture, pull the frame, or zoom with two fingers, the wheel or a double click.",
     html: `<div class="cropper" data-crop="free 1/1 16/9" data-crop-tools="zoom straighten turn flip reset">
-  <img src="${cabin(false)}" alt="A cabin by a lake on a summer day" />
+  <!-- Your picture: an img with its alt text. -->
 </div>`,
   },
   masonry: {
