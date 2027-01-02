@@ -3,25 +3,13 @@
 
 @layer abgin.design {
   /* @include glass-groove */
-  .progress::-webkit-progress-value,
-  .progress::after {
-    --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+  /* Said on the bar itself: the done part inherits it, whatever the browser calls that part. */
+  .progress {
+    --ab-progress-value-face: var(--ab-private-if-glass) var(--ab-private-if-transparent)
       linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.3));
-    --ab-private-progress-rim:
+    --ab-progress-value-depth:
       var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
         color-mix(in oklab, var(--ab-progress-text) 65%, transparent),
       inset 0 1.5px 0.5px -0.5px oklch(100% 0 0 / 0.5);
-    --ab-progress-value-face: var(--ab-private-progress-rod, none);
-    --ab-progress-value-depth: var(--ab-private-progress-rim, var(--ab-private-progress-ring));
-  }
-  .progress::-moz-progress-bar {
-    --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
-      linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.3));
-    --ab-private-progress-rim:
-      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
-        color-mix(in oklab, var(--ab-progress-text) 65%, transparent),
-      inset 0 1.5px 0.5px -0.5px oklch(100% 0 0 / 0.5);
-    --ab-progress-value-face: var(--ab-private-progress-rod, none);
-    --ab-progress-value-depth: var(--ab-private-progress-rim, var(--ab-private-progress-ring));
   }
 }

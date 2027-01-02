@@ -8,10 +8,11 @@
     --ab-private-in-glass,
     var(--ab-private-on-panel, calc(var(--ab-space) * 2 * var(--ab-private-gw)))
   );
-  --ab-private-region-glass: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
-  --ab-private-region-rim: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+  --ab-private-part-if: var(--ab-private-if-glass) var(--ab-private-if-transparent);
+  --ab-private-region-glass: var(--ab-private-part-if) var(--ab-private-clear-pane, var(--ab-material-text-fill));
+  --ab-private-region-rim: var(--ab-private-part-if)
     var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim, var(--ab-private-control-edge))));
-  --ab-private-region-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+  --ab-private-region-filter: var(--ab-private-part-if)
     var(
       --ab-private-in-glass,
       var(
@@ -30,11 +31,8 @@
         var(
           --ab-private-on-panel,
           var(
-            --ab-private-clear-pane,
-            var(
-              --ab-private-region-glass,
-              color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
-            )
+            --ab-private-region-glass,
+            color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
           )
         )
       )

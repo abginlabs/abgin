@@ -454,7 +454,10 @@ describe("the real stylesheets", () => {
       };
       expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
       const patch = out.glass.patches?.[name];
-      const inGlass = patch ? classesIn(out.files.get(patch) ?? "") : [];
+      // The pane under a menu, a tree or a calendar leaves out a dropdown-menu, which is a panel already.
+      const inGlass = (patch ? classesIn(out.files.get(patch) ?? "") : []).filter(
+        (c) => c !== "dropdown-menu" || name === "dropdown",
+      );
       expect([...new Set([...own, ...inGlass])].sort()).toEqual(classes);
     }
     expect(classesIn(out.files.get("utilities.css") ?? "")).toEqual(m.utilities);
