@@ -125,6 +125,23 @@ test("what the frame shows is what comes out, by hand and by keys", async ({ pag
   await page.getByRole("button", { name: "Flip" }).click();
   expect(await cut()).toBe("300 400 YGBR");
   expect(await field()).toMatchObject({ x: 0, y: 0, width: 300, height: 400, rotate: 90, flip: true });
+
+  // A crop that the page brings along is the one it opens with.
+  for (const saved of [
+    { x: 20, y: 140, width: 180, height: 180, rotate: 90, flip: true },
+    { x: 110, y: 90, width: 200, height: 150, rotate: 12.5, flip: false },
+  ]) {
+    await crop.evaluate(async (element, value) => {
+      const { cropper } = await import("@abgin/ui/cropper");
+      cropper.unmount(element as HTMLElement);
+      const again = element.cloneNode(true) as HTMLElement;
+      again.querySelector("input")?.setAttribute("value", value);
+      element.replaceWith(again);
+      cropper.mount(again);
+    }, JSON.stringify(saved));
+    await expect(crop).toHaveAttribute("data-abgin-cropper", "ready");
+    expect(await field()).toEqual(saved);
+  }
   await page.getByRole("button", { name: "Start over" }).click();
   await page.locator("label", { hasText: "1:1" }).click();
   expect((await cut()).split(" ").slice(0, 2)).toEqual(["300", "300"]);

@@ -165,21 +165,33 @@ const fills = (cut: Cut, picture: Picture): boolean => {
 function cropOf(cut: Cut, picture: Picture): Crop {
   const a = angleOf(cut);
   const [cos, sin] = [Math.cos(a), Math.sin(a)];
-  const [W, H] = [
-    Math.abs(cos) * picture.w + Math.abs(sin) * picture.h,
-    Math.abs(sin) * picture.w + Math.abs(cos) * picture.h,
-  ];
+  const [midX, midY] = halfOf(picture.w, picture.h, cut);
   const x = cut.x * (cut.flip ? -1 : 1);
   const [width, height] = [Math.max(1, Math.round(cut.w)), Math.max(1, Math.round(cut.h))];
   const rotate = (((cut.turns * 90 + cut.tilt) % 360) + 360) % 360;
   return {
-    x: clamp(Math.round(W / 2 + cos * x - sin * cut.y - cut.w / 2), 0, Math.max(0, Math.round(W) - width)),
-    y: clamp(Math.round(H / 2 + sin * x + cos * cut.y - cut.h / 2), 0, Math.max(0, Math.round(H) - height)),
+    x: clamp(Math.round(midX + cos * x - sin * cut.y - cut.w / 2), 0, Math.max(0, Math.round(midX * 2) - width)),
+    y: clamp(Math.round(midY + sin * x + cos * cut.y - cut.h / 2), 0, Math.max(0, Math.round(midY * 2) - height)),
     width,
     height,
     rotate: Math.round(rotate * 10) / 10,
     flip: cut.flip,
   };
+}
+
+/** The other way round: the frame of a crop from before, or null when there is none or it has none of the shapes. */
+function cutOf(text: string | undefined, shapes: readonly string[], picture: Picture): Cut | null {
+  const crop = JSON.parse(text || "null") as Crop | null;
+  if (!crop) return crop;
+  const { width: w, height: h, rotate } = crop;
+  // A small crop has whole pixels, so its shape is a little off.
+  const shape = shapes.find((name) => !ratioOf(name) || Math.abs(w / h / ratioOf(name) - 1) < 0.02);
+  if (!shape) return null;
+  const turns = Math.round(rotate / 90);
+  const cut: Cut = { ...crop, w, h, turns, tilt: rotate - turns * 90, shape };
+  const [midX, midY] = halfOf(picture.w, picture.h, cut);
+  [cut.x, cut.y] = inPicture(cut.x + w / 2 - midX, cut.y + h / 2 - midY, cut);
+  return cut;
 }
 
 /** What a mounted cropper would cut now, or null while its picture is not there. */
@@ -851,7 +863,9 @@ export const cropper: Behavior = /* @__PURE__ */ defineBehavior({
       glow.getContext("2d")?.drawImage(source, 0, 0, 5, 4);
       cut = start = wanted = whole(first, picture);
       const kept = before.get(element);
-      if (kept?.src === src) cut = wanted = fit(kept.cut, picture);
+      // What people did before, or the crop that the page brings along when it opens.
+      const was = kept?.src === src ? kept.cut : told ? null : cutOf(field?.value, shapes, picture);
+      if (was) cut = wanted = fit(was, picture);
       frame.toggleAttribute("data-round", cut.shape === "round");
       told = "";
       mark("");

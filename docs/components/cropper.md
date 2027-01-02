@@ -73,6 +73,9 @@ JSON, and goes with the form:
 The numbers are pixels of the original. Do it in this order: mirror the picture from side to side when `flip` is true, turn
 it by `rotate` degrees to the right, and let the canvas grow so nothing is cut. Then cut `width` by `height` at `x` and `y`.
 
+Give the hidden field a `value` in the same form, and the cropper opens with that crop, so people can change one they saved
+before.
+
 A picture from another site needs `crossorigin` on the `<img>`, and that site has to allow it. Otherwise the browser shows
 it, but refuses to write the cropped one.
 

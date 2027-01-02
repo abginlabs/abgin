@@ -106,7 +106,7 @@ cropper.mount(document.querySelector(".cropper"));`,
     },
     {
       title: "Crop on your server",
-      text: "Put a hidden field in the cropper, and it holds the crop in pixels of the original. Flip first, then turn, then cut.",
+      text: "Put a hidden field in the cropper, and it holds the crop in pixels of the original. Flip first, then turn, then cut. With a `value` in it, the cropper opens with that crop.",
       code: `<div class="cropper">
   <img src="/valley.jpg" alt="Fog between two granite walls" />
   <input type="hidden" name="crop" />

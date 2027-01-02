@@ -8,7 +8,8 @@
   pull the frame, turn it and set it straight, by hand or with the keyboard. `data-crop="1/1"` on a file input opens it in
   a dialog when someone chooses a photo, and your form, Livewire or React gets the cropped file, once. `round`, several shapes
   to choose from, the largest size, the type of the file and a preview are attributes. `cropFile(file, options)` does it
-  from your own code, and `cropPicture(element)` and `getCrop(element)` work with a cropper on the page.
+  from your own code, and `cropPicture(element)` and `getCrop(element)` work with a cropper on the page. A crop you saved
+  before goes in its hidden field, and the cropper opens with it.
 
 ## [0.11.0] - 2027-01-02
 
