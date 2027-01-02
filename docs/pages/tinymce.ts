@@ -75,7 +75,9 @@ import { [[tinymceLook]] } from "@abgin/abgin";`,
       wide: true,
       code: `<article class="prose" [[id="letter"]]>…</article>`,
       next: [
-        `tinymce.init(tinymceLook({
+        `import "tinymce/skins/ui/oxide/content.inline.js";
+
+tinymce.init(tinymceLook({
   selector: "#letter",
   license_key: "gpl",
   plugins: "lists link",

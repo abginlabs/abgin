@@ -9,7 +9,7 @@ interface Tinymce {
   init(options: object): Promise<Editor[]>;
 }
 
-const tools = "undo redo | blocks | bold italic underline | align bullist numlist | link image table | code";
+const tools = "undo redo | blocks | bold italic underline | align bullist numlist | link image table";
 const small = { plugins: "lists link", menubar: false };
 
 const editors: Record<string, object> = {

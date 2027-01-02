@@ -99,7 +99,8 @@ again when the theme, the style or the density changes, on the page or on any pa
 Show the saved HTML in `<article class="prose">`, and it looks as it did in the editor. Clean it on your server before you show
 it: anyone can send you any HTML.
 
-With `inline: true` the text is a part of your page. Give that element the class `prose` yourself.
+With `inline: true` the text is a part of your page. Give that element the class `prose` yourself. With a build step, import
+`tinymce/skins/ui/oxide/content.inline.js` too.
 
 ## In a dialog
 
