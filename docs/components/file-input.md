@@ -52,6 +52,18 @@ dropped on it. With the script:
 The files stay in the field, so they go with the form as usual. Removing one fires `input` and `change` on the field,
 as a new choice would. A form reset empties the list too.
 
+## Crop a photo first
+
+With `data-crop` a chosen photo opens in the [cropper](cropper.md) before anything on the page hears of it. Then the cropped
+photo is in the field, and the field fires `input` and `change` as always:
+
+```html
+<input type="file" class="file-input" aria-label="Profile photo" accept="image/*" data-crop="1/1">
+```
+
+It works in a zone too, one photo after another. Import `@abgin/abgin/css/components/cropper.css`, and use `start()` or
+`cropField.mount(input)`.
+
 ## When to use it
 
 - The plain field for one file, in a form with other fields.

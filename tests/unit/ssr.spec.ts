@@ -154,6 +154,8 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/composer",
       "@abgin/ui/context-menu",
       "@abgin/ui/countdown",
+      "@abgin/ui/crop-field",
+      "@abgin/ui/cropper",
       "@abgin/ui/data-table",
       "@abgin/ui/date-field",
       "@abgin/ui/direction",

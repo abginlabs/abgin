@@ -142,6 +142,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
     case "mockup":
       return `<div class="${cls}"><div class="mockup-screen probe">x</div></div>`;
+    case "cropper":
+      return `<div class="${cls}"><div class="cropper-stage probe"><div class="cropper-frame"></div></div></div>`;
     case "masonry":
       return `<div class="${cls}"><div class="probe">x</div></div>`;
     case "gallery":

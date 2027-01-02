@@ -161,6 +161,11 @@
       "hash": "29cc6f29cb0e1135",
       "first": "0.4.0"
     },
+    "cropper": {
+      "since": "next",
+      "hash": "fc69adb70dbfa1a7",
+      "first": "next"
+    },
     "cutout": {
       "since": "0.4.0",
       "hash": "31011eea92c14c0d",
@@ -217,8 +222,8 @@
       "first": "0.4.0"
     },
     "file-input": {
-      "since": "0.10.0",
-      "hash": "6ef80a37cc4c3c4d",
+      "since": "next",
+      "hash": "5a831a5537a64338",
       "first": "0.4.0"
     },
     "file-tabs": {

@@ -15,6 +15,8 @@ export const PARTS = {
   compare: "compare",
   composer: "composer",
   countdown: "countdown",
+  "crop-field": "[data-crop]",
+  cropper: "cropper",
   "data-table": "data-table",
   "date-field": "date-field",
   "display-text": "display-text",
@@ -88,6 +90,7 @@ export const PAGES = {
 export const KEPT: readonly string[] = [
   "appbar",
   "chip-filter",
+  "crop-field",
   "display-text",
   "gallery",
   "glass-tint",

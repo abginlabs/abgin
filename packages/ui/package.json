@@ -272,6 +272,14 @@
       "types": "./dist/glass-tint.d.ts",
       "default": "./dist/glass-tint.js"
     },
+    "./crop-field": {
+      "types": "./dist/crop-field.d.ts",
+      "default": "./dist/crop-field.js"
+    },
+    "./cropper": {
+      "types": "./dist/cropper.d.ts",
+      "default": "./dist/cropper.js"
+    },
     "./gallery": {
       "types": "./dist/gallery.d.ts",
       "default": "./dist/gallery.js"

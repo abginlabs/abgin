@@ -586,6 +586,10 @@
           "anchor": "countdown",
           "interaction": "enhanced"
         },
+        "cropper": {
+          "anchor": "badge",
+          "interaction": "enhanced"
+        },
         "cutout": {
           "anchor": "place",
           "interaction": "static"

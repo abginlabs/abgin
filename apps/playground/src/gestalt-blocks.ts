@@ -818,6 +818,11 @@ const FOG = `<div class="fog" style="block-size: 18rem; border-radius: var(--ab-
 <p class="handwriting">See you soon</p>`;
 
 /** One picture in two versions: the eye completes each of them behind the line. */
+/** The picture, then what changes it: the shapes, and one row with the sliders between the round buttons. */
+const CROPPER = `<div class="cropper" data-crop="free 1/1 16/9" data-crop-tools="zoom straighten turn flip reset" style="--ab-cropper-height: 14rem">
+  <img src="${PICTURE}" alt="Hills at sunset" />
+</div>`;
+
 const COMPARE = `<div class="compare">
   <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in gray" style="filter: grayscale(1)" />
   <img class="compare-item" src="${PICTURE}" alt="Hills at sunset, in color" />
@@ -1182,6 +1187,7 @@ export const BLOCKS: readonly Block[] = [
       ["A photo behind fogged glass, and a line by hand", FOG],
       ["The field of a chat: a file, the words, and one button", COMPOSER],
       ["Apps, a folder and a file: each picture with its name", APP_ICONS],
+      ["A picture to crop, and the tools for it", CROPPER],
       ["Cards of different heights in columns", MASONRY],
       ["A home screen: apps in rows, and a widget in line with them", HOME_SCREEN],
       ["Two windows: the title at one end, the buttons at the other, and the one in front", WINDOW_BARS],

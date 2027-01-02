@@ -137,6 +137,8 @@
           "COMPOSER_ATTRIBUTE",
           "CONFIRM_EVENT",
           "CONTEXT_MENU_ATTRIBUTE",
+          "CROPPER_ATTRIBUTE",
+          "CROP_EVENT",
           "CheckDetail",
           "ClipboardOptions",
           "ColumnsDetail",
@@ -149,6 +151,9 @@
           "CountdownAfter",
           "CountdownEndDetail",
           "CountdownUnit",
+          "Crop",
+          "CropFileOptions",
+          "CropOutput",
           "DATA_TABLE_ATTRIBUTE",
           "DEFAULTS",
           "DEFAULT_SPRING",
@@ -348,6 +353,10 @@
           "createSpring",
           "createThemeSwitch",
           "createToaster",
+          "cropField",
+          "cropFile",
+          "cropPicture",
+          "cropper",
           "dataTable",
           "dateField",
           "defineBehavior",
@@ -370,6 +379,7 @@
           "formatSize",
           "fractionOf",
           "gallery",
+          "getCrop",
           "glassTint",
           "glideFrom",
           "handwriting",
@@ -1705,6 +1715,14 @@
           "types": "./dist/countdown.d.ts",
           "default": "./dist/countdown.js"
         },
+        "./crop-field": {
+          "types": "./dist/crop-field.d.ts",
+          "default": "./dist/crop-field.js"
+        },
+        "./cropper": {
+          "types": "./dist/cropper.d.ts",
+          "default": "./dist/cropper.js"
+        },
         "./data-table": {
           "types": "./dist/data-table.d.ts",
           "default": "./dist/data-table.js"
@@ -2085,6 +2103,20 @@
           "countdown",
           "splitTime"
         ],
+        "./crop-field": [
+          "cropField"
+        ],
+        "./cropper": [
+          "CROPPER_ATTRIBUTE",
+          "CROP_EVENT",
+          "Crop",
+          "CropFileOptions",
+          "CropOutput",
+          "cropFile",
+          "cropPicture",
+          "cropper",
+          "getCrop"
+        ],
         "./data-table": [
           "COLUMNS_EVENT",
           "ColumnsDetail",
@@ -2133,6 +2165,7 @@
           "ColumnsDetail",
           "ConfirmDetail",
           "CountdownEndDetail",
+          "Crop",
           "ExpandDetail",
           "FileCloseDetail",
           "FileSplitDetail",
@@ -3011,6 +3044,22 @@
       "countdown-value",
       "countdown-xl",
       "countdown-xs"
+    ],
+    "cropper": [
+      "cropper",
+      "cropper-corners",
+      "cropper-dialog",
+      "cropper-flip",
+      "cropper-frame",
+      "cropper-picture",
+      "cropper-reset",
+      "cropper-row",
+      "cropper-shapes",
+      "cropper-slider",
+      "cropper-sliders",
+      "cropper-stage",
+      "cropper-tools",
+      "cropper-turn"
     ],
     "cutout": [
       "cutout",
@@ -4826,6 +4875,18 @@
     "--ab-countdown-fill",
     "--ab-countdown-motion",
     "--ab-countdown-size",
+    "--ab-cropper-corner",
+    "--ab-cropper-corner-radius",
+    "--ab-cropper-corner-size",
+    "--ab-cropper-depth",
+    "--ab-cropper-glow",
+    "--ab-cropper-height",
+    "--ab-cropper-line",
+    "--ab-cropper-line-shadow",
+    "--ab-cropper-radius",
+    "--ab-cropper-room",
+    "--ab-cropper-veil",
+    "--ab-cropper-veil-strength",
     "--ab-data-table-cell-depth",
     "--ab-data-table-cell-fill",
     "--ab-data-table-color",

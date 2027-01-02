@@ -7,6 +7,7 @@ import { beads } from "@abgin/ui/beads";
 import { compare } from "@abgin/ui/compare";
 import { composer } from "@abgin/ui/composer";
 import { countdown } from "@abgin/ui/countdown";
+import { cropper } from "@abgin/ui/cropper";
 import { fog } from "@abgin/ui/fog";
 import { gallery } from "@abgin/ui/gallery";
 import { handwriting } from "@abgin/ui/handwriting";
@@ -35,6 +36,8 @@ for (const link of walk.querySelectorAll("a")) link.href = link.querySelector("i
 gallery.mount(walk);
 
 masonry.mount(document.querySelector("#notes .masonry") as HTMLElement);
+
+cropper.mount(document.querySelector("#badge .cropper") as HTMLElement);
 
 // A question shows under the others at once. Your page would send it, with its files, and wait for the answer.
 const ask = document.getElementById("ask") as HTMLFormElement;

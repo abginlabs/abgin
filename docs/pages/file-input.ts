@@ -10,14 +10,14 @@ const zone = (id: string, icon: string, strong: string, extra = "") => `<div>
 </div>`;
 
 export const page: Page = {
-  since: "0.10.0",
+  since: "next",
   title: "File input",
   lead: "Picks files from the device, or takes them when people drop them.",
   tile: {
     also: "upload",
     size: "small",
   },
-  sheets: ["file-input"],
+  sheets: ["file-input", "cropper"],
   kinds: true,
   samples: [
     {
@@ -53,6 +53,13 @@ export const page: Page = {
       note: "Every picture in the list shows itself. There is nothing to set.",
       wide: true,
       code: zone("photos", "image", "Drop photos here", ` [[accept="image/*"]]`),
+    },
+    {
+      title: "Crop a photo first",
+      note: "A chosen photo opens in the cropper, and your form gets the cropped one.",
+      more: ["Cropper", "/docs/components/cropper/"],
+      columns: true,
+      code: `<input class="file-input" type="file" accept="image/*" aria-label="Your photo" [[data-crop="1/1"]] />`,
     },
     {
       title: "Upload progress",

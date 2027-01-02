@@ -2319,6 +2319,20 @@ Deviations from D-33 and their reasons:
 - **Third-party** is a part of the docs of its own: `docs/third-party/<name>.md`, `css/third-party/<name>.css` and one module
   in `@abgin/ui`. The next one goes the same way.
 
+### D-147 One cropper of our own, and a file input that opens it (Accepted, 2027-01-02)
+
+- **Both, not one of two.** The cropper is a component that stands on a page, and `data-crop` on a file input opens the same
+  one in a dialog. People who only need an upload write one attribute.
+- **Between choosing and hearing.** The field stops its own `input` and `change` at the window, before any listener of the
+  page, and fires them again once the cropped file is in it. So a form, Livewire, React and a drop zone need no code for it,
+  the photo goes up once, and the original never does. maryUI uploads the whole photo first and the cropped one after it.
+- **No library.** Cropper.js 2 is 14 KB with gzip and has no names for a screen reader; react-easy-crop and react-image-crop
+  need React. Ours has Abgin's springs, its buttons, its six styles and its keyboard.
+- **The crop is kept in pixels of the picture,** not of the screen, so a window that changes its size loses nothing, and a
+  server can do the same cut from the JSON: flip, turn, cut.
+- **The picture always fills the frame,** tilted too. There is no way to an empty corner, so nobody has to fix one.
+- **What was not changed stays the same file.** Writing a JPEG again costs quality for nothing.
+
 ## Licensing and naming review
 
 See the [release-readiness summary](RELEASE_READINESS.md) for approval and ownership checks.

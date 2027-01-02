@@ -231,6 +231,21 @@
       "budget": 2700,
       "accepted": 2497
     },
+    "js-cropper": {
+      "what": "One behavior with its runtime: cropper",
+      "budget": 7950,
+      "accepted": 7819
+    },
+    "js-crop-field": {
+      "what": "@abgin/ui/crop-field with its runtime, before people reach for the field",
+      "budget": 2050,
+      "accepted": 2005
+    },
+    "css-cropper": {
+      "what": "Optional component CSS: cropper (increment)",
+      "budget": 1600,
+      "accepted": 1519
+    },
     "js-compare": {
       "what": "One behavior with its runtime: compare",
       "budget": 3800,
@@ -1178,8 +1193,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 103900,
-      "accepted": 103863
+      "budget": 110000,
+      "accepted": 109687
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",

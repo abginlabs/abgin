@@ -26,6 +26,11 @@
       "why": "The checkbox is the component whose mark it is: its face is cut to a check so each style's fill, ink and depth paint through it, and the same cut turns into the bar of an indeterminate box."
     },
     {
+      "path": "packages/css/src/components/cropper.css",
+      "match": "\\.cropper-(turn|flip|reset)\\b",
+      "why": "Turn, mirror and start over, the tools of a picture: no other part shows them."
+    },
+    {
       "path": "packages/css/src/components/cutout.css",
       "match": "\\.cutout-(squircle|hexagon|diamond|flower|blob)\\b",
       "why": "The shapes a cutout cuts a picture to: they are what the component is."

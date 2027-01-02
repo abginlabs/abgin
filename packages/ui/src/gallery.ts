@@ -20,6 +20,7 @@ import { createAnnouncer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { dialogs } from "./dialog.ts";
 import { directionOf, inlineSign } from "./direction.ts";
+import { regionOf } from "./region.ts";
 
 export interface GalleryItem {
   /** The address of the large picture. */
@@ -95,24 +96,6 @@ function itemOf(link: HTMLElement): GalleryItem {
     ...(gallerySrcset ? { srcset: gallerySrcset } : {}),
     ...(ratio ? { ratio } : {}),
   };
-}
-
-/** The part of the page that looks like the place the photo was in: a page may have a dark part, or one from right to left. */
-function regionOf(from: HTMLElement | undefined, doc: Document): HTMLElement {
-  const sign = (el: Element): string => {
-    const style = getComputedStyle(el);
-    const token = (name: string): string => style.getPropertyValue(name);
-    return [
-      style.direction,
-      token("--ab-color-base-100"),
-      token("--ab-surface-overlay-shadow"),
-      token("--ab-surface-control-shadow"),
-    ].join();
-  };
-  let region = from;
-  const own = from?.isConnected ? sign(from) : "";
-  while (region?.parentElement && sign(region.parentElement) === own) region = region.parentElement;
-  return !own || !region || region === doc.documentElement ? doc.body : region;
 }
 
 let close: ((instant?: boolean) => void) | null = null;

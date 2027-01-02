@@ -109,6 +109,7 @@ is `@abgin/abgin/css/components.json`.
 | [Contents list](toc.md) | `toc` | `@abgin/abgin/css/components/toc.css`, and `@abgin/abgin/ui/toc`, which marks the part people read and writes the list |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/abgin/css/components/context-menu.css`, `@abgin/abgin/styles/glass/context-menu.css`, and `@abgin/abgin/ui/context-menu` |
 | [Countdown](countdown.md) | `countdown` | `@abgin/abgin/css/components/countdown.css`, and `@abgin/abgin/ui/countdown` to count |
+| [Cropper](cropper.md) | `cropper`, and `data-crop` on a file input | `@abgin/abgin/css/components/cropper.css`, and `@abgin/abgin/ui/cropper` and `@abgin/abgin/ui/crop-field`, which open it for a chosen photo |
 | [Data table](data-table.md) | `data-table` | `@abgin/abgin/css/components/data-table.css`, and `@abgin/abgin/ui/data-table` to sort, choose, search, and page |
 | [Date field](date-field.md) | `date-field` | `@abgin/abgin/css/components/date-field.css`, `@abgin/abgin/styles/glass/date-field.css`, and `@abgin/abgin/ui/date-field` for a calendar or a list of times beside the field |
 | [Display text](display-text.md) | `display-text` | `@abgin/abgin/css/components/display-text.css`, `@abgin/abgin/styles/glass/display-text.css`, and `@abgin/abgin/ui/display-text` where the text changes |

@@ -65,6 +65,7 @@
         "input-kinds",
         "input",
         "code-entry",
+        "cropper",
         "date-field",
         "field",
         "file-input",

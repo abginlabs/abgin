@@ -1570,6 +1570,13 @@ ${SCROLL}`,
   background: url("${CUTOUT_PICTURE}") center / cover;
 }`,
   },
+  cropper: {
+    layout: "fill",
+    hint: "Move the picture, pull the frame, or zoom with two fingers, the wheel or a double click.",
+    html: `<div class="cropper" data-crop="free 1/1 16/9" data-crop-tools="zoom straighten turn flip reset">
+  <img src="${cabin(false)}" alt="A cabin by a lake on a summer day" />
+</div>`,
+  },
   masonry: {
     layout: "fill",
     hint: "Make the preview narrower or wider: there are always as many columns as fit.",

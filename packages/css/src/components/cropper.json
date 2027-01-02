@@ -1,0 +1,66 @@
+{
+  "name": "cropper",
+  "base": "cropper",
+  "category": "forms",
+  "native": "<div> around an <img>, or <input type=\"file\" data-crop>",
+  "optional": true,
+  "parts": [
+    "stage",
+    "picture",
+    "frame",
+    "corners",
+    "tools",
+    "row",
+    "shapes",
+    "sliders",
+    "slider",
+    "turn",
+    "flip",
+    "reset",
+    "dialog"
+  ],
+  "exceptions": {
+    "color": "The picture brings the color. The frame is white on every picture, and the slider and the buttons take their own color classes.",
+    "size": "It is as wide as its place, and --ab-cropper-height says how high the picture's room is."
+  },
+  "javascript": "required",
+  "module": "cropper",
+  "created": {
+    "cropper cropFile data-crop": [
+      "cropper-stage",
+      "cropper-picture",
+      "cropper-frame",
+      "cropper-corners",
+      "cropper-tools",
+      "cropper-row",
+      "cropper-shapes",
+      "cropper-sliders",
+      "cropper-slider",
+      "cropper-turn",
+      "cropper-flip",
+      "cropper-reset",
+      "range",
+      "range-sm",
+      "range-center",
+      "btn",
+      "btn-soft",
+      "btn-circle",
+      "segmented",
+      "segmented-sm",
+      "segmented-item"
+    ],
+    "cropFile data-crop": [
+      "cropper",
+      "cropper-dialog",
+      "modal",
+      "modal-full-phone",
+      "modal-box",
+      "modal-title",
+      "modal-actions",
+      "btn-ghost",
+      "btn-primary"
+    ]
+  },
+  "requires": ["button", "range", "segmented", "modal"],
+  "surfaces": []
+}
