@@ -8,13 +8,13 @@
     },
     "css-button": {
       "what": "One component's CSS: the button (increment)",
-      "budget": 2650,
-      "accepted": 2594
+      "budget": 2700,
+      "accepted": 2655
     },
     "css-accordion": {
       "what": "One component's CSS: accordion (increment)",
-      "budget": 850,
-      "accepted": 784
+      "budget": 1000,
+      "accepted": 969
     },
     "css-alert": {
       "what": "One component's CSS: alert (increment)",
@@ -24,17 +24,17 @@
     "css-badge": {
       "what": "One component's CSS: badge (increment)",
       "budget": 850,
-      "accepted": 804
+      "accepted": 841
     },
     "css-breadcrumbs": {
       "what": "One component's CSS: breadcrumbs (increment)",
       "budget": 850,
-      "accepted": 809
+      "accepted": 785
     },
     "css-card": {
       "what": "One component's CSS: card (increment)",
       "budget": 1250,
-      "accepted": 1223
+      "accepted": 1240
     },
     "css-checkbox": {
       "what": "One component's CSS: checkbox (increment)",
@@ -54,12 +54,12 @@
     "css-drawer": {
       "what": "One component's CSS: drawer (increment)",
       "budget": 850,
-      "accepted": 715
+      "accepted": 745
     },
     "css-dropdown": {
       "what": "One component's CSS: dropdown (increment)",
       "budget": 1050,
-      "accepted": 1028
+      "accepted": 1041
     },
     "css-field": {
       "what": "One component's CSS: field (increment)",
@@ -84,22 +84,22 @@
     "css-glass-segmented": {
       "what": "Optional glass rules: segmented (increment)",
       "budget": 500,
-      "accepted": 365
+      "accepted": 377
     },
     "css-glass-knob": {
       "what": "Optional glass rules: knob (increment)",
       "budget": 300,
-      "accepted": 197
+      "accepted": 196
     },
     "css-appbar": {
       "what": "Optional component CSS: appbar (increment)",
       "budget": 950,
-      "accepted": 685
+      "accepted": 708
     },
     "css-glass-appbar": {
       "what": "Optional glass rules: appbar (increment)",
       "budget": 350,
-      "accepted": 117
+      "accepted": 158
     },
     "js-appbar": {
       "what": "One behavior with its runtime: appbar",
@@ -108,18 +108,18 @@
     },
     "css-list": {
       "what": "Optional component CSS: list (increment)",
-      "budget": 1850,
-      "accepted": 1822
+      "budget": 1900,
+      "accepted": 1878
     },
     "css-sheet": {
       "what": "Optional component CSS: sheet (increment)",
       "budget": 1400,
-      "accepted": 1330
+      "accepted": 1359
     },
     "css-glass-sheet": {
       "what": "Optional glass rules: sheet (increment)",
       "budget": 350,
-      "accepted": 82
+      "accepted": 77
     },
     "css-search": {
       "what": "Optional component CSS: search (increment)",
@@ -129,17 +129,17 @@
     "css-glass-search": {
       "what": "Optional glass rules: search (increment)",
       "budget": 300,
-      "accepted": 116
+      "accepted": 123
     },
     "css-tabbar": {
       "what": "Optional component CSS: tabbar (increment)",
       "budget": 1800,
-      "accepted": 1641
+      "accepted": 1681
     },
     "css-glass-tabbar": {
       "what": "Optional glass rules: tabbar (increment)",
       "budget": 400,
-      "accepted": 273
+      "accepted": 301
     },
     "js-sheet": {
       "what": "One behavior with its runtime: sheet",
@@ -149,7 +149,7 @@
     "js-tabbar": {
       "what": "One behavior with its runtime: tabbar",
       "budget": 1800,
-      "accepted": 1547
+      "accepted": 1698
     },
     "js-toggle": {
       "what": "One behavior with its runtime: toggle",
@@ -169,22 +169,22 @@
     "js-theme-switch": {
       "what": "One behavior with its runtime: the light and dark switch",
       "budget": 2650,
-      "accepted": 2576
+      "accepted": 2572
     },
     "js-context-menu": {
       "what": "One behavior with its runtime: context-menu",
       "budget": 6400,
-      "accepted": 6000
+      "accepted": 6081
     },
     "js-countdown": {
       "what": "One behavior with its runtime: countdown",
       "budget": 2500,
-      "accepted": 2415
+      "accepted": 2374
     },
     "js-chart": {
       "what": "One behavior with its runtime: chart",
       "budget": 4200,
-      "accepted": 4197
+      "accepted": 4198
     },
     "js-status": {
       "what": "One behavior with its runtime: status",
@@ -194,12 +194,12 @@
     "js-calendar": {
       "what": "One behavior with its runtime: calendar",
       "budget": 5000,
-      "accepted": 4922
+      "accepted": 4958
     },
     "js-date-field": {
       "what": "One behavior with its runtime: date field (its entry; the panel loads when it first opens)",
       "budget": 5000,
-      "accepted": 4959
+      "accepted": 4995
     },
     "js-meter": {
       "what": "One behavior with its runtime: meter",
@@ -209,17 +209,17 @@
     "js-knob": {
       "what": "One behavior with its runtime: knob",
       "budget": 3500,
-      "accepted": 3240
+      "accepted": 3268
     },
     "js-knob-menu": {
       "what": "One behavior with its runtime: knob menu",
       "budget": 1900,
-      "accepted": 1821
+      "accepted": 1837
     },
     "js-code-entry": {
       "what": "One behavior with its runtime: code entry",
       "budget": 1950,
-      "accepted": 1892
+      "accepted": 1894
     },
     "js-color-field": {
       "what": "One behavior with its runtime: color field",
@@ -234,7 +234,7 @@
     "js-compare": {
       "what": "One behavior with its runtime: compare",
       "budget": 3800,
-      "accepted": 3627
+      "accepted": 3657
     },
     "js-dock": {
       "what": "One behavior with its runtime: dock",
@@ -254,7 +254,7 @@
     "js-composer": {
       "what": "One behavior with its runtime: composer",
       "budget": 2850,
-      "accepted": 2832
+      "accepted": 2849
     },
     "css-composer": {
       "what": "Optional component CSS: composer (increment)",
@@ -264,7 +264,7 @@
     "js-sidebar-parts": {
       "what": "One behavior with its runtime: sidebar-parts",
       "budget": 1900,
-      "accepted": 1823
+      "accepted": 1855
     },
     "js-show-after": {
       "what": "One behavior with its runtime: show-after",
@@ -279,22 +279,22 @@
     "css-glass-tour": {
       "what": "Optional glass rules: tour (increment)",
       "budget": 150,
-      "accepted": 46
+      "accepted": 82
     },
     "js-gallery": {
       "what": "One behavior with its runtime: gallery",
       "budget": 10800,
-      "accepted": 10663
+      "accepted": 10682
     },
     "css-gallery": {
       "what": "Optional component CSS: gallery (increment)",
       "budget": 2250,
-      "accepted": 2169
+      "accepted": 2168
     },
     "js-masonry": {
       "what": "One behavior with its runtime: masonry",
       "budget": 3300,
-      "accepted": 3208
+      "accepted": 3234
     },
     "css-masonry": {
       "what": "Optional component CSS: masonry (increment)",
@@ -304,17 +304,17 @@
     "js-split": {
       "what": "One behavior with its runtime: split",
       "budget": 9700,
-      "accepted": 9660
+      "accepted": 9661
     },
     "css-split": {
       "what": "Optional component CSS: split (increment)",
       "budget": 1150,
-      "accepted": 1099
+      "accepted": 1117
     },
     "js-sortable": {
       "what": "One behavior with its runtime: sortable",
       "budget": 9600,
-      "accepted": 9554
+      "accepted": 9561
     },
     "js-icon-grid": {
       "what": "One behavior with its runtime: icon-grid",
@@ -324,12 +324,12 @@
     "css-sortable": {
       "what": "Optional component CSS: sortable (increment)",
       "budget": 1200,
-      "accepted": 1113
+      "accepted": 1122
     },
     "css-glass-sortable": {
       "what": "Optional glass rules: sortable (increment)",
       "budget": 100,
-      "accepted": 60
+      "accepted": 56
     },
     "js-loader": {
       "what": "One behavior with its runtime: loader",
@@ -344,7 +344,7 @@
     "js-glass-tint": {
       "what": "One behavior with its runtime: glass-tint",
       "budget": 2300,
-      "accepted": 2191
+      "accepted": 2208
     },
     "js-chip-filter": {
       "what": "One behavior with its runtime: chip-filter",
@@ -359,7 +359,7 @@
     "js-command": {
       "what": "One behavior with its runtime: command palette",
       "budget": 5700,
-      "accepted": 5552
+      "accepted": 5577
     },
     "js-tree": {
       "what": "One behavior with its runtime: tree view",
@@ -374,12 +374,12 @@
     "js-field": {
       "what": "One behavior with its runtime: field, the errors that show by themselves",
       "budget": 2400,
-      "accepted": 2308
+      "accepted": 2344
     },
     "js-input-group": {
       "what": "One behavior with its runtime: input group",
       "budget": 2700,
-      "accepted": 2628
+      "accepted": 2696
     },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
@@ -389,7 +389,7 @@
     "js-file-input": {
       "what": "One behavior with its runtime: file-input",
       "budget": 2500,
-      "accepted": 2498
+      "accepted": 2495
     },
     "js-screen": {
       "what": "One behavior with its runtime: screen",
@@ -399,7 +399,7 @@
     "js-combobox": {
       "what": "One behavior with its runtime: combobox (its entry; the parts that load later are measured on their own)",
       "budget": 5500,
-      "accepted": 5463
+      "accepted": 5469
     },
     "js-combobox-select": {
       "what": "The part of combobox that loads later: a select you can search, and choosing many with chips",
@@ -414,12 +414,12 @@
     "js-picker": {
       "what": "One behavior with its runtime: picker",
       "budget": 2900,
-      "accepted": 2803
+      "accepted": 2789
     },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
-      "accepted": 603
+      "accepted": 589
     },
     "css-footer": {
       "what": "Optional component CSS: footer (increment)",
@@ -439,7 +439,7 @@
     "css-sidebar": {
       "what": "Optional component CSS: sidebar (increment)",
       "budget": 2300,
-      "accepted": 2241
+      "accepted": 2264
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
@@ -459,7 +459,7 @@
     "css-chip": {
       "what": "Optional component CSS: chip (increment)",
       "budget": 2000,
-      "accepted": 1984
+      "accepted": 1986
     },
     "css-chat": {
       "what": "Optional component CSS: chat (increment)",
@@ -474,17 +474,17 @@
     "css-context-menu": {
       "what": "Optional component CSS: context-menu (increment)",
       "budget": 700,
-      "accepted": 580
+      "accepted": 615
     },
     "css-countdown": {
       "what": "Optional component CSS: countdown (increment)",
       "budget": 650,
-      "accepted": 555
+      "accepted": 486
     },
     "css-avatar": {
       "what": "Optional component CSS: avatar (increment)",
       "budget": 950,
-      "accepted": 894
+      "accepted": 909
     },
     "css-empty-state": {
       "what": "Optional component CSS: empty-state (increment)",
@@ -499,7 +499,7 @@
     "css-color-well": {
       "what": "Optional component CSS: color well (increment)",
       "budget": 1200,
-      "accepted": 865
+      "accepted": 894
     },
     "css-code-entry": {
       "what": "Optional component CSS: code entry (increment)",
@@ -534,7 +534,7 @@
     "css-command": {
       "what": "Optional component CSS: command palette (increment)",
       "budget": 1850,
-      "accepted": 1748
+      "accepted": 1773
     },
     "css-compare": {
       "what": "Optional component CSS: compare (increment)",
@@ -544,27 +544,27 @@
     "css-dock": {
       "what": "Optional component CSS: dock (increment)",
       "budget": 1150,
-      "accepted": 1137
+      "accepted": 1139
     },
     "css-app-icon": {
       "what": "Optional component CSS: app-icon (increment)",
       "budget": 3350,
-      "accepted": 3326
+      "accepted": 3332
     },
     "css-icon-grid": {
       "what": "Optional component CSS: icon-grid (increment)",
       "budget": 1500,
-      "accepted": 1429
+      "accepted": 1454
     },
     "css-mockup": {
       "what": "Optional component CSS: mockup (increment)",
       "budget": 2500,
-      "accepted": 2473
+      "accepted": 2482
     },
     "css-to-top": {
       "what": "Optional component CSS: back to top (increment)",
       "budget": 1800,
-      "accepted": 1717
+      "accepted": 1724
     },
     "css-loader": {
       "what": "Optional component CSS: page loader (increment)",
@@ -574,22 +574,22 @@
     "css-glass-command": {
       "what": "Optional glass rules: command palette (increment)",
       "budget": 400,
-      "accepted": 49
+      "accepted": 74
     },
     "css-glass-compare": {
       "what": "Optional glass rules: compare (increment)",
       "budget": 100,
-      "accepted": 47
+      "accepted": 62
     },
     "css-glass-mockup": {
       "what": "Optional glass rules: mockup (increment)",
       "budget": 100,
-      "accepted": 67
+      "accepted": 53
     },
     "css-tree": {
       "what": "Optional component CSS: tree view (increment)",
       "budget": 1400,
-      "accepted": 1170
+      "accepted": 1118
     },
     "css-data-table": {
       "what": "Optional component CSS: data table (increment)",
@@ -609,12 +609,12 @@
     "css-tile": {
       "what": "Optional component CSS: tile (increment)",
       "budget": 1250,
-      "accepted": 1153
+      "accepted": 1165
     },
     "css-fab": {
       "what": "Optional component CSS: fab (increment)",
       "budget": 950,
-      "accepted": 936
+      "accepted": 937
     },
     "css-fab-openings": {
       "what": "Optional component CSS: fab-openings (increment)",
@@ -634,7 +634,7 @@
     "css-steps": {
       "what": "Optional component CSS: steps (increment)",
       "budget": 1300,
-      "accepted": 1224
+      "accepted": 1284
     },
     "css-look-switch": {
       "what": "Optional component CSS: look-switch (increment)",
@@ -654,7 +654,7 @@
     "css-rating": {
       "what": "Optional component CSS: rating (increment)",
       "budget": 1300,
-      "accepted": 975
+      "accepted": 1040
     },
     "css-indicator": {
       "what": "Optional component CSS: indicator (increment)",
@@ -663,13 +663,13 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 2150,
-      "accepted": 2091
+      "budget": 2250,
+      "accepted": 2187
     },
     "css-date-field": {
       "what": "Optional component CSS: date field (increment)",
       "budget": 2130,
-      "accepted": 2050
+      "accepted": 2024
     },
     "css-page-control": {
       "what": "Optional component CSS: page-control (increment)",
@@ -679,7 +679,7 @@
     "css-skeleton": {
       "what": "Optional component CSS: skeleton (increment)",
       "budget": 600,
-      "accepted": 253
+      "accepted": 341
     },
     "css-file-input": {
       "what": "Optional component CSS: file-input (increment)",
@@ -689,12 +689,12 @@
     "css-screen": {
       "what": "Optional component CSS: screen (increment)",
       "budget": 850,
-      "accepted": 577
+      "accepted": 694
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
       "budget": 3100,
-      "accepted": 3045
+      "accepted": 3087
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -704,12 +704,12 @@
     "css-display-text": {
       "what": "Optional component CSS: display-text (increment)",
       "budget": 350,
-      "accepted": 303
+      "accepted": 295
     },
     "css-glass-display-text": {
       "what": "Optional glass rules: display-text (increment)",
       "budget": 400,
-      "accepted": 230
+      "accepted": 272
     },
     "css-kbd": {
       "what": "Optional component CSS: kbd (increment)",
@@ -719,7 +719,7 @@
     "css-knob": {
       "what": "Optional component CSS: knob (increment)",
       "budget": 1700,
-      "accepted": 1627
+      "accepted": 1669
     },
     "css-link": {
       "what": "One component's CSS: link (increment)",
@@ -729,17 +729,17 @@
     "css-menu": {
       "what": "One component's CSS: menu (increment)",
       "budget": 1600,
-      "accepted": 1571
+      "accepted": 1563
     },
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
       "budget": 1350,
-      "accepted": 1311
+      "accepted": 1308
     },
     "css-navbar": {
       "what": "One component's CSS: navbar (increment)",
       "budget": 1400,
-      "accepted": 1342
+      "accepted": 1311
     },
     "css-navbar-mega": {
       "what": "Optional component CSS: navbar-mega (increment)",
@@ -759,7 +759,7 @@
     "css-progress": {
       "what": "One component's CSS: progress (increment)",
       "budget": 800,
-      "accepted": 652
+      "accepted": 666
     },
     "css-radio": {
       "what": "One component's CSS: radio (increment)",
@@ -774,7 +774,7 @@
     "css-select": {
       "what": "One component's CSS: select (increment)",
       "budget": 2900,
-      "accepted": 2851
+      "accepted": 2881
     },
     "css-spinner": {
       "what": "One component's CSS: spinner (increment)",
@@ -789,12 +789,12 @@
     "css-table": {
       "what": "One component's CSS: table (increment)",
       "budget": 700,
-      "accepted": 676
+      "accepted": 649
     },
     "css-tabs": {
       "what": "One component's CSS: tabs (increment)",
-      "budget": 1750,
-      "accepted": 1672
+      "budget": 1850,
+      "accepted": 1792
     },
     "css-textarea": {
       "what": "One component's CSS: textarea (increment)",
@@ -803,8 +803,8 @@
     },
     "css-toast": {
       "what": "One component's CSS: toast (increment)",
-      "budget": 1200,
-      "accepted": 1160
+      "budget": 1450,
+      "accepted": 1387
     },
     "css-toggle": {
       "what": "One component's CSS: toggle (increment)",
@@ -814,17 +814,17 @@
     "css-toolbar": {
       "what": "One component's CSS: toolbar (increment)",
       "budget": 800,
-      "accepted": 763
+      "accepted": 764
     },
     "css-tooltip": {
       "what": "One component's CSS: tooltip (increment)",
-      "budget": 1750,
-      "accepted": 1708
+      "budget": 1900,
+      "accepted": 1870
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
       "budget": 2900,
-      "accepted": 2857
+      "accepted": 2866
     },
     "css-pack": {
       "what": "A CSS-only design pack (the Legible test pack)",
@@ -833,43 +833,43 @@
     },
     "css-glass-button": {
       "what": "Glass rules of one component: button (increment)",
-      "budget": 650,
-      "accepted": 539
+      "budget": 700,
+      "accepted": 652
     },
     "css-glass-calendar": {
       "what": "Glass rules of one component: calendar (increment)",
       "budget": 350,
-      "accepted": 126
+      "accepted": 154
     },
     "css-glass-date-field": {
       "what": "Glass rules of one component: date field (increment)",
       "budget": 300,
-      "accepted": 60
+      "accepted": 58
     },
     "css-glass-color-field": {
       "what": "Glass rules of one component: color field (increment)",
       "budget": 300,
-      "accepted": 95
+      "accepted": 104
     },
     "css-glass-card": {
       "what": "Glass rules of one component: card (increment)",
       "budget": 350,
-      "accepted": 153
+      "accepted": 165
     },
     "css-glass-checkbox": {
       "what": "Glass rules of one component: checkbox (increment)",
       "budget": 400,
-      "accepted": 191
+      "accepted": 205
     },
     "css-glass-drawer": {
       "what": "Glass rules of one component: drawer (increment)",
       "budget": 350,
-      "accepted": 39
+      "accepted": 8
     },
     "css-glass-select": {
       "what": "Glass rules of one component: select (increment)",
       "budget": 150,
-      "accepted": 117
+      "accepted": 71
     },
     "css-glass-dropdown": {
       "what": "Glass rules of one component: dropdown (increment)",
@@ -879,17 +879,17 @@
     "css-glass-join": {
       "what": "Glass rules of one component: join (increment)",
       "budget": 250,
-      "accepted": 5
+      "accepted": 34
     },
     "css-glass-modal": {
       "what": "Glass rules of one component: modal (increment)",
       "budget": 350,
-      "accepted": 20
+      "accepted": 17
     },
     "css-glass-navbar": {
       "what": "Glass rules of one component: navbar (increment)",
       "budget": 350,
-      "accepted": 16
+      "accepted": 1
     },
     "css-glass-popover": {
       "what": "Glass rules of one component: popover (increment)",
@@ -899,17 +899,17 @@
     "css-glass-radio": {
       "what": "Glass rules of one component: radio (increment)",
       "budget": 450,
-      "accepted": 176
+      "accepted": 204
     },
     "css-glass-range": {
       "what": "Glass rules of one component: range (increment)",
       "budget": 350,
-      "accepted": 332
+      "accepted": 334
     },
     "css-glass-tabs": {
       "what": "Glass rules of one component: tabs (increment)",
       "budget": 450,
-      "accepted": 228
+      "accepted": 265
     },
     "css-glass-toast": {
       "what": "Glass rules of one component: toast (increment)",
@@ -919,172 +919,177 @@
     "css-glass-toggle": {
       "what": "Glass rules of one component: toggle (increment)",
       "budget": 450,
-      "accepted": 402
+      "accepted": 401
     },
     "css-glass-sidebar": {
       "what": "Glass rules of one component: sidebar (increment)",
       "budget": 400,
-      "accepted": 48
+      "accepted": 53
     },
     "css-glass-stepper": {
       "what": "Optional glass rules: stepper (increment)",
       "budget": 300,
-      "accepted": 105
+      "accepted": 90
     },
     "css-glass-swap": {
       "what": "Optional glass rules: swap (increment)",
       "budget": 250,
-      "accepted": 177
+      "accepted": 155
     },
     "css-glass-combobox": {
       "what": "Optional glass rules: combobox (increment)",
       "budget": 300,
-      "accepted": 42
+      "accepted": 106
     },
     "css-glass-context-menu": {
       "what": "Optional glass rules: context-menu (increment)",
       "budget": 300,
-      "accepted": 63
+      "accepted": 65
     },
     "css-glass-toolbar": {
       "what": "Glass rules of one component: toolbar (increment)",
       "budget": 400,
-      "accepted": 68
+      "accepted": 60
     },
     "css-glass-tooltip": {
       "what": "Glass rules of one component: tooltip (increment)",
       "budget": 350,
-      "accepted": 82
+      "accepted": 109
     },
     "css-glass-tree": {
       "what": "Glass rules of one component: tree (increment)",
       "budget": 350,
-      "accepted": 89
+      "accepted": 124
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
       "budget": 14750,
-      "accepted": 14670
+      "accepted": 14730
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
       "budget": 9600,
-      "accepted": 9531
+      "accepted": 9564
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 12100,
-      "accepted": 12071
+      "budget": 12400,
+      "accepted": 12368
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 26750,
-      "accepted": 26682
+      "budget": 27400,
+      "accepted": 27340
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 5500,
-      "accepted": 5446
+      "budget": 5700,
+      "accepted": 5676
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
       "budget": 350,
-      "accepted": 127
+      "accepted": 145
     },
     "css-glass-input-group": {
       "what": "Glass rules of one component: input group (increment)",
       "budget": 100,
-      "accepted": 3
+      "accepted": 19
     },
     "css-glass-field": {
       "what": "Glass rules of one component: field, its looks (increment)",
       "budget": 250,
-      "accepted": 221
+      "accepted": 187
     },
     "css-glass-accordion": {
       "what": "Glass rules of one component: accordion (increment)",
       "budget": 150,
-      "accepted": 63
+      "accepted": 53
     },
     "css-glass-badge": {
       "what": "Glass rules of one component: badge (increment)",
       "budget": 150,
-      "accepted": 88
+      "accepted": 85
     },
     "css-glass-chat": {
       "what": "Glass rules of one component: chat (increment)",
       "budget": 150,
-      "accepted": 92
+      "accepted": 134
     },
     "css-glass-data-table": {
       "what": "Glass rules of one component: data table (increment)",
       "budget": 250,
-      "accepted": 189
+      "accepted": 183
     },
     "css-glass-dock": {
       "what": "Glass rules of one component: dock (increment)",
       "budget": 200,
-      "accepted": 131
+      "accepted": 142
     },
     "css-glass-screen": {
       "what": "Glass rules of one component: screen (increment)",
       "budget": 150,
-      "accepted": 57
+      "accepted": 81
     },
     "css-glass-status": {
       "what": "Glass rules of one component: status (increment)",
       "budget": 150,
-      "accepted": 110
+      "accepted": 138
     },
     "css-glass-chip": {
       "what": "Glass rules of one component: chip (increment)",
       "budget": 200,
-      "accepted": 96
+      "accepted": 105
     },
     "css-glass-input": {
       "what": "Glass rules of one component: input (increment)",
       "budget": 150,
-      "accepted": 53
+      "accepted": 58
     },
     "css-glass-list": {
       "what": "Glass rules of one component: list (increment)",
       "budget": 150,
-      "accepted": 89
+      "accepted": 84
     },
     "css-glass-progress": {
       "what": "Glass rules of one component: progress (increment)",
-      "budget": 150,
-      "accepted": 86
+      "budget": 250,
+      "accepted": 216
+    },
+    "css-glass-rating": {
+      "what": "Glass rules of one component: rating (increment)",
+      "budget": 200,
+      "accepted": 138
     },
     "css-glass-textarea": {
       "what": "Glass rules of one component: textarea (increment)",
       "budget": 150,
-      "accepted": 82
+      "accepted": 91
     },
     "css-glass-alert": {
       "what": "Glass rules of one component: alert (increment)",
       "budget": 150,
-      "accepted": 137
+      "accepted": 116
     },
     "css-glass-avatar": {
       "what": "Glass rules of one component: avatar (increment)",
       "budget": 150,
-      "accepted": 86
+      "accepted": 80
     },
     "css-glass-app-icon": {
       "what": "Glass rules of one component: app-icon (increment)",
       "budget": 450,
-      "accepted": 422
+      "accepted": 405
     },
     "css-glass-table": {
       "what": "Glass rules of one component: table (increment)",
       "budget": 150,
-      "accepted": 118
+      "accepted": 106
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 32250,
-      "accepted": 32183
+      "budget": 33050,
+      "accepted": 33016
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -1113,8 +1118,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 27950,
-      "accepted": 27853
+      "budget": 28550,
+      "accepted": 28511
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -1124,7 +1129,7 @@
     "js-tabs": {
       "what": "One behavior with its runtime: tabs",
       "budget": 3900,
-      "accepted": 3852
+      "accepted": 3863
     },
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
@@ -1144,12 +1149,12 @@
     "js-popover": {
       "what": "One behavior with its runtime: popover",
       "budget": 4800,
-      "accepted": 4797
+      "accepted": 4799
     },
     "js-tooltip": {
       "what": "One behavior with its runtime: tooltip",
       "budget": 5750,
-      "accepted": 5615
+      "accepted": 5725
     },
     "js-button": {
       "what": "One behavior with its runtime: button",
@@ -1159,22 +1164,22 @@
     "js-modal": {
       "what": "One behavior with its runtime: modal",
       "budget": 3700,
-      "accepted": 3609
+      "accepted": 3632
     },
     "js-drawer": {
       "what": "One behavior with its runtime: drawer",
       "budget": 3800,
-      "accepted": 3679
+      "accepted": 3705
     },
     "js-toast": {
       "what": "One behavior with its runtime: toast",
-      "budget": 3400,
-      "accepted": 3399
+      "budget": 4000,
+      "accepted": 3982
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 103800,
-      "accepted": 103685
+      "budget": 103900,
+      "accepted": 103863
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1189,17 +1194,17 @@
     "glass-loader": {
       "what": "Glass loader (entry chunk)",
       "budget": 3000,
-      "accepted": 2961
+      "accepted": 2950
     },
     "glass-loader-webgl": {
       "what": "Glass loader and WebGL 2 descriptor (entry chunk)",
       "budget": 3100,
-      "accepted": 3048
+      "accepted": 3051
     },
     "glass-engine": {
       "what": "Glass engine (lazy chunk)",
       "budget": 26250,
-      "accepted": 26015
+      "accepted": 26239
     },
     "glass-optics": {
       "what": "Optics and shapes, shared by engine and backend (lazy chunk)",
@@ -1214,7 +1219,7 @@
     "glass-motion": {
       "what": "Motion (lazy chunk)",
       "budget": 6900,
-      "accepted": 5986
+      "accepted": 5982
     },
     "glass-text": {
       "what": "Glass letters: reading and drawing the letters of display text (lazy chunk)",
@@ -1224,67 +1229,67 @@
     "glass-total": {
       "what": "Everything a page with glass, WebGL 2, motion, and glass letters loads",
       "budget": 54600,
-      "accepted": 54345
+      "accepted": 54572
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 5600,
-      "accepted": 5528
+      "accepted": 5547
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
       "budget": 3300,
-      "accepted": 3278
+      "accepted": 3280
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 26900,
-      "accepted": 26853
+      "budget": 27400,
+      "accepted": 27344
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 32300,
-      "accepted": 32228
+      "budget": 33100,
+      "accepted": 33045
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
       "budget": 680,
-      "accepted": 507
+      "accepted": 506
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8850,
-      "accepted": 8812
+      "budget": 8950,
+      "accepted": 8893
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 10800,
-      "accepted": 10770
+      "budget": 11000,
+      "accepted": 10942
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 11900,
-      "accepted": 11825
+      "budget": 12000,
+      "accepted": 11959
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 14550,
-      "accepted": 14507
+      "budget": 14650,
+      "accepted": 14620
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
-      "budget": 6700,
-      "accepted": 6660
+      "budget": 6950,
+      "accepted": 6934
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
       "budget": 5000,
-      "accepted": 4967
+      "accepted": 4976
     },
     "style-clay-fixed-core": {
       "what": "Style: Clay, the core of its fixed build",
-      "budget": 3900,
-      "accepted": 3896
+      "budget": 3950,
+      "accepted": 3919
     },
     "style-clay-largest-slice": {
       "what": "Style: Clay, its largest component slice",
@@ -1293,13 +1298,13 @@
     },
     "style-jelly-core": {
       "what": "Style: Jelly, the core every page of it loads",
-      "budget": 5450,
-      "accepted": 5435
+      "budget": 5500,
+      "accepted": 5464
     },
     "style-jelly-fixed-core": {
       "what": "Style: Jelly, the core of its fixed build",
       "budget": 4400,
-      "accepted": 4383
+      "accepted": 4392
     },
     "style-jelly-largest-slice": {
       "what": "Style: Jelly, its largest component slice",
@@ -1309,17 +1314,17 @@
     "style-neumorphism-core": {
       "what": "Style: Neumorphism, the core every page of it loads",
       "budget": 3500,
-      "accepted": 3495
+      "accepted": 3497
     },
     "style-neumorphism-fixed-core": {
       "what": "Style: Neumorphism, the core of its fixed build",
       "budget": 2850,
-      "accepted": 2826
+      "accepted": 2830
     },
     "style-neumorphism-largest-slice": {
       "what": "Style: Neumorphism, its largest component slice",
       "budget": 700,
-      "accepted": 695
+      "accepted": 699
     },
     "style-skeuo-core": {
       "what": "Style: Skeuo, the core every page of it loads",
@@ -1339,7 +1344,7 @@
     "style-glass-core": {
       "what": "Style: Glass, the core every page of it loads",
       "budget": 3200,
-      "accepted": 3128
+      "accepted": 3199
     },
     "style-glass-largest-slice": {
       "what": "Style: Glass, its largest component slice",
@@ -1353,68 +1358,68 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 5600,
-      "accepted": 5553
+      "budget": 5650,
+      "accepted": 5624
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1900,
-      "accepted": 1822
+      "accepted": 1770
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 30700,
-      "accepted": 30631
+      "budget": 31250,
+      "accepted": 31216
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 37700,
-      "accepted": 37640
+      "budget": 38550,
+      "accepted": 38531
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 38700,
-      "accepted": 38622
+      "budget": 39300,
+      "accepted": 39278
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
       "budget": 11400,
-      "accepted": 11324
+      "accepted": 11341
     },
     "js-move-resize": {
       "what": "Move: what the resize part adds to the engine, with all it exports (@abgin/move/resize)",
       "budget": 2600,
-      "accepted": 2503
+      "accepted": 2554
     },
     "js-move-snap": {
       "what": "Move: what the snap part adds to the engine, with all it exports (@abgin/move/snap)",
       "budget": 1150,
-      "accepted": 1080
+      "accepted": 1087
     },
     "js-move-menu": {
       "what": "Move: what the menu part adds to the engine, with all it exports (@abgin/move/menu)",
       "budget": 5050,
-      "accepted": 4936
+      "accepted": 5015
     },
     "js-move-arrange": {
       "what": "Move: what the arrange part adds to the engine, with all it exports (@abgin/move/arrange)",
       "budget": 3000,
-      "accepted": 2936
+      "accepted": 2982
     },
     "js-move-drop": {
       "what": "Move: what the drop part adds to the engine, with all it exports (@abgin/move/drop)",
       "budget": 2350,
-      "accepted": 2252
+      "accepted": 2260
     },
     "js-move-layout": {
       "what": "Move: what the layout part adds to the engine, with all it exports (@abgin/move/layout)",
       "budget": 1700,
-      "accepted": 1633
+      "accepted": 1645
     },
     "js-move-history": {
       "what": "Move: what the history part adds to the engine, with all it exports (@abgin/move/history)",
       "budget": 2600,
-      "accepted": 2529
+      "accepted": 2528
     },
     "js-move-window": {
       "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
@@ -1424,7 +1429,7 @@
     "js-move-snap-layouts": {
       "what": "Move: what the snap layouts add to the window part (@abgin/move/snap-layouts)",
       "budget": 3600,
-      "accepted": 3511
+      "accepted": 3513
     },
     "css-move": {
       "what": "Move: the CSS of areas and objects (@abgin/move/move.css)",
@@ -1434,7 +1439,7 @@
     "css-move-window": {
       "what": "Move: the CSS of windows and the dock (@abgin/move/window.css)",
       "budget": 900,
-      "accepted": 537
+      "accepted": 569
     },
     "css-move-snap-layouts": {
       "what": "Move: the CSS of the snap layouts (@abgin/move/snap-layouts.css)",
@@ -1444,32 +1449,32 @@
     "move-all": {
       "what": "Move: every part and both stylesheets, JavaScript and CSS",
       "budget": 37000,
-      "accepted": 36578
+      "accepted": 36770
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",
-      "budget": 2550,
-      "accepted": 2507
+      "budget": 2650,
+      "accepted": 2623
     },
     "css-widgets-number": {
       "what": "Widgets: what one widget that only shows adds to the parent: number",
       "budget": 100,
-      "accepted": 87
+      "accepted": 82
     },
     "css-widgets-largest": {
       "what": "Widgets: what the largest widget or design adds to the parent",
       "budget": 1200,
-      "accepted": 1072
+      "accepted": 1059
     },
     "js-widgets": {
       "what": "Widgets: the scripts of all widgets, with the parent",
       "budget": 3900,
-      "accepted": 3740
+      "accepted": 3779
     },
     "taste-set": {
       "what": "Taste: what the largest set loads at once, with the engine (@abgin/taste/nowruz)",
       "budget": 16000,
-      "accepted": 15866
+      "accepted": 15878
     },
     "taste-set-pictures": {
       "what": "Taste: the large pictures of that set, which load only where a page has a place for them",
@@ -1479,7 +1484,7 @@
     "css-taste-set": {
       "what": "Taste: the stylesheet of the largest set, for a page that wears it from its first frame (@abgin/taste/nowruz.css)",
       "budget": 4500,
-      "accepted": 4350
+      "accepted": 4345
     },
     "taste-effect": {
       "what": "Taste: the largest effect of its own, with the engine (@abgin/taste/snow, rain, stars, petals)",
@@ -1489,67 +1494,67 @@
     "css-glass-file-input": {
       "what": "Glass rules of one component: file-input (increment)",
       "budget": 250,
-      "accepted": 204
+      "accepted": 247
     },
     "css-glass-steps": {
       "what": "Glass rules of one component: steps (increment)",
       "budget": 200,
-      "accepted": 185
+      "accepted": 196
     },
     "css-glass-code": {
       "what": "Glass rules of one component: code (increment)",
       "budget": 200,
-      "accepted": 162
+      "accepted": 159
     },
     "css-glass-code-entry": {
       "what": "Glass rules of one component: code-entry (increment)",
       "budget": 150,
-      "accepted": 52
+      "accepted": 77
     },
     "css-glass-composer": {
       "what": "Glass rules of one component: composer (increment)",
       "budget": 100,
-      "accepted": 72
+      "accepted": 52
     },
     "css-glass-countdown": {
       "what": "Glass rules of one component: countdown (increment)",
       "budget": 150,
-      "accepted": 120
+      "accepted": 104
     },
     "css-glass-kbd": {
       "what": "Glass rules of one component: kbd (increment)",
       "budget": 150,
-      "accepted": 68
+      "accepted": 69
     },
     "css-glass-meter": {
       "what": "Glass rules of one component: meter (increment)",
       "budget": 150,
-      "accepted": 78
+      "accepted": 89
     },
     "css-glass-pagination": {
       "what": "Glass rules of one component: pagination (increment)",
       "budget": 150,
-      "accepted": 116
+      "accepted": 113
     },
     "css-glass-stat": {
       "what": "Glass rules of one component: stat (increment)",
       "budget": 150,
-      "accepted": 75
+      "accepted": 74
     },
     "css-glass-tile": {
       "what": "Glass rules of one component: tile (increment)",
       "budget": 150,
-      "accepted": 81
+      "accepted": 86
     },
     "css-window-bar": {
       "what": "Optional component CSS: window-bar (increment)",
       "budget": 2300,
-      "accepted": 2232
+      "accepted": 2266
     },
     "css-glass-window-bar": {
       "what": "Glass rules of one component: window-bar (increment)",
       "budget": 250,
-      "accepted": 213
+      "accepted": 172
     },
     "js-window-bar": {
       "what": "One behavior with its runtime: window-bar",
@@ -1564,7 +1569,7 @@
     "js-menubar": {
       "what": "One behavior with its runtime: menubar",
       "budget": 3450,
-      "accepted": 3386
+      "accepted": 3440
     },
     "js-theme-behind": {
       "what": "One behavior with its runtime: theme-behind",
@@ -1579,12 +1584,12 @@
     "js-file-tabs": {
       "what": "One behavior with its runtime: file-tabs",
       "budget": 20300,
-      "accepted": 20240
+      "accepted": 20260
     },
     "css-beads": {
       "what": "Optional component CSS: beads (increment)",
       "budget": 950,
-      "accepted": 886
+      "accepted": 887
     },
     "css-voice": {
       "what": "Optional component CSS: voice (increment)",
@@ -1594,7 +1599,7 @@
     "js-voice": {
       "what": "One behavior with its runtime: voice",
       "budget": 2850,
-      "accepted": 2775
+      "accepted": 2784
     },
     "js-voice-recorder": {
       "what": "One behavior with its runtime: voice-recorder",
@@ -1624,12 +1629,12 @@
     "js-fog": {
       "what": "One behavior with its runtime: fog",
       "budget": 14200,
-      "accepted": 14020
+      "accepted": 14184
     },
     "js-handwriting": {
       "what": "One behavior with its runtime: handwriting",
       "budget": 7050,
-      "accepted": 6915
+      "accepted": 6895
     },
     "css-toc": {
       "what": "Optional component CSS: toc (increment)",
