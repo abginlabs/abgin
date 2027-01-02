@@ -275,7 +275,7 @@
     content: "";
     position: absolute;
     inset: 1px;
-    border: 2px solid currentcolor;
+    border: var(--ab-control-on-line, 2px solid currentcolor);
     border-radius: inherit;
     pointer-events: none;
     display: var(--ab-private-btn-ring, revert-layer);

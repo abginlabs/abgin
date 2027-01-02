@@ -37,12 +37,12 @@ Element: `<details name> with <summary>`. JavaScript: none.
 
 | Moment | What you see |
 |---|---|
-| Open or close an item | The chevron turns over. The content shows or hides at once |
+| Open or close an item | The panel grows or folds on a soft spring while the content fades in, and the chevron turns over |
 | Hover | The summary row tints under the pointer |
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, and it doesn't open |
 
-With reduced motion the chevron flips at once.
+With reduced motion it opens and closes at once. Browsers that can't grow to the height of the content fade it in.
 
 ## Disabled
 

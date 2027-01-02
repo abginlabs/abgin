@@ -1,13 +1,29 @@
-/* Rating, Jelly: jelly stars, lit on the side of the light with a soft shadow under them; the chosen ones are amber
-   yellow. */
+/* Rating, Jelly: jelly stars with soft points: deep at the top, light pooled at the foot, a wet shine and a glint on the side of the
+   light, and a glow of their color on the page. Empty ones are clear jelly. */
 
 @layer abgin.design {
   [data-style="jelly"] .rating {
-    --ab-rating-empty: var(--jl-rating-empty);
+    --ab-rating-shape: var(--ab-rating-shape-soft);
+    --ab-rating-empty: transparent;
+    --ab-rating-hollow: linear-gradient(var(--jl-lo-deep), oklch(100% 0 0 / 0) 60%) var(--jl-rating-empty);
+    --ab-rating-rim: transparent;
+    /* The edge of a chosen star: its color, deep enough for 3:1 on the page. */
+    --ab-private-rating-deep: color-mix(in oklab, var(--ab-rating-color), oklch(32% 0.08 50) 55%);
+    --ab-rating-track: var(--jl-rating-empty);
+    --ab-rating-face:
+      radial-gradient(7% 5% at 41% 27%, oklch(100% 0 0 / 0.95) 50%, oklch(100% 0 0 / 0)),
+      radial-gradient(26% 22% at 46% 26%, oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0)),
+      radial-gradient(62% 52% at 50% 96%, oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0)),
+      linear-gradient(color-mix(in oklab, var(--ab-rating-color) 84%, oklch(40% 0.16 50)), transparent 75%);
   }
   [data-style="jelly"] .rating > input {
-    --ab-rating-input-filter: drop-shadow(
-      calc(1px * var(--jl-sx)) calc(1.5px + 1px * var(--jl-sy)) 1.5px var(--jl-drop)
-    );
+    --ab-rating-input-filter: none;
+  }
+  [data-style="jelly"] .rating > input:is(:checked, :has(~ input:checked)) {
+    --ab-rating-input-filter: drop-shadow(0 0 0.5px var(--ab-private-rating-deep))
+      drop-shadow(
+        calc(0.5px * var(--jl-sx)) calc(1px + 1.5px * var(--jl-sy)) 1.5px
+          color-mix(in oklab, var(--ab-private-rating-deep) 50%, transparent)
+      );
   }
 }

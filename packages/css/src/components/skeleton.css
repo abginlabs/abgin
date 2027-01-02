@@ -2,49 +2,39 @@
    On a block, such as <div class="skeleton" aria-hidden="true"></div>, it is a box one line tall and as wide as it can
    be, or the size you give it. Around text, such as <span class="skeleton">Somebody's name</span>, each line of the text
    turns into a gray bar of its own length and the letters hide. Around a picture it keeps the picture's size and hides
-   it. .skeleton-circle is a round placeholder for an avatar. It pulses slowly while it waits, and stays still with
-   reduced motion. */
+   it. .skeleton-circle is a round placeholder for an avatar. A soft light passes over it while it waits; with
+   reduced motion it stays still. */
 
 @layer abgin.components {
+  /* One soft light passes over the shape, slanted as light through a window, and rests before it comes again. It runs by
+     length, not by share of the shape, so over shapes that start at the same edge it is one light; only a very wide shape
+     hurries it. */
   @keyframes ab-skeleton {
-    /* A slow breath, close to a sine wave: full, dim, full. */
-    from,
+    from {
+      background-position-x: calc(50% - (50% + var(--ab-skeleton-beam)) * var(--ab-direction-sign));
+    }
+    75%,
     to {
-      opacity: 1;
-    }
-    12.5%,
-    87.5% {
-      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.146);
-    }
-    25%,
-    75% {
-      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.5);
-    }
-    37.5%,
-    62.5% {
-      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.854);
-    }
-    50% {
-      opacity: var(--ab-skeleton-dim);
+      background-position-x: calc(
+        50% + (max(var(--ab-skeleton-beam) * 4, 100% + var(--ab-skeleton-beam)) - 50%) * var(--ab-direction-sign)
+      );
     }
   }
 
+  /* @include skeleton-light */
   .skeleton {
     /* See-through, so it works on any surface, glass included. */
     --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
     --ab-skeleton-radius: var(--ab-radius-indicator);
-    --ab-skeleton-dim: 0.5;
 
     min-block-size: 1lh;
     border-radius: var(--ab-skeleton-radius);
-    background-color: var(--ab-skeleton-fill);
     color: transparent;
     /* Around text, every line gets its own rounded bar. */
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     pointer-events: none;
     user-select: none;
-    animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
     box-shadow: var(--ab-skeleton-depth, revert-layer);
   }
   /* What is inside keeps its size but doesn't show. */
@@ -72,7 +62,7 @@
   @media (forced-colors: active) {
     .skeleton {
       forced-color-adjust: none;
-      background-color: GrayText;
+      background: GrayText;
     }
   }
 }

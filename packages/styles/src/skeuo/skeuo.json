@@ -209,7 +209,7 @@
       "properties": ["padding-block-end"]
     },
     "tabbar": {
-      "why": "An LED beside each item, drawn on its free ::after, and labels in capitals.",
+      "why": "A lamp over the current item, drawn on its free ::after, and labels in capitals.",
       "properties": [
         "background-color",
         "background-image",
@@ -222,8 +222,7 @@
         "inset-block-start",
         "inset-inline-start",
         "position",
-        "text-transform",
-        "transition"
+        "text-transform"
       ]
     },
     "table": {

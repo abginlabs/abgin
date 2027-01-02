@@ -57,7 +57,12 @@
     @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
       :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) {
         --ab-part-color: var(--ab-select-color); /* a style's chosen row takes it */
-        --ab-select-inset: calc(var(--ab-space) * 1.5);
+        /* A rounder panel keeps its rows a little further in. */
+        --ab-select-inset: clamp(
+          calc(var(--ab-space) * 1.5),
+          calc(var(--ab-radius-container) * 0.3),
+          calc(var(--ab-space) * 2.5)
+        );
         --ab-select-list-size: 24rem;
         --ab-select-list-max: 21rem;
         --ab-select-list-radius: min(
@@ -213,8 +218,10 @@
           text-indent: 0;
         }
       }
-      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) optgroup + optgroup {
+      /* A heading stands clear of the rows before it, which may end in the wash of the chosen one, and close to its own. */
+      :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) :is(option, optgroup) + optgroup {
         margin-block-start: var(--ab-gap-related);
+        padding-block-start: var(--ab-gap-tight);
       }
       :is(.select, .select-list):where(:not([multiple], [size]:not([size="1"]))) hr {
         margin: var(--ab-select-inset);

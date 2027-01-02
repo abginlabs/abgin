@@ -143,6 +143,7 @@
     /* stylelint-disable-next-line abgin/named-gap -- an icon over its small name reads as one mark: closer than any gap */
     gap: calc(var(--ab-space) * 0.5);
     min-inline-size: 0;
+    padding-block: var(--ab-tabbar-item-padding-block, 0);
     padding-inline: 0.25rem;
     border: 0;
     border-radius: var(--ab-radius-pill);

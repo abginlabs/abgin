@@ -14,7 +14,7 @@ const row = (name: string) => `  <li class="list-row">
   </li>`;
 
 export const page: Page = {
-  since: "0.7.0",
+  since: "0.11.0",
   title: "Skeleton",
   lead: "Holds the place of what is still loading, so nothing jumps when it arrives.",
   tile: {
@@ -82,7 +82,8 @@ people.ariaBusy = "false";`,
       settings: [
         ["--ab-skeleton-fill", "The gray"],
         ["--ab-skeleton-radius", "The corners"],
-        ["--ab-skeleton-dim", "How far it fades as it pulses"],
+        ["--ab-skeleton-light", "The light that glides over it"],
+        ["--ab-skeleton-beam", "How wide the light is"],
         ["--ab-skeleton-size", "The size of the circle"],
       ],
     },

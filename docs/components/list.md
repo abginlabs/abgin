@@ -118,7 +118,7 @@ same list keeps the room, so every title starts on one edge.
 ## The chosen row
 
 In a list beside the thing it opens, such as the chats of a messenger, mark the open one with `aria-current="page"` (or
-`"true"`). It takes the look of a chosen item in every style: a soft fill, a line at its start, and a stronger title.
+`"true"`). It takes the look of a chosen item in every style: a soft fill and a stronger title.
 
 ```html
 <a class="list-row" href="/chats/lake-house" aria-current="page">…</a>

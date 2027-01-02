@@ -131,7 +131,8 @@ script follows the same direction.
 ## Standard and glass
 
 The actions are buttons, so they look like buttons in each appearance: solid in Standard and glass with
-`data-style="glass"`. The row itself keeps the look of its list.
+`data-style="glass"`. The row itself keeps the look of its list. The line between two rows belongs to the
+list, so it stays in place while a row slides.
 
 ## Disabled
 

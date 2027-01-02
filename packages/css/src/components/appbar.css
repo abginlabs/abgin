@@ -30,7 +30,8 @@
     position: absolute;
     z-index: -1;
     inset: 0 0 -1.5rem;
-    background: linear-gradient(to bottom, var(--ab-appbar-edge) 40%, transparent);
+    /* Full behind the title and the buttons, so no line of text shows through them, then it fades. */
+    background: linear-gradient(to bottom, var(--ab-appbar-edge) calc(100% - var(--ab-space) * 8), transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);

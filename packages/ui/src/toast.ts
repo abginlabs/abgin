@@ -1,10 +1,11 @@
 // Toasts (COMPONENT_STANDARD.md section 13): messages that appear over the page and are read to assistive technology. A toaster
 // owns one region with two live regions, a queue, and the timers. It never moves focus; it waits while someone reads (pointer
-// or focus on a toast, a hidden page), and messages with an action, or that the caller wants to stay, stay.
+// or focus on a toast, a hidden page). A line on each one shows the time it has left. A message with an action gives more of
+// it, and one the caller wants to stay, stays, with a button that closes it.
 
 import { readPrefix } from "@abgin/core/config";
 import { createScope, type Scope } from "@abgin/core/lifecycle";
-import { moveTogether } from "@abgin/core/motion";
+import { leaveTogether, motionScale, moveTogether } from "@abgin/core/motion";
 import { rememberFocus, type FocusReturn } from "./focus.ts";
 
 export type ToastColor = "neutral" | "info" | "success" | "warning" | "error";
@@ -13,11 +14,11 @@ export interface ToastOptions {
   readonly message: string;
   readonly title?: string;
   readonly color?: ToastColor;
-  /** Milliseconds it stays, or `Infinity`. Default: 6000, and `Infinity` with an action. */
+  /** Milliseconds it stays, or `Infinity`. Default: 6000, and twice as long with an action. */
   readonly duration?: number;
   /** A button; it closes the toast unless the handler returns `false`. */
   readonly action?: { readonly label: string; readonly onClick: () => unknown };
-  /** Label of the button that closes it; `null` for none (only with a duration). */
+  /** Gives it a button that closes it, with this label. Only one that stays (`Infinity`) has one without asking. */
   readonly dismissLabel?: string | null;
   /** Interrupts assistive technology; errors do by default. */
   readonly assertive?: boolean;
@@ -39,7 +40,7 @@ export interface ToasterOptions {
   readonly max?: number;
   /** Accessible name of the region (default `Notifications`). */
   readonly label?: string;
-  /** Default label of the buttons that close a toast (default `Dismiss`). */
+  /** Label of the button that closes a toast that stays (default `Dismiss`). */
   readonly dismissLabel?: string;
   readonly duration?: number;
   /** Where the region is, for its theme, design, and direction (default: the body; a modal dialog while one is open). */
@@ -62,6 +63,8 @@ interface Item {
   readonly options: ToastOptions;
   element: HTMLElement | null;
   scope: Scope | null;
+  /** The line that shows the time left. */
+  line: HTMLElement | null;
   remaining: number;
   startedAt: number;
   timer: ReturnType<typeof setTimeout> | null;
@@ -104,10 +107,12 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
     clearTimeout(item.timer);
     item.timer = null;
     item.remaining -= performance.now() - item.startedAt;
+    if (item.line) item.line.style.animationPlayState = "paused";
   }
   function start(item: Item): void {
     if (paused || item.timer !== null || !item.element || !Number.isFinite(item.remaining)) return;
     item.startedAt = performance.now();
+    if (item.line) item.line.style.animationPlayState = "running";
     item.timer = setTimeout(
       () => {
         close(item);
@@ -227,14 +232,23 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
         if (action.onClick() !== false) close(item);
       });
     }
-    const closeLabel = item.options.dismissLabel === undefined ? dismissLabel : item.options.dismissLabel;
+    const timed = Number.isFinite(item.remaining);
     // Something that stays can always be closed.
-    if (closeLabel !== null || !Number.isFinite(item.remaining)) {
+    if (item.options.dismissLabel || !timed) {
       const b = button("×", ["btn", "btn-ghost", "btn-square", "btn-sm"]);
-      b.setAttribute("aria-label", closeLabel ?? dismissLabel);
+      b.setAttribute("aria-label", item.options.dismissLabel ?? dismissLabel);
       itemScope.listen(b, "click", () => {
         close(item);
       });
+    }
+    // Without motion no line runs: one that only jumps to its end would say the wrong thing.
+    if (timed && motionScale(region ?? doc.documentElement) > 0) {
+      const line = (item.line = doc.createElement("span"));
+      line.className = cls("toast-time");
+      line.setAttribute("aria-hidden", "true");
+      line.style.setProperty("--ab-toast-time", `${String(item.remaining)}ms`);
+      line.style.animationPlayState = "paused";
+      element.append(line);
     }
     return element;
   }
@@ -267,6 +281,7 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
     const index = items.indexOf(item);
     items.splice(index, 1);
     const element = item.element;
+    item.line = null;
     const focused = element?.contains(doc.activeElement) ?? false;
     item.scope?.dispose();
     item.element = null;
@@ -276,15 +291,20 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
       if (next) next.focus();
       else (memory ?? rememberFocus(doc)).restore();
     }
-    glide(() => {
-      element?.remove();
-    });
+    // It goes the way it came, and the others close the gap.
+    const side = region?.getAttribute(`data-${prefix}placement`)?.startsWith("block-start")
+      ? "block-start"
+      : "block-end";
+    const gone = element ? leaveTogether([element], { side }) : Promise.resolve();
     if (!visible().length) {
       memory = null;
       pause(false);
     }
     if (items.length) schedule();
-    else closeRegion();
+    else
+      void gone.then(() => {
+        if (!items.length) closeRegion();
+      });
     item.options.onClose?.();
   }
   function closeRegion(): void {
@@ -334,7 +354,8 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
         options: given,
         element: null,
         scope: null,
-        remaining: given.duration ?? (given.action ? Infinity : duration),
+        line: null,
+        remaining: given.duration ?? duration * (given.action ? 2 : 1),
         startedAt: 0,
         timer: null,
         closed: own.disposed,

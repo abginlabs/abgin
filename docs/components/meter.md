@@ -159,10 +159,8 @@ Right to left, a bar fills from the right. A ring always fills clockwise from th
 
 ## Standard and glass
 
-A meter looks the same in Standard and in regular Glass. It is content, not glass.
-
-In pure glass (`data-material="clear"`) the track is a groove of clear glass, as the track of a progress bar is. The
-filled part keeps its color. Import `@abgin/abgin/styles/glass/meter.css` for it.
+In Glass the track is a groove cut into the glass, as that of a progress bar is, and the filled part is tinted glass in
+its color. In pure glass (`data-material="clear"`) the groove is clear. Import `@abgin/abgin/styles/glass/meter.css` for it.
 
 ## Disabled
 

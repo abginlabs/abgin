@@ -1,5 +1,6 @@
 /* Toast: a message that appears over the page. @abgin/ui/toast creates the region, the toasts, and their buttons; this is what
-   they look like. The mark says what the color says. */
+   look like. The mark says what the color says. The line at the foot of one that goes by itself (.toast-time) is the time it
+   has left: it runs out as the toast goes, and waits while someone is at it. */
 
 @layer abgin.components {
   .toast-region {
@@ -64,6 +65,7 @@
     --ab-toast-padding-start: calc(var(--ab-space) * 4);
     --ab-toast-padding-end: calc(var(--ab-space) * 2);
 
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -72,8 +74,11 @@
     padding-block: var(--ab-toast-padding-block);
     padding-inline: var(--ab-toast-padding-start) var(--ab-toast-padding-end);
     border: var(--ab-border-width) solid var(--ab-toast-border);
-    border-inline-start: 4px solid var(--ab-toast-text);
-    border-radius: var(--ab-shape-radius, var(--ab-toast-radius));
+    /* No rounder than its padding allows, so the mark keeps clear of the curve. */
+    border-radius: var(
+      --ab-shape-radius,
+      min(var(--ab-toast-radius), calc(var(--ab-toast-padding-start) / var(--ab-private-corner-room)))
+    );
     corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-toast-bg);
     box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-toast-shadow);
@@ -85,12 +90,16 @@
     pointer-events: auto;
     transition:
       opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
+  /* It rises into its place, and comes from above where the region is at the top. */
   @starting-style {
     .toast {
       opacity: 0;
-      translate: 0 calc(var(--ab-space) * 3 * var(--ab-motion-scale));
+      translate: 0 calc(var(--ab-space) * 6 * var(--ab-motion-scale));
+    }
+    .toast-region:where([data-placement~="block-start"]) .toast {
+      translate: 0 calc(var(--ab-space) * -6 * var(--ab-motion-scale));
     }
   }
   .toast-body {
@@ -109,16 +118,26 @@
   /* Its title, in the style's type (shared/title.css). */
   /* @include small-title {.toast-body > :where(strong)} */
   /* A letter as a mark, without an alternative: the text of the toast names its kind. */
-  .toast:where(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+  .toast:where(
+      .toast-primary,
+      .toast-secondary,
+      .toast-accent,
+      .toast-info,
+      .toast-success,
+      .toast-warning,
+      .toast-error
+    )::before {
     content: var(--ab-private-toast-mark);
     content: var(--ab-private-toast-mark) / "";
     flex: none;
     display: grid;
     place-content: center;
-    inline-size: 1.5em;
-    block-size: 1.5em;
-    border: 2px solid var(--ab-indicator-edge, currentcolor);
+    inline-size: 1.75em;
+    block-size: 1.75em;
+    border: 2px solid var(--ab-indicator-edge, transparent);
     border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, currentcolor 15%, transparent);
+    background-clip: border-box;
     /* A mark of a state: a style may give it a face and a depth (docs/LOOK_CONTRACT.md). */
     background-image: var(--ab-indicator-face, none);
     box-shadow: var(--ab-indicator-depth, none);
@@ -126,6 +145,38 @@
     font-size: 0.85em;
     font-weight: var(--ab-weight-bold);
     line-height: 1;
+  }
+
+  /* The time it has left: a fine line that runs out towards the start. It moves by its own length, so its end stays round
+     and the compositor runs it. Without motion there is none; the toast still waits while someone is at it. */
+  @keyframes ab-toast-time {
+    to {
+      translate: calc(-100% * var(--ab-direction-sign)) 0;
+    }
+  }
+  .toast-time {
+    --ab-toast-time-size: calc(var(--ab-space) * 0.75);
+
+    position: absolute;
+    inset-block-end: calc(var(--ab-space) * 1.5);
+    inset-inline: var(--ab-toast-padding-start);
+    block-size: var(--ab-toast-time-size);
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-toast-text) 14%, transparent);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .toast-time::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--ab-toast-color);
+    animation: ab-toast-time var(--ab-toast-time, calc(var(--ab-duration-loop) * 7.5)) linear both;
+    animation-play-state: inherit;
+  }
+  .toast:where(:has(> .toast-time)) {
+    padding-block-end: calc(var(--ab-toast-padding-block) + var(--ab-space) * 1.5);
   }
 
   /* @colors */
@@ -161,6 +212,13 @@
     --ab-toast-padding-start: calc(var(--ab-space) * 6);
     --ab-toast-padding-end: calc(var(--ab-space) * 3);
   }
+  /* Nothing to press at its end: the text keeps as much room there as at its start. */
+  .toast:where(:not(:has(> .btn))) {
+    --ab-toast-padding-end: var(--ab-toast-padding-start);
+  }
+  .toast:where(.toast-primary, .toast-secondary, .toast-accent) {
+    --ab-private-toast-mark: "•";
+  }
   .toast-info {
     --ab-private-toast-mark: "i";
   }
@@ -184,9 +242,20 @@
     .toast {
       border-color: CanvasText;
     }
-    .toast:where(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+    .toast:where(
+        .toast-primary,
+        .toast-secondary,
+        .toast-accent,
+        .toast-info,
+        .toast-success,
+        .toast-warning,
+        .toast-error
+      )::before {
       border-color: CanvasText;
       background-image: none;
+    }
+    .toast-time::before {
+      background-color: CanvasText;
     }
   }
 }

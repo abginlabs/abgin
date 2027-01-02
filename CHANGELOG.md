@@ -2,8 +2,8 @@
 
 ## [0.11.0] - 2027-01-02
 
-TinyMCE wears Abgin in every style. Apps made with React work as they should, and files in a chat say how far they are. Coming
-from 0.10.0, update the versions. No name changed.
+TinyMCE wears Abgin in every style. Many components got a finer look, in Glass above all. Apps made with React work as they should, and files in a chat say how far they are. Coming
+from 0.10.0, update the versions. One name is gone: `--ab-skeleton-dim`.
 
 ### Added
 
@@ -27,8 +27,36 @@ from 0.10.0, update the versions. No name changed.
 - Move: a window with `data-move-keep` stays in the page when it closes, hidden, and `openWindow()` shows it again.
 - `badge`: an icon and its words have a gap of their own, whatever spaces the HTML has.
 
+### Changed
+
+- `toast`: a thin line at the foot shows the time a message has left. It stops while people point at a toast or are in it with the
+  keyboard. The line at the start and the close button are gone; only a toast that stays (`duration: Infinity`) has a close
+  button, or one you give a `dismissLabel`. A toast with an action no longer stays for good: it stays twice as long. Toasts
+  leave with a movement.
+- `skeleton`: a soft light glides over the gray instead of a pulse. `--ab-skeleton-light` and `--ab-skeleton-beam` set
+  it; `--ab-skeleton-dim` is gone.
+- `accordion`: an item grows and folds on a soft spring while its content fades in, and the content stands clear of its title.
+- `rating`: each style makes the stars from its own material, through `--ab-rating-face`, `--ab-rating-hollow` and
+  `--ab-rating-track`.
+- Glass: `countdown`, `file-input`, `progress`, `meter`, `menu`, `tree` and a pressed button are glass now. Before, only pure
+  glass did it.
+- `menu`, `sidebar`, `tree`, `list`, `table`, `combobox` and `date-field`: the row you are on has a soft fill and heavier text, and
+  no line at its start. In Clay, Jelly and Neumorphism the current link of a `navbar` has its fill and no line under it.
+- `tooltip`: the arrow is a soft tail, one piece with the box. In Glass there is no arrow.
+- `select` and `combobox`: a group stands apart by its room instead of a line, and the rows keep clear of round corners.
+- `tabs`: in a narrow place the tabs give up some room beside their words before the list scrolls.
+- `appbar`: content that scrolls under the bar has faded before it reaches the title and the buttons.
+- `tabbar` in Skeuo: one lamp over the current tab in place of a dot beside each, and more room around the key.
+
 ### Fixed
 
+- `calendar`: days, the band of a range and the arrows keep clear of the edges of the box, also in a narrow place. In a card, a
+  popover or the panel of a `date-field` the calendar has no box of its own.
+- `swipe`: the line between two rows of a list stays in place while a row slides.
+- `color-well`: the ring stands evenly around the color at every size.
+- `chip`: a picture or an avatar has the same room on every side.
+- `tooltip`: it stood in the wrong place in a part of the page with `zoom`.
+- Clay: the ends of `tabbar`, `stepper` and a group in `appbar` are round, as the parts in them are.
 - `composer`: the round button follows when a page fills or empties the text by itself. Before, it stayed on after a page
   emptied the field, until the next press of a key.
 - `prose`: a table with a `border` attribute, as text editors write it, had black lines. They have the color of the others now.

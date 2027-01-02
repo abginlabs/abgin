@@ -1,5 +1,9 @@
-/* Countdown, glass: in pure glass each number sits on a pane of clear glass. */
+/* Countdown, glass: each number sits on a pane of glass. */
 
 @layer abgin.design {
-  /* @include clear-part countdown-value */
+  /* @include glass-part countdown-value */
+  /* The rim of the pane is its edge. */
+  .countdown-value {
+    --ab-countdown-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) transparent;
+  }
 }

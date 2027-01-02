@@ -191,6 +191,7 @@ describe("the component registry (D-88)", () => {
     const named: Readonly<Record<string, string[]>> = {
       "app-icon": ["dock-item", "icon", "popover"],
       "button-extra": ["indicator-item", "kbd"],
+      calendar: ["card", "date-field-panel", "drawer", "dropdown-menu", "modal-box", "popover", "sheet"],
       combobox: ["avatar", "btn"],
       command: ["kbd"],
       composer: ["segmented"],
@@ -199,9 +200,11 @@ describe("the component registry (D-88)", () => {
       "icon-grid": ["app-icon", "app-icon-face", "app-icon-folder", "app-icon-group", "app-icon-panel"],
       "input-group": ["progress"],
       kbd: ["menu-item"],
+      list: ["swipe"],
       "look-switch": ["segmented"],
       screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
       tabbar: ["indicator-item"],
+      toast: ["btn"],
       "window-bar": ["drawer", "modal-body", "modal-box", "sheet"],
     };
     for (const c of optional) {
@@ -245,6 +248,7 @@ describe("the component registry (D-88)", () => {
           "list",
           "meter",
           "mockup",
+          "rating",
           "screen",
           "stat",
           "status",
@@ -325,6 +329,7 @@ describe("the component registry (D-88)", () => {
       "progress",
       "radio",
       "range",
+      "rating",
       "screen",
       "search",
       "segmented",
@@ -911,6 +916,8 @@ describe("semantic colors as text (D-89)", () => {
 describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
   // Size and position may animate only where nothing around the element is pushed (rule 1). Each entry says why.
   const MOVES_LAYOUT: Readonly<Record<string, readonly string[]>> = {
+    // Opening an answer is meant to move what is under it; it grows softly instead of jumping.
+    "components/accordion.css": ["block-size", "content-visibility"],
     // The fill grows inside its track.
     "components/progress.css": ["inline-size"],
     // So does the value of a meter bar.

@@ -42,11 +42,20 @@
     color: var(--ab-color-base-content);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading)
       var(--ab-theme-font-text, var(--ab-font-sans));
-    padding-inline: var(--ab-calendar-padding-inline, revert-layer);
+    padding-inline: var(--ab-calendar-padding-inline, var(--ab-calendar-padding, var(--ab-private-region-room, 0)));
     border-radius: var(--ab-calendar-radius, revert-layer);
     background-color: var(--ab-calendar-fill, revert-layer);
     box-shadow: var(--ab-calendar-depth, revert-layer);
     background-image: var(--ab-calendar-face, none);
+  }
+  /* In a panel it lies bare, in every style: a box in a box says nothing (COMPONENT_STANDARD.md 2.11). */
+  .calendar:where(.date-field-panel *, .popover *, .dropdown-menu *, .card *, .modal-box *, .sheet *, .drawer *) {
+    --ab-private-region-bare: transparent;
+
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
   .calendar:where([data-abgin-calendar]) > :where(input[type="date"]) {
     display: none;
@@ -96,10 +105,11 @@
   .calendar-grid:where(:has(> [data-abgin-calendar])) {
     overflow: clip;
   }
-  /* Seven columns, a day wide or more: in a wider calendar they spread out, so the days line up under the header. */
+  /* Seven columns. In a wider calendar they spread out, so the days line up under the header; in a narrow place the days
+     get a little smaller, so the panel keeps its room at the sides. */
   .calendar-week {
     display: grid;
-    grid-template-columns: repeat(7, minmax(var(--ab-calendar-day), 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .calendar-week > * {
     display: grid;
@@ -147,7 +157,8 @@
     display: inline-grid;
     place-items: center;
     inline-size: var(--ab-calendar-day);
-    block-size: var(--ab-calendar-day);
+    max-inline-size: 100%;
+    aspect-ratio: 1;
     margin: 0;
     padding: 0;
     border: 0;

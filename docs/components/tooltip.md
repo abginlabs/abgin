@@ -129,7 +129,8 @@ A tooltip only hints, so it doesn't travel as far as a menu. With reduced motion
 ## Standard and glass
 
 The standard tooltip is dark on light pages and light on dark ones. In the glass appearance it is an overlay surface with the colors of the
-page; it needs no engine and keeps the CSS material.
+page; it needs no engine and keeps the CSS material. It has no arrow there: two pieces of glass would show a seam, so it
+stands close to its control instead.
 
 ## Fallbacks
 

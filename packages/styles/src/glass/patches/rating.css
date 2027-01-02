@@ -1,0 +1,20 @@
+/* Rating, glass: an empty star is clear glass, a chosen one is glass full of its color: light falls on its upper half
+   and comes out at its foot. */
+
+@layer abgin.design {
+  .rating {
+    --ab-private-rating-glass:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent)
+        radial-gradient(70% 46% at 42% 22%, oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.1) 85%, oklch(100% 0 0 / 0)),
+      linear-gradient(oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.45));
+    --ab-rating-face: var(--ab-private-rating-glass, none);
+    --ab-rating-hollow: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      linear-gradient(light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.3)), oklch(100% 0 0 / 0.35));
+    --ab-rating-track: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      light-dark(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.3));
+  }
+  .rating > input {
+    --ab-rating-input-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      drop-shadow(0 1px 1.5px oklch(0% 0 0 / 0.28));
+  }
+}

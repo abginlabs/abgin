@@ -1,0 +1,24 @@
+/* The track of a NAME, glass: a groove in frosted glass. What lies behind it comes through, blurred; it is pressed in
+   (a shade at the top) and its lower lip catches the light. In pure glass (D-132) it is clear. In a glass surface it is a
+   wash on it, without a filter of its own. With less transparency it is the opaque track of the component. */
+.CLASS {
+  --ab-private-CLASS-groove: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+    var(
+      --ab-private-CLASS-wash,
+      var(
+        --ab-private-clear-pill,
+        color-mix(in oklab, var(--ab-color-base-content) 14%, var(--ab-material-control-fill))
+      )
+    );
+  --ab-private-CLASS-wash: var(--ab-private-in-glass) color-mix(in oklab, var(--ab-color-base-content) 16%, transparent);
+  --ab-private-CLASS-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+    var(--ab-private-in-glass, var(--ab-private-clear-filter, var(--ab-private-control-filter)));
+  --ab-CLASS-track: var(
+    --ab-private-CLASS-groove,
+    color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100))
+  );
+  --ab-CLASS-depth:
+    var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 2px oklch(0% 0 0 / 0.24),
+    inset 0 -1px 0 light-dark(oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.22));
+  backdrop-filter: var(--ab-private-CLASS-filter, revert-layer);
+}

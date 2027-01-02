@@ -77,6 +77,10 @@ such as Clay or Skeuo sets them to draw its own.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-rating-input-filter` | Unset | The input: its filter |
+| `--ab-rating-face` | Unset | What lies over the color of a full star, such as a shine |
+| `--ab-rating-hollow` | Unset | The fill of an empty star |
+| `--ab-rating-track` | Unset | The empty stars of a score |
+| `--ab-rating-shape-soft` | a star with soft points | The shape a soft material gives the stars |
 
 ## Do and don't
 
@@ -104,8 +108,9 @@ Right to left, the first star is on the right and the stars fill toward the left
 
 ## Standard and glass
 
-A rating looks the same in both appearances. The stars are content, not glass, so they stay crisp on a glass sheet or
-card.
+Every style makes the stars from its own material. In Glass they are polished drops of their color with light at the top,
+and the empty ones are clear. Import `@abgin/abgin/styles/glass/rating.css` for it. The stars are content, so they stay
+crisp on a glass sheet or card.
 
 ## Disabled
 

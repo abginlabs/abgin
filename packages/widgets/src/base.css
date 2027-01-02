@@ -555,15 +555,13 @@
     display: none;
   }
 
-  /* Loading: the shape of the real content, with the color and pulse of Abgin's skeleton. */
+  /* Loading: the shape of the real content, with the color and the passing light of Abgin's skeleton. */
   .widget[data-state="loading"] :is(.widget-value, .widget-note) {
     border-radius: var(--ab-radius-indicator);
-    background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
     color: transparent;
     inline-size: fit-content;
-    --ab-skeleton-dim: 0.5;
-    animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
   }
+  /* @include skeleton-light {.widget[data-state="loading"] :is(.widget-value, .widget-note)} */
 
   .widget[data-state="loading"] :is(.widget-value, .widget-note, .widget-rows > *) * {
     visibility: hidden;

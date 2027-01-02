@@ -2,8 +2,20 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "2027-01-02",
-  lead: "The text editor TinyMCE wears Abgin in every style, and React apps work as they should.",
+  lead: "The text editor TinyMCE wears Abgin in every style, and many components got a finer look.",
   improved: [
+    ["toast", "A line shows the time a message has left, and waits while you point at it."],
+    ["skeleton", "A soft light glides over the gray while something loads."],
+    ["accordion", "An answer opens and closes smoothly, with more room under its question."],
+    ["rating", "Every style makes its stars from its own material: clay, jelly, glass, a jewel, a lamp."],
+    ["countdown file-input progress meter menu", "In Glass they are real glass."],
+    ["button", "A pressed button in Glass is glass tinted with its color."],
+    ["menu sidebar tree list table", "The row you are on has a soft fill and heavier text, and no line beside it."],
+    ["tooltip", "The arrow is a soft tail of one piece with the box. In Glass there is none."],
+    ["select combobox", "Groups stand clearly apart, and rows keep clear of round corners."],
+    ["tabs", "In a narrow place the tabs move closer before the list scrolls."],
+    ["appbar", "What scrolls under the bar is gone before it reaches the title."],
+    ["tabbar", "In Skeuo one small lamp lights over the current tab, and the key has room around it."],
     ["prose", "The lines an editor gives a table have the color of every other line."],
     ["composer", "A file you upload before sending shows a bar, then a check or what went wrong."],
     ["steps", "A step can hold a button, and it looks and works like a step with a link."],
@@ -16,6 +28,13 @@ export const release: Release = {
     ["badge", "An icon and its words have a gap, however the HTML is written."],
   ],
   fixed: [
+    ["calendar", "Days, a range and the arrows keep clear of the edge of the box."],
+    ["date-field", "In Skeuo and other styles the calendar was a box in a box."],
+    ["swipe", "The line between two rows stays in place while a row slides."],
+    ["color-well", "The ring stands evenly around the color."],
+    ["chip combobox", "A picture in a tag has the same room on every side."],
+    ["tooltip", "It stands at its control in a part of the page with `zoom`."],
+    ["tabbar stepper appbar", "In Clay their ends are round again."],
     ["composer", "The send button follows when your app fills or empties the text by itself."],
     ["combobox", "The tails of letters such as g are whole in the chips."],
     ["combobox", "Tags follow when your own code changes the field and sends `change`."],
@@ -34,5 +53,5 @@ export const release: Release = {
     ["alert card tile", "In Neumorphism a soft one has its own color. A red one stood on blue."],
   ],
   // The file input shares a script with the composer and does the same. Widgets wait for React too, and Move has its lines above.
-  quiet: "file-input widgets move",
+  quiet: "file-input widgets move dropdown context-menu",
 };

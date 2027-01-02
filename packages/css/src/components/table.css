@@ -91,23 +91,14 @@
     background-color: var(--ab-private-table-zebra, color-mix(in oklab, currentcolor 4%, transparent));
   }
 
-  /* A selected row: a line at its start besides the fill. */
+  /* A selected row: a wash and heavier text, as the chosen row of a menu. */
   .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(th, td) {
     /* A style's fill for it, or the soft primary. Not revert-layer: that would drop this rule's own fill too. */
     background-color: var(
       --ab-table-cell-fill,
       color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), var(--ab-color-base-100))
     );
-  }
-  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child) {
-    position: relative;
-  }
-  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child)::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    border-inline-start: 3px solid var(--ab-color-primary);
+    font-weight: var(--ab-weight-semibold);
   }
 
   .table-xs {
@@ -135,8 +126,9 @@
   }
 
   @media (forced-colors: active) {
-    .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child)::before {
-      border-inline-start-color: Highlight;
+    .table > :where(tbody) > :where(tr[aria-selected="true"]) {
+      outline: var(--ab-border-width-strong) solid Highlight;
+      outline-offset: calc(-1 * var(--ab-border-width-strong));
     }
   }
 

@@ -175,8 +175,8 @@ an English "2.4 MB" stays whole on a Persian page.
 
 ## Standard and glass
 
-The field has the look of an input in both appearances. The zone and the list are drawn with see-through grays, so
-they sit on any surface, glass included.
+The field has the look of an input. In Glass the field, the drop zone and the chosen files are panes of frosted glass; on
+another glass surface they are drawn with see-through grays, so there is never glass on glass.
 
 In pure glass (`data-material="clear"`) the field is a pane of clear glass like a text field, its button a pill in it,
 and the drop zone a pane with its dashed edge. Import `@abgin/abgin/styles/glass/file-input.css` for it.

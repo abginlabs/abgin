@@ -17,8 +17,10 @@
     /* The color of a swatch. Gray until a color class or your own color sets it. */
     --ab-color-well-color: initial;
     --ab-color-well-size: 2rem;
-    --ab-color-well-ring: calc(var(--ab-color-well-size) / 10);
-    --ab-color-well-gap: calc(var(--ab-color-well-size) / 16);
+    /* In whole pixels, so the ring stands the same way off the color on every side. */
+    --ab-color-well-ring: max(1px, round(calc(var(--ab-color-well-size) / 10), 1px));
+    /* stylelint-disable-next-line abgin/named-gap -- the clear line inside one mark, not a distance on the page */
+    --ab-color-well-gap: max(1px, round(calc(var(--ab-color-well-size) / 14), 1px));
     /* What Firefox paints in the gap between the ring and the color: it has no inner box to cut a clear gap from. */
     --ab-color-well-surface: var(--ab-color-base-100);
     --ab-color-well-target: var(--ab-target-min);

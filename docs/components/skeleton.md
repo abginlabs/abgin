@@ -28,7 +28,7 @@ Element: a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder 
 
 | Class | Meaning |
 |---|---|
-| `skeleton` | Base class. A gray shape that pulses slowly |
+| `skeleton` | Base class. A gray shape with a soft light that glides over it |
 | `skeleton-circle` | A circle, for an avatar that hasn't loaded. It is as big as a medium [avatar](avatar.md) |
 
 ## Three ways to use it
@@ -43,7 +43,7 @@ Element: a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder 
 
 | Moment | What you see |
 |---|---|
-| Loading | It fades to half and back, once every 1.6 seconds (twice `--ab-duration-loop`) |
+| Loading | A soft light glides over it, in and out of the gray, once every two seconds. Shapes of any width keep one speed |
 | Content arrives | Swap the skeleton for the content. The skeleton doesn't fade out by itself |
 
 With reduced motion it stays still. Its shape already says that something is on the way.
@@ -54,7 +54,8 @@ With reduced motion it stays still. Its shape already says that something is on 
 |---|---|---|
 | `--ab-skeleton-fill` | the text color at 12% | The gray. It is see-through, so it works on any surface |
 | `--ab-skeleton-radius` | `--ab-radius-indicator` | The corners |
-| `--ab-skeleton-dim` | `0.5` | How far it fades as it pulses |
+| `--ab-skeleton-light` | a soft white | The light that glides over it. `transparent` keeps it still |
+| `--ab-skeleton-beam` | `12rem` | How wide the light is |
 | `--ab-skeleton-size` | `--ab-control-height-md` | The size of `skeleton-circle` |
 
 ## Style slots
@@ -84,7 +85,7 @@ such as Clay or Skeuo sets them to draw its own.
 
 ## Direction
 
-Right to left, text bars start on the right, as the text would. The pulse has no direction.
+Right to left, text bars start on the right, as the text would. The light glides in the direction of reading.
 
 ## Standard and glass
 
@@ -97,8 +98,7 @@ A skeleton has no disabled state: there is nothing to press until the content ar
 
 ## Unsupported
 
-Colors, sizes, and variants: a placeholder stays a quiet gray, and takes the size of what it stands in for. A shimmer
-that sweeps across is not built in, because a slow fade is calmer and costs less on a phone.
+Colors, sizes, and variants: a placeholder stays a quiet gray, and takes the size of what it stands in for.
 
 ## Limits
 

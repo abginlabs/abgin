@@ -1,15 +1,5 @@
-/* Meter, glass: in pure glass the track is a groove of clear glass, as the track of a progress bar is. */
+/* Meter, glass: its track is a groove in the glass, as the track of a progress bar is. */
 
 @layer abgin.design {
-  .meter {
-    --ab-private-meter-groove: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pill));
-    --ab-private-meter-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
-    --ab-meter-track: var(
-      --ab-private-meter-groove,
-      color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100))
-    );
-    --ab-meter-depth:
-      var(--ab-private-if-clear) inset 0 1px 2px oklch(0% 0 0 / 0.28), inset 0 -1px 0 oklch(100% 0 0 / 0.35);
-    backdrop-filter: var(--ab-private-meter-filter, revert-layer);
-  }
+  /* @include glass-groove */
 }

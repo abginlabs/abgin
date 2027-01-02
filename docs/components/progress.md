@@ -78,7 +78,8 @@ The native progress bar fills from the inline start.
 
 ## Standard and glass
 
-The progress bar uses the same track and fill in both appearances.
+In Glass the track is a groove cut into the glass, with the page softened behind it, and the filled part is tinted glass
+in its color. Import `@abgin/abgin/styles/glass/progress.css` for it.
 
 ## Unsupported
 

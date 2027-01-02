@@ -9,6 +9,11 @@
   [data-style="neumorphism"] .color-well:where(:not([type="color"]))::after {
     --ab-color-well-after-depth: var(--ab-private-color-well-edge), var(--nm-raise-xs);
   }
+  /* In its ring it lies flat: a shadow to one side would push it out of the middle. */
+  [data-style="neumorphism"] .color-well:where(:not([type="color"]):checked)::after {
+    --ab-color-well-after-depth:
+      inset 0 0 0 var(--ab-border-width) oklch(0% 0 0 / 0.12), inset 0 0 3px oklch(100% 0 0 / 0.5);
+  }
   [data-style="neumorphism"] .color-well:where([type="color"]):not(:focus-visible) {
     --ab-color-well-depth: var(--nm-raise-sm);
     background-clip: padding-box;

@@ -25,7 +25,7 @@ The toaster generates the DOM below. Applications can style these elements.
   <div aria-live="polite">
     <div class="toast toast-success" dir="auto">
       <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
-      <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
+      <span class="toast-time" aria-hidden="true" style="--ab-toast-time: 6000ms"></span>
     </div>
   </div>
 </div>
@@ -45,6 +45,7 @@ Element: `<div> in a live region`. JavaScript: required (`@abgin/abgin/ui/toast`
 | `toast` | Base class |
 | `toast-region` | Where toasts are; created by the script |
 | `toast-body` | Title and message |
+| `toast-time` | The line at the foot that shows the time left; created by the script |
 | `toast-primary`, `toast-secondary`, `toast-accent`, `toast-neutral`, `toast-info`, `toast-success`, `toast-warning`, `toast-error` | Semantic color; `neutral` is the default |
 | `toast-xs`, `toast-sm`, `toast-md`, `toast-lg`, `toast-xl` | Size of the text and the padding; `md` is the default |
 
@@ -55,10 +56,11 @@ proceeding.
 
 | Moment | What you see |
 |---|---|
-| Appears | It fades in and rises a little into place |
-| Goes away | It disappears at once, when you dismiss it or its time is up |
+| Appears | It rises into place on a spring, and the line at its foot starts to run out |
+| You point at it, or reach it with Tab | The line stops, and every toast waits. It goes on when you leave |
+| Goes away | It fades out the way it came, and the others close the gap |
 
-With reduced motion it appears at once.
+With reduced motion it appears and goes at once, with no line. The time is the same.
 
 ## JavaScript
 
@@ -67,7 +69,7 @@ With reduced motion it appears at once.
 | `placement` | `block-end end` | Block side and inline alignment: `start`, `center`, `end` |
 | `max` | 3 | Toasts shown at once; others wait |
 | `duration` | 6000 | Milliseconds a toast stays |
-| `label`, `dismissLabel` | `Notifications`, `Dismiss` | Accessible names, to be translated |
+| `label`, `dismissLabel` | `Notifications`, `Dismiss` | Accessible names, to be translated: of the region, and of the button that closes a toast that stays |
 | `container` | the body | The element the region is in, for its theme, appearance, and direction |
 | `document` | `document` | The document to use |
 
@@ -75,9 +77,9 @@ With reduced motion it appears at once.
 |---|---|---|
 | `message`, `title` | | Plain text |
 | `color` | `neutral` | `info`, `success`, `warning`, `error` |
-| `duration` | Toaster duration, or `Infinity` with an action | Milliseconds, or `Infinity` |
+| `duration` | Toaster duration, twice as long with an action | Milliseconds, or `Infinity` for one that stays until someone closes it |
 | `action` | | `{ label, onClick }`. The button closes the toast unless the handler returns `false`. |
-| `dismissLabel` | that of the toaster | `null` for no close button; ignored for toasts that stay |
+| `dismissLabel` | none | Gives a toast with a time a close button too, with this name. One that stays always has one |
 | `assertive` | `true` for errors | Interrupts assistive technology |
 | `onClose` | | Called once, when it is gone |
 
@@ -90,7 +92,7 @@ closes visible and queued toasts. Disposing the scope removes the toaster and it
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-toast-color` | the strong border color | The color. The color classes set it |
-| `--ab-toast-text` | the color, deep enough to read | The stripe at the start and the status mark |
+| `--ab-toast-text` | the color, deep enough to read | The status mark |
 | `--ab-toast-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-toast-fg` | the text color | The text |
 | `--ab-toast-border` | the border color | The line around it |
@@ -98,7 +100,9 @@ closes visible and queued toasts. Disposing the scope removes the toaster and it
 | `--ab-toast-radius` | `--ab-radius-control` | The corners |
 | `--ab-toast-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
 | `--ab-toast-padding-block` | `12px` | The space above and below the text |
-| `--ab-toast-padding-start`, `--ab-toast-padding-end` | `16px`, `8px` | The space at the start and the end. The end is smaller because the close button has room of its own |
+| `--ab-toast-padding-start`, `--ab-toast-padding-end` | `16px`, `8px` | The space at the start and the end. The end is smaller beside a button, which has room of its own |
+| `--ab-toast-time-size` | `3px` | How thick the line of the time is |
+| `--ab-toast-time` | `6s` | How long the line of the time runs. The script sets it |
 | `--ab-toast-gap` | `--ab-gap-related` (8px) | The space between toasts in a stack |
 | `--ab-toast-inset` | `16px`, or the safe area | The distance from the edges of the screen |
 | `--ab-toast-room` | `0px` | Room to keep free below the toasts, such as the height of a dock. Set it on the page: `:root { --ab-toast-room: 4rem }` |
@@ -116,7 +120,7 @@ closes visible and queued toasts. Disposing the scope removes the toaster and it
 - The toaster creates separate polite and assertive live regions before adding messages. Errors are assertive by
   default.
 - A new toast leaves focus where it is. Timers pause while a toast has pointer hover or focus, and while the document is
-  hidden. A toast with an action stays visible by default.
+  hidden. A toast with an action stays twice as long. Give it `duration: Infinity` when people must not miss it.
 - State the outcome in the message. Its icon and color are secondary cues.
 - The toaster uses the open modal as its container while the background is inert.
 

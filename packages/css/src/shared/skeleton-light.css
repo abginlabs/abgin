@@ -1,0 +1,19 @@
+/* The paint of a shape that waits for its content (CLASS): the gray of a skeleton with the soft light that passes over it
+   (the keyframes are in components/skeleton.css). A skeleton and a part that loads, such as a widget, share it. */
+.CLASS {
+  --ab-skeleton-light: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.14));
+  /* How wide the light is. */
+  --ab-skeleton-beam: 12rem;
+
+  background: linear-gradient(
+      calc(90deg + 12deg * var(--ab-direction-sign)),
+      transparent,
+      color-mix(in oklab, var(--ab-skeleton-light) 35%, transparent) 30%,
+      var(--ab-skeleton-light) 50%,
+      color-mix(in oklab, var(--ab-skeleton-light) 35%, transparent) 70%,
+      transparent
+    )
+    calc(50% - (50% + var(--ab-skeleton-beam)) * var(--ab-direction-sign)) 0 / var(--ab-skeleton-beam) 100% no-repeat
+    var(--ab-skeleton-fill, color-mix(in oklab, var(--ab-color-base-content) 12%, transparent));
+  animation: ab-skeleton calc(var(--ab-duration-loop) * 2.5 * var(--ab-motion-scale)) var(--ab-ease-loop) infinite;
+}

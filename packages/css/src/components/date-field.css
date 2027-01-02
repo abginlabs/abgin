@@ -163,7 +163,6 @@
   }
   .date-field-time {
     --ab-private-date-field-row: transparent;
-    --ab-private-date-field-line: 3px;
 
     position: relative;
     display: flex;
@@ -191,20 +190,12 @@
   .date-field-time:focus-visible {
     --ab-private-date-field-row: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
   }
-  /* The chosen time: a wash, a line at the start, and heavier text, as a chosen row of a menu. */
+  /* The chosen time: a wash and heavier text, as a chosen row of a menu. */
   .date-field-time[aria-selected="true"] {
     --ab-private-date-field-row: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
 
     color: var(--ab-color-primary);
     font-weight: var(--ab-weight-semibold);
-  }
-  .date-field-time[aria-selected="true"]::before {
-    content: "";
-    position: absolute;
-    inset-block: var(--ab-gap-tight);
-    inset-inline-start: 0;
-    border-inline-start: var(--ab-private-date-field-line) solid var(--ab-color-primary);
-    border-radius: var(--ab-radius-pill);
   }
   .date-field-time[aria-disabled="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) 35%, transparent);

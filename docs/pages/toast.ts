@@ -8,7 +8,7 @@ const toaster = `  import { createScope, createToaster } from "@abgin/abgin";
 `;
 
 export const page: Page = {
-  since: "0.10.0",
+  since: "0.11.0",
   title: "Toast",
   lead: "A short message that floats above the page and goes away by itself.",
   tile: {
@@ -44,7 +44,7 @@ ${toaster}
     },
     {
       title: "With an undo button",
-      note: "A toast with a button stays until people close it.",
+      note: "A toast with a button stays twice as long, and it waits while people point at it.",
       screen: { title: "A toast with an undo button", height: 13, room: true, opens: "#delete" },
       code: `<button class="btn" id="delete">Delete the message</button>
 
@@ -99,7 +99,7 @@ ${toaster}
     },
   ],
   classes: [
-    ["Parts", "toast-region toast toast-body"],
+    ["Parts", "toast-region toast toast-body toast-time"],
     ["Color", classesOf("toast", colors)],
     ["Size", classesOf("toast", sizes)],
   ],
@@ -111,7 +111,7 @@ ${toaster}
         ["max", "How many are there at once. The others wait. 3"],
         ["duration", "How long one stays, in milliseconds. 6000"],
         ["label", "The name of the place, for screen readers"],
-        ["dismissLabel", "The name of the close button"],
+        ["dismissLabel", "The name of the button that closes a toast that stays"],
         ["container", "Where it is, when only a part of the page has the style or the theme"],
       ],
     },
@@ -121,7 +121,7 @@ ${toaster}
         ["message", "The text"],
         ["title", "A line in bold above it"],
         ["color", "info, success, warning or error"],
-        ["duration", "Milliseconds, or Infinity"],
+        ["duration", "Milliseconds, or Infinity for one that stays until people close it"],
         ["action", "A button: its label, and what it does"],
         ["assertive", "Reads it at once. Errors do that by themselves"],
         ["onClose", "Runs when it is gone"],
@@ -131,7 +131,8 @@ ${toaster}
       title: "Customize",
       settings: [
         ["--ab-toast-color", "The color"],
-        ["--ab-toast-text", "The stripe at the start, and the mark"],
+        ["--ab-toast-text", "The mark"],
+        ["--ab-toast-time-size", "How thick the line of the time is"],
         ["--ab-toast-bg", "The fill"],
         ["--ab-toast-fg", "The text"],
         ["--ab-toast-border", "The line around it"],
@@ -150,7 +151,7 @@ ${toaster}
       title: "Accessibility",
       points: [
         "A screen reader reads each toast. The focus stays where it is.",
-        "The clock stops while people point at a toast, or are in it with the keyboard.",
+        "The clock and its line stop while people point at a toast, or are in it with the keyboard.",
         "Escape closes the toast people are in.",
         "What nobody may miss belongs in an alert or a modal.",
       ],

@@ -1,34 +1,45 @@
-/* A group with no panel around it (CLASS of the component NAME), glass: over artwork its rows could not be read, so it gets
-   the fill of a region, opaque like a card. In a panel it stays bare: --ab-private-in-glass is empty inside glass, and
-   --ab-private-on-panel in a card and in a group that has the fill already. With the glass weight 0 the fill is clear. */
+/* A group with no panel around it (CLASS of the component NAME), glass: over artwork its rows could not be read, so it
+   lies on a pane of glass: frosted, with the fill for text of any kind (D-89), and in pure glass (D-132) clear with the
+   sheen at its rim. In a panel it stays bare: --ab-private-in-glass is empty inside glass, and --ab-private-on-panel in a
+   card and in a group that has the pane already. With less transparency the pane is the opaque fill of a region, and
+   with the glass weight 0 there is none. */
 .CLASS:where(:not([popover])) {
   --ab-private-region-room: var(
     --ab-private-in-glass,
     var(--ab-private-on-panel, calc(var(--ab-space) * 2 * var(--ab-private-gw)))
   );
-
-  border-radius: var(--ab-CLASS-radius, calc(var(--ab-radius-container) * var(--ab-private-gw)));
-  background-color: var(
-    --ab-CLASS-fill,
+  --ab-private-region-glass: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill);
+  --ab-private-region-rim: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+    var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim, var(--ab-private-control-edge))));
+  --ab-private-region-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent)
     var(
       --ab-private-in-glass,
       var(
         --ab-private-on-panel,
+        var(--ab-private-clear-filter, var(--ab-private-overlay-filter)) var(--ab-private-refraction,)
+      )
+    );
+
+  border-radius: var(--ab-CLASS-radius, calc(var(--ab-radius-container) * var(--ab-private-gw)));
+  background-color: var(
+    --ab-private-region-bare,
+    var(
+      --ab-CLASS-fill,
+      var(
+        --ab-private-in-glass,
         var(
-          --ab-private-clear-pane,
-          color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+          --ab-private-on-panel,
+          var(
+            --ab-private-clear-pane,
+            var(
+              --ab-private-region-glass,
+              color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+            )
+          )
         )
       )
     )
   );
-}
-/* In pure glass (D-132) the region is a pane of clear glass, with the sheen at its rim. */
-.CLASS:where(:not([popover])) {
-  --ab-private-region-rim: var(--ab-private-if-clear)
-    var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-rim)));
-  --ab-private-region-filter: var(--ab-private-if-clear)
-    var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-clear-filter) var(--ab-private-refraction,)));
-
   box-shadow: var(--ab-private-region-rim, revert-layer);
   backdrop-filter: var(--ab-private-region-filter, revert-layer);
 }

@@ -1,0 +1,29 @@
+/* A part of NAME (CLASS) that stands on the page itself, such as a tile of a countdown or the drop zone of a file field,
+   is a pane of glass: frosted, with the fill for text of any kind (D-89), and in pure glass (D-132) clear with the sheen
+   at its rim. What lies in it has no glass of its own, and inside another glass surface it has none either. With less
+   transparency every value is the component's own. */
+.CLASS {
+  --ab-private-part-if: var(--ab-private-if-glass) var(--ab-private-if-transparent);
+  --ab-private-part-pane: var(--ab-private-part-if)
+    var(--ab-private-in-glass, var(--ab-private-clear-pane, var(--ab-material-text-fill)));
+  --ab-private-part-rim: var(--ab-private-part-if)
+    var(--ab-private-in-glass, var(--ab-private-clear-rim, var(--ab-private-control-edge)));
+  --ab-private-part-filter: var(--ab-private-part-if)
+    var(
+      --ab-private-in-glass,
+      var(--ab-private-clear-filter, var(--ab-private-overlay-filter)) var(--ab-private-refraction,)
+    );
+
+  background-color: var(--ab-private-part-pane, revert-layer);
+  box-shadow: var(--ab-private-part-rim, revert-layer);
+  backdrop-filter: var(--ab-private-part-filter, revert-layer);
+  text-shadow: var(--ab-private-clear-halo, revert-layer);
+}
+.CLASS > * {
+  --ab-private-in-glass: var(--ab-private-parent-glass);
+}
+/* What stands in a clear pane has only the pane behind it, so it has no filter of its own. */
+.CLASS:where([data-material="clear"], [data-material="clear"] *) > :where(:not([popover], dialog)) {
+  --ab-private-behind: initial;
+  --ab-private-clear-filter: initial;
+}

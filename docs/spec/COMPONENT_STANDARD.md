@@ -196,7 +196,7 @@ class; danger takes the error color.
 |---|---|---|
 | On: a small thing | Checkbox, radio, toggle, chip, the current page number, the chosen day | It fills with the color, and its mark or label turns to the color's content. A toggle's knob also moves to the other end |
 | Chosen: a bigger thing | Tile, pressed button | It keeps its surface and gets a ring of the color |
-| Chosen, or where you are: a row | Menu, sidebar, tree, table | A soft wash, a 3px line of the color at the start, and heavier text (a table row keeps its weight) |
+| Chosen, or where you are: a row | Menu, sidebar, tree, list, table | A soft wash over the whole row, and heavier text (a table row keeps its weight and has its checkbox). No line beside it |
 | Chosen, or where you are: one of a few side by side | Segmented control, tabs, navbar | One mark stands at the chosen one (a thumb or a line), and its label takes the color |
 | Danger | Buttons, alerts, fields | The error color on the thing itself or on its icon. An invalid field also has a thicker line, an icon and a message |
 | Disabled | Everything you can use | It fades to `--ab-state-disabled-opacity` and loses most of its depth. A field stays readable: a flat box, a faint line and quiet text |
@@ -209,7 +209,7 @@ What each style adds:
 |---|---|---|---|
 | Standard | A flat fill | The ring; the wash | A white thumb, or a line under the label |
 | Glass | A flat fill, tinted glass on a checkbox and a toggle | As in Standard | A lens of glass as the thumb |
-| Neumorphism | Filled and pressed in; the chosen day stands up | Pressed into the page, inside the ring or beside the line | A raised thumb in a tray |
+| Neumorphism | Filled and pressed in; the chosen day stands up | Pressed into the page, inside the ring or along the row | A raised thumb in a tray |
 | Clay | A puffy bead of the color | The ring with a soft glow; a pastel row | A white puffy thumb in a groove |
 | Jelly | A drop of jelly of the color | The ring with a glow; a row tinted with the color | A drop of clear jelly as the thumb |
 | Skeuo | It lights up instead of filling: a ring of light, and the label glows | Lit from inside, with the same ring of light; a lit row | A raised key, its label lit |

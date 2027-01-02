@@ -119,7 +119,8 @@ such as Clay or Skeuo sets them to draw its own.
 
 ## Responsive
 
-A list that is too wide scrolls along its axis and keeps the selected tab in view. With `data-surface="container"` it wraps.
+In a narrow place the tabs give up some of the room beside their words first. A list that is still too wide scrolls along
+its axis and keeps the selected tab in view. With `data-surface="container"` it wraps.
 
 ## Direction
 

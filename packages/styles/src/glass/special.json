@@ -64,17 +64,9 @@
     "why": "The lens that magnifies under the dial's thumb while it is pressed.",
     "properties": ["backdrop-filter"]
   },
-  "meter": {
-    "why": "The blur behind the groove of a meter in pure glass (D-132).",
-    "properties": ["backdrop-filter"]
-  },
   "pagination": {
     "why": "The current page is glass tinted with its color in pure glass (D-132).",
     "properties": ["background-color"]
-  },
-  "progress": {
-    "why": "The blur behind the track of a progress bar in pure glass.",
-    "properties": ["backdrop-filter"]
   },
   "range": {
     "why": "The lens that magnifies under the thumb while it is pressed.",
@@ -128,11 +120,6 @@
   "toolbar": {
     "why": "No blur on a toolbar that sits in a container.",
     "properties": ["backdrop-filter"]
-  },
-  "tooltip": {
-    "why": "The blur behind a tooltip's bubble and its arrow, the ::before.",
-    "properties": ["backdrop-filter"],
-    "own": ["tooltip::before"]
   },
   "window-bar": {
     "why": "The keys of a window bar lie flat in it, so the blur behind a glass control comes off them.",

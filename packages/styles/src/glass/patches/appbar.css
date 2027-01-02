@@ -10,11 +10,11 @@
   .appbar::before {
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--ab-appbar-edge) calc((1 - var(--ab-private-gw) * 0.4) * 100%), transparent) 30%,
+      color-mix(in oklab, var(--ab-appbar-edge) calc((1 - var(--ab-private-gw) * 0.4) * 100%), transparent) 60%,
       transparent
     );
     -webkit-backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
     backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
-    mask-image: linear-gradient(to bottom, oklch(0% 0 0) 55%, transparent);
+    mask-image: linear-gradient(to bottom, oklch(0% 0 0) calc(100% - var(--ab-space) * 8), transparent);
   }
 }

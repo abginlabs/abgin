@@ -404,11 +404,11 @@
       inset calc(1px * var(--jl-sx)) calc(1px * var(--jl-sy)) 1px oklch(100% 0 0 / 0.5),
       inset calc(-1.5px * var(--jl-sx)) calc(-2px * var(--jl-sy)) 3px oklch(0% 0 0 / 0.15);
   }
-  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
-     line under the current item inside its fill. */
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller). The
+     current item has its fill, and no line under it. */
   [data-style="jelly"] :--bar {
     --ab-well-depth-sm: var(--jl-sink-sm);
-    --ab-bar-item-mark-inset: 0.3em;
+    --ab-bar-item-mark: none;
     --ab-well-rim: 0.25rem;
     --ab-well-gap: var(--ab-gap-tight);
   }

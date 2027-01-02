@@ -182,42 +182,50 @@
     transition: none;
   }
 
-  /* The arrow is a triangle of the fill, outside the box on the side of the control. Its place is measured in the
-     page's own terms (left and top), as the script measures it. */
-  /* It starts inside the line around the box, so the two are one shape with no seam between them, at any zoom. */
+  /* The arrow is a soft tail of the fill (shared/tip.css), outside the box on the side of the control. Its place is
+     measured in the page's own terms (left and top), as the script measures it. It starts inside the line around the box,
+     so the two are one shape with no seam between them, at any zoom. */
   .tooltip::before {
-    --ab-private-tooltip-arrow-long: calc(var(--ab-tooltip-arrow-size) * 2);
-    --ab-private-tooltip-arrow-deep: calc(var(--ab-tooltip-arrow-size) + var(--ab-border-width));
+    /* A size of 0 is no arrow at all, not the line of it that would be left. */
+    --ab-private-tooltip-arrow-deep: min(
+      calc(var(--ab-tooltip-arrow-size) + var(--ab-border-width)),
+      calc(var(--ab-tooltip-arrow-size) * 99)
+    );
+    --ab-private-tooltip-arrow-long: calc(var(--ab-private-tooltip-arrow-deep) * 3);
+    --ab-private-tip-fill: var(--ab-tooltip-bg);
 
     position: absolute;
     inset: 100% auto auto var(--ab-private-tooltip-arrow-at, 50%);
     inline-size: var(--ab-private-tooltip-arrow-long);
     block-size: var(--ab-private-tooltip-arrow-deep);
     translate: -50% 0;
-    background-color: var(--ab-tooltip-bg);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
     content: "";
   }
+  /* @include tip {.tooltip::before} */
   .tooltip:where([data-side="bottom"])::before {
+    --ab-private-tip-turn: 180deg;
+
     inset: auto auto 100% var(--ab-private-tooltip-arrow-at, 50%);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
-  .tooltip:where([data-side="left"], [data-side="right"])::before {
-    inline-size: var(--ab-private-tooltip-arrow-deep);
-    block-size: var(--ab-private-tooltip-arrow-long);
-    translate: 0 -50%;
-  }
+  /* On its side it turns about its middle, so it moves back by the half it got narrower. */
   .tooltip:where([data-side="left"])::before {
+    --ab-private-tip-turn: -90deg;
+
     inset: var(--ab-private-tooltip-arrow-at, 50%) auto auto 100%;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    translate: calc((var(--ab-private-tooltip-arrow-deep) - var(--ab-private-tooltip-arrow-long)) / 2) -50%;
   }
   .tooltip:where([data-side="right"])::before {
+    --ab-private-tip-turn: 90deg;
+
     inset: var(--ab-private-tooltip-arrow-at, 50%) 100% auto auto;
-    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    translate: calc((var(--ab-private-tooltip-arrow-long) - var(--ab-private-tooltip-arrow-deep)) / 2) -50%;
   }
   /* Beside its control the arrow meets a straight edge: the round ends of a capsule would leave it hanging. */
   .tooltip:where([data-side="left"], [data-side="right"]) {
-    --ab-private-tooltip-corner: min(var(--ab-tooltip-radius), var(--ab-tooltip-arrow-size));
+    --ab-private-tooltip-corner: min(
+      var(--ab-tooltip-radius),
+      max(var(--ab-tooltip-arrow-size), var(--ab-space) * 1.5)
+    );
 
     border-radius: var(--ab-private-tooltip-corner);
   }

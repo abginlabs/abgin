@@ -167,7 +167,7 @@ test("the disclosure arrow mirrors, points down when open, and keeps the nested 
   const current = page.locator("#code-link");
   const parent = page.locator("#components-summary");
   await expect(summary).toHaveCSS("display", "flex");
-  expect(await current.evaluate((link) => getComputedStyle(link, "::before").borderInlineStartWidth)).toBe("3px");
+  await expect(current).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 
   for (const direction of ["ltr", "rtl"]) {
     await page.locator("html").evaluate((root, dir) => {
@@ -268,9 +268,7 @@ test("a disclosure keeps custom theme colors and keyboard focus when its glass c
   await expect(summary).toBeFocused();
   await expect(summary).toHaveCSS("outline-color", "rgb(110, 69, 12)");
   expect((await marker(summary)).color).toBe("rgb(26, 34, 52)");
-  expect(await current.evaluate((element) => getComputedStyle(element, "::before").borderInlineStartColor)).toBe(
-    "rgb(95, 30, 140)",
-  );
+  await expect(current).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.keyboard.press("Enter");
   await expect(current).toBeHidden();
   await expect(summary).toBeFocused();

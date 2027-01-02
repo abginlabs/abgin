@@ -121,7 +121,7 @@
     box-shadow: inset 0 0 0 var(--ab-private-tree-halo) var(--ab-focus-halo);
   }
 
-  /* The current file or the chosen row: a line and the weight besides the soft wash, as in a menu. */
+  /* The current file or the chosen row: a soft wash and heavier text, as in a menu. */
   .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
     --ab-private-tree-item: color-mix(
       in oklab,
@@ -144,23 +144,16 @@
       inset 0 0 0 var(--ab-private-tree-halo) var(--ab-focus-halo),
       var(--ab-item-chosen-depth, 0 0 transparent);
   }
-  .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::after {
-    content: "";
-    position: absolute;
-    /* The edge of the item itself, so it follows a round corner. */
-    inset: 0;
-    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-tree-color, var(--ab-color-primary));
-    border-radius: inherit;
-    clip-path: inset(20% 0 round calc(var(--ab-border-width) * 1.5));
-    pointer-events: none;
-  }
 
   .tree-item:where([aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 
-  /* Guide lines: a line down from each open folder's chevron, beside its rows. */
+  /* Guide lines: a line down from each open folder's chevron, beside its rows, which stand a little off it. */
+  .tree-lines {
+    --ab-tree-indent: calc(var(--ab-tree-chevron) + var(--ab-tree-gap) * 2);
+  }
   .tree-lines :where(ul) {
     margin-inline-start: calc(var(--ab-private-tree-start) + (var(--ab-tree-chevron) - var(--ab-connector-width)) / 2);
     padding-inline-start: calc(

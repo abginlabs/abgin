@@ -72,7 +72,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 |---|---|---|
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
-| Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
+| Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none. In Glass it is glass tinted with that color |
 | Busy | `aria-busy="true"`, or `busy()` from `@abgin/abgin/ui/button` | A spinner in the middle, where the label was. The button keeps its width, and nothing around it moves |
 | Done | `done()` | A tick pops in for a moment, then the label comes back |
 | Failed | `failed()` | A cross, and the button shakes its head once, then the label comes back |

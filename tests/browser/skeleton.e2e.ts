@@ -82,18 +82,16 @@ test("skeleton-circle is round and as big as a medium avatar", async ({ page }) 
   expect(circle.radius).toBeGreaterThanOrEqual(circle.width / 2);
 });
 
-test("it pulses slowly, and stays still with reduced motion", async ({ page }) => {
+test("a light glides over it, and stays still with reduced motion", async ({ page }) => {
   await open(page, SHEETS, `<div class="skeleton" id="bar"></div>`);
   const bar = page.locator("#bar");
   await expect(bar).toHaveCSS("animation-name", "ab-skeleton");
-  await expect(bar).toHaveCSS("animation-duration", "1.6s");
-  // Somewhere in the pulse it is dimmer than at the start.
-  await expect
-    .poll(() => bar.evaluate((element) => Number(getComputedStyle(element).opacity)), { timeout: 2000 })
-    .toBeLessThan(0.9);
+  await expect(bar).toHaveCSS("animation-duration", "2s");
+  const place = (): Promise<string> => bar.evaluate((element) => getComputedStyle(element).backgroundPositionX);
+  const start = await place();
+  await expect.poll(place, { timeout: 2000 }).not.toBe(start);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, SHEETS, `<div class="skeleton" id="bar"></div>`);
   await expect(bar).toHaveCSS("animation-duration", "0s");
-  await expect(bar).toHaveCSS("opacity", "1");
 });

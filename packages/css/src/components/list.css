@@ -133,6 +133,21 @@
 
     padding-inline-start: var(--ab-private-list-rule);
   }
+  /* A row that slides aside (swipe.css): its line belongs to the list, so it stays where it is. */
+  .list > :where(.swipe) {
+    --ab-private-list-rule: var(--ab-list-padding);
+  }
+  .list:where(:has(.list-leading)) > :where(.swipe) {
+    --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
+  }
+  .list > :where(.swipe:not(:last-child)) {
+    background: linear-gradient(var(--ab-list-separator), var(--ab-list-separator))
+      calc(50% + (var(--ab-private-list-rule) - var(--ab-list-padding)) * 0.5 * var(--ab-direction-sign)) 100% /
+      calc(100% - var(--ab-private-list-rule) - var(--ab-list-padding)) var(--ab-border-width) no-repeat;
+  }
+  .list > :where(.swipe) > .list-row::after {
+    display: none;
+  }
   .list-row::after {
     position: absolute;
     inset-block-end: 0;
@@ -159,7 +174,7 @@
       background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
     }
   }
-  /* The page you are on: a line and the weight besides the color, as in a menu. */
+  /* The page you are on: a soft wash and a heavier title, as in a menu. */
   .list-row:where([aria-current]:not([aria-current="false"])) {
     /* The look of a chosen item (docs/LOOK_CONTRACT.md). */
     background-color: var(
@@ -173,16 +188,6 @@
   }
   .list-row:where([aria-current]:not([aria-current="false"])) .list-title {
     font-weight: var(--ab-weight-semibold);
-  }
-  /* The line is the edge of the row itself, so it follows the corner of a round one. */
-  .list-row:where([aria-current]:not([aria-current="false"]))::before {
-    position: absolute;
-    inset: 0;
-    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-color-primary);
-    border-radius: inherit;
-    clip-path: inset(20% 0 round calc(var(--ab-border-width) * 1.5));
-    content: "";
-    pointer-events: none;
   }
   .list-row:where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
@@ -342,6 +347,10 @@
     }
     .list-row::after {
       border-color: CanvasText;
+    }
+    .list-row:where([aria-current]:not([aria-current="false"])) {
+      outline: var(--ab-border-width-strong) solid Highlight;
+      outline-offset: calc(-1 * var(--ab-border-width-strong));
     }
     .list-chevron,
     .list-check:where(:checked) {

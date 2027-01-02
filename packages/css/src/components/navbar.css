@@ -128,7 +128,7 @@
     content: "";
     position: absolute;
     inset-inline: calc(var(--ab-space) * 3);
-    inset-block-end: var(--ab-bar-item-mark-inset, 0);
+    inset-block-end: 0;
     border-block-end: 2px solid currentcolor;
     border-radius: var(--ab-radius-pill);
     display: var(--ab-bar-item-mark, block);

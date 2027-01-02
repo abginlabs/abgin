@@ -1,13 +1,27 @@
-/* Rating, Clay: puffy stars, lit on the side of the light with a soft shadow under them; the chosen ones are butter
-   yellow. */
+/* Rating, Clay: puffy stars with soft points, light on the side of the light and dented where they are empty; the chosen ones are butter
+   yellow, with a soft shadow of their color. */
 
 @layer abgin.design {
   [data-style="clay"] .rating {
-    --ab-rating-empty: var(--cl-rating-empty);
+    --ab-rating-shape: var(--ab-rating-shape-soft);
+    --ab-rating-empty: transparent;
+    --ab-rating-hollow: linear-gradient(var(--cl-lo-deep), oklch(100% 0 0 / 0) 60%) var(--cl-rating-empty);
+    --ab-rating-rim: transparent;
+    /* The edge of a chosen star: its color, deep enough for 3:1 on the page. */
+    --ab-private-rating-deep: color-mix(in oklab, var(--ab-rating-color), oklch(32% 0.08 50) 55%);
+    --ab-rating-track: var(--cl-rating-empty);
+    --ab-rating-face:
+      radial-gradient(75% 60% at 36% 24%, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0) 90%),
+      linear-gradient(oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.14));
   }
   [data-style="clay"] .rating > input {
-    --ab-rating-input-filter: drop-shadow(
-      calc(1px * var(--cl-sx)) calc(1.5px + 1px * var(--cl-sy)) 1.5px var(--cl-drop)
-    );
+    --ab-rating-input-filter: none;
+  }
+  [data-style="clay"] .rating > input:is(:checked, :has(~ input:checked)) {
+    --ab-rating-input-filter: drop-shadow(0 0 0.5px var(--ab-private-rating-deep))
+      drop-shadow(
+        calc(0.5px * var(--cl-sx)) calc(1px + 1.5px * var(--cl-sy)) 1.5px
+          color-mix(in oklab, var(--ab-private-rating-deep) 50%, transparent)
+      );
   }
 }

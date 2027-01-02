@@ -73,9 +73,9 @@ test.describe("toast", () => {
     expect(await active(page)).toBe("before");
     expect(await page.evaluate(() => window.log)).toEqual(["polite: Saved", "assertive: Failed"]);
     await expect(page.getByRole("region", { name: "Notifications" })).toBeVisible();
-    // No second announcement by a role, and the close button is named.
+    // No second announcement by a role, and no button on one that goes by itself.
     expect(await page.locator(".toast[role], .toast [role]").count()).toBe(0);
-    await expect(page.getByRole("button", { name: "Dismiss" })).toHaveCount(2);
+    await expect(page.locator(".toast button")).toHaveCount(0);
     expect(await page.locator(".toast").nth(1).getAttribute("class")).toContain("toast-error");
     expect(errors).toEqual([]);
   });
@@ -124,8 +124,8 @@ test.describe("toast", () => {
     await page.mouse.move(5, 5);
     await expect(page.locator(".toast")).toHaveCount(0, { timeout: 3000 });
     // So does focus.
-    await show(page, { message: "focused", duration: 400 });
-    await page.getByRole("button", { name: "Dismiss" }).focus();
+    await show(page, { message: "focused", duration: 400, dismissLabel: "Close" });
+    await page.getByRole("button", { name: "Close" }).focus();
     await page.waitForTimeout(900);
     expect(await page.locator(".toast").count()).toBe(1);
     await page.locator("#before").focus();
@@ -136,6 +136,22 @@ test.describe("toast", () => {
     // What stays can be closed, whatever was asked for.
     await page.getByRole("button", { name: "Dismiss" }).click();
     await expect(page.locator(".toast")).toHaveCount(0);
+  });
+
+  test("a line shows the time it has left, and stops while someone reads it", async ({ page }) => {
+    await toasterPage(page, "", {}, true);
+    await show(page, { message: "held", duration: 1500 });
+    const line = page.locator(".toast-time");
+    await expect(line).toHaveCSS("animation-play-state", "running");
+    await page.locator(".toast").hover();
+    await expect(line).toHaveCSS("animation-play-state", "paused");
+    await page.mouse.move(5, 5);
+    await expect(line).toHaveCSS("animation-play-state", "running");
+    await expect(page.locator(".toast")).toHaveCount(0, { timeout: 4000 });
+    // One that stays has no clock.
+    await show(page, { message: "stays", duration: Infinity });
+    await expect(page.locator(".toast")).toHaveCount(1);
+    await expect(line).toHaveCount(0);
   });
 
   test("an action keeps it until it is used, and may keep it open", async ({ page }) => {

@@ -614,11 +614,11 @@ test.describe("menu", () => {
     const marks = await page.evaluate(() =>
       ["a", "b"].map((id) => {
         const el = document.getElementById(id)!;
-        return [getComputedStyle(el).fontWeight, getComputedStyle(el, "::before").borderInlineStartWidth];
+        return [getComputedStyle(el).fontWeight, getComputedStyle(el).backgroundColor];
       }),
     );
     expect(marks[0]?.[0]).not.toBe(marks[1]?.[0]);
-    expect(marks[0]?.[1]).toBe("3px");
+    expect(marks[0]?.[1]).not.toBe(marks[1]?.[1]);
     // The nested list is indented along the inline axis.
     const indent = (): Promise<number> =>
       page.evaluate(

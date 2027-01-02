@@ -1,9 +1,11 @@
 /* Tooltip, glass: an overlay surface. */
 
 @layer abgin.design {
-  /* The arrow is the same frosted material as the box. */
-  .tooltip::before {
-    backdrop-filter: var(--ab-surface-overlay-backdrop,);
+  /* No arrow: two panes of glass that touch always show the seam between them. The pane stands closer to its control, over
+     its middle, and blooms out of it. */
+  .tooltip {
+    --ab-private-tooltip-glass-tip: var(--ab-private-if-glass) 0px;
+    --ab-tooltip-arrow-size: var(--ab-private-tooltip-glass-tip, calc(var(--ab-space) * 1.5));
   }
 
   /* The standard tooltip is dark on light pages and light on dark ones; a glass one has the colors of the page. One with

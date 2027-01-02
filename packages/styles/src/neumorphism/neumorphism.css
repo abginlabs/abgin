@@ -287,11 +287,11 @@
     --ab-indicator-edge: transparent;
     --ab-indicator-depth: var(--nm-sink-sm);
   }
-  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
-     line under the current item inside its fill. */
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller). The
+     current item has its fill, and no line under it. */
   [data-style="neumorphism"] :--bar {
     --ab-well-depth-sm: var(--nm-sink-xs);
-    --ab-bar-item-mark-inset: 0.3em;
+    --ab-bar-item-mark: none;
     --ab-well-rim: 0.25rem;
     --ab-well-gap: var(--ab-gap-tight);
   }

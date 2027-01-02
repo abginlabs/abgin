@@ -1,6 +1,13 @@
-/* Calendar, glass: a calendar on the page itself lies on a region, so its days can be read over artwork. In pure glass
-   (D-132) that region is a pane of clear glass, with the sheen at its rim; in a panel it stays bare. */
+/* Calendar, glass: a calendar on the page itself lies on a pane of glass, so its days can be read over artwork. In pure glass
+   (D-132) that pane is clear, with the sheen at its rim; in a panel it stays bare. */
 
 @layer abgin.design {
   /* @include bare-region */
+  /* Days and the band of a range reach the edge of the grid, so they need more room than the rows of a menu. */
+  .calendar {
+    --ab-private-region-room: var(
+      --ab-private-in-glass,
+      var(--ab-private-on-panel, calc(var(--ab-gap-group) * var(--ab-private-gw)))
+    );
+  }
 }

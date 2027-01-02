@@ -3,7 +3,7 @@
   "base": "toast",
   "category": "feedback",
   "native": "<div> in a live region",
-  "parts": ["region", "body"],
+  "parts": ["region", "body", "time"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
@@ -19,6 +19,7 @@
       "toast",
       "toast-region",
       "toast-body",
+      "toast-time",
       "toast-info",
       "toast-success",
       "toast-warning",

@@ -157,7 +157,10 @@
   .chip > :where(img, [class~="avatar"]):first-child {
     inline-size: var(--ab-avatar-size);
     block-size: var(--ab-avatar-size);
-    margin-inline-start: calc(var(--ab-chip-padding) * -0.75);
+    /* As far from the end as from the top and the bottom. */
+    margin-inline-start: calc(
+      (var(--ab-chip-height) - var(--ab-avatar-size)) / 2 - var(--ab-chip-padding) - var(--ab-border-width)
+    );
     border-radius: var(--ab-radius-pill);
     object-fit: cover;
   }

@@ -144,7 +144,7 @@ page: from right to left, days are on the right.
 
 ## Standard and glass
 
-In both, the tiles take the look of a region, which stays opaque in Glass, since they hold numbers.
+In Standard the tiles take the look of a region. In Glass each is a pane of frosted glass that keeps its number easy to read.
 
 In pure glass (`data-material="clear"`) each number sits on a pane of clear glass, and with `data-glass-legible` a shade
 behind its digits keeps them at 4.5:1. Import `@abgin/abgin/styles/glass/countdown.css` for it.

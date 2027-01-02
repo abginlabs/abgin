@@ -223,7 +223,7 @@ key moves to the next day. The new month slides in from the left.
 
 ## Standard and glass
 
-The calendar has no surface of its own. In Glass, one that lies on the page itself gets the fill of a region, so its days
+The calendar has no surface of its own in Standard and in Glass. Inside a card, a sheet or a popover it lies bare in every style. In Glass, one that lies on the page itself gets the fill of a region, so its days
 can be read over artwork: also import `@abgin/abgin/styles/glass/calendar.css`. In pure glass (`data-material="clear"`) that region is a pane of clear glass. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
 their look in each appearance. Its circles are tints of the color, so they read on solid and glass alike.
 

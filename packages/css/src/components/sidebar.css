@@ -156,7 +156,7 @@
   .sidebar-item:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
-  /* The current page: a line and the weight besides the soft wash, as in a menu. */
+  /* The current page: a soft wash and heavier text, as in a menu. */
   .sidebar-item:where([aria-current]:not([aria-current="false"])) {
     --ab-private-sidebar-current: var(
       --ab-sidebar-current-bg,
@@ -181,16 +181,6 @@
   /* Focused, it keeps the halo every focused thing has, besides its own depth. */
   .sidebar-item:where([aria-current]:not([aria-current="false"])):where(:focus-visible) {
     box-shadow: var(--ab-private-focus-halo), var(--ab-item-chosen-depth, 0 0 transparent);
-  }
-  .sidebar-item:where([aria-current]:not([aria-current="false"]))::before {
-    content: "";
-    position: absolute;
-    /* The edge of the item itself, so it follows a round corner. */
-    inset: 0;
-    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-sidebar-color, var(--ab-color-primary));
-    border-radius: inherit;
-    clip-path: inset(20% 0 round calc(var(--ab-border-width) * 1.5));
-    pointer-events: none;
   }
 
   /* The color of the current page's pill. */
@@ -412,6 +402,10 @@
   }
   .sidebar-collapsed :where(.sidebar-item, .sidebar-action) {
     min-inline-size: var(--ab-sidebar-height);
+  }
+  /* A rail shows no labels, so the weight of the current one can't be seen: its icon takes the color instead. */
+  .sidebar-collapsed .sidebar-item:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-sidebar-current-fg, var(--ab-item-chosen-ink, var(--ab-sidebar-color, var(--ab-color-primary))));
   }
   .sidebar-collapsed .sidebar-action {
     padding-inline: 0;

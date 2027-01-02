@@ -1,13 +1,21 @@
-/* Rating, Skeuo: stars engraved into the plate; the chosen ones are lit amber and glow a little. */
+/* Rating, Skeuo: an empty star is cut into the plate; a chosen one is a small lamp behind amber glass, brightest in its
+   middle, and its light falls on the plate around it. */
 
 @layer abgin.design {
   [data-style="skeuo"] .rating {
-    --ab-rating-empty: var(--sk-groove);
+    --ab-rating-empty: var(--sk-edge);
+    --ab-rating-hollow: linear-gradient(var(--sk-lo), transparent 70%) var(--sk-groove);
+    --ab-rating-track: var(--sk-groove);
+    --ab-rating-face:
+      radial-gradient(52% 30% at 50% 26%, oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0) 95%),
+      radial-gradient(circle at 50% 56%, oklch(99% 0.05 95 / 0.75), oklch(99% 0.05 95 / 0) 40%),
+      radial-gradient(circle at 50% 54%, transparent 40%, oklch(38% 0.11 50 / 0.45) 75%);
   }
   [data-style="skeuo"] .rating > input {
     --ab-rating-input-filter: drop-shadow(0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.08)));
   }
   [data-style="skeuo"] .rating > input:is(:checked, :has(~ input:checked)) {
-    --ab-rating-input-filter: drop-shadow(0 0 4px color-mix(in oklab, var(--ab-color-warning) 60%, transparent));
+    --ab-rating-input-filter: drop-shadow(0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.08)))
+      drop-shadow(0 0 5px color-mix(in oklab, var(--ab-rating-color) 65%, transparent));
   }
 }

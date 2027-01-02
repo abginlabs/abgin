@@ -44,18 +44,22 @@ const HOLD = 500;
 const STAY = 2500;
 const ABOVE: Placement = { side: "block-start", align: "center" };
 
+/** Pixels of the page to one of the tooltip's own, where a part of the page is zoomed (the `zoom` of CSS). */
+const zoomOf = (tip: HTMLElement): number => (tip as { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+
 /** The box of a tooltip as laid out, without the scale and the move it opens with. */
 function laidOut(tip: HTMLElement): { left: number; top: number; width: number; height: number } {
   const r = tip.getBoundingClientRect();
   const style = getComputedStyle(tip);
+  const zoom = zoomOf(tip);
   const [ox = 0, oy = 0] = style.transformOrigin.split(" ").map(parseFloat);
   const [sx = 1, sy = sx] = style.scale === "none" ? [] : style.scale.split(" ").map(Number);
   const [tx = 0, ty = 0] = style.translate === "none" ? [] : style.translate.split(" ").map(parseFloat);
   return {
-    left: r.left - ox * (1 - sx) - tx,
-    top: r.top - oy * (1 - sy) - ty,
-    width: tip.offsetWidth,
-    height: tip.offsetHeight,
+    left: r.left - (ox * (1 - sx) + tx) * zoom,
+    top: r.top - (oy * (1 - sy) + ty) * zoom,
+    width: tip.offsetWidth * zoom,
+    height: tip.offsetHeight * zoom,
   };
 }
 
@@ -95,11 +99,13 @@ function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: str
     ];
     const [where] = room.reduce((best, each) => (each[1] > best[1] ? each : best));
     const across = where === "top" || where === "bottom";
-    const length = across ? b.width : b.height;
-    const middle = across ? a.left + a.width / 2 - b.left : a.top + a.height / 2 - b.top;
+    // From here on in the tooltip's own pixels.
+    const zoom = zoomOf(tip);
+    const length = (across ? b.width : b.height) / zoom;
+    const middle = (across ? a.left + a.width / 2 - b.left : a.top + a.height / 2 - b.top) / zoom;
     // Its point stays clear of the round corners: half the arrow and a corner from each end.
     const point = getComputedStyle(tip, "::before");
-    const half = parseFloat(across ? point.width : point.height) / 2 || 6;
+    const half = parseFloat(point.width) / 2 || 6;
     const edge = Math.min(length / 2, parseFloat(getComputedStyle(tip).borderRadius) + half);
     tip.setAttribute(side, where);
     tip.style.setProperty(

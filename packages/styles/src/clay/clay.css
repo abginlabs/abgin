@@ -362,11 +362,11 @@
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.5),
       inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.15);
   }
-  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
-     line under the current item inside its fill. */
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller). The
+     current item has its fill, and no line under it. */
   [data-style="clay"] :--bar {
     --ab-well-depth-sm: var(--cl-sink-sm);
-    --ab-bar-item-mark-inset: 0.3em;
+    --ab-bar-item-mark: none;
     --ab-well-rim: 0.25rem;
     --ab-well-gap: var(--ab-gap-tight);
   }
@@ -634,14 +634,14 @@
       :is(
         :--container:not(.input, .select, .accordion),
         :--overlay:not(.popover, .tooltip),
-        :--bar:not(.tabs-list, .segmented),
+        :--bar:not(.tabs-list, .segmented, .tabbar, .tabbar-search, .tabbar-accessory, .appbar-group, .stepper),
         .btn-square,
         .tile,
         .menu,
         .list,
         .stat,
         .kbd,
-        .avatar:not(.avatar-circle),
+        .avatar:not(.avatar-circle, .chip > *),
         .list-leading
       ) {
       corner-shape: squircle;

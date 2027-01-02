@@ -202,7 +202,7 @@ list, so people know it exists.
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".
-- Mark the current page with `aria-current="page"` on its item. The item gets a line at its start and a
+- Mark the current page with `aria-current="page"` on its item. The item gets a
   heavier weight besides the soft fill, so the state does not depend on color.
 - Give the toggle an `aria-label`, such as "Collapse sidebar". The behavior adds `aria-expanded`.
 - Decorative icons take `aria-hidden="true"`. The `.sidebar-label` is the name of each item, also in the rail.

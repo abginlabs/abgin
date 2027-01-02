@@ -86,11 +86,6 @@
       "why": "The minus and the plus of a stepper's keys, drawn so they sit in the true middle of the key whatever the font: the keys are the stepper's own, kept as they are."
     },
     {
-      "path": "packages/css/src/components/tooltip.css",
-      "match": "\\.tooltip\\b",
-      "why": "The tail of a tooltip, pointing at what it explains from each side: part of the tooltip's shape."
-    },
-    {
       "path": "packages/styles/src/skeuo/skeuo.css",
       "match": "data-style=\"skeuo\"",
       "why": "Skeuo's fine matte grain over its surfaces: a texture of the style, not a mark."

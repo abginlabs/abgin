@@ -5,7 +5,8 @@
    - To show: <meter class="rating" value="4.5" max="5">4.5 out of 5</meter>. Part of a star fills for a score such as
      4.5. Five stars unless --ab-rating-count says otherwise.
    The stars are gold (warning) unless a color class says otherwise. Empty stars are outlined, like the stars you tap to
-   rate an app on iPhone. */
+   rate an app on iPhone. A style gives the stars its material: --ab-rating-face lies over the color of a full star,
+   --ab-rating-hollow fills an empty one, --ab-rating-rim is the edge of a full one. */
 
 @layer abgin.components {
   .rating > input {
@@ -29,6 +30,8 @@
     --ab-rating-count: 5;
     --ab-rating-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.4 14.7 9.3 21.1 10 16.3 14.3 17.7 20.6 12 17.4 6.3 20.6 7.7 14.3 2.9 10 9.3 9.3z' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
     --ab-rating-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.4 14.7 9.3 21.1 10 16.3 14.3 17.7 20.6 12 17.4 6.3 20.6 7.7 14.3 2.9 10 9.3 9.3z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* The same star in a soft material, round at its points and in its corners. */
+    --ab-rating-shape-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5.5 14 9.9 18.8 10.4 15.2 13.7 16.2 18.4 12 16 7.8 18.4 8.8 13.7 5.2 10.4 10 9.9z' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   /* To ask: a row of radio buttons drawn as stars. Each one is a box a little wider than its star, so the row has no
@@ -70,7 +73,7 @@
     transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   .rating > input::before {
-    background-color: transparent;
+    background: var(--ab-rating-hollow, transparent);
   }
   .rating > input::after {
     background-color: var(--ab-rating-empty);
@@ -79,7 +82,7 @@
 
   /* The chosen star and every star before it. */
   .rating > input:where(:checked, :has(~ input:checked))::before {
-    background-color: var(--ab-rating-color);
+    background: var(--ab-rating-face, none) var(--ab-rating-color);
   }
   .rating > input:where(:checked, :has(~ input:checked))::after {
     background-color: var(--ab-rating-rim);
@@ -89,13 +92,13 @@
      light nothing. */
   @media (hover: hover) {
     fieldset.rating:where(:has(> input:hover:enabled):not(:disabled)) > input::before {
-      background-color: var(--ab-rating-color);
+      background: var(--ab-rating-face, none) var(--ab-rating-color);
     }
     fieldset.rating:where(:has(> input:hover:enabled):not(:disabled)) > input::after {
       background-color: var(--ab-rating-rim);
     }
     fieldset.rating:where(:has(> input:hover:enabled):not(:disabled)) > input:hover ~ input::before {
-      background-color: transparent;
+      background: var(--ab-rating-hollow, transparent);
     }
     fieldset.rating:where(:has(> input:hover:enabled):not(:disabled)) > input:hover ~ input::after {
       background-color: var(--ab-rating-empty);
@@ -127,7 +130,7 @@
     block-size: var(--ab-rating-star);
     margin: 0;
     border: 0;
-    background: var(--ab-private-rating-track);
+    background: var(--ab-rating-track, var(--ab-private-rating-track));
     vertical-align: middle;
     mask: var(--ab-rating-shape) 0 0 / calc(var(--ab-rating-star) + var(--ab-rating-gap)) 100% repeat-x;
   }
@@ -145,10 +148,12 @@
   meter.rating::-webkit-meter-suboptimum-value,
   meter.rating::-webkit-meter-even-less-good-value {
     block-size: 100%;
-    background: var(--ab-rating-color);
+    background: var(--ab-rating-face, none) var(--ab-rating-color);
+    background-size: calc(var(--ab-rating-star) + var(--ab-rating-gap)) 100%; /* a face for each star */
   }
   meter.rating::-moz-meter-bar {
-    background: var(--ab-rating-color);
+    background: var(--ab-rating-face, none) var(--ab-rating-color);
+    background-size: calc(var(--ab-rating-star) + var(--ab-rating-gap)) 100%; /* a face for each star */
   }
 
   /* @colors */

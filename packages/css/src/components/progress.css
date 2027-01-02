@@ -50,7 +50,12 @@
     overflow: hidden;
     box-shadow: var(--ab-progress-depth, revert-layer);
   }
+  /* The boxes around the done part hand the radius on, so that it ends round, too. */
+  .progress::-webkit-progress-inner-element {
+    border-radius: inherit;
+  }
   .progress::-webkit-progress-bar {
+    border-radius: inherit;
     background-color: transparent;
   }
   /* The line at the end keeps 3:1 against the track for light colors. */

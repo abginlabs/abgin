@@ -23,11 +23,16 @@
   .combobox-list {
     /* Six or seven rows show at once; the rest scroll. */
     --ab-combobox-max-block: 18rem;
-    --ab-combobox-inset: calc(var(--ab-space) * 1.5);
+    /* A rounder panel keeps its rows a little further in. */
+    --ab-combobox-inset: clamp(
+      calc(var(--ab-space) * 1.5),
+      calc(var(--ab-radius-container) * 0.3),
+      calc(var(--ab-space) * 2.5)
+    );
     /* A dense panel gets smaller corners rather than taller rows, so the first and the last label stay clear of them. */
     --ab-combobox-radius: min(
       var(--ab-radius-container),
-      calc((var(--ab-space) * 1.5 + var(--ab-control-padding-md) * 0.75) / var(--ab-private-corner-room))
+      calc((var(--ab-combobox-inset) + var(--ab-control-padding-md) * 0.75) / var(--ab-private-corner-room))
     );
     /* It opens again with every letter you type, so it only grows a little. */
     --ab-private-combobox-grow: 0.94;
@@ -199,6 +204,7 @@
     }
   }
   .combobox-chip > .combobox-picture {
+    --ab-avatar-size: calc(var(--ab-chip-height) - var(--ab-space) * 1.5);
     --ab-private-combobox-initials: 0.6em;
   }
   /* How many more are chosen than show. */
@@ -242,7 +248,6 @@
   .combobox-panel {
     --ab-combobox-max-block: 22rem;
     --ab-private-combobox-glass: 0.9em;
-    --ab-private-combobox-line: 3px;
     --ab-private-combobox-mark: 0.9em; /* the shared check leaves room around its strokes */
 
     flex-direction: column;
@@ -285,6 +290,7 @@
   .combobox-group + :is(.combobox-group, .combobox-option),
   .combobox-option + .combobox-group {
     margin-block-start: var(--ab-gap-related);
+    padding-block-start: var(--ab-gap-tight);
   }
   .combobox-header {
     --ab-private-title-weight: var(--ab-weight-semibold);
@@ -314,7 +320,7 @@
   .combobox-option[data-active] {
     --ab-private-option: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
   }
-  /* What is chosen: a row in a list, as in a menu. A wash, a line at the start, heavier text, and a check. */
+  /* What is chosen: a row in a list, as in a menu. A wash, heavier text, and a check. */
   .combobox-panel .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(
       in oklab,
@@ -330,14 +336,6 @@
       var(--ab-color-primary) calc((var(--ab-state-soft-mix) + var(--ab-state-hover-mix)) * 100%),
       transparent
     );
-  }
-  .combobox-panel .combobox-option[aria-selected="true"]::before {
-    content: "";
-    position: absolute;
-    inset-block: 20%;
-    inset-inline-start: 0;
-    border-inline-start: var(--ab-private-combobox-line) solid var(--ab-color-primary);
-    border-radius: var(--ab-radius-pill);
   }
   .combobox-panel .combobox-option[aria-selected="true"]::after {
     content: "";
@@ -419,6 +417,8 @@
     align-items: center;
     gap: var(--ab-gap-tight);
     padding: var(--ab-gap-tight) var(--ab-combobox-inset);
+    /* The count starts under the words of the rows, clear of the round corner. */
+    padding-inline-start: calc(var(--ab-combobox-inset) + var(--ab-control-padding-md) * 0.75);
     border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
   .combobox-count {

@@ -1,5 +1,7 @@
 /* Accordion: <div class="accordion"> with <details class="accordion-item" name="faq"><summary>. Items with one name close
-   each other where the browser supports it; without it several may be open. */
+   each other where the browser supports it; without it several may be open. An item opens like a drawer: the panel grows
+   while its answer comes down into it, and a neighbor closes in the same move. Where the browser can't grow to a size it
+   has to measure first, the answer still comes down softly. */
 
 @layer abgin.components {
   .accordion {
@@ -76,7 +78,7 @@
     block-size: 1.2em;
     /* stylelint-disable-next-line abgin/named-gap -- not a gap: it gives back the room around the chevron in its square */
     margin-inline-start: -0.35em;
-    transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    transition: rotate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
   /* @include chevron {.accordion-item > :where(summary)::after} */
   .accordion-item:where([open]) > :where(summary)::after {
@@ -98,9 +100,49 @@
     opacity: var(--ab-state-disabled-opacity);
   }
 
+  /* The answer stands a little further from its question than the lines in it from each other, and has room at its foot
+     before the line of the next one. */
   .accordion-item > :where(:not(summary)) {
-    margin-block: 0 var(--ab-accordion-padding-block);
+    margin-block: 0 calc(var(--ab-accordion-padding-block) + var(--ab-gap-tight));
     margin-inline: var(--ab-accordion-padding-inline);
+    transition:
+      opacity calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .accordion-item > :where(summary + *) {
+    margin-block-start: var(--ab-gap-related);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .accordion {
+      interpolate-size: allow-keywords;
+    }
+    .accordion-item::details-content {
+      display: flow-root; /* the room around the answer grows with it */
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        content-visibility calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+          allow-discrete;
+    }
+    .accordion-item:where([open])::details-content {
+      block-size: auto;
+    }
+    .accordion-item:where(:not([open])) > :where(:not(summary)) {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -3 * var(--ab-motion-scale));
+    }
+  }
+  @keyframes ab-accordion {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -2);
+    }
+  }
+  @supports not (interpolate-size: allow-keywords) {
+    .accordion-item:where([open]) > :where(:not(summary)) {
+      animation: ab-accordion calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+    }
   }
 
   .accordion-xs {

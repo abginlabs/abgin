@@ -1,9 +1,22 @@
-/* Rating, Neumorphism: the stars are engraved in the page, a line of shade above and of light below; the chosen ones
-   are filled with their warm color. */
+/* Rating, Neumorphism: an empty star is pressed into the page, a line of shade above and of light below; a chosen one
+   stands out of it in its color, lit from above, and glows a little, as the done part of a progress bar does. */
 
 @layer abgin.design {
+  [data-style="neumorphism"] .rating {
+    --ab-rating-face: linear-gradient(
+      var(--nm-face-angle),
+      oklch(100% 0 0 / 0.5),
+      oklch(100% 0 0 / 0) 55%,
+      oklch(0% 0 0 / 0.14)
+    );
+    --ab-rating-hollow: linear-gradient(var(--nm-face-angle), var(--nm-lo), transparent 62%);
+  }
   [data-style="neumorphism"] .rating > input {
     --ab-rating-input-filter: drop-shadow(calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 0.5px var(--nm-hi))
       drop-shadow(calc(-0.5px * var(--nm-sx)) calc(-0.5px * var(--nm-sy)) 0.5px var(--nm-lo));
+  }
+  [data-style="neumorphism"] .rating > input:is(:checked, :has(~ input:checked)) {
+    --ab-rating-input-filter: drop-shadow(calc(1.5px * var(--nm-sx)) calc(1.5px * var(--nm-sy)) 2px var(--nm-lo))
+      drop-shadow(0 0 4px color-mix(in oklab, var(--ab-rating-color) 45%, transparent));
   }
 }

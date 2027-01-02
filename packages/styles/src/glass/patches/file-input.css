@@ -1,14 +1,24 @@
-/* File field, glass: in pure glass the field is a pane of clear glass like a text field, its button a pill in it, and
-   the drop zone a pane with its dashed edge. */
+/* File field, glass: the drop zone is a pane of glass with its dashed edge, and every chosen file lies on a pane too. In
+   pure glass the field is a clear pane like a text field, its button a pill in it. */
 
 @layer abgin.design {
   /* @include field-clear */
   /* @include clear-key {.file-input::file-selector-button} */
-  /* @include clear-part file-input-zone */
+  /* @include glass-part file-input-zone */
+  /* @include glass-part file-input-item */
   /* Over a photo the words of the zone are in the full text color: its shade keeps them well above 4.5:1. */
   .file-input-zone {
     --ab-private-file-input-zone-ink: var(--ab-private-if-clear) var(--ab-color-base-content);
 
     color: var(--ab-private-file-input-zone-ink, revert-layer);
+  }
+  /* Files are dragged over it: the color of the wash comes into the glass. */
+  .file-input-zone:where([data-abgin-file-input~="over"]) {
+    --ab-private-part-pane: var(--ab-private-part-if)
+      color-mix(
+        in oklab,
+        var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 150%),
+        var(--ab-private-clear-pane, var(--ab-material-text-fill))
+      );
   }
 }

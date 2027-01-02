@@ -1,15 +1,37 @@
-/* Progress, glass: in pure glass the track is a groove of clear glass. */
+/* Progress, glass: a groove in the glass, and the done part is a rod of colored glass: lit along its top, clearer
+   towards its foot, with a fine rim. */
 
 @layer abgin.design {
-  .progress {
-    --ab-private-progress-groove: var(--ab-private-if-clear) var(--ab-private-in-glass, var(--ab-private-clear-pill));
-    --ab-private-progress-filter: var(--ab-private-if-clear) var(--ab-private-clear-filter);
-    --ab-progress-track: var(
-      --ab-private-progress-groove,
-      color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100))
-    );
-    --ab-progress-depth:
-      var(--ab-private-if-clear) inset 0 1px 2px oklch(0% 0 0 / 0.28), inset 0 -1px 0 oklch(100% 0 0 / 0.35);
-    backdrop-filter: var(--ab-private-progress-filter, revert-layer);
+  /* @include glass-groove */
+  .progress::-webkit-progress-value,
+  .progress::after {
+    --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      linear-gradient(
+        oklch(100% 0 0 / 0.55),
+        oklch(100% 0 0 / 0.12) 46%,
+        oklch(100% 0 0 / 0) 54%,
+        oklch(100% 0 0 / 0.3)
+      );
+    --ab-private-progress-rim:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
+        color-mix(in oklab, var(--ab-progress-text) 65%, transparent),
+      inset 0 1.5px 0.5px -0.5px oklch(100% 0 0 / 0.5);
+    --ab-progress-value-face: var(--ab-private-progress-rod, none);
+    --ab-progress-value-depth: var(--ab-private-progress-rim, var(--ab-private-progress-ring));
+  }
+  .progress::-moz-progress-bar {
+    --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      linear-gradient(
+        oklch(100% 0 0 / 0.55),
+        oklch(100% 0 0 / 0.12) 46%,
+        oklch(100% 0 0 / 0) 54%,
+        oklch(100% 0 0 / 0.3)
+      );
+    --ab-private-progress-rim:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
+        color-mix(in oklab, var(--ab-progress-text) 65%, transparent),
+      inset 0 1.5px 0.5px -0.5px oklch(100% 0 0 / 0.5);
+    --ab-progress-value-face: var(--ab-private-progress-rod, none);
+    --ab-progress-value-depth: var(--ab-private-progress-rim, var(--ab-private-progress-ring));
   }
 }

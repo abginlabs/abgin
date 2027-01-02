@@ -140,6 +140,18 @@
   .tab > :where(svg, img) {
     flex: none;
   }
+  /* In a narrow place the tabs give up some of the room beside their words before the list has to scroll, so the last
+     one still ends inside its track. */
+  @supports (inline-size: calc-size(max-content, size)) {
+    .tabs-list:where(:not([aria-orientation="vertical"])) > .tab {
+      --ab-private-tab-room: min(var(--ab-tabs-padding), var(--ab-gap-related));
+
+      flex-shrink: 1;
+      inline-size: calc-size(max-content, size + (var(--ab-tabs-padding) - var(--ab-private-tab-room)) * 2);
+      min-inline-size: calc-size(max-content, max(size, var(--ab-private-tab-target, var(--ab-target-min))));
+      padding-inline: var(--ab-private-tab-room);
+    }
+  }
   .tabs-list:where([aria-orientation="vertical"]) > .tab {
     --ab-private-label-align: start;
 
@@ -297,6 +309,8 @@
 
   @media (pointer: coarse) {
     .tab {
+      --ab-private-tab-target: var(--ab-target-coarse);
+
       min-block-size: var(--ab-target-coarse);
       min-inline-size: var(--ab-target-coarse);
     }

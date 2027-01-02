@@ -1257,9 +1257,7 @@ test.describe("direction", () => {
       expect(await boxes(page)).toEqual(ltr);
     });
 
-  test("drawn parts follow the direction: the knob, the chevron, the selected row, and the joined corners", async ({
-    page,
-  }) => {
+  test("drawn parts follow the direction: the knob, the chevron, and the joined corners", async ({ page }) => {
     const read = (dir: string): Promise<Record<string, unknown>> =>
       open(
         page,
@@ -1267,25 +1265,23 @@ test.describe("direction", () => {
         `${still}<div dir="${dir}"><input class="toggle" type="checkbox" checked id="toggle" aria-label="x">
           <select class="select" id="select" aria-label="x" style="inline-size: 200px"><option>x</option></select>
           <div class="join"><button type="button" class="btn join-item" id="first">A</button><button type="button" class="btn join-item">B</button></div>
-          <table class="table"><tbody><tr aria-selected="true"><td id="cell">x</td></tr></tbody></table></div>`,
+          </div>`,
       ).then(() =>
         page.evaluate(() => {
           const el = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
           const first = getComputedStyle(el("first"));
-          const line = getComputedStyle(el("cell"), "::before");
           return {
             knob: Math.sign(Number.parseFloat(getComputedStyle(el("toggle"), "::before").translate)),
             chevron: getComputedStyle(el("select")).backgroundPosition,
             left: [first.borderTopLeftRadius !== "0px", first.borderTopRightRadius !== "0px"],
-            line: [line.borderLeftWidth, line.borderRightWidth],
             padding: [getComputedStyle(el("select")).paddingLeft, getComputedStyle(el("select")).paddingRight],
           };
         }),
       );
     const ltr = await read("ltr");
     const rtl = await read("rtl");
-    expect(ltr).toMatchObject({ knob: 1, left: [true, false], line: ["3px", "0px"] });
-    expect(rtl).toMatchObject({ knob: -1, left: [false, true], line: ["0px", "3px"] });
+    expect(ltr).toMatchObject({ knob: 1, left: [true, false] });
+    expect(rtl).toMatchObject({ knob: -1, left: [false, true] });
     expect((ltr["padding"] as string[]).reverse()).toEqual(rtl["padding"]);
     expect(ltr["chevron"]).not.toEqual(rtl["chevron"]);
   });
@@ -1467,7 +1463,7 @@ test.describe("preferences", () => {
         toggleOff: style(".toggle:not(:checked):not(:disabled)").backgroundColor,
         check: style(".checkbox").appearance,
         invalid: style("#f-code").borderTopStyle,
-        row: style("tr[aria-selected] > :first-child", "::before").borderInlineStartColor,
+        row: style("tr[aria-selected]").outlineStyle,
         disabled: style(".btn:disabled").color,
         enabled: style(".btn").color,
         tab: style('.tab[aria-selected="true"]', "::before").borderBottomColor,
@@ -1475,7 +1471,7 @@ test.describe("preferences", () => {
         other: style(".pagination a[href]:not([aria-current])").backgroundColor,
         checked: style('.menu-item[role="menuitemcheckbox"][aria-checked="true"]', "::before").backgroundColor,
         unchecked: style('.menu-item[role="menuitemradio"][aria-checked="false"]', "::before").backgroundColor,
-        current: style('.menu-item[aria-current="page"]', "::before").borderInlineStartWidth,
+        current: style('.menu-item[aria-current="page"]').outlineStyle,
         unavailable: style('.menu-item[aria-disabled="true"]').color,
         available: style(".menu-item").color,
       };
@@ -1488,7 +1484,8 @@ test.describe("preferences", () => {
     expect(result.disabled).not.toBe(result.enabled);
     expect(result.page).not.toBe(result.other);
     expect(result.checked).not.toBe(result.unchecked);
-    expect(result.current).toBe("3px");
+    expect(result.current).toBe("solid");
+    expect(result.row).toBe("solid");
     expect(result.unavailable).not.toBe(result.available);
     expect(result.tab).not.toBe("rgba(0, 0, 0, 0)");
   });
@@ -1606,20 +1603,23 @@ test.describe("design switching", () => {
     const glass = await styles(page, ".sheet *");
     expect(glass).not.toEqual(before);
     // Layout is the same: only colors, filters, and shadows differ.
+    // A glass tooltip has no arrow and stands closer to its control, so it is left out.
     const layout = (list: string[]): string[] =>
-      list.map((s) =>
-        s
-          .split("\n")
-          .map((line, i) =>
-            i === 0
-              ? line
-              : line
-                  .split(" | ")
-                  .filter((_, p) => /width|height|padding|margin|font|display/.test(PROPS[p] ?? ""))
-                  .join(" | "),
-          )
-          .join("\n"),
-      );
+      list
+        .filter((s) => !/\.tooltip\b/.test(s.split("\n")[0] ?? ""))
+        .map((s) =>
+          s
+            .split("\n")
+            .map((line, i) =>
+              i === 0
+                ? line
+                : line
+                    .split(" | ")
+                    .filter((_, p) => /width|height|padding|margin|font|display/.test(PROPS[p] ?? ""))
+                    .join(" | "),
+            )
+            .join("\n"),
+        );
     expect(layout(glass)).toEqual(layout(before));
     await set("standard");
     expect(await styles(page, ".sheet *")).toEqual(before);
