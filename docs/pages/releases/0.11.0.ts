@@ -52,6 +52,7 @@ export const release: Release = {
     ["window-bar", "An `icon` in the title is as large as any other picture there."],
     ["alert card tile", "In Neumorphism a soft one has its own color. A red one stood on blue."],
   ],
+  renamed: [["--ab-skeleton-dim", "--ab-skeleton-light"]],
   // The file input shares a script with the composer and does the same. Widgets wait for React too, and Move has its lines above.
   quiet: "file-input widgets move dropdown context-menu",
 };

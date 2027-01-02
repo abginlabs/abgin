@@ -2,26 +2,35 @@
 
 ## 0.11.0
 
-With Abgin 0.11.0 the text editor TinyMCE looks like the rest of your app, and Abgin works as it should in apps made with React and
-Livewire.
+With Abgin 0.11.0 the text editor TinyMCE looks like the rest of your app, many components got a finer look, and Abgin works as it
+should in apps made with React and Livewire.
 
 ### What's new in 0.11.0
 
 - **TinyMCE in Abgin's look.** Put your options into `tinymceLook`, as in `tinymce.init(tinymceLook({ selector: "#story" }))`, and
   load `@abgin/abgin/css/third-party/tinymce.css`. The buttons, menus, fields and dialogs of the editor are those of Abgin, in every
   style, every theme and dark mode. You install TinyMCE yourself. It has [its own license](third-party/tinymce.md#license).
+- **A finer look.** The row you are on has a soft fill and heavier text, and no line beside it. A toast shows the time it has left,
+  and waits while you point at it. A skeleton has a soft light, an accordion opens on a soft spring, and every style makes the stars
+  of a rating from its own material.
+- **More real glass.** In Glass, the countdown, the file input, progress, meters, menus and a pressed button are glass now.
 - **A place for the work of others.** The documentation has a new part, Third-party. TinyMCE is the first.
 - **At home in React and Next.js.** Sidebars, sheets, menus, tables and fields keep their state when React draws them again.
   `data-abgin-wait` keeps Abgin off a part that React has not taken over yet.
 - **Files in a chat say how far they are.** `setFileState` shows a bar on the files of a `composer`, then a check or the message.
-- **Repairs.** Among them the chips of a combobox, tags that your own code changes, a split with Tailwind, and the colors of soft
+- **Repairs.** Among them the room around the days of a calendar, the chips of a combobox, tags that your own code changes, a split with Tailwind, and the colors of soft
   alerts, cards and tiles in Neumorphism.
 
 The full list is in the [changelog](../CHANGELOG.md#0110---2027-01-02).
 
 ### Upgrading to 0.11.0
 
-Update every `@abgin` package to 0.11.0 together. No name changed, and nothing in your app has to.
+Update every `@abgin` package to 0.11.0 together. Two things may concern your app:
+
+- A toast has no close button of its own any more, because it leaves by itself. One that stays (`duration: Infinity`) still has it,
+  and so has every toast you give a `dismissLabel`. A toast with an action stays twice as long now, and no longer for good. Give it
+  `duration: Infinity` if people must answer.
+- `--ab-skeleton-dim` is gone. `--ab-skeleton-light` and `--ab-skeleton-beam` set the light of a skeleton.
 
 ## 0.10.0
 

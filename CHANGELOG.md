@@ -2,8 +2,9 @@
 
 ## [0.11.0] - 2027-01-02
 
-TinyMCE wears Abgin in every style. Many components got a finer look, in Glass above all. Apps made with React work as they should, and files in a chat say how far they are. Coming
-from 0.10.0, update the versions. One name is gone: `--ab-skeleton-dim`.
+TinyMCE wears Abgin in every style. Many components got a finer look, in Glass above all. Apps made with React work as they
+should, and files in a chat say how far they are. Coming from 0.10.0, update the versions. One name is gone:
+`--ab-skeleton-dim`.
 
 ### Added
 
