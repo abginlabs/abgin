@@ -6,21 +6,15 @@
   .tooltip {
     --ab-private-tooltip-glass-tip: var(--ab-private-if-glass) 0px;
     --ab-tooltip-arrow-size: var(--ab-private-tooltip-glass-tip, calc(var(--ab-space) * 1.5));
-  }
 
-  /* The standard tooltip is dark on light pages and light on dark ones; a glass one has the colors of the page. One with
-     a color class stays a solid tag of its color, as in Standard: the color is part of the message. */
-  .tooltip {
+    /* The standard tooltip is dark on light pages and light on dark ones; a glass one has the colors of the page. One
+       with a color class stays a solid tag of its color, as in Standard: the color is part of the message. */
     --ab-private-tooltip-ink: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-color-base-content);
     --ab-tooltip-bg: var(--ab-tooltip-color, var(--ab-surface-overlay-fill, var(--ab-private-tooltip-fill)));
     --ab-tooltip-fg: var(--ab-tooltip-content, var(--ab-private-tooltip-ink, var(--ab-color-base-100)));
-  }
-}
 
-/* Opening, glass: a frosted pane that blooms out of its control, sharpening as it comes. Only where glass is on: in
-   Standard the tooltip.css values stay. */
-@layer abgin.design {
-  .tooltip {
+    /* Opening: a frosted pane that blooms out of its control, sharpening as it comes. Only where glass is on: in
+       Standard the tooltip.css values stay. */
     --ab-private-tooltip-glass-grow: var(--ab-private-if-glass) 0.8;
     --ab-private-tooltip-glass-travel: var(--ab-private-if-glass) calc(var(--ab-gap-tight) * 1.5);
     --ab-private-tooltip-glass-duration: var(--ab-private-if-glass) var(--ab-spring-smooth-duration);

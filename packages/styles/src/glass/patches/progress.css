@@ -6,12 +6,7 @@
   .progress::-webkit-progress-value,
   .progress::after {
     --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
-      linear-gradient(
-        oklch(100% 0 0 / 0.55),
-        oklch(100% 0 0 / 0.12) 46%,
-        oklch(100% 0 0 / 0) 54%,
-        oklch(100% 0 0 / 0.3)
-      );
+      linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.3));
     --ab-private-progress-rim:
       var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
         color-mix(in oklab, var(--ab-progress-text) 65%, transparent),
@@ -21,12 +16,7 @@
   }
   .progress::-moz-progress-bar {
     --ab-private-progress-rod: var(--ab-private-if-glass) var(--ab-private-if-transparent)
-      linear-gradient(
-        oklch(100% 0 0 / 0.55),
-        oklch(100% 0 0 / 0.12) 46%,
-        oklch(100% 0 0 / 0) 54%,
-        oklch(100% 0 0 / 0.3)
-      );
+      linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.3));
     --ab-private-progress-rim:
       var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 1px
         color-mix(in oklab, var(--ab-progress-text) 65%, transparent),

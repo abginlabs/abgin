@@ -3,11 +3,10 @@
 
 @layer abgin.design {
   .rating {
-    --ab-private-rating-glass:
+    --ab-rating-face:
       var(--ab-private-if-glass) var(--ab-private-if-transparent)
         radial-gradient(70% 46% at 42% 22%, oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.1) 85%, oklch(100% 0 0 / 0)),
       linear-gradient(oklch(100% 0 0 / 0.1) 50%, oklch(100% 0 0 / 0.45));
-    --ab-rating-face: var(--ab-private-rating-glass, none);
     --ab-rating-hollow: var(--ab-private-if-glass) var(--ab-private-if-transparent)
       linear-gradient(light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.3)), oklch(100% 0 0 / 0.35));
     --ab-rating-track: var(--ab-private-if-glass) var(--ab-private-if-transparent)

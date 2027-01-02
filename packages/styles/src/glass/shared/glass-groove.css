@@ -18,7 +18,7 @@
     color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100))
   );
   --ab-CLASS-depth:
-    var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 2px oklch(0% 0 0 / 0.24),
-    inset 0 -1px 0 light-dark(oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.22));
+    var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 2px oklch(0% 0 0 / 0.3),
+    inset 0 -1px 0 oklch(100% 0 0 / calc(0.7 - 0.5 * var(--ab-private-dark)));
   backdrop-filter: var(--ab-private-CLASS-filter, revert-layer);
 }
