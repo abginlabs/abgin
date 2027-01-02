@@ -49,6 +49,13 @@ async function sizeOf(code: string): Promise<number> {
 }
 
 describe("@abgin/abgin", () => {
+  it("finds all it brings on the page of the browser tests, which has no bundler", () => {
+    const page = readFileSync(join(PACKAGES, "..", "tests", "browser", "fixtures", "blank.html"), "utf8");
+    const index = readFileSync(join(PACKAGES, "abgin", "src", "index.ts"), "utf8");
+    for (const [, name = ""] of index.matchAll(/^export .* from "(@abgin\/[^"]+)";$/gm))
+      expect(page, `The import map of blank.html misses ${name}`).toContain(`"${name}":`);
+  });
+
   it("has every module of every package, with the same names in it", async () => {
     for (const part of PARTS)
       for (const [key, target] of Object.entries(exportsOf(part))) {
