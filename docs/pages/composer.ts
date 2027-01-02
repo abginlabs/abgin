@@ -13,7 +13,7 @@ const field = (words: string, inside: string) => `<div class="input input-group 
   </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.11.0",
   title: "Composer",
   lead: "The field at the foot of a chat, for a question to an AI or a message to a person.",
   tile: {

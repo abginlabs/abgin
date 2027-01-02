@@ -1,5 +1,28 @@
 # Abgin release notes
 
+## 0.11.0
+
+With Abgin 0.11.0 the text editor TinyMCE looks like the rest of your app, and Abgin works as it should in apps made with React and
+Livewire.
+
+### What's new in 0.11.0
+
+- **TinyMCE in Abgin's look.** Put your options into `tinymceLook`, as in `tinymce.init(tinymceLook({ selector: "#story" }))`, and
+  load `@abgin/abgin/css/third-party/tinymce.css`. The buttons, menus, fields and dialogs of the editor are those of Abgin, in every
+  style, every theme and dark mode. You install TinyMCE yourself. It has [its own license](third-party/tinymce.md#license).
+- **A place for the work of others.** The documentation has a new part, Third-party. TinyMCE is the first.
+- **At home in React and Next.js.** Sidebars, sheets, menus, tables and fields keep their state when React draws them again.
+  `data-abgin-wait` keeps Abgin off a part that React has not taken over yet.
+- **Files in a chat say how far they are.** `setFileState` shows a bar on the files of a `composer`, then a check or the message.
+- **Repairs.** Among them the chips of a combobox, tags that your own code changes, a split with Tailwind, and the colors of soft
+  alerts, cards and tiles in Neumorphism.
+
+The full list is in the [changelog](../CHANGELOG.md#0110---2027-01-02).
+
+### Upgrading to 0.11.0
+
+Update every `@abgin` package to 0.11.0 together. No name changed, and nothing in your app has to.
+
 ## 0.10.0
 
 With Abgin 0.10.0 one install brings everything: the components, the styles, the widgets, the moving windows and the tastes.

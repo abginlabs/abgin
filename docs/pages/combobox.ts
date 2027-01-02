@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.11.0",
   title: "Combobox",
   lead: "A field that suggests what to type, or a select you can search.",
   tile: {

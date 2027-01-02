@@ -1,9 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.11.0] - 2027-01-02
 
-TinyMCE wears Abgin in every style. Apps made with React work as they should, and files in a chat say how far they are. No
-name changed.
+TinyMCE wears Abgin in every style. Apps made with React work as they should, and files in a chat say how far they are. Coming
+from 0.10.0, update the versions. No name changed.
 
 ### Added
 

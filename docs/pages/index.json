@@ -37,7 +37,7 @@
       "first": "0.4.0"
     },
     "badge": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "c8f7f235b6ba50b3",
       "first": "0.4.0"
     },
@@ -127,7 +127,7 @@
       "first": "0.4.0"
     },
     "combobox": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "5554cd175b66e668",
       "first": "0.4.0"
     },
@@ -142,7 +142,7 @@
       "first": "0.7.0"
     },
     "composer": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "de5a5607437c170d",
       "first": "0.8.0"
     },
@@ -167,7 +167,7 @@
       "first": "0.4.0"
     },
     "data-table": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "13a78a23c6e69721",
       "first": "0.4.0"
     },
@@ -347,7 +347,7 @@
       "first": "0.4.0"
     },
     "menubar": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "846fac1e58e6289c",
       "first": "0.8.1"
     },
@@ -402,7 +402,7 @@
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "e769eb52e273a984",
       "first": "0.5.0"
     },
@@ -527,7 +527,7 @@
       "first": "0.6.0"
     },
     "setup-nextjs": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "d31fd378bc7641c8",
       "first": "0.6.0"
     },
@@ -627,7 +627,7 @@
       "first": "0.4.0"
     },
     "steps": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "ebe6bc4647406e8c",
       "first": "0.4.0"
     },
@@ -722,9 +722,9 @@
       "first": "0.4.0"
     },
     "tinymce": {
-      "since": "next",
+      "since": "0.11.0",
       "hash": "a09d1036b535c702",
-      "first": "next"
+      "first": "0.11.0"
     },
     "to-top": {
       "since": "0.10.0",

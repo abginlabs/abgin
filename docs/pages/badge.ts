@@ -3,7 +3,7 @@ import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./k
 const badge = (names: string, text: string) => `<span class="badge ${names}">${text}</span>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.11.0",
   title: "Badge",
   lead: "A word or a number beside the thing it is about.",
   tile: {

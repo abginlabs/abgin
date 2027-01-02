@@ -206,6 +206,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tabs",
       "@abgin/ui/theme-behind",
       "@abgin/ui/theme-switch",
+      "@abgin/ui/tinymce",
       "@abgin/ui/to-top",
       "@abgin/ui/toast",
       "@abgin/ui/toc",

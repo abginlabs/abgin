@@ -78,7 +78,7 @@ const paged = (body: string) => section("Orders in pages", `${table("Orders in p
 const wide = ["Date", "Status", "City", "Sent with", "Paid with", "Weight", "Phone", "Comes on"];
 
 export const page: Page = {
-  since: "next",
+  since: "0.11.0",
   title: "Data table",
   lead: "A table for rows people work with: they sort it, search it and choose from it. It works on the rows in your HTML.",
   tile: {

@@ -1,7 +1,7 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
+  date: "2027-01-02",
   lead: "The text editor TinyMCE wears Abgin in every style, and React apps work as they should.",
   improved: [
     ["prose", "The lines an editor gives a table have the color of every other line."],

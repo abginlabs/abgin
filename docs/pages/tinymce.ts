@@ -12,7 +12,7 @@ const field = (id: string, label: string, text: string) =>
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.11.0",
   title: "TinyMCE",
   route: "/docs/third-party/tinymce/",
   source: "docs/third-party/tinymce.md",

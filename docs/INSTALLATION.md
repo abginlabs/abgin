@@ -103,7 +103,7 @@ npm install @abgin/abgin
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.10.0/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.11.0/dist/css/standard.css">
 ```
 
 ```js
